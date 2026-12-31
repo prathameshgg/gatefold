@@ -1603,3 +1603,29 @@ legend {
     scroll-padding-top: 8px;
   }
 }
+
+.sync ol {
+  padding-left: 22px;
+}
+.sync li + li {
+  margin-top: 10px;
+}
+.sync form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sync label {
+  flex: 1 1 250px;
+  min-width: 0;
+  font-weight: 600;
+}
+.sync .number {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.sync small {
+  line-height: 1.6;
+}

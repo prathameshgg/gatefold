@@ -1,5 +1,14 @@
+import {
+  changed,
+  connected,
+  edited,
+  status,
+  subscribe,
+  watchSync,
+} from "./sync";
+import { merge } from "./merge";
 import { createRoot } from "react-dom/client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import {
   LayoutDashboard,
   BookOpen,
@@ -72,6 +81,8 @@ const links = [
   ["backup", "Backup & restore", ArrowUpDown],
 ] as const;
 function App() {
+  const syncStatus = useSyncExternalStore(subscribe, status);
+  const saveLabel = syncStatus.label;
   const [dark, setDark] = useState(
     document.documentElement.dataset.theme === "dark",
   );
@@ -131,6 +142,12 @@ function App() {
         }
       }
     }
+    function receive(event: Event) {
+      const value = (event as CustomEvent<Progress>).detail;
+      if (value.subject === subject.id && !warning) set(value);
+    }
+    window.addEventListener(changed, receive);
+    const stop = watchSync();
     window.addEventListener("storage", sync);
     function escape(e: KeyboardEvent) {
       if (e.key === "Escape") {
@@ -141,20 +158,29 @@ function App() {
     window.addEventListener("hashchange", change);
     window.addEventListener("keydown", escape);
     return () => {
+      stop();
+      window.removeEventListener(changed, receive);
       window.removeEventListener("storage", sync);
       window.removeEventListener("hashchange", change);
       window.removeEventListener("keydown", escape);
     };
   }, []);
   function save(next: Progress) {
-    set(next);
-    if (warning && page !== "backup") return;
+    if (warning && page !== "backup") return set(next);
     try {
+      if (connected() && !warning) {
+        const current = localStorage.getItem(key);
+        if (current) next = merge(restore(current, bank, subject.id), next);
+      }
       localStorage.setItem(key, JSON.stringify(next));
+      set(next);
+      edited();
       warning = "";
       warn("");
     } catch {
-      warn("Changes are in memory only. Export a backup before leaving.");
+      set(next);
+      warning = "Changes are in memory only. Export a backup before leaving.";
+      warn(warning);
     }
   }
   const props = { p, save };
@@ -278,12 +304,13 @@ function App() {
           </div>
           <div className="headerTools">
             <a
+              title={syncStatus.detail || saveLabel}
               href="#backup"
               className="saved"
-              aria-label={error ? "Save issue" : "Saved locally"}
+              aria-label={error ? "Save issue" : saveLabel}
             >
               <CloudCheck size={18} />
-              <span>{error ? "Save issue" : "Saved locally"}</span>
+              <span>{error ? "Save issue" : saveLabel}</span>
             </a>
             <button
               className="themeButton"

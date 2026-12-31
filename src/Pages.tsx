@@ -1,3 +1,5 @@
+import { SyncPanel } from "./SyncPanel";
+import { connected } from "./sync";
 import gaStudy from "./content/gaStudy.json";
 import {
   ArrowRight,
@@ -500,6 +502,7 @@ export function Backup({ p, save }: Props) {
   return (
     <>
       <Title title="Backup & restore" />
+      <SyncPanel />
       <div className="panel pad notes">
         <h2 className="inline">
           <ShieldCheck /> Local progress
@@ -539,7 +542,9 @@ export function Backup({ p, save }: Props) {
                 const next = restore(await file.text(), bank, subject.id);
                 if (
                   confirm(
-                    "Replace current progress with " +
+                    (connected()
+                      ? "Merge current progress with "
+                      : "Replace current progress with ") +
                       next.history.length +
                       " attempts?",
                   )

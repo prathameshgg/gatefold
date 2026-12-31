@@ -136,8 +136,13 @@ export function Practice({ p, save, mode }: { mode: string } & Props) {
           list.findIndex((q) => q.id === p.positions[mode]),
         ),
   );
-  function position(id: string) {
+  function position(id: string, time = Date.now()) {
     return {
+      updates: {
+        ...p.updates,
+        ["p:" + mode]: time,
+        ...(!retry ? { lastMode: time } : {}),
+      },
       positions: { ...p.positions, [mode]: id },
       lastMode: retry ? p.lastMode : mode,
     };
@@ -161,11 +166,18 @@ export function Practice({ p, save, mode }: { mode: string } & Props) {
   }
   function submit() {
     if (result || !valid(q, response)) return;
+    const time = Date.now();
+    const cursor = position(q.id, time);
+    if (!correct(q, response))
+      Object.assign(cursor.updates, { ["m:" + q.id]: time });
     save({
       ...p,
-      history: [...p.history, { id: q.id, time: Date.now(), response }],
+      history: [
+        ...p.history,
+        { id: q.id, time, response, uid: crypto.randomUUID?.() },
+      ],
       mastered: p.mastered.filter((id) => id !== q.id || correct(q, response)),
-      ...position(q.id),
+      ...cursor,
     });
     setFresh(fresh.filter((id) => id !== q.id));
   }
@@ -471,6 +483,7 @@ export function Wrong({ p, save }: Props) {
                 onClick={() =>
                   save({
                     ...p,
+                    updates: { ...p.updates, ["m:" + q.id]: Date.now() },
                     mastered: master
                       ? p.mastered.filter((id) => id !== q.id)
                       : [...p.mastered, q.id],

@@ -18,11 +18,18 @@ export type Question = {
   reference: string;
   key?: string;
 };
-export type Attempt = { id: string; response: string; time: number };
+export type Attempt = {
+  id: string;
+  response: string;
+  time: number;
+  uid?: string;
+};
 export type Progress = {
   version: 1;
   subject: string;
   lastMode?: string;
+  // Field clocks allow two offline devices to edit different questions independently.
+  updates?: Record<string, number>;
   history: Attempt[];
   mastered: string[];
   positions: Record<string, string>;
@@ -109,6 +116,8 @@ export function restore(
     !p.history.every(
       (a: Attempt) =>
         known(a.id) &&
+        (a.uid === undefined ||
+          (typeof a.uid === "string" && /^[a-f0-9-]{36}$/.test(a.uid))) &&
         Number.isSafeInteger(a.time) &&
         a.time > 0 &&
         a.time <= 8640000000000000 &&
@@ -120,10 +129,37 @@ export function restore(
     typeof p.positions !== "object" ||
     Array.isArray(p.positions) ||
     !Object.entries<string>(p.positions).every(positionValid) ||
+    (p.updates !== undefined &&
+      (!p.updates ||
+        typeof p.updates !== "object" ||
+        Array.isArray(p.updates) ||
+        !Object.entries<number>(p.updates).every(
+          ([k, v]) =>
+            (k === "lastMode" ||
+              (k.startsWith("m:") && known(k.slice(2))) ||
+              (k.startsWith("p:") && Object.hasOwn(p.positions, k.slice(2)))) &&
+            Number.isSafeInteger(v) &&
+            v >= 0 &&
+            v <= 8640000000000000,
+        ))) ||
     (p.lastMode !== undefined &&
       (typeof p.lastMode !== "string" ||
         !Object.hasOwn(p.positions, p.lastMode)))
   )
     throw Error("Invalid backup");
-  return p;
+  // Whitelist backup fields before exporting or syncing imported data.
+  return {
+    version: 1,
+    subject,
+    history: p.history.map(({ id, time, response, uid }: Attempt) => ({
+      id,
+      time,
+      response,
+      ...(uid ? { uid } : {}),
+    })),
+    positions: p.positions,
+    mastered: p.mastered,
+    ...(p.lastMode !== undefined ? { lastMode: p.lastMode } : {}),
+    ...(p.updates ? { updates: p.updates } : {}),
+  };
 }

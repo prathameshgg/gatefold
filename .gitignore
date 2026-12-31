@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.surge/
+.env
+.env.*
+*-progress.json
+*.log

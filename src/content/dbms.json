@@ -1,0 +1,2732 @@
+[
+  {
+    "id": "dbms-2010-CS-18",
+    "chapter": 6,
+    "topic": "Minimum occupancy",
+    "why": "Five keys allow six children. A non-root internal node needs at least half of six children and one fewer separator than children. Three pointers therefore require two keys.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 18,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a B+-tree in which the maximum number of keys in a node is 5. What is\nthe minimum number of keys in any non-root node?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "source": "https://practicepaper.in/gate-cse/b-plus-tree?page_no=2",
+    "reference": "https://gateoverflow.in/2191/gate2010-18",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2010-CS-19",
+    "chapter": 2,
+    "topic": "Correlated EXISTS",
+    "why": "Passenger 0 is exactly 65 and fails the strict comparison. Passenger 2 lacks an AC reservation. Passengers 1 and 3 each meet both conditions, so their IDs survive.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 19,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A relational schema for a train reservation database is given below\n\n[img:173-0.jpg] \n What pids are returned by the following SQL query for the above instance of the\ntables?\n SELECT pid\nFROM Reservation\nWHERE class = 'AC' AND\n     EXISTS (SELECT *\n                      FROM Passenger\n                      WHERE age > 65 AND\n                      Passenger.pid = Reservation.pid)",
+    "options": [
+      "1,0",
+      "1,2",
+      "1,3",
+      "1,5"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=35",
+    "reference": "https://gateoverflow.in/2194/gate2010-19",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2010-CS-20",
+    "chapter": 8,
+    "topic": "Deadlock prevention",
+    "why": "2PL ensures conflict serializability but two transactions can wait for each other’s locks. Basic timestamp ordering rejects out-of-order conflicts by aborting instead of waiting, preventing deadlock.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which of the following concurrency control protocols ensure both conflict\nserializability and freedom from deadlock?\n\nI. 2-phase locking \n\nII. Time-stamp ordering",
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=35",
+    "reference": "https://gateoverflow.in/2196/gate2010-20",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2010-CS-42",
+    "chapter": 8,
+    "topic": "Serial order",
+    "why": "T1 writes X before T3 and T3 writes X before T2 accesses it. T3 also reads Y before T2 writes Y. All edges agree with T1, T3, T2.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following schedule for transactions T1, T2 and T3:\n\n[img:171-0.jpg]\n\nWhich one of the schedules below is the correct serialization of the above?",
+    "options": [
+      "T1 [latex]\\rightarrow[/latex] T3 [latex]\\rightarrow[/latex] T2",
+      "T2 [latex]\\rightarrow[/latex] T1 [latex]\\rightarrow[/latex] T3",
+      "T2 [latex]\\rightarrow[/latex] T3 [latex]\\rightarrow[/latex] T1",
+      "T3 [latex]\\rightarrow[/latex] T1 [latex]\\rightarrow[/latex] T2"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=35",
+    "reference": "https://gateoverflow.in/2343/gate2010-42",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2010-CS-43",
+    "chapter": 2,
+    "topic": "Join bounds",
+    "why": "B determines A and then C, so each B identifies at most one R row. Each of the 100 S rows can therefore match at most once. All can match, attaining 100.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 43,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The following functional dependencies hold for relations R(A, B, C) and S(B, D, E) \n\nB [latex]\\rightarrow[/latex]A, \n\nA [latex]\\rightarrow[/latex]C\n\nThe relation R contains 200 tuples and the relation S contains 100 tuples. What is\nthe maximum number of tuples possible in the natural join R[latex]\\Join[/latex] S?",
+    "options": [
+      "100",
+      "200",
+      "300",
+      "2000"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=35",
+    "reference": "https://gateoverflow.in/2344/gate2010-43",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2011-CS-12",
+    "chapter": 3,
+    "topic": "Key uniqueness",
+    "why": "Two students may name the same joint account as primary. This counterexample defeats uniqueness of the account number. A registration number is explicitly unique and its supersets retain uniqueness.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 12,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a relational table with a single record for each registered student with\nthe following attributes. \n\n1. Registration_Number: Unique registration number for each registered student \n\n2. UID: Unique Identity number, unique at the national level for each citizen \n\n3. BankAccount_Number: Unique account number at the bank. A student can \nhave multiple accounts or joint accounts. This attributes stores the primary\naccount number \n\n4. Name: Name of the Student \n\n5. Hostel_Room: Room number of the hostel \n\nWhich of the following options is INCORRECT?",
+    "options": [
+      "BankAccount_Number is a candidate key",
+      "Registration_Number can be a primary key",
+      "UID is a candidate key if all students are from the same country",
+      "If [latex]S[/latex] is a superkey such that [latex]\\text{S}\\cap \\text{UID}[/latex] is NULL then [latex]\\text{S}\\cup \\text{UID}[/latex] is also a superkey"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=34",
+    "reference": "https://gateoverflow.in/2114/gate2011-12",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2011-CS-32",
+    "chapter": 2,
+    "topic": "SQL selection",
+    "why": "Each insertion raises X by one and doubles Y + 1. Starting from (1,1), this gives Y = 2ˣ − 1. The filter finds the row for 7, hence 127.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 32,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a database table T containing two columns X and Y each of type integer.\nAfter the creation of the table, one record (X=1,Y=1) is inserted in the table. \n\nLet MX and MY denote the respective maximum values of X and Y among all\nrecords in the table at any point in time. Using MX and MY, new records are\ninserted in the table 128 times with X and Y values being MX+1, 2*MY+1\nrespectively. It may be noted that each time after the insertion, values of MX and\nMY change. \n\nWhat will be the output of the following SQL query after the steps mentioned\nabove are carried out? \n\nSELECT Y FROM T WHERE X=7;",
+    "options": [
+      "127",
+      "255",
+      "129",
+      "257"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=34",
+    "reference": "https://gateoverflow.in/2134/gate2011-32",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2011-CS-39",
+    "chapter": 6,
+    "topic": "Index selection",
+    "why": "Equality permits direct bucket lookup with hashing. A range needs adjacent ordered values. An ordered index can locate the low endpoint and scan forward while hashes scatter the interval.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 39,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a relational table r with sufficient number of records, having attributes\n[latex]A_{1}, A_{2},..., A_{n}[/latex] and let [latex]1\\leq p\\leq n[/latex]\n. Two queries Q1 and Q2 are given below. \n\n[latex]Q1:\\pi _{A_{1}....A_{n}}(\\sigma _{A_{p}=c}(r)) [/latex] where c is a constant \n [latex]Q2:\\pi _{A1....A_{n}}(\\sigma _{c_{1}\\leq A_{p}\\leq c_{2}}(r)) [/latex] where [latex]c_{1}[/latex] and [latex]c_{2}[/latex] are constants \n\n The database can be configured to do ordered indexing on [latex]A_{p}[/latex] or hashing on  [latex]A_{p}[/latex].\n\nWhich of the following statements is TRUE?",
+    "options": [
+      "Ordered indexing will always outperform hashing for both queries",
+      "Hashing will always outperform ordered indexing for both queries",
+      "Hashing will outperform ordered indexing on Q1, but not on Q2",
+      "Hashing will outperform ordered indexing on Q2, but not on Q1."
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=34",
+    "reference": "https://gateoverflow.in/2141/gate2011-39",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2011-CS-46",
+    "chapter": 2,
+    "topic": "Join multiplicity",
+    "why": "Join the two projections on Bank_Manager. Sunderajan occurs twice on each side, contributing 2 × 2 matches. Ramgopal supplies one more. COUNT(*) returns five.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 46,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Database table by name Loan_Records is given below.\n\n[img:166-0.jpg] \n\nWhat is the output of the following SQL query?  \nSELECT count(*)\nFROM(\n(SELECT Borrower, Bank_Manager FROM Loan_Records) AS S\nNATURAL JOIN\n(SELECT Bank_Manager, Loan_Amount FROM Loan_Records) AS T);",
+    "options": [
+      "3",
+      "9",
+      "5",
+      "6"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=34",
+    "reference": "https://gateoverflow.in/2148/gate2011-46",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2012-CS-2",
+    "chapter": 4,
+    "topic": "Normal form hierarchy",
+    "why": "BCNF demands a superkey determinant for every nontrivial dependency. This suffices for 3NF, which also allows prime dependents. Full dependence of non-prime attributes alone addresses 2NF.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 2,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which of the following is TRUE?",
+    "options": [
+      "Every relation in 3NF is also in BCNF",
+      "A relation R is in 3NF if every non-prime attribute of R is fully functionally dependent on every key of R",
+      "Every relation in BCNF is also in 3NF",
+      "No relation can be in both BCNF and 3NF"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=33",
+    "reference": "https://gateoverflow.in/34/gate2012-2",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2012-CS-14",
+    "chapter": 1,
+    "topic": "Attribute types",
+    "why": "An ER attribute can be composite or multivalued. A basic relational cell holds a single atomic value or an allowed NULL. Multiple values in one cell violate that model.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Given the basic ER and relational models, which of the following is INCORRECT?",
+    "options": [
+      "An attribute of an entity can have more than one value",
+      "An attribute of an entity can be composite",
+      "In a row of a relational table, an attribute can have more than one value",
+      "In a row of a relational table, an attribute can have exactly one value or a NULL value"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=33",
+    "reference": "https://gateoverflow.in/46/gate2012-14",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2012-CS-15",
+    "chapter": 2,
+    "topic": "Group filters",
+    "why": "Without GROUP BY, HAVING may filter a single implicit group. Grouping columns need not be displayed, for example when selecting counts alone. P and S follow.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which of the following statements are TRUE about an SQL query? \n\nP : An SQL query can contain a HAVING clause even if it does not have a GROUP BY clause \n\nQ : An SQL query can contain a HAVING clause only if it has a GROUP BY clause \n\nR : All attributes used in the GROUP BY clause must appear in the SELECT clause \n\nS : Not all attributes used in the GROUP BY clause need to appear in the SELECT clause",
+    "options": [
+      "P and R",
+      "P and S",
+      "Q and R",
+      "Q and S"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=32",
+    "reference": "https://gateoverflow.in/47/gate2012-15",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2012-CS-27",
+    "chapter": 8,
+    "topic": "Interleaving",
+    "why": "Any overlap puts T1’s initial read of P before T2 writes P and T2’s initial read of Q before T1 writes Q. Opposing edges form a cycle even if an assignment leaves a value unchanged.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 27,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following transactions with data items P and Q initialized to zero:\nT1 :read (P);\n       read (Q);\n       if P = 0 then Q := Q + 1 ; \n       write (Q).\nT2 : read (Q);\n        read (P);\n        if Q = 0 then P := P + 1 ;\n        write (P). \nAny non-serial interleaving of T1 and T2 for concurrent execution leads to",
+    "options": [
+      "a serializable schedule",
+      "a schedule that is not conflict serializable",
+      "a conflict serializable schedule",
+      "a schedule for which a precedence graph cannot be drawn"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=32",
+    "reference": "https://gateoverflow.in/1612/gate2012-27",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2012-CS-43",
+    "chapter": 3,
+    "topic": "Inclusion dependency",
+    "why": "Every referencing B value must occur in C in the relational model. Thus subtracting projected C from projected B leaves nothing. Unreferenced C values may exist.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 43,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Suppose R1(A, B) and R2(C, D) are two relation schemas. Let r1 and r2 be the corresponding\nrelation instances. B is a foreign key that refers to C in R2. If data in r1 and r2 satisfy referential\nintegrity constraints, which of the following is ALWAYS TRUE?",
+    "options": [
+      "[latex]\\Pi_{B}(r_{1})- \\Pi_{C}(r_{2}) =\\phi[/latex]",
+      "[latex]\\Pi_{C}(r_{1})- \\Pi_{B}(r_{2}) =\\phi[/latex]",
+      "[latex]\\Pi_{B}(r_{1})= \\Pi_{C}(r_{2})[/latex]",
+      "[latex]\\Pi_{B}(r_{1})- \\Pi_{C}(r_{2}) \\neq \\phi[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=32",
+    "reference": "https://gateoverflow.in/2151/gate2012-43",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2012-CS-50",
+    "chapter": 2,
+    "topic": "Theta join",
+    "why": "The union removes the repeated Rahul row and leaves five tuples. C.Id = 10 matches all five. C.Id = 99 matches only IDs 98 and 99, giving seven pairs.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 50,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following relations A, B and C:   \n[img:156-0.jpg] \nHow many tuples does the result of the following relational algebra expression contain? Assume\nthat the schema of A[latex]\\cup[/latex]B is the same as that of A. \n[latex](A\\cup B)\\bowtie _{A.Id \\gt 40 \\vee C.Id \\lt 15}C[/latex]",
+    "options": [
+      "7",
+      "4",
+      "5",
+      "9"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=32",
+    "reference": "https://gateoverflow.in/2180/gate2012-50",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2012-CS-51",
+    "chapter": 2,
+    "topic": "Empty sets",
+    "why": "B contains no Arun. A comparison with ALL over an empty set has no counterexample, so every one of the three A rows passes.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 51,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following relations A, B and C:   \n[img:155-0.jpg] \nHow many tuples does the result of the following SQL query contain?\n SELECT A.Id\nFROM A\nWHERE A.Age > ALL (SELECT B.Age\nFROM B\nWHERE B.Name = 'Arun')",
+    "options": [
+      "4",
+      "3",
+      "0",
+      "1"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=32",
+    "reference": "https://gateoverflow.in/43313/gate2012-51",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2013-CS-15",
+    "chapter": 5,
+    "topic": "File ordering",
+    "why": "A clustered index follows the physical order of data records. Whether its fields are unique or include a primary key does not establish that order.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "An index is clustered, if",
+    "options": [
+      "it is on a set of fields that form a candidate key.",
+      "it is on a set of fields that include the primary key",
+      "the data records of the file are organized in the same order as the data entries of the index.",
+      "the data records of the file are organized not in the same order as the data entries of the index."
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=31",
+    "reference": "https://gateoverflow.in/1437/gate2013-15",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2013-CS-35",
+    "chapter": 2,
+    "topic": "Equivalent queries",
+    "why": "In each language match students to registrations on roll number. Restrict to course 107 and scores strictly above 90. All four expressions return the qualifying student names with duplicate elimination.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 35,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following relational schema.\n[img:153-0.jpg]",
+    "options": [
+      "I, II, III and IV",
+      "I, II and III only",
+      "I, II and IV only",
+      "II, III and IV only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=31",
+    "reference": "https://gateoverflow.in/1546/gate2013-35",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2013-CS-54",
+    "chapter": 3,
+    "topic": "Closure and keys",
+    "why": "D cannot be derived. A, B, F and E reach each other in a cycle and each then reaches C, H and G. Pair each with D for four keys. No other attribute enters the cycle.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 54,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Relation R has eight attributes ABCDEFGH. Fields of R contain only atomic values.  \n  [latex]F=\\{CH\\rightarrow G, A\\rightarrow BC,B\\rightarrow CFH,E\\rightarrow A,F\\rightarrow EG\\}[/latex]  is a set of functional dependencies (FDs) so that [latex]F^{+}[/latex] is\nexactly the set of FDs that hold for R. \nHow many candidate keys does the relation R have?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=31",
+    "reference": "https://gateoverflow.in/1558/gate2013-54",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2013-CS-55",
+    "chapter": 4,
+    "topic": "Second normal form",
+    "why": "D is mandatory. AD, BD, ED and FD are minimal keys. A alone determines non-prime C via A → BC, so part of AD determines a non-prime column. Atomicity gives only 1NF.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 55,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Relation R has eight attributes ABCDEFGH. Fields of R contain only atomic values.  \n  [latex]F=\\{CH\\rightarrow G, A\\rightarrow BC,B\\rightarrow CFH,E\\rightarrow A,F\\rightarrow EG\\}[/latex]  is a set of functional dependencies (FDs) so that [latex]F^{+}[/latex] is\nexactly the set of FDs that hold for R. \nThe relation R is",
+    "options": [
+      "in 1NF, but not in 2NF.",
+      "in 2NF, but not in 3NF.",
+      "in 3NF, but not in BCNF.",
+      "in BCNF"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=31",
+    "reference": "https://gateoverflow.in/43290/gate2013-55",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2014-CS-1-21",
+    "chapter": 3,
+    "topic": "Candidate keys",
+    "why": "E, F and H never occur on a right side. Together they yield G, I, J, K and L, then M and N. They are necessary and sufficient. Adding K or L breaks minimality.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 21,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the relation scheme R = (E, F, G, H, I, J, K, L, M, N) and the set of functional\ndependencies \n {{E,F}[latex]\\rightarrow[/latex]{G}, {F}[latex]\\rightarrow[/latex]{I,J}, {E,H}[latex]\\rightarrow[/latex]{K,L},  {K}[latex]\\rightarrow[/latex]{M}, \n{L}[latex]\\rightarrow[/latex]{N} }  on R. What is the key for R?",
+    "options": [
+      "{E, F}",
+      "{E, F, H}",
+      "{E, F, H, K, L}",
+      "{E}"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=29",
+    "reference": "https://gateoverflow.in/1788/gate2014-1-21",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2014-CS-1-22",
+    "chapter": 3,
+    "topic": "Referential integrity",
+    "why": "A row check on the child does not enforce later parent-side changes. The implicit reference in S2 targets the entire composite primary key (a,b). Supplying just a is insufficient.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 22,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Given the following statements:\n\nS1: A foreign key declaration can always be replaced by an equivalent check\nassertion in SQL \n\nS2: Given the table R(a,b,c) where a and b together form the primary key, the following is a\nvalid table definition. \n\nCREATE TABLE S ( \n\na INTEGER, \n\nd INTEGER, \n\ne INTEGER, \n\nPRIMARY KEY (d), \n\nFOREIGN KEY (a) references R) \n\nWhich one of the following statements is CORRECT?",
+    "options": [
+      "S1 is TRUE and S2 is a FALSE",
+      "Both S1 and S2 are TRUE",
+      "S1 is FALSE and S2 is a TRUE",
+      "Both S1 and S2 are FALSE"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=29",
+    "reference": "https://gateoverflow.in/1789/gate2014-1-22",
+    "answer": "D"
+  },
+  {
+    "id": "dbms-2014-CS-1-29",
+    "chapter": 8,
+    "topic": "Conflict graphs",
+    "why": "In A, B and C each of T1 and T2 reads before the other writes, creating a cycle. In D, T2 finishes first and T3 reads before T1 writes. T2, T3, T1 works.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 29,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following four schedules due to three transactions (indicated by the subscript)\nusing read and write on a data item x, denoted by  r(x) and w(x) respectively. Which one of\nthem is conflict serializable?",
+    "options": [
+      "r1(x); r2(x); w1(x); r3(x);  w2(x)",
+      "r2(x);  r1(x);  w2(x);  r3(x);  w1(x)",
+      "r3(x); r2(x); r1(x); w2(x);  w1(x)",
+      "r2(x); w2(x); r3(x); r1(x); w1(x)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=29",
+    "reference": "https://gateoverflow.in/1796/gate2014-1-29",
+    "answer": "D"
+  },
+  {
+    "id": "dbms-2014-CS-1-30",
+    "chapter": 4,
+    "topic": "Minimal cover",
+    "why": "In the intended binary schema a nontrivial determinant is a key. For S2 try computing AB closure with the proposed cover. It reaches C but cannot reach E, so equivalence fails.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Given the following two statements: \n\nS1: Every table with two single-valued attributes is in 1NF, 2NF, 3NF and BCNF \n\nS2 : AB[latex]\\rightarrow[/latex]C, D[latex]\\rightarrow[/latex] E, E[latex]\\rightarrow[/latex]C is a minimal cover for the set of functional dependencies AB[latex]\\rightarrow[/latex]C, D[latex]\\rightarrow[/latex]E, AB[latex]\\rightarrow[/latex] E,E[latex]\\rightarrow[/latex]C. \n\nWhich one of the following is CORRECT?",
+    "options": [
+      "S1 is TRUE and S2 is FALSE",
+      "Both S1 and S2 are TRUE.",
+      "S1 is FALSE and S2 is TRUE.",
+      "Both S1 and S2 are FALSE."
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=29",
+    "reference": "https://gateoverflow.in/1797/gate2014-1-30",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2014-CS-1-54",
+    "chapter": 2,
+    "topic": "Row membership",
+    "why": "Filter departments to location 1700 and group by department to obtain the maximum hire dates. The paired IN test matches both fields together, including ties for latest hire.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 54,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Given the following schema:\n\nemployees(emp-id, first-name, last-name, hire-date, dept-id, salary)  \n\ndepartments(dept-id, dept-name, manager-id, location-id)\n\nYou want to display the last names and hire dates of all latest hires in their respective\ndepartments in the location ID 1700. You issue the following query: \n\n SQL>SELECT last-name, hire-date\nFROM employees\nWHERE (dept-id, hire-date) IN\n(SELECT dept-id, MAx(hire-date)\nFROM employees JOIN departments USING(dept-id)\nWHERE location-id = 1700\nGROUP BY dept-id); \nWhat is the outcome?",
+    "options": [
+      "It executes but does not give the correct result",
+      "It executes and gives the correct result.",
+      "It generates an error because of pairwise comparison.",
+      "It generates an error because the GROUP BY clause cannot be used with table joins in a sub-query"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=29",
+    "reference": "https://gateoverflow.in/1934/gate2014-1-54",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2014-CS-2-21",
+    "chapter": 3,
+    "topic": "Superkey counting",
+    "why": "E must be present. Each of F, G and H can independently be present or absent. Counting E alone as well gives 2³ = 8.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 21,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The maximum number of super keys for the relation schema R (E, F, G, H) with E as the key\nis __________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=28",
+    "reference": "https://gateoverflow.in/1978/gate2014-2-21",
+    "ranges": [
+      [
+        8,
+        8
+      ]
+    ],
+    "answer": "8"
+  },
+  {
+    "id": "dbms-2014-CS-2-22",
+    "chapter": 3,
+    "topic": "Composite keys",
+    "why": "Look only at students with the same name as the unknown row. Student 7853 already has (Shankar, 19). Reusing 19 creates a duplicate pair.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 22,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Given an instance of the STUDENTS relation as shown below \n[img:138-0.jpg]\n For (StudentName, StudentAge) to be a key for this instance, the value x should NOT be\nequal to_______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=28",
+    "reference": "https://gateoverflow.in/1980/gate2014-2-22",
+    "ranges": [
+      [
+        19,
+        19
+      ]
+    ],
+    "answer": "19"
+  },
+  {
+    "id": "dbms-2014-CS-2-29",
+    "chapter": 8,
+    "topic": "Serializability",
+    "why": "On X the order is T2, T3, T1, T4. Y adds T2 before T4. This is acyclic. T4 reads only committed versions, so the schedule is also recoverable.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 29,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following schedule S of transactions T1, T2, T3, T4: \n[img:137-0.jpg] \n Which one of the following statements is CORRECT?",
+    "options": [
+      "S is conflict-serializable but not recoverable",
+      "S is not conflict-serializable but is recoverable",
+      "S is both conflict-serializable and recoverable",
+      "S is neither conflict-serializable nor is it recoverable"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=28",
+    "reference": "https://gateoverflow.in/1988/gate2014-2-29",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2014-CS-2-54",
+    "chapter": 2,
+    "topic": "Bag semantics",
+    "why": "IN tests existence once per R row. Deduplicate only the matching column of S before joining. A plain join multiplies R duplicates and an outer DISTINCT can erase genuine repeated rows of R.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 54,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "SQL allows duplicate tuples in relations, and correspondingly defines the multiplicity of\ntuples in the result of joins. Which one of the following queries always gives the same answer\nas the nested query shown below: \n\nSelect * from R where a in (select S. a from S)",
+    "options": [
+      "Select R. * from R, S where R. a=S. a",
+      "Select distinct R. * from R,S where R. a=S. a",
+      "Select R. * from R, (select distinct a from S) as S1 where R. a=S1.a",
+      "Select R. * from R, S where R.a = S. a and is unique R"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=28",
+    "reference": "https://gateoverflow.in/2021/gate2014-2-54",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2014-CS-3-21",
+    "chapter": 2,
+    "topic": "Algebraic identities",
+    "why": "A tuple survives both selections exactly when both predicates hold. Projecting onto a subset of the first projection leaves only A1. Combine with AND, then project once.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 21,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "What is the optimized version of the relation algebra expression  [latex]\\pi _{A1}(\\pi _{A2}(\\sigma _{F1}(\\sigma_{F2}(r))))[/latex] , where A1, A2 are sets of attributes in r with [latex]A_{1}\\subset A_{2}[/latex] and F1, F2 are Boolean expressions based on the attributes in r?",
+    "options": [
+      "[latex]\\pi _{A1}(\\sigma_{(F1 \\wedge F2)}(r))[/latex]",
+      "[latex]\\pi _{A1}(\\sigma_{(F1\\vee F2)}(r))[/latex]",
+      "[latex]\\pi _{A2}(\\sigma_{(F1\\wedge F2)}(r))[/latex]",
+      "[latex]\\pi _{A2}(\\sigma_{(F1 \\vee F2)}(r))[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=27",
+    "reference": "https://gateoverflow.in/2055/gate2014-3-21",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2014-CS-3-22",
+    "chapter": 4,
+    "topic": "Prime attributes",
+    "why": "Take the union of all candidate keys. Membership in any one makes an attribute prime. Requiring every key would take their intersection and miss alternatives.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 22,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A prime attribute of a relation scheme R is an attribute that appears",
+    "options": [
+      "in all candidate keys of R.",
+      "in some candidate key of R.",
+      "in a foreign keys of R",
+      "only in the primary key of R."
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=27",
+    "reference": "https://gateoverflow.in/2056/gate2014-3-22",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2014-CS-3-29",
+    "chapter": 8,
+    "topic": "Schedule cycles",
+    "why": "In S1, Y forces T2 before T3, X forces T3 before T1 and Z forces T2 before T1. In S2, T1 reads Z before T2 writes it and writes after T2. This two-way conflict rules out S2.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 29,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the transactions T1, T2, and T3 and the schedules S1 and S2 given below. \n\nT1 : r1(x); r1(Z) ; w1(x); w1(Z) \n\nT2 : r2(Y); r2(Z); w2(Z) \n\nT3 : r3(Y); r3(x); w3(Y)\n\nS1: r1(x); r3(Y); r3(x); r2(Y); r2(Z); w3(Y); w2(Z); r1(Z); w1(x); w1(Z) \n\nS2: r1(x); r3(Y); r2(Y); r3(x); r1(Z); r2(Z); w3(Y); w1(x); w2(Z); w1(Z) \n\nWhich one of the following statements about the schedules is TRUE?",
+    "options": [
+      "Only S1 is conflict-serializable",
+      "Only S2 is conflict-serializable.",
+      "Both S1 and S2 are conflict-serializable",
+      "Neither S1 nor S2 is conflict-serializable"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=27",
+    "reference": "https://gateoverflow.in/2063/gate2014-3-29",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2014-CS-3-30",
+    "chapter": 2,
+    "topic": "Set difference",
+    "why": "The right operand finds employees with at least one associated dependent as old as or older than them. Remove these IDs. The survivors are older than all their own dependents.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the relational schema given below, where eId of the relation dependent is a foreign key referring to empId of the relation employee. Assume that every employee has at least one associated dependent in the dependent relation. \n[img:131-0.jpg]  \n\nThe above query evaluates to the set of empIds of employees whose age is greater than that of",
+    "options": [
+      "some dependent",
+      "all dependents",
+      "some of his/her dependents",
+      "all of his/her dependents"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=27",
+    "reference": "https://gateoverflow.in/2064/gate2014-3-30",
+    "answer": "D"
+  },
+  {
+    "id": "dbms-2014-CS-3-54",
+    "chapter": 2,
+    "topic": "Correlated subqueries",
+    "why": "For each employee look for a customer with a non-GOOD rating. NOT EXISTS rejects that employee if even one is found. With at least one customer per employee, the survivors have all GOOD ratings under the given rating model.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 54,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following relational schema: \n\nEmployee (empId, empName, empDept ) \n\nCustomer (custId,custName, salesRepId, rating)\n\nSalesRepId is a foreign key referring to empId of the employee relation. Assume that each\nemployee makes a sale to at least one customer. What does the following query return?\n\nSELECT empName \nFROM employee E \n WHERE NOT EXISTS (SELECT custId\nFROM customer C\nWHERE C. salesRepId = E. empId\nAND C. rating <> 'GOOD')",
+    "options": [
+      "Names of all the employees with at least one of their customers having a 'GOOD' rating",
+      "Names of all the employees with at most one of their customers having a 'GOOD' rating.",
+      "Names of all the employees with none of their customers having a 'GOOD' rating.",
+      "Names of all the employees with all their customers having a 'GOOD' rating."
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=27",
+    "reference": "https://gateoverflow.in/2089/gate2014-3-54",
+    "answer": "D"
+  },
+  {
+    "id": "dbms-2015-CS-1-7",
+    "chapter": 2,
+    "topic": "SQL projection",
+    "why": "The SELECT list chooses columns like projection. SQL normally retains duplicate output rows while algebraic projection removes them. WHERE performs row selection.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 7,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "SELECT operation in SQL is equivalent to",
+    "options": [
+      "the selection operation in relational algebra",
+      "the selection operation in relational algebra, except that SELECT in SQL retains duplicates",
+      "the projection operation in relational algebra",
+      "the projection operation in relational algebra, except that SELECT in SQL retains duplicates"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=25",
+    "reference": "https://gateoverflow.in/8094/gate2015-1-21",
+    "answer": "D"
+  },
+  {
+    "id": "dbms-2015-CS-1-24",
+    "chapter": 5,
+    "topic": "Clustering",
+    "why": "Compare data order with index order. Agreement defines clustering. Dense and sparse instead describe how many entries the index stores.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 24,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A file is organized so that the ordering of data records is the same as or close to the ordering of data entries in some index. Then that index is called",
+    "options": [
+      "Dense",
+      "Sparse",
+      "Clustered",
+      "Unclustered"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=25",
+    "reference": "https://gateoverflow.in/8222/gate2015-1-22",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2015-CS-1-27",
+    "chapter": 2,
+    "topic": "Grouping",
+    "why": "Join on roll number before grouping. Roll numbers 1 and 3 both represent Raj and merge into one group. Rohit forms the second. Count names, not students or scores.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 27,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following relations: \n[img:120-0.jpg]\n  Consider the following SQL query. \n [img:120-1.jpg]\nThe number of rows that will be returned by the SQL query is _____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=25",
+    "reference": "https://gateoverflow.in/8225/gate2015-1-51",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ],
+    "answer": "2"
+  },
+  {
+    "id": "dbms-2015-CS-1-41",
+    "chapter": 1,
+    "topic": "ER mapping",
+    "why": "Start with three entity tables. The many-to-many relationship requires a fourth table of key pairs. Store E1’s key directly in E3 for the one-to-many link.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 41,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider an Entity-Relationship (ER) model in which entity sets E1 and E2 are connected by an m : n relationship R12. E1 and E3 are connected by a 1 : n (1 on the side of E1 and n on the side of E3) relationship R13. \n\nE1 has two single-valued attributes a11 and a12 of which a11 is the key attribute. E2 has two single-valued attributes a21 and a22 of which a21 is the key attribute. E3 has two single-valued attributes a31 and a32 of which a31 is the key attribute. The relationships do not have any attributes. \n\n If a relational model is derived from the above ER model, then the minimum number of relations that would be generated if all the relations are in 3NF is _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=25",
+    "reference": "https://gateoverflow.in/8309/gate2015-1-38",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ],
+    "answer": "4"
+  },
+  {
+    "id": "dbms-2015-CS-2-1",
+    "chapter": 7,
+    "topic": "Consistency",
+    "why": "The two changes must preserve x + y, an invariant on valid states. This is consistency. Atomicity requires both operations to succeed together but alone cannot enforce equal transfer amounts.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 1,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following transaction involving two bank accounts x and y. \n\n read(x);    x:=x-50;  write(x);    read(y);    y:=y+50; write(y) \n\n The constraint that the sum of the accounts x and y should remain constant is that of",
+    "options": [
+      "Atomicity",
+      "Consistency",
+      "Isolation",
+      "Durability"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=24",
+    "reference": "https://gateoverflow.in/8047/gate2015-2-21",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2015-CS-2-6",
+    "chapter": 6,
+    "topic": "Range scans",
+    "why": "Descend through the root and left internal node to [5,7]. Follow the leaf chain to [9,11] and [13,15]. Stop at the excluded upper bound. Three leaves plus two internal nodes cost five reads.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 6,
+    "marks": 1,
+    "type": "NAT",
+    "text": "With reference to the B+ tree index of order 1 shown below, the minimum number of nodes (including the Root node) that must be fetched in order to satisfy the following query: \n\"Get all records with a search key greater than or equal to 7 and less than 15\"\n is ____________. \n[img:178-0.jpg]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/b-plus-tree?page_no=1",
+    "reference": "https://gateoverflow.in/8052/gate2015-2-22",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ],
+    "answer": "5"
+  },
+  {
+    "id": "dbms-2015-CS-2-32",
+    "chapter": 2,
+    "topic": "Full outer join",
+    "why": "A = 1 matches and yields (1,5,7) once. Unmatched 3 and 4 keep their existing values with NULL in the missing field. These are precisely e, f and g.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 32,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider two relations R1(A,B) with the tuples (1,5), (3,7) and R2(A,C) = (1,7), (4,9). Assume that R(A,B,C) is the full natural outer join of R1 and R2. Consider the following tuples of the form (A,B,C): a = (1,5,null), b = (1,null,7), c = (3, null, 9), d = (4,7,null), e = (1,5,7), f = (3,7,null), g = (4,null,9). Which one of the following statements is correct?",
+    "options": [
+      "R contains a, b, e, f, g but not c, d.",
+      "R contains all of a, b, c, d, e, f, g.",
+      "R contains e, f, g but not a, b.",
+      "R contains e but not f, g."
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=24",
+    "reference": "https://gateoverflow.in/8151/gate2015-2-30",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2015-CS-3-3",
+    "chapter": 2,
+    "topic": "Quantified comparisons",
+    "why": "Compare each capacity against every capacity, including its own. Greater than or equal to ALL keeps all tied maxima. ANY needs just one witness and strict greater fails on self-comparison.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 3,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following relation \n\n   Cinema(theater, address, capacity) \n\nWhich of the following options will be needed at the end of the SQL query \n\n SELECT P1.address FROM Cinema P1 \n\n such that it always finds the addresses of theaters with maximum capacity?",
+    "options": [
+      "WHERE P1.capacity [latex]\\geq[/latex] All (select P2.capacity from Cinema P2)",
+      "WHERE P1.capacity [latex]\\geq[/latex] Any (select P2.capacity from Cinema P2)",
+      "WHERE P1.capacity [latex]\\gt[/latex] All (select max(P2.capacity) from Cinema P2)",
+      "WHERE P1.capacity [latex]\\gt[/latex] Any (select max(P2.capacity) from Cinema P2)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=24",
+    "reference": "https://gateoverflow.in/8396/gate2015-3-19",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2015-CS-3-20",
+    "chapter": 4,
+    "topic": "Trivial dependencies",
+    "why": "A trivial dependency has its entire right side inside its left side. PS already contains S. PR → RT still needs T, even though R is present.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the relation X(P,Q,R,S,T,U) with the following set of functional  dependencies \n F= {{P,R}[latex]\\rightarrow[/latex]{S,T}, {P,S,U}[latex]\\rightarrow[/latex]{Q,R} } \n\nWhich of the following is the trivial functional dependency in [latex]F^{+}[/latex], where [latex]F^{+}[/latex] is closure of F ?",
+    "options": [
+      "{P,R}[latex]\\rightarrow[/latex]{S,T}",
+      "{P,R}[latex]\\rightarrow[/latex]{R,T}",
+      "{P,S}[latex]\\rightarrow[/latex]{S}",
+      "{P,S,U}[latex]\\rightarrow[/latex]{Q}"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=24",
+    "reference": "https://gateoverflow.in/8420/gate2015-3-3",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2015-CS-3-29",
+    "chapter": 7,
+    "topic": "Recoverability",
+    "why": "T2 reads A after T1 writes it and commits before T1 fails. The dirty reader has already committed. This is precisely the unrecoverable ordering that a recoverable schedule forbids.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 29,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following partial Schedule S involving two transactions T1 and T2. Only the read and the write operations have been shown. The read operation on data item P is denoted by read(P) and the write operation on data item P is denoted by write(P). \n[img:113-0.jpg] \n Suppose that the transaction T1 fails immediately after time instance 9. Which one of the following statements is correct?",
+    "options": [
+      "T2 must be aborted and then both T1 and T2 must be re-started to ensure transaction atomicity",
+      "Schedule S is non-recoverable and cannot ensure transaction atomicity",
+      "Only T2 must be aborted and then re-started to ensure transaction atomicity",
+      "Schedule S is recoverable and can ensure atomicity and nothing else needs to be done"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=23",
+    "reference": "https://gateoverflow.in/8482/gate2015-3-41",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2015-CS-3-46",
+    "chapter": 6,
+    "topic": "Internal nodes",
+    "why": "With k keys reserve k + 1 child pointers. Solve 12k + 8(k + 1) ≤ 1024 to get k ≤ 50.8. Record pointers are irrelevant in an internal node.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 46,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a B+ tree in which the search key is 12 bytes long, block size is 1024 bytes, record pointer is 10 bytes long and block pointer is 8 bytes long. The maximum number of keys that can be accommodated in each non-leaf node of the tree is ____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=23",
+    "reference": "https://gateoverflow.in/8555/gate2015-3-29",
+    "ranges": [
+      [
+        50,
+        50
+      ]
+    ],
+    "answer": "50"
+  },
+  {
+    "id": "dbms-2016-CS-1-21",
+    "chapter": 3,
+    "topic": "Superkeys",
+    "why": "Underline V and Y. Every set containing both inherits uniqueness. VWXZ omits Y, so it cannot be inferred to identify rows from the stated key.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 21,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which of the following is NOT a superkey in a relational schema with attributes\nV,W, X, Y, Z and primary key V Y?",
+    "options": [
+      "VXYZ",
+      "VWXZ",
+      "VWXY",
+      "VWXYZ"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=21",
+    "reference": "https://gateoverflow.in/39637/gate2016-1-21",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2016-CS-1-22",
+    "chapter": 7,
+    "topic": "ACID properties",
+    "why": "Expand ACID into atomicity, consistency, isolation and durability. Deadlocks can still occur under isolation, requiring a separate control mechanism.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 22,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following is NOT a part of the ACID properties of database transactions?",
+    "options": [
+      "Atomicity",
+      "Consistency",
+      "Isolation",
+      "Deadlock-freedom"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=21",
+    "reference": "https://gateoverflow.in/39644/gate2016-1-22",
+    "answer": "D"
+  },
+  {
+    "id": "dbms-2016-CS-1-23",
+    "chapter": 4,
+    "topic": "Partial dependency",
+    "why": "Volume and number alone determine year despite being a proper subset of the original key. Moving year to a table keyed by that pair removes the partial dependency. The first newly satisfied level is 2NF.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 23,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A database of research articles in a journal uses the following schema.\n\n[img:102-0.jpg] \n\nWhich is the weakest normal form that the new database satisfies,but the old one does not?",
+    "options": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "BCNF"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=21",
+    "reference": "https://gateoverflow.in/39646/gate2016-1-23",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2016-CS-1-51",
+    "chapter": 8,
+    "topic": "Ordered locking",
+    "why": "All acquisitions precede releases, satisfying 2PL. A waiting chain requires strictly increasing object addresses. A cycle would require the final address to be smaller, which is impossible.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 51,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following two phase locking protocol. Suppose a transaction T accesses (for read or write operations), a certain set of objects {O1,... ,Ok}. This is done in the following manner: \n\nStep 1. T acquires exclusive locks to O1,...,Ok in increasing order of their addresses. \n\nStep 2. The required operations are performed.\n\nStep 3. All locks are released. \n\nThis protocol will",
+    "options": [
+      "guarantee serializability and deadlock-freedom",
+      "guarantee neither serializability nor deadlock-freedom",
+      "guarantee serializability but not deadlock-freedom",
+      "guarantee deadlock-freedom but not serializability"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=21",
+    "reference": "https://gateoverflow.in/39703/gate2016-1-51",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2016-CS-2-21",
+    "chapter": 6,
+    "topic": "Tree balance",
+    "why": "A root split adds one level to all paths together. Leaves therefore share one depth. Equal sibling occupancy is unnecessary and a one-level difference is already too much.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 21,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "B+ Trees are considered BALANCED because",
+    "options": [
+      "the lengths of the paths from the root to all leaf nodes are all equal.",
+      "the lengths of the paths from the root to all leaf nodes differ from each other by at most 1.",
+      "the number of children of any two non-leaf sibling nodes differ by at most 1",
+      "the number of records in any two leaf nodes differ by at most 1."
+    ],
+    "source": "https://practicepaper.in/gate-cse/b-plus-tree?page_no=1",
+    "reference": "https://gateoverflow.in/39569/gate2016-2-21",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2016-CS-2-22",
+    "chapter": 8,
+    "topic": "Serial order",
+    "why": "Each edge specifies a required before–after relation. Topological sorting respects all such edges in an acyclic conflict graph. Traversal order and transaction numbers carry no such guarantee.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 22,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Suppose  a database schedule S involves transactions T1,...,Tn. Construct the precedence graph of S with vertices representing the transactions and edges representing the conflicts. If S is serializable, which one of the following orderings of the vertices of the precedence graph is guaranteed to yield a serial schedule?",
+    "options": [
+      "Topological order",
+      "Depth-first order",
+      "Breadth-first order",
+      "Ascending order of transaction indices"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=21",
+    "reference": "https://gateoverflow.in/39550/gate2016-2-22",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2016-CS-2-51",
+    "chapter": 7,
+    "topic": "Cascading aborts",
+    "why": "Both reads of X precede either write. There is no read of uncommitted data and hence no cascading abort. The second write overwrites an uncommitted write, ruling out strictness.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 51,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following database schedule with two transactions, T1 and T2.\n\n[latex]S=r_{2}(X);r_{1}(X);r_{2}(Y);w_{1}(X);r_{1}(Y);w_{2}(X);a_{1};a_{2}[/latex]\n\nwhere [latex]r_{i}(Z)[/latex] denotes a read operation by transaction [latex]T_{i}[/latex] on a variable Z, [latex]w_{i}(Z)[/latex]\n denotes a write operation by [latex]T_{i}[/latex] on a variable Z and [latex]a_{i}[/latex] denotes an abort by transaction [latex]T_{i}[/latex].\n\nWhich one of the following statements about the above schedule is TRUE?",
+    "options": [
+      "S is non-recoverable",
+      "S is recoverable,but has a cascading abort",
+      "S does not have a cascading abort",
+      "S is strict"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=20",
+    "reference": "https://gateoverflow.in/39590/gate2016-2-51",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2016-CS-2-52",
+    "chapter": 2,
+    "topic": "Group totals",
+    "why": "Aggregate by district before averaging. Ajmer, Bikaner, Churu and Dungargarh total 20, 40, 30 and 10. The mean is 25, leaving two qualifying districts.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 52,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following database table named water_schemes : \n[img:98-0.jpg]\n The number of tuples returned by the following SQL query is __________.\n\n[img:98-1.jpg]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=20",
+    "reference": "https://gateoverflow.in/39604/gate2016-2-52",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ],
+    "answer": "2"
+  },
+  {
+    "id": "dbms-2017-CS-1-16",
+    "chapter": 4,
+    "topic": "Minimal cover",
+    "why": "V already gives W, so VW → X reduces to V → X. Split Y → VX and drop Y → X because Y reaches X via V. W alone cannot determine X.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The following functional dependencies hold true for the relational schema R{V,W,X,Y,Z}: \n\nV [latex]\\rightarrow[/latex]W \n\nVW [latex]\\rightarrow[/latex]X \n\nY[latex]\\rightarrow[/latex] VX \n\nY [latex]\\rightarrow[/latex]Z \n Which of the following is irreducible equivalent for this set of functional dependencies ?",
+    "options": [
+      "V [latex]\\rightarrow[/latex]W   \n       V[latex]\\rightarrow[/latex]X \n\nY [latex]\\rightarrow[/latex]V     \n       Y [latex]\\rightarrow[/latex]Z",
+      "V [latex]\\rightarrow[/latex]W  \n       W [latex]\\rightarrow[/latex]X\n\nY[latex]\\rightarrow[/latex] V    \n       Y[latex]\\rightarrow[/latex] Z",
+      "V [latex]\\rightarrow[/latex]W   \n     V[latex]\\rightarrow[/latex] X\n\nY[latex]\\rightarrow[/latex] V    \n     Y [latex]\\rightarrow[/latex]X\n\nY [latex]\\rightarrow[/latex]Z",
+      "V [latex]\\rightarrow[/latex]W  \n      W[latex]\\rightarrow[/latex] X\n\nY[latex]\\rightarrow[/latex] V   \n      Y [latex]\\rightarrow[/latex]X\n\nY [latex]\\rightarrow[/latex]Z"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=18",
+    "reference": "https://gateoverflow.in/118296/gate2017-1-16",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2017-CS-1-23",
+    "chapter": 2,
+    "topic": "Group averages",
+    "why": "Count by department to obtain 4, 3, 3, 2 and 1. The outer average weights each group once. Divide 13 by 5 to get 2.6.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 23,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a database that has the relation schema EMP (EmpId, EmpName, and DeptName).\nAn instance of the schema EMP and a SQL query on it are given below. \n[img:88-0.jpg] The output of executing the SQL query is _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=18",
+    "reference": "https://gateoverflow.in/118303/gate2017-1-23",
+    "ranges": [
+      [
+        2.6,
+        2.6
+      ]
+    ],
+    "answer": "2.6"
+  },
+  {
+    "id": "dbms-2017-CS-1-41",
+    "chapter": 2,
+    "topic": "Safe calculus",
+    "why": "Inspect the source of every output name. Each expression binds it to an EMP tuple. Further tests on DEPT can filter those names but cannot introduce arbitrary domain values.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 41,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a database that has the relation schemas EMP(EmpId, EmpName, DepId) and\n DEPT(DeptName, DeptId). Note that the DeptId can be permitted to be NULL in the relation\nEMP. Consider the following queries on the database expressed in tuple relational calculus.\n\n[img:87-0.jpg]\n\nWhich of the above queries are safe?",
+    "options": [
+      "(I) and (II) only",
+      "(I) and (III) only",
+      "(II) and (III) only",
+      "(I), (II) and (III)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=18",
+    "reference": "https://gateoverflow.in/118324/gate2017-1-41",
+    "answer": "D"
+  },
+  {
+    "id": "dbms-2017-CS-1-42",
+    "chapter": 8,
+    "topic": "Wound-wait",
+    "why": "Older requesters abort younger holders. Waits therefore point strictly toward older timestamps, excluding cycles. Reusing a timestamp on restart prevents indefinite overtaking under finite transactions.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "In a database system, unique time stamps are assigned to each transaction using Lamport's\nlogical clock . Let TS([latex]T_{1}[/latex]) and TS([latex]T_{2}[/latex]) be the timestamps of transactions [latex]T_{1}[/latex] and [latex]T_{2}[/latex] respectively. Besides, [latex]T_{1}[/latex] holds a lock on the resource R, and [latex]T_{2}[/latex] has requested a conflicting lock on the same resource R. The following algorithm is used to prevent deadlocks in the database system assuming that a killed transaction is restarted with the same timestamp.  \n[img:86-0.jpg]  \nAssume any transactions that is not killed terminates eventually. Which of the following is TRUE about the database system that uses the above algorithm to prevent deadlocks?",
+    "options": [
+      "The database system is both deadlock-free and starvation- free.",
+      "The database system is deadlock- free, but not starvation-free.",
+      "The database system is starvation-free but not deadlock- free.",
+      "The database system is neither deadlock- free nor starvation-free."
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=18",
+    "reference": "https://gateoverflow.in/118325/gate2017-1-42",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2017-CS-1-46",
+    "chapter": 2,
+    "topic": "Division",
+    "why": "SA takes CA, CB and CC. Division retains anyone with all three, even with extra courses. SA, SC, SD and SF qualify. SB lacks CA and SE lacks CC.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 46,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a database that has the relation schema CR (StudentName, CourseName). An\ninstance of the schema CR is as given below. \n[img:85-0.jpg]\n The following query is made on the database \n\n[latex]T1\\leftarrow \\pi _{CourseName}(\\sigma _{StudentName='SA'}(CR))[/latex]\n[latex] T2\\leftarrow CR\\div T1[/latex] \n\nThe number of rows in T2 is ____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=18",
+    "reference": "https://gateoverflow.in/118329/gate2017-1-46",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ],
+    "answer": "4"
+  },
+  {
+    "id": "dbms-2017-CS-2-17",
+    "chapter": 1,
+    "topic": "ER mapping",
+    "why": "A many-to-one link from A stores a single B key per A row. Total participation fills that field for every A. Reversing cardinality could require a list of B keys.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 17,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "An ER model of a database consists of entity types A and B. These are connected by a\nrelationship R which does not have its own attribute. Under which one of the following\nconditions, can the relational table for R be merged with that of A?",
+    "options": [
+      "Relationship R is one-to-many and the participation of A in R is total",
+      "Relationship R is one-to-many and the participation of A in R is partial",
+      "Relationship R is many-to one and the participation of A in R is total",
+      "Relationship R is many-to one and the participation of A in R is partial"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=17",
+    "reference": "https://gateoverflow.in/118157/gate2017-2-17",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2017-CS-2-19",
+    "chapter": 3,
+    "topic": "Referential actions",
+    "why": "Deleting P = 3 affects T2 rows with S = 3. Their action is SET NULL, leaving R unchanged. No T2 key is deleted, so the reverse cascade never starts.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 19,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the following tables T1 and T2.  \n[img:83-0.jpg] \n In table T1, P is the primary key and Q is the foreign key referencing R in table T2 with ondelete\ncascade and on-update cascade. In table T2, R is the primary key and S is the foreign\nkey referencing P in table T1 on-delete set NULL and on-update cascade. In order to delete\nrecord (3,8) from table T1, the number of additional records that need to be deleted from\ntable T1 is _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=17",
+    "reference": "https://gateoverflow.in/118236/gate2017-2-19",
+    "ranges": [
+      [
+        0,
+        0
+      ]
+    ],
+    "answer": "0"
+  },
+  {
+    "id": "dbms-2017-CS-2-44",
+    "chapter": 8,
+    "topic": "Counting schedules",
+    "why": "Only Y is shared. There are 70 order-preserving merges. T1 finishing Y first gives one serial order. T2 must otherwise finish its second operation before T1’s third. Of the first four slots at least two must be T2, giving 36 + 16 + 1 = 53 merges. Total 54.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 44,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Two transactions [latex]T_1 \\; and \\; T_2[/latex] are given as: \n\n[latex]T_{1}:r_{1} (X)w_{1}(X)r_{1}(Y)w_{1}(Y)  [/latex]\n[latex]T_{2}:r_{2}(Y)w_{2}(Y)r_{2}(Z)w_{2}(Z)[/latex]\n\nwhere [latex]r_{i}(V)[/latex] denotes a read operation by transaction [latex]T_{i}[/latex] on a variable V and [latex]w_{i}(V)[/latex] denotes a\nwrite operations by transaction [latex]T_{i}[/latex]  on a variable V. The total number of conflict serializable\nschedules that can be formed by [latex]T_1 \\; and \\; T_2[/latex] is _____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=17",
+    "reference": "https://gateoverflow.in/118640/gate2017-2-44",
+    "ranges": [
+      [
+        54,
+        54
+      ]
+    ],
+    "answer": "54"
+  },
+  {
+    "id": "dbms-2017-CS-2-46",
+    "chapter": 2,
+    "topic": "ALL and ANY",
+    "why": "Spain contributes no rows, making ALL true. ANY over Germany requires exceeding the minimum German total of 10. Seven players have at least 11 goals.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 46,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following database table named top_scorer. \n[img:81-0.jpg] \n      Consider the following SQL query:\n\n[img:81-1.jpg] \n\nThe number of tuples returned by the above SQL query is ___________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=17",
+    "reference": "https://gateoverflow.in/118391/gate2017-2-46",
+    "ranges": [
+      [
+        7,
+        7
+      ]
+    ],
+    "answer": "7"
+  },
+  {
+    "id": "dbms-2017-CS-2-49",
+    "chapter": 6,
+    "topic": "Fanout",
+    "why": "For p children reserve p pointers and p − 1 keys. Thus 2p + 8(p − 1) ≤ 512. The largest integer p is 52. Counting keys instead gives 51.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 49,
+    "marks": 2,
+    "type": "NAT",
+    "text": "In a [latex]B^{+}[/latex] tree, if the search -key value is 8 bytes long, the block size is 512 bytes and the block pointer size is 2 bytes, then maximum order of the [latex]B^{+}[/latex] tree is _______________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=17",
+    "reference": "https://gateoverflow.in/118561/gate2017-2-49",
+    "ranges": [
+      [
+        52,
+        52
+      ]
+    ],
+    "answer": "52"
+  },
+  {
+    "id": "dbms-2018-CS-11",
+    "chapter": 1,
+    "topic": "Participation",
+    "why": "Many-to-one bounds each E1 entity to at most one E2. Total participation raises that minimum to one. E2 may receive several associations and they need not be equally distributed.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In an Entity-Relationship (ER) model, suppose R is a many-to-one relationship from entity set E1 to entity set E2. Assume that E1 and E2 participate totally in R and that the cardinality of E1 is greater than the cardinality of E2. \n Which one of the following is true about R?",
+    "options": [
+      "Every entity in E1 is associated with exactly one entity in E2.",
+      "Some entity in E1 is associated with more than one entity in E2.",
+      "Every entity in E2 is associated with exactly one entity in E1.",
+      "Every entity in E2 is associated with at most one entity in E1."
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=15",
+    "reference": "https://gateoverflow.in/204085/gate2018-11",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2018-CS-12",
+    "chapter": 2,
+    "topic": "Full outer join",
+    "why": "Start with the matched rows. A left or right join adds unmatched rows from one side. The full outer join adds both sets, so its projection covers all three alternatives.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 12,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following two tables and four queries in SQL. \n [img:71-0.jpg]   \nWhich one of the queries above is certain to have an output that is a superset of the outputs of the other three queries?",
+    "options": [
+      "Query 1",
+      "Query 2",
+      "Query 3",
+      "Query 4"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=15",
+    "reference": "https://gateoverflow.in/204086/gate2018-12",
+    "answer": "D"
+  },
+  {
+    "id": "dbms-2018-CS-41",
+    "chapter": 2,
+    "topic": "Outer joins",
+    "why": "Every r row normally has a match. Filtering s first and then left joining keeps even r rows with B ≥ 5, padded with nulls. The target inner join removes them.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 41,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the relations r(A, B) and s(B, C), where s.B is a primary key and r.B is a foreign key referencing s.B. Consider the query\n [latex]Q:r \\Join (\\sigma _{B\\lt 5}(s))[/latex] \n Let LOJ denote the natural left outer-join operation. Assume that r and s contain no null values. \n\nWhich one of the following queries is NOT equivalent to Q?",
+    "options": [
+      "[latex]\\sigma _{B \\lt 5}(r\\Join s)[/latex]",
+      "[latex]\\sigma _{B\\lt 5}(r LOJ s)[/latex]",
+      "[latex]r LOJ(\\sigma _{B\\lt 5}(s))[/latex]",
+      "[latex]\\sigma _{B\\lt 5}(r) LOJ s[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=15",
+    "reference": "https://gateoverflow.in/204115/gate2018-41",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2018-CS-42",
+    "chapter": 4,
+    "topic": "Prime attributes",
+    "why": "In II both roll number and email pair with course ID to make keys. Email alone determines the prime roll number but is not a key. This passes 3NF only. I has sets, III has marks → grade and IV has a partial dependency.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following four relational schemas. For each schema, all non-trivial functional\ndependencies are listed. The underlined attributes are the respective primary keys.\n\n [img:69-0.jpg]\n\nWhich one of the relational schemas above is in 3NF but not in BCNF?",
+    "options": [
+      "Schema I",
+      "Schema II",
+      "Schema III",
+      "Schema IV"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=14",
+    "reference": "https://gateoverflow.in/204116/gate2018-42",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2019-CS-11",
+    "chapter": 8,
+    "topic": "Timestamp ordering",
+    "why": "Strict 2PL holds write locks through completion, ensuring recoverability as well as conflict serializability. Thomas’ rule can ignore obsolete writes, allowing view-equivalent schedules with conflict cycles.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following two statements about database transaction schedules:\n\nI. Strict two-phase locking protocol generates conflict serializable schedules that are also recoverable.\n\nII. Timestamp-ordering concurrency control protocol with Thomas' Write Rule can generate view serializable schedules that are not conflict serializable.\n\nWhich of the above statements is/are TRUE?",
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=12",
+    "reference": "https://gateoverflow.in/302837/gate2019-cs-11",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2019-CS-14",
+    "chapter": 6,
+    "topic": "B+ tree layout",
+    "why": "Internal separators guide searches to child nodes. Record pointers belong at the leaf level. Sorted keys, equal leaf depth and leaf links are standard properties.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following statements is NOT correct about the [latex]B^+[/latex] tree data structure used for creating an index of a relational database table?",
+    "options": [
+      "[latex]B^+[/latex] Tree is a height-balanced tree",
+      "Non-leaf nodes have pointers to data records",
+      "Key values in each node are kept in sorted order",
+      "Each leaf node has a pointer to the next leaf node"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=12",
+    "reference": "https://gateoverflow.in/302834/gate2019-cs-14",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2019-CS-32",
+    "chapter": 4,
+    "topic": "Dependency preservation",
+    "why": "R determines P so the shared R makes the split lossless. Every dependency is local to PR or QRS. In QRS, S determines Q but cannot derive R, violating BCNF.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 32,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let the set of functional dependencies [latex]F=\\{QR\\rightarrow S,R\\rightarrow P,S\\rightarrow Q\\}[/latex] hold on a relation schema X = (PQRS). X is not in BCNF. Suppose X is decomposed into two schemas Y and Z where Y = (PR) and Z = (QRS). \nConsider the two statements given below:\n\n    I. Both Y and Z are in BCNF\n\n    II. Decomposition of X into Y and Z is dependency preserving and lossless.\n\nWhich of the above statements is/are correct?",
+    "options": [
+      "Both I and II",
+      "I only",
+      "II only",
+      "Neither I nor II"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=12",
+    "reference": "https://gateoverflow.in/302816/gate2019-cs-32",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2019-CS-51",
+    "chapter": 2,
+    "topic": "Cross join",
+    "why": "There is no roll-number equality condition. Each student pairs with every qualifying mark. Grouping by the five distinct names gives five rows regardless of how many marks each receives.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 51,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A relational database contains two tables Student and Performance as shown below: \n[img:55-0.jpg]\nThe primary key of the Student table is Roll_no. For the Performance table, the columns Roll_no. and Subject_code together from the primary key. Consider the SQL query given below: SELECT S.Student_name, sum(P.Marks)\nFROM Student S, Performance P\nWHERE  P.Marks  >  84\nGROUP BY S.Student_name;The number of rows returned by the above SQL query is _________ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=12",
+    "reference": "https://gateoverflow.in/302797/gate2019-cs-51",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ],
+    "answer": "5"
+  },
+  {
+    "id": "dbms-2019-CS-55",
+    "chapter": 2,
+    "topic": "Set difference",
+    "why": "V2 selects Y2 and Y3, matching only X2 in P. T > 2 selects X1 twice in Q with matching Y values. Projection collapses duplicates. Removing X1 leaves just X2.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 55,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following relation P(X, Y, Z), Q(X, Y, T) and R(Y, V):\n\n[img:54-0.jpg]\nHow many tuples will be returned by the following relational algebra query?  \n[img:54-1.jpg]\nAnswer:______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=11",
+    "reference": "https://gateoverflow.in/302793/gate2019-cs-55",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        1,
+        1
+      ]
+    ],
+    "answer": "1"
+  },
+  {
+    "id": "dbms-2020-CS-13",
+    "chapter": 2,
+    "topic": "SQL duplicates",
+    "why": "P4 costs 200 and 250, so the threshold is 225. Four catalogue rows exceed it. Each matches a supplier and SQL keeps repeated supplier rows without DISTINCT.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 13,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a relational database containing the following schemas. \n[img:53-0.jpg]\nThe primary key of each table is indicated by underlining the constituent fields.     SELECT s.sno, s.sname\n    FROM Suppliers s, Catalogue c\n    WHERE s.sno=c.sno AND\n        cost > (SELECT AVG (cost)\n                FROM Catalogue\n                WHERE pno = 'P4'\n                GROUP BY pno) ;\nThe number of rows returned by the above SQL query is",
+    "options": [
+      "4",
+      "5",
+      "0",
+      "2"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=11",
+    "reference": "https://gateoverflow.in/333218/gate2020-cs-13",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2020-CS-14",
+    "chapter": 1,
+    "topic": "ER notation",
+    "why": "Relationships use diamonds and the identifying relationship has a double border. A double rectangle denotes the weak entity itself. Ovals represent attributes.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following is used to represent the supporting many-one relationships of a weak entity set in an entity-relationship diagram?",
+    "options": [
+      "Diamonds with double/bold border",
+      "Rectangles with double/bold border",
+      "Ovals with double/bold border",
+      "Ovals that contain underlined identifiers"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=11",
+    "reference": "https://gateoverflow.in/333217/gate2020-cs-14",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2020-CS-36",
+    "chapter": 4,
+    "topic": "3NF versus BCNF",
+    "why": "A BCNF violation needs a nontrivial dependency with a determinant that is not a superkey. Since 3NF still holds, its dependent attribute must be prime. Non-atomic cells would violate even 1NF.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a relational table R that is in 3NF, but not in BCNF. Which one of the following statements is TRUE?",
+    "options": [
+      "R has a nontrivial functional dependency [latex]X\\rightarrow A[/latex], where X is not a superkey and A is a prime attribute.",
+      "R has a nontrivial functional dependency [latex]X\\rightarrow A[/latex], where X is not a superkey and A is a non-prime attribute and X is not a proper subset of any key.",
+      "R has a nontrivial functional dependency [latex]X\\rightarrow A[/latex], where X is not a superkey and A is a non-prime attribute and X is a proper subset of some key.",
+      "A cell in R holds a set instead of an atomic value."
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=11",
+    "reference": "https://gateoverflow.in/333195/gate2020-cs-36",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2020-CS-37",
+    "chapter": 8,
+    "topic": "Conflict equivalence",
+    "why": "Preserve T2’s read of D before T1 writes D, T2’s write of B before T1 writes B, and T1’s read of C before T2 writes C. Only A preserves every pair.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 37,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a schedule of transactions T1 and T2: \n[img:50-0.jpg]\nHere, RX stands for \"Read(X)\" and WX stands for \"Write(X)\". Which one of the following schedules is conflict equivalent to the above schedule?\n[img:50-1.jpg]",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=11",
+    "reference": "https://gateoverflow.in/333194/gate2020-cs-37",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2020-CS-54",
+    "chapter": 6,
+    "topic": "Index height",
+    "why": "An internal node holds at most 205 pointers since 8p + 12(p − 1) ≤ 4096. About 204 entries fit per leaf. Two levels fall short but three suffice. Add one data block read to the three index reads.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 54,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a database implemented using B+ tree for file indexing and installed on a disk drive with block size of 4 KB. The size of search key is 12 bytes and the size of tree/disk pointer is 8 bytes. Assume that the database has one million records. Also assume that no node of the B+ tree and no records are present initially in main memory. Consider that each record fits into one disk block. The minimum number of disk accesses required to retrieve any record in the database is _______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=10",
+    "reference": "https://gateoverflow.in/333177/gate2020-cs-54",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ],
+    "answer": "4"
+  },
+  {
+    "id": "dbms-2021-CS-1-23",
+    "chapter": 2,
+    "topic": "Selection cardinality",
+    "why": "Assuming uniform values, P(A > 10) = 10/15 and P(B = 18) = 1/20. Subtract their product from their sum to get 41/60. This gives 820 rows or 205 distinct qualifying value pairs. The key also accepts 819.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 23,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A relation [latex]r(A,B)[/latex] in a relational database has 1200 tuples. The attribute [latex]A[/latex] has integer values ranging from 6 to 20, and the attribute [latex]B[/latex] has integer values ranging from 1 to 20. Assume that the attributes [latex]A[/latex] and [latex]B[/latex] are independently distributed.\n\nThe estimated number of tuples in the output of [latex]\\sigma _{(A > 10)\\vee(B=18)}(r)[/latex] is ____________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=9",
+    "reference": "https://gateoverflow.in/357428/gate-cse-2021-set-1-question-23",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        205,
+        205
+      ],
+      [
+        819,
+        820
+      ]
+    ],
+    "answer": "205 or 819–820"
+  },
+  {
+    "id": "dbms-2021-CS-1-27",
+    "chapter": 2,
+    "topic": "Relational algebra",
+    "why": "Rename a second copy and look for a younger witness. Every employee except those tied at minimum age has one. Projection removes repeated employee numbers.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 27,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The following relation records the age of 500 employees of a company, where empNo ( indicating the employee number) is the key:\n\n[latex]empAge(\\underline{empNo},age)[/latex]\n\nConsider the following relational algebra expression:\n\n[latex]\\Pi_{empNo}(empAge \\Join_{(age > age1)} \\rho_{empNo1,age1}(empAge))[/latex]\n\nWhat does the above expression generate?",
+    "options": [
+      "Employee numbers of only those employees whose age is the maximum",
+      "Employee numbers of only those employees whose age is more than the age of exactly one other employee",
+      "Employee numbers of all employees whose age is not the minimum",
+      "Employee numbers of all employees whose age is the minimum"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=9",
+    "reference": "https://gateoverflow.in/357424/gate-cse-2021-set-1-question-27",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2021-CS-1-32",
+    "chapter": 8,
+    "topic": "Precedence graphs",
+    "why": "In S1, x forces T2 before T1 while y forces the reverse. In S2 the read of y moves after T2’s write, making both edges point from T2 to T1.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 32,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]r_i(z)[/latex] and [latex]w_i(z)[/latex] denote read and write operations respectively on a data item [latex]z[/latex] by a transaction [latex]T_i[/latex]. Consider the following two schedules.\n\n[latex]S1: r_1(x)r_1(y)r_2(x)r_2(y)w_2(y)w_1(x)[/latex]\n\n[latex]S2: r_1(x)r_2(x)r_2(y)w_2(y)r_1(y)w_1(x)[/latex]\n\nWhich one of the following options is correct?",
+    "options": [
+      "S1 is conflict serializable, and S2 is not conflict serializable",
+      "S1 is not conflict serializable, and S2 is conflict serializable",
+      "Both S1 and S2 are conflict serializable",
+      "Niether S1 nor S2 is conflict serializable"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=9",
+    "reference": "https://gateoverflow.in/357419/gate-cse-2021-set-1-question-32",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2021-CS-1-33",
+    "chapter": 4,
+    "topic": "Lossless join",
+    "why": "For D1, PT determines X, Q determines Y and Y determines ZW. Each successive join is lossless. In D2 the isolated TX component can combine freely with unrelated rows.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 33,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the relation [latex]R(P,Q,S,T,X,Y,Z,W)[/latex] with the following functional dependencies.\n\n[latex]PQ\\rightarrow X;\\quad P\\rightarrow YX;\\quad Q\\rightarrow Y; \\quad Y\\rightarrow ZW[/latex]\n\nConsider the decomposition of the relation R into the constituent relations according to the following two decomposition schemes.\n\n[latex]D1:\\quad R=[(P,Q,S,T);\\;(P,T,X);\\;(Q,Y);\\;(Y,Z,W)][/latex]\n\n[latex]D2:\\quad R=[(P,Q,S);\\;(T,X);\\;(Q,Y);\\;(Y,Z,W)][/latex]\n\nWhich one of the following options is correct?",
+    "options": [
+      "D1 is a lossless decomposition, but D2 is a lossy decomposition.",
+      "D1 is a lossy decomposition, but D2 is a lossless decomposition.",
+      "Both D1 and D2 are lossless decompositions.",
+      "Both D1 and D2 are lossy decompositions."
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=9",
+    "reference": "https://gateoverflow.in/357418/gate-cse-2021-set-1-question-33",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2021-CS-2-6",
+    "chapter": 3,
+    "topic": "Foreign keys",
+    "why": "A row can reference both a department and a manager. A manager can also be another employee in the same table. These counterexamples refute both restrictions.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 6,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following statements S1 and S2 about the relational data model:\n\nS1: A relation scheme can have at most one foreign key.\n\nS2: A foreign key in a relation scheme R cannot be used to refer to tuples of R.\n\nWhich one of the following choices is correct?",
+    "options": [
+      "Both S1 and S2 are true",
+      "S1 is true and S2 is false",
+      "S1 is false and S2 is true",
+      "Both S1 and S2 are false"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=8",
+    "reference": "https://gateoverflow.in/357534/gate-cse-2021-set-2-question-6",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "answer": "D"
+  },
+  {
+    "id": "dbms-2021-CS-2-21",
+    "chapter": 6,
+    "topic": "Secondary index",
+    "why": "ANum differs from the file ordering, requiring 150,000 entries. Each takes 12 + 7 bytes. Floor of 4096/19 gives 215 per block. Round 150000/215 up to 698.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 21,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A data file consisting of 1,50,000 student-records is stored on a hard disk with block size of 4096 bytes. The data file is sorted on the primary key RollNo. The size of a record pointer for this disk is 7 bytes. Each student-record has a candidate key attribute called ANum of size 12 bytes. Suppose an index file with records consisting of two fields, ANum value and the record pointer the corresponding student record, is built and stored on the same disk. Assume that the records of data file and index file are not split across disk blocks. The number of blocks in the index file is ______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=8",
+    "reference": "https://gateoverflow.in/357519/gate-cse-2021-set-2-question-21",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        698,
+        698
+      ]
+    ],
+    "answer": "698"
+  },
+  {
+    "id": "dbms-2021-CS-2-31",
+    "chapter": 2,
+    "topic": "Aggregation",
+    "why": "The subquery has no department correlation or gender restriction. It computes one company-wide average. Filter female employees above it before counting by department.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 31,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The relation scheme given below is used to store information about the employees of a company, where empId is the key and deptId indicates the department to which the employee is assigned. Each employee is assigned to exactly one department.\n\n[latex]\\textsf{emp(\\underline{\\textsf{empId}}, name, gender, salary, deptId)}[/latex]\n\nConsider the following SQL query: select deptId, count(*)\nfrom emp\nwhere gender = \"female\" and salary > (select avg(salary)from emp)\ngroup by deptId;The above query gives, for each department in the company, the number of female employees whose salary is greater than the average salary of",
+    "options": [
+      "employees in the department",
+      "employees in the company",
+      "female employees in the department",
+      "female employees in the company"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=8",
+    "reference": "https://gateoverflow.in/357509/gate-cse-2021-set-2-question-31",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2021-CS-2-32",
+    "chapter": 7,
+    "topic": "Recoverability",
+    "why": "Y forces T1 before T2, Z forces T2 before T3, and X forces T1 before T3. No cycle exists. T3 reads T1’s X, so committing T3 first violates recoverability.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 32,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let S be the following schedule of operations of three transactions [latex]T_1, T_2 \\text{ and }T_3[/latex] in a relational database system:\n\n[latex]R_2(Y), R_1(X), R_3(Z), R_1(Y)W_1(X), R_2(Z), W_2(Y), R_3(X), W_3(Z)[/latex]\n\nConsider the statements P and Q below:\n\nP: S is conflict-serializable.\n\nQ: If [latex]T_3[/latex] commits before [latex]T_1[/latex] finishes, then S is recoverable.\n\nWhich one of the following choices is correct?",
+    "options": [
+      "Both P and Q are true",
+      "P is true and Q is false",
+      "P is false and Q is true",
+      "Both P and Q are false"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=8",
+    "reference": "https://gateoverflow.in/357508/gate-cse-2021-set-2-question-32",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2021-CS-2-40",
+    "chapter": 4,
+    "topic": "Attribute closure",
+    "why": "P gives Q and R. Adding S lets RS determine T. This proves PS → T, P → R and PS → Q. Starting with R alone triggers no rule.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 40,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Suppose the following functional dependencies hold on a relation U with attributes [latex]P, Q, R, S, \\text{ and } T[/latex]:\n\n[latex]P \\rightarrow QR \\\\ RS \\rightarrow T[/latex]\n\nWhich of the following functional dependencies can be inferred from the above functional dependencies?",
+    "options": [
+      "[latex]PS \\rightarrow T[/latex]",
+      "[latex]R \\rightarrow T[/latex]",
+      "[latex]P \\rightarrow R[/latex]",
+      "[latex]PS \\rightarrow Q[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=8",
+    "reference": "https://gateoverflow.in/357500/gate-cse-2021-set-2-question-40",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "answer": "ACD"
+  },
+  {
+    "id": "dbms-2022-CS-14",
+    "chapter": 4,
+    "topic": "BCNF",
+    "why": "In a binary schema a nontrivial single-attribute determinant determines both columns. All-prime schemas can still violate BCNF, keys can cover every attribute, and BCNF decomposition may lose dependencies.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In a relational data model, which one of the following statements is TRUE?",
+    "options": [
+      "A relation with only two attributes is always in BCNF.",
+      "If all attributes of a relation are prime attributes, then the relation is in BCNF.",
+      "Every relation has at least one non-prime attribute.",
+      "BCNF decompositions preserve functional dependencies."
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "scan": "34.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2022-CS-25",
+    "chapter": 2,
+    "topic": "Division",
+    "why": "Divide Own by the full Brand list, or subtract owners missing a required pair from all owners. Using only owned brands can omit a brand. A Cartesian product invents ownership.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 25,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Consider the following three relations in a relational database.\n[latex]Employee(eId, Name), Brand (bId, bName), Own(eId ,bId)[/latex]\nWhich of the following relational algebra expressions return the set of [latex]eIds[/latex] who own all the brands?",
+    "options": [
+      "[latex]  \\Pi _{eId}(\\Pi _{eId,bId}(Own)/\\Pi _{bId}(Brand))[/latex]",
+      "[latex]  \\Pi _{eId}(Own)-\\Pi _{eId}\\left ((\\Pi _{eId}(Own) \\times \\Pi _{bId}(Brand) )-\\Pi _{eId,bId}(Own)  \\right )[/latex]",
+      "[latex]\\Pi _{eId}(\\Pi _{eId,bId}(Own)/\\Pi _{bId}(Own))  [/latex]",
+      "[latex] \\Pi _{eId}\\left ((\\Pi _{eId}(Own) \\times \\Pi _{bId}(Own) )/\\Pi _{bId}(Brand)  \\right ) [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "scan": "33.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "answer": "AB"
+  },
+  {
+    "id": "dbms-2022-CS-31",
+    "chapter": 3,
+    "topic": "Attribute closure",
+    "why": "A and B never occur on a right side. AB yields C, then D and E. Every superkey therefore contains AB, with three optional attributes giving 2³ = 8.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 31,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a relation [latex]R( A, B, C, D, E )[/latex] with the following three functional dependencies.\n[latex]AB \\rightarrow C;BC  \\rightarrow D; C \\rightarrow E;[/latex]\n\nThe number of superkeys in the relation [latex]R[/latex] is .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "scan": "32.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        8,
+        8
+      ]
+    ],
+    "answer": "8"
+  },
+  {
+    "id": "dbms-2022-CS-39",
+    "chapter": 8,
+    "topic": "Conflict equivalence",
+    "why": "On y the required order is T1 before T3 before T4. On x both T3 and T4 read before T2 writes. Combining the edges forces T1, T3, T4, T2.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 39,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]R_i(z)[/latex] and [latex]W_i(z)[/latex] denote read and write operations on a data element [latex]z[/latex] by a transaction [latex]T_i[/latex], respectively. Consider the schedule [latex]S[/latex] with four transactions.\n\nS: [latex]R_4(x)R_2(x)R_3(x)R_1(y)W_1(y)W_2 (x)W_3 (y)R_4(y)[/latex] \n\nWhich one of the following serial schedules is conflict equivalent to [latex]S[/latex]?",
+    "options": [
+      "[latex]T_1\\rightarrow T_3\\rightarrow T_4\\rightarrow T_2[/latex]",
+      "[latex]T_1\\rightarrow T_4\\rightarrow T_3\\rightarrow T_2[/latex]",
+      "[latex]T_4\\rightarrow T_1\\rightarrow T_3\\rightarrow T_2[/latex]",
+      "[latex]T_3\\rightarrow T_1\\rightarrow T_4\\rightarrow T_2[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "scan": "31.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2022-CS-56",
+    "chapter": 2,
+    "topic": "Universal queries",
+    "why": "The required D01 courses are C11 and C12. EXCEPT removes registrations for the current student. Only S01 and S04 have an empty remainder, so the intended NOT EXISTS test returns two students.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 56,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the relational database with the following four schemas and their respective instances.\n\n[img:30-0.jpg]\nThe number of rows returned by the above SQL query is ___",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "scan": "30.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ],
+    "answer": "2"
+  },
+  {
+    "id": "dbms-2023-CS-16",
+    "chapter": 2,
+    "topic": "Relation degree",
+    "why": "Count the columns of the schema, including columns sharing a domain. Counting rows gives cardinality instead. Domain count does not measure degree.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the options given below refers to the degree (or arity) of a relation in\nrelational database systems?",
+    "options": [
+      "Number of attributes of its relation schema.",
+      "Number of tuples stored in the relation.",
+      "Number of entries in the relation.",
+      "Number of distinct domains of its relation schema."
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "scan": "29.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2023-CS-61",
+    "chapter": 2,
+    "topic": "SQL filtering",
+    "why": "Select the female rows with marks 70, 80 and 65. Strict inequality drops 65. The two Aliya rows have different roll numbers, so both survive.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 61,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following table named Student in a relational database. The primary\nkey of this table is rollNum.\n[latex]\\begin{array}{|c|c|c|c|}\n\\hline \\\\\nrollNum&name&gender&marks \\\\ \\hline\n1&Naman&M&62\\\\ \\hline\n2&Aliya&F&70 \\\\ \\hline\n3&Aliya &F&80 \\\\ \\hline\n4&James&M&82\\\\ \\hline\n5&Swati&F&65\\\\ \\hline\n\\end{array} [/latex]  \nThe SQL query below is executed on this database.\n\nSELECT *\nFROM Student\nWHERE gender = 'F' AND\n marks > 65;\n\nThe number of rows returned by the query is ______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "scan": "28.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ],
+    "answer": "2"
+  },
+  {
+    "id": "dbms-2023-CS-62",
+    "chapter": 5,
+    "topic": "Block calculations",
+    "why": "Each block fits 10 records, so 2,500 blocks need anchors. Each 20-byte index entry gives 51 per block and hence 50 index blocks. Ceiling of log₂ 50 is 6. Stop before reading the data block.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 62,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a database of fixed-length records, stored as an ordered file. The database\nhas 25,000 records, with each record being 100 bytes, of which the primary key\noccupies 15 bytes. The data file is block-aligned in that each data record is fully\ncontained within a block. The database is indexed by a primary index file, which\nis also stored as a block-aligned ordered file. The figure below depicts this indexing\nscheme.\n[img:27-0.jpg]\nSuppose the block size of the file system is 1024 bytes, and a pointer to a block\noccupies 5 bytes. The system uses binary search on the index file to search for a\nrecord with a given key. You may assume that a binary search on an index file of\n[latex]b[/latex] blocks takes  [latex]\\left \\lceil \\log_2 b \\right \\rceil [/latex]  block accesses in the worst case.\n\nGiven a key, the number of block accesses required to identify the block in the data\nfile that may contain a record with the key, in the worst case, is _____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "scan": "27.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ],
+    "answer": "6"
+  },
+  {
+    "id": "dbms-2024-CS-1-20",
+    "chapter": 1,
+    "topic": "ER diagrams",
+    "why": "Draw rectangles for instructor, student, course and classroom. Connect teaching, registration, allocation and guidance using diamonds. Only (iv) preserves all four entity types and their required links.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let S be the specification: \"Instructors teach courses. Students register for courses.\nCourses are allocated classrooms. Instructors guide students.\" Which one of the\nfollowing ER diagrams CORRECTLY represents S? \n[img:26-0.webp]",
+    "options": [
+      "(i)",
+      "(ii)",
+      "(iii)",
+      "(iv)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "scan": "26.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "answer": "D"
+  },
+  {
+    "id": "dbms-2024-CS-1-21",
+    "chapter": 6,
+    "topic": "Root occupancy",
+    "why": "An internal root may start with just two children after splitting. A single root leaf may be nearly empty. Other nodes must still satisfy their minimum occupancy.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 21,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In a B+ tree, the requirement of at least half-full (50%) node occupancy is relaxed\nfor which one of the following cases?",
+    "options": [
+      "Only the root node",
+      "All leaf nodes",
+      "All internal nodes",
+      "Only the leftmost leaf node"
+    ],
+    "source": "https://practicepaper.in/gate-cse/b-plus-tree?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "scan": "176.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2024-CS-1-22",
+    "chapter": 4,
+    "topic": "First normal form",
+    "why": "Atomic cells rule out a composite attribute. A key can span several atomic columns. Foreign keys and multiple candidate keys are also compatible with 1NF.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 22,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following statements about a relation R in first normal form (1NF)\nis/are TRUE ?",
+    "options": [
+      "R can have a multi-attribute key",
+      "R cannot have a foreign key",
+      "R cannot have a composite attribute",
+      "R cannot have more than one candidate key"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "scan": "25.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "answer": "AC"
+  },
+  {
+    "id": "dbms-2024-CS-1-35",
+    "chapter": 2,
+    "topic": "Join cardinality",
+    "why": "Match A first. For 10 the pair passes 20 < 90. For 30 only 40 < 45 passes, while 50 fails. No other A matches, leaving two tuples.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 35,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the following two relations, [latex]R(A, B) [/latex] and [latex]S(A, C) [/latex] :\n[latex]\\boldsymbol{R} \n\\begin{array}{|c|c|}\n\\hline \\boldsymbol{A}  & \\boldsymbol{B}  \\\\\n\\hline 10 & 20 \\\\\n\\hline 20 & 30 \\\\\n\\hline 30 & 40 \\\\\n\\hline 30 & 50 \\\\\n\\hline 50 & 95 \\\\\n\\hline\n\\end{array}[/latex]\n\n[latex]\\boldsymbol{S}\n\\begin{array}{|c|c|}\n\\hline \\boldsymbol{A}  & \\boldsymbol{C}  \\\\\n\\hline 10 & 90 \\\\\n\\hline 30 & 45 \\\\\n\\hline 40 & 80 \\\\\n\\hline\n\\end{array}\n[/latex]\n\nThe total number of tuples obtained by evaluating the following expression [latex] \\sigma_{B \\lt C}\\left(R \\bowtie_{R . A=S . A} S\\right) [/latex]\nis ____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "scan": "24.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ],
+    "answer": "2"
+  },
+  {
+    "id": "dbms-2024-CS-1-44",
+    "chapter": 4,
+    "topic": "FD inference",
+    "why": "Split the right side to obtain B. From XW derive Y using W and then Z using XY, proving C. D is transitivity. Dropping Y on the left in A is unjustified.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 44,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "The symbol [latex] \\rightarrow [/latex] indicates functional dependency in the context of a relational database. Which of the following options is/are TRUE?",
+    "options": [
+      "[latex] (X, Y) \\rightarrow(Z, W) \\text { implies } X \\rightarrow(Z, W)  [/latex]",
+      "[latex] (X, Y) \\rightarrow(Z, W) \\text { implies }(X, Y) \\rightarrow Z  [/latex]",
+      "[latex] ((X, Y) \\rightarrow Z \\text { and } W \\rightarrow Y) \\text { implies }(X, W) \\rightarrow Z  [/latex]",
+      "[latex] (X \\rightarrow Y \\text { and } Y \\rightarrow Z) \\text { implies } X \\rightarrow Z [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "scan": "23.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "answer": "BCD"
+  },
+  {
+    "id": "dbms-2024-CS-1-46",
+    "chapter": 8,
+    "topic": "Conflict equivalence",
+    "why": "T1 alone touches z. On y, T3 writes before T2 reads and writes. Preserve T3 before T2 and insert T1 in any of the three positions. A reverses this constraint.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 46,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider the following read-write schedule [latex] S [/latex] over three transactions [latex] T_1, T_2 [/latex], and [latex] T_3 [/latex], where the subscripts in the schedule indicate transaction IDs:\n\n[latex]\nS: r_1(z) ; w_1(z) ; r_2(x) ; r_3(y) ; w_3(y) ; r_2(y) ; w_2(x) ; w_2(y) ;\n [/latex] \n\nWhich of the following transaction schedules is/are conflict equivalent to [latex] S [/latex] ?",
+    "options": [
+      "[latex] T_1 T_2 T_3 [/latex]",
+      "[latex] T_1 T_3 T_2 [/latex]",
+      "[latex] T_3 T_2 T_1 [/latex]",
+      "[latex] T_3 T_1 T_2 [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "scan": "22.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "answer": "BCD"
+  },
+  {
+    "id": "dbms-2024-CS-2-19",
+    "chapter": 7,
+    "topic": "Durability",
+    "why": "Identify the point in time. Successful completion means commit. Persistence after a later failure is durability. Atomicity governs partial execution and isolation governs interference.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 19,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Once the DBMS informs the user that a transaction has been successfully\ncompleted, its effect should persist even if the system crashes before all its changes\nare reflected on disk. This property is called",
+    "options": [
+      "durability",
+      "atomicity",
+      "consistency",
+      "isolation"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "scan": "21.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2024-CS-2-20",
+    "chapter": 1,
+    "topic": "Weak entities",
+    "why": "A weak entity needs an owner to complete its identifier, so every weak entity participates. An owner may have zero dependents. Only the weak side must participate totally.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In the context of owner and weak entity sets in the ER (Entity-Relationship) data model, which one of the following statements is TRUE?",
+    "options": [
+      "The weak entity set MUST have total participation in the identifying relationship",
+      "The owner entity set MUST have total participation in the identifying relationship",
+      "Both weak and owner entity sets MUST have total participation in the identifying relationship",
+      "Neither weak entity set nor owner entity set MUST have total participation in the identifying relationship"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "scan": "20.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2024-CS-2-26",
+    "chapter": 5,
+    "topic": "File scans",
+    "why": "A full scan can read sorted or heap data one block at a time. Following an unclustered index can revisit scattered blocks for individual records, making both index choices inefficient.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 26,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following file organizations is/are I/O efficient for the scan operation in DBMS?",
+    "options": [
+      "Sorted",
+      "Heap",
+      "Unclustered tree index",
+      "Unclustered hash index"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "scan": "19.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "answer": "AB"
+  },
+  {
+    "id": "dbms-2024-CS-2-27",
+    "chapter": 8,
+    "topic": "Two-phase locking",
+    "why": "2PL grows then shrinks the lock set, so no acquisition follows a release. Lock points induce a serial order. Locks can be acquired early and circular waits remain possible.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 27,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following statements about the Two Phase Locking (2PL) protocol is/are TRUE?",
+    "options": [
+      "2PL permits only serializable schedules",
+      "With 2PL, a transaction always locks the data item being read or written just before every operation and always releases the lock just after the operation",
+      "With 2PL, once a lock is released on any data item inside a transaction, no more locks on any data item can be obtained inside that transaction",
+      "A deadlock is possible with 2PL"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "scan": "18.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "answer": "ACD"
+  },
+  {
+    "id": "dbms-2024-CS-2-45",
+    "chapter": 2,
+    "topic": "Self joins",
+    "why": "Witness three different people with three renamed copies. Form two products, require equal cities and pairwise unequal IDs, then project city. A single product can witness only two people.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 45,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The relation schema, Person(pid,city), describes the city of residence for\nevery person uniquely identified by pid. The following relational algebra operators\nare available: selection, projection, cross product, and rename.\n\nTo find the list of cities where at least 3 persons reside, using the above operators,\nthe minimum number of cross product operations that must be used is",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "scan": "17.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2024-CS-2-56",
+    "chapter": 4,
+    "topic": "Counting dependencies",
+    "why": "Each attribute goes on the left, right or neither. From 3⁴ subtract 2⁴ assignments for each empty side. Add back the once over-subtracted all-empty case. The count is 81 − 32 + 1 = 50.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 56,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A functional dependency [latex]F:X \\rightarrow Y[/latex] is termed as a useful functional dependency if\nand only if it satisfies all the following three conditions:\n\n[latex]X[/latex] is not the empty set.\n[latex]Y[/latex] is not the empty set.\nIntersection of [latex]X[/latex] and [latex]Y[/latex] is the empty set.\n\nFor a relation [latex]R[/latex] with 4 attributes, the total number of possible useful functional\ndependencies is ______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "scan": "16.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        50,
+        50
+      ]
+    ],
+    "answer": "50"
+  },
+  {
+    "id": "dbms-2025-CS-1-15",
+    "chapter": 7,
+    "topic": "Cascading aborts",
+    "why": "T1 writes Y before either other transaction reads it. Both readers depend on that uncommitted value. Once T1 aborts both must roll back, regardless of their reads of X.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A schedule of three database transactions [latex]T_1[/latex], [latex]T_2[/latex], and [latex]T_3[/latex] is shown. [latex]R_i(A)[/latex] and [latex]W_i(A)[/latex] denote read and write of data item [latex]A[/latex] by transaction [latex]T_i[/latex], [latex]i = 1, 2, 3[/latex]. The transaction [latex]T_1[/latex] aborts at the end. Which other transaction(s) will be required to be rolled back?\n\n [latex] R_1(X) \\quad W_1(Y) \\quad R_2(X) \\quad R_2(Y) \\quad R_3(Y) \\quad ABORT(T_1)[/latex]",
+    "options": [
+      "Only [latex]T_2[/latex]",
+      "Only [latex]T_3[/latex]",
+      "Both [latex]T_2[/latex] and [latex]T_3[/latex]",
+      "Neither [latex]T_2[/latex] nor [latex]T_3[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "scan": "15.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2025-CS-1-21",
+    "chapter": 6,
+    "topic": "Cascading splits",
+    "why": "The leaf for 23 already has three keys. Its split adds a separator to the full root, forcing a second split and a new root. Node count and height both increase.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 21,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Consider the following [latex]B^+[/latex] tree with 5 nodes, in which a node can store at most 3 key values. The value 23 is now inserted in the [latex]B^+[/latex] tree. Which of the following options(s) is/are CORRECT? \n[img:175-0.webp]",
+    "options": [
+      "None of the nodes will split.",
+      "At least one node will split and redistribute.",
+      "The total number of nodes will remain same.",
+      "The height of the tree will increase."
+    ],
+    "source": "https://practicepaper.in/gate-cse/b-plus-tree?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "scan": "175.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "answer": "BD"
+  },
+  {
+    "id": "dbms-2025-CS-1-39",
+    "chapter": 2,
+    "topic": "Tuple calculus",
+    "why": "Bind p to players so pname exists. Bind t to teams and require both a matching tid and the name MI. Omitting the tid comparison admits every player whenever MI exists.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 39,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider two relations describing teams and players in a sports league:\n\n     [latex]teams(tid, tname):tid, tname [/latex] are team-id and team-name, respectively\n\n    [latex]players(pid, pname, tid):pid,pname,tid[/latex] denote player-id, player-name and the team-id of the player, respectively\n\nWhich ONE of the following tuple relational calculus queries returns the name of the players who play for the team having name as 'MI'?",
+    "options": [
+      "[latex] \\{ p.pname \\mid p \\in players \\wedge \\exists t ( t \\in teams \\wedge p.tid = t.tid \\wedge t.tname = 'MI' ) \\} [/latex]",
+      "[latex] \\{ p.pname \\mid p \\in teams \\wedge \\exists t ( t \\in players \\wedge p.tid = t.tid \\wedge t.tname = 'MI' ) \\} [/latex]",
+      "[latex] \\{ p.pname \\mid p \\in players \\wedge \\exists t ( t \\in teams \\wedge t.tname = 'MI' ) \\} [/latex]",
+      "[latex] \\{ p.pname \\mid p \\in teams \\wedge \\exists t ( t \\in players \\wedge t.tname = 'MI' ) \\} [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "scan": "14.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2025-CS-1-47",
+    "chapter": 4,
+    "topic": "Lossless decomposition",
+    "why": "Name determines every field, making it a key in all three schemas. Each is in BCNF and hence 3NF. Joining on the shared key name reconstructs the original without spurious tuples.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 47,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a relational schema [latex] team(name, city, owner) [/latex], with functional dependencies  [latex]\\{ name \\to city [/latex], [latex] name \\to owner \\} [/latex] .  \n\nThe relation [latex] team [/latex] is decomposed into two relations, [latex] t_1(name, city) [/latex] and [latex] t_2(name, owner) [/latex]. Which of the following statement(s) is/are TRUE?",
+    "options": [
+      "The relation [latex] team [/latex] is NOT in BCNF.",
+      "The relations [latex] t_1 [/latex] and [latex] t_2 [/latex] are in BCNF.",
+      "The decomposition constitutes a lossless join.",
+      "The relation [latex]team [/latex]is NOT in 3NF."
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "scan": "13.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "answer": "BC"
+  },
+  {
+    "id": "dbms-2025-CS-1-55",
+    "chapter": 2,
+    "topic": "Nested queries",
+    "why": "Mark has coach ID 102, which selects team 10. Its members are players 1 and 3. Taking the minimum of their ages, 31 and 26, yields 26.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 55,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following database tables of a sports league.  \n\nplayer(pid,pname,age) \n\ncoach(cid,cname) \n\nteam(tid,tname,city,cid) \n\nmembers(pid,tid)\n\nAn instance of the table and an SQL query are given.  \n\n[img:12-0.webp]\n\nThe value returned by the given SQL query is _________. (Answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "scan": "12.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        26,
+        26
+      ]
+    ],
+    "answer": "26"
+  },
+  {
+    "id": "dbms-2025-CS-2-27",
+    "chapter": 7,
+    "topic": "Lost updates",
+    "why": "Both transfers used the original balance. A serial execution could not produce this result, violating isolation. The combined balance increased, violating consistency. A lost update alone proves neither partial execution nor loss of committed data after a failure.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 27,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "An audit of a banking transactions system has found that on an earlier occasion, two joint holders of account [latex]A [/latex] attempted simultaneous transfers of Rs. 10000 each from account [latex]A [/latex] to account [latex]B [/latex]. Both transactions read the same value, Rs. 11000, as the initial balance in [latex]A [/latex] and were allowed to go through. [latex]B [/latex] was credited Rs. 10000 twice. [latex]A [/latex] was debited only once and ended up with a balance of Rs. 1000.\n\nWhich of the following properties is/are certain to have been violated by the system?",
+    "options": [
+      "Atomicity",
+      "Consistency",
+      "Isolation",
+      "Durability"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "scan": "11.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "answer": "BC"
+  },
+  {
+    "id": "dbms-2025-CS-2-46",
+    "chapter": 4,
+    "topic": "Third normal form",
+    "why": "AD is the only key of R1. D → E has a non-key determinant and non-prime result. In R2 the key is C, so A → B fails the same test. Both relations violate 3NF.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 46,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider the following relational schema along with all the functional dependencies that hold on them.  \n\n[latex]\nR1(A, B, C, D, E): \\{ D \\to E, EA \\to B, EB \\to C \\}\n[/latex]\n\n[latex]\nR2(A, B, C, D): \\{ A \\to D, A \\to B, C \\to A \\}\n[/latex]\n\nWhich of the following statement(s) is/are TRUE?",
+    "options": [
+      "[latex]R1 [/latex] is in 3NF",
+      "[latex]R2 [/latex] is in 3NF",
+      "[latex]R1 [/latex] is NOT in 3NF",
+      "[latex]R2 [/latex] is NOT in 3NF"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "scan": "10.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "answer": "CD"
+  },
+  {
+    "id": "dbms-2025-CS-2-53",
+    "chapter": 8,
+    "topic": "Precedence graphs",
+    "why": "In B every conflict points from T2 to T1. In A and C the two reads of X straddle the other write. D orders X and Y oppositely. Each of these three creates a cycle.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 53,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider the database transactions [latex]T1 [/latex] and [latex]T2 [/latex], and data items [latex]X [/latex] and [latex]Y [/latex]. Which of the schedule(s) is/are conflict serializable?\n\n[latex] \\begin{array}{|l|}\n    \\hline\n    \\textbf{Transaction T1} \\\\ \\hline\n    R1(X) \\\\ \\hline\n    W1(Y) \\\\ \\hline\n    R1(X) \\\\ \\hline\n    W1(X) \\\\ \\hline\n    \\text{COMMIT(T1)} \\\\ \\hline\n\\end{array}\n[/latex]\n\n[latex] \\begin{array}{|l|}\n    \\hline\n    \\textbf{Transaction T2} \\\\ \\hline\n    W2(X) \\\\ \\hline\n    W2(Y) \\\\ \\hline\n    \\text{COMMIT(T2)} \\\\ \\hline\n\\end{array}\n[/latex]",
+    "options": [
+      "[latex]R1(X), W2(X), W1(Y), W2(Y), R1(X), W1(X), \\text{COMMIT}(T2), \\text{COMMIT}(T1) [/latex]",
+      "[latex]W2(X), R1(X), W2(Y), W1(Y), R1(X), \\text{COMMIT}(T2), W1(X), \\text{COMMIT}(T1) [/latex]",
+      "[latex]R1(X), W1(Y), W2(X), W2(Y), R1(X), W1(X), \\text{COMMIT}(T1), \\text{COMMIT}(T2) [/latex]",
+      "[latex]W2(X), R1(X), W1(Y), W2(Y), R1(X), \\text{COMMIT}(T2), W1(X), \\text{COMMIT}(T1) [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "scan": "9.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2025-CS-2-54",
+    "chapter": 2,
+    "topic": "SQL membership",
+    "why": "EXISTS and a positive COUNT both test for a matching enrolment. Natural join matches rollno and the filter selects 1470. SIZEOF is not a standard SQL subquery operator.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 54,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider the following relational schema:\n\n[latex]\n\\text{Students} (\\text{\\underline{rollno: integer,} name: string, age: integer, cgpa: real})\n[/latex]\n\n[latex]\n\\text{Courses} (\\text{\\underline{courseno: integer,} cname: string, credits: integer})\n[/latex]\n\n[latex]\n\\text{Enrolled} (\\text{ \\underline{rollno: integer,} \\underline{courseno: integer,} grade: string})\n[/latex]\n\nWhich of the following options is/are correct SQL query/queries to retrieve the names of the students enrolled in course number (i.e. courseno) 1470?",
+    "options": [
+      "SELECT S.name FROM Students S WHERE EXISTS (SELECT * FROM Enrolled E WHERE E.courseno = 1470 AND E.rollno = S.rollno)",
+      "SELECT S.name FROM Students S WHERE SIZEOF (SELECT * FROM Enrolled E WHERE E.courseno = 1470 AND E.rollno = S.rollno) > 0",
+      "SELECT S.name FROM Students S WHERE 0 < (SELECT COUNT(*) FROM Enrolled E WHERE E.courseno = 1470 AND E.rollno = S.rollno)",
+      "SELECT S.name FROM Students S NATURAL JOIN Enrolled E WHERE E.courseno = 1470"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "scan": "8.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "answer": "ACD"
+  },
+  {
+    "id": "dbms-2025-CS-2-57",
+    "chapter": 6,
+    "topic": "B+ tree insertion",
+    "why": "Inserting 23 overflows C. Copy the new separator into B, between 19 and 33. B now has five keys and promotes the middle one. The right parent serving 25 retains 33 and 44.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 57,
+    "marks": 2,
+    "type": "NAT",
+    "text": "In a [latex]B^+[/latex] -tree where each node can hold at most four key values, a root to leaf path consists of the following nodes: \n\n[latex] A = (49, 77, 83, -), \\, B = (7, 19, 33, 44), \\, C = (20*, 22*, 25*, 26*) [/latex]\n\nThe *-marked keys signify that these are data entries in a leaf. \n\nAssume that a pointer between keys [latex]k_1[/latex] and [latex]k_2[/latex] points to a subtree containing keys in [latex][k_1, k_2)[/latex], and that when a leaf is created, the smallest key in it is copied up into its parent. \n\nA record with key value 23 is inserted into the [latex]B^+[/latex] -tree. \n\nThe smallest key value in the parent of the leaf that contains 25* is __________. (Answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/b-plus-tree?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "scan": "174.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "ranges": [
+      [
+        33,
+        33
+      ]
+    ],
+    "answer": "33"
+  },
+  {
+    "id": "dbms-2026-CS-1-30",
+    "chapter": 4,
+    "topic": "FD inference",
+    "why": "PQ determines everything P alone or Q alone determines, by augmentation and union. The converse fails. A pair can determine R jointly, and even when P suffices there is no reason Q alone must suffice.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 30,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Let [latex]P, Q, R[/latex] and [latex]S[/latex] be the attributes of a relation in a relational schema. Let [latex]X \\rightarrow Y[/latex] indicate functional dependency in the context of a relational database, where [latex]X, Y \\subseteq\\{P, Q, R, S\\}[/latex]. \n\nWhich of the following options is/are always true?",
+    "options": [
+      "If [latex](\\{P, Q\\} \\rightarrow\\{R\\}[/latex] and [latex]\\{P\\} \\rightarrow\\{R\\})[/latex], then [latex]\\{Q\\} \\rightarrow\\{R\\}[/latex]",
+      "If [latex]\\{P, Q\\} \\rightarrow\\{R\\}[/latex], then [latex](\\{P\\} \\rightarrow\\{R\\}[/latex] or [latex]\\{Q\\} \\rightarrow\\{R\\})[/latex]",
+      "If [latex](\\{P\\} \\rightarrow\\{R\\}[/latex] and [latex]\\{Q\\} \\rightarrow\\{S\\})[/latex], then [latex]\\{P, Q\\} \\rightarrow\\{R, S\\}[/latex]",
+      "If [latex]\\{P\\} \\rightarrow\\{R\\}[/latex], then [latex]\\{P, Q\\} \\rightarrow\\{R\\}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "scan": "7.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf",
+    "answer": "CD"
+  },
+  {
+    "id": "dbms-2026-CS-1-31",
+    "chapter": 4,
+    "topic": "Dependency preservation",
+    "why": "3NF synthesis preserves dependencies. The same design also meets 2NF and 1NF. BCNF can lose dependencies, so its guarantee is weaker in this respect. The claimed difficulty for 2NF is false.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 31,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "In the context of relational database normalization, which of the following statements is/are true?",
+    "options": [
+      "It is always possible to obtain a dependency-preserving [latex]3[/latex]NF decomposition of a relation",
+      "It is always possible to obtain a dependency-preserving [latex]1[/latex]NF decomposition of a relation",
+      "It is not always possible to obtain a dependency-preserving BCNF decomposition of a relation",
+      "It is not always possible to obtain a dependency-preserving [latex]2[/latex]NF decomposition of a relation"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "scan": "6.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf",
+    "answer": "ABC"
+  },
+  {
+    "id": "dbms-2026-CS-1-43",
+    "chapter": 2,
+    "topic": "Tuple calculus",
+    "why": "Trace the shared variable v. It occupies R.Q and S.X, so join on exactly those columns. Only u survives the projection, and it is R.P.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 43,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a relational database schema with two relations [latex]R(P, Q)[/latex] and [latex]S(X, Y)[/latex]. Let [latex]E=\\{\\langle u\\rangle \\mid \\exists v \\exists w\\langle u, v\\rangle \\in R \\wedge\\langle v, w\\rangle \\in S\\}[/latex] be a tuple relational calculus expression.\n Which one of the following relational algebraic expressions is equivalent to [latex]E[/latex] ?",
+    "options": [
+      "[latex]\\Pi_{P}\\left(R \\bowtie_{R . P=S . X} S\\right)[/latex]",
+      "[latex]\\Pi_{P}\\left(S \\bowtie_{S . X=R . Q} R\\right)[/latex]",
+      "[latex]\\Pi_{P}\\left(R \\bowtie_{R . P=S . Y} S\\right)[/latex]",
+      "[latex]\\Pi_{P}\\left(S \\bowtie_{S . Y=R . Q} R\\right)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "scan": "5.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf",
+    "answer": "B"
+  },
+  {
+    "id": "dbms-2026-CS-1-65",
+    "chapter": 3,
+    "topic": "Superkey counting",
+    "why": "AB and AC each allow two optional attributes, giving four supersets each. ABC and ABCD occur in both lists. Inclusion–exclusion gives 4 + 4 − 2 = 6.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 65,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a relational database schema with a relation [latex]R(A, B, C, D)[/latex]. If [latex]\\{A, B\\}[/latex] and [latex]\\{A, C\\}[/latex] are the only two candidate keys of the relation [latex]R[/latex], then the number of superkeys of relation [latex]R[/latex] is ________. (answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "scan": "4.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ],
+    "answer": "6"
+  },
+  {
+    "id": "dbms-2026-CS-2-15",
+    "chapter": 5,
+    "topic": "Schema levels",
+    "why": "The logical design specifies relations. Physical design decides how files and indexes store them. The external level exposes user views. Match these to N, M and L respectively.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In the context of DBMS, consider the two sets [latex]\\mathbf{T}[/latex] and [latex]\\mathbf{S}[/latex] given below. \n\n[latex] \\begin{array}{|l|l|} \\hline \\quad\\quad\\quad\\textbf{T} & \\quad\\quad\\quad\\textbf{S} \\\\ \\hline \\text{I: Logical schema} & \\text{L: Views} \\\\ \\text{II: Physical schema} & \\text{M: File organization and indexes} \\\\ \\text{III: External schema} & \\text{N: Relations} \\\\ \\hline \\end{array} [/latex] \n\nWhich one of the following is the correct match from [latex]\\mathbf{T}[/latex] to [latex]\\mathbf{S}[/latex] ?",
+    "options": [
+      "[latex]{I}-{L}, {II}-{M}, {III}-{N}[/latex]",
+      "[latex]{I}-{M}, {II}-{L}, {III}-{N}[/latex]",
+      "[latex]{I}-{N}, {II}-{M}, {III}-{L}[/latex]",
+      "[latex]{I}-{N}, {II}-{L}, {III}-{M}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "scan": "3.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "answer": "C"
+  },
+  {
+    "id": "dbms-2026-CS-2-20",
+    "chapter": 8,
+    "topic": "Conflicting operations",
+    "why": "Check the object, transaction and access mode. For different transactions on A every pair containing a write conflicts. Only two reads can exchange order freely.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider concurrent execution of two transactions [latex]T_1[/latex] and [latex]T_2[/latex] in a DBMS, both of which access a data object [latex]A[/latex]. For these two transactions to not conflict on [latex]A[/latex], which one of the following statements must be true?",
+    "options": [
+      "Both [latex]T_1[/latex] and [latex]T_2[/latex] only read [latex]A[/latex]",
+      "[latex]T_1[/latex] reads [latex]A[/latex] and [latex]T_2[/latex] writes [latex]A[/latex]",
+      "[latex]T_1[/latex] writes [latex]A[/latex] and [latex]T_2[/latex] reads [latex]A[/latex]",
+      "Both [latex]T_1[/latex] and [latex]T_2[/latex] write [latex]A[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "scan": "2.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "answer": "A"
+  },
+  {
+    "id": "dbms-2026-CS-2-42",
+    "chapter": 4,
+    "topic": "Union rule",
+    "why": "Augment X → Y with X to obtain X → XY. Augment X → Z with Y to get XY → YZ. Transitivity connects these two arrows. Reflexivity is unnecessary.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "In the context of schema normalization in relational DBMS, consider a set [latex]\\text{F}[/latex] of functional dependencies. The set of all functional dependencies implied by [latex]\\text{F}[/latex] is called the closure of [latex]\\text{F}[/latex]. To compute the closure of [latex]\\text{F}[/latex], Armstrong's Axioms can be applied. Consider [latex]X, Y[/latex], and [latex]Z[/latex] as sets of attributes over a relational schema. The three rules of Armstrong's Axioms are described as follows. \n\nReflexivity: If [latex]Y \\subseteq X[/latex], then [latex]X \\rightarrow Y[/latex] \nAugmentation: If [latex]X \\rightarrow Y[/latex], then [latex]X Z \\rightarrow Y Z[/latex] for any Z \nTransitivity: If [latex]X \\rightarrow Y[/latex] and [latex]Y \\rightarrow Z[/latex], then [latex]X \\rightarrow Z[/latex] \n\nThe additional rule of Union is defined as follows. \n\nUnion: If [latex]X \\rightarrow Y[/latex] and [latex]X \\rightarrow Z[/latex], then [latex]X \\rightarrow Y Z[/latex] \n\nIt can be proved that the additional rule of Union is also implied by the three rules of Armstrong's Axioms. Listed below are four combinations of these three rules. Which one of these combinations is both necessary and sufficient for the proof?",
+    "options": [
+      "Reflexivity, Augmentation, and Transitivity",
+      "Reflexivity and Augmentation",
+      "Transitivity",
+      "Augmentation and Transitivity"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "scan": "1.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "answer": "D"
+  },
+  {
+    "id": "dbms-2026-CS-2-46",
+    "chapter": 6,
+    "topic": "Index density",
+    "why": "Hash buckets lack a physical key order, so omitting a key loses its lookup path. A B+ tree on ordered data can store just block anchors and scan within the chosen block. Both statements hold.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 46,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "An index in a DBMS is said to be dense if an index entry appears for every search-key value in the indexed file. Otherwise it is called a sparse index. Consider the following two statements.  \n\n[latex]\\text{S1}[/latex]: A hash index must be a dense index \n[latex]\\text{S2}[/latex]: A [latex]B^{+}[/latex] tree index can be a sparse index \n\nWhich one of the following options is correct?",
+    "options": [
+      "Both [latex]\\text{S1}[/latex] and [latex]\\text{S2}[/latex] are true",
+      "Both [latex]\\text{S1}[/latex] and [latex]\\text{S2}[/latex] are false",
+      "[latex]\\text{S1}[/latex] is true and [latex]\\text{S2}[/latex] is false",
+      "[latex]\\text{S1}[/latex] is false and [latex]\\text{S2}[/latex] is true"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "scan": "0.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "answer": "A"
+  }
+]

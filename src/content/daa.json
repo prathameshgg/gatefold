@@ -1,0 +1,3001 @@
+[
+  {
+    "id": "daa-2010-CS-12",
+    "chapter": 1,
+    "topic": "Crossover point",
+    "why": "Substitute n = 10ᵏ. Dividing both costs by n gives 10^(k−4) for A and 10k for B. At k = 5 the costs per record are 10 and 50. At k = 6 they are 100 and 60. The exponential first overtakes the linear expression at positive integer 6.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 12,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Two alternative packages A and B are available for processing a database having\n[latex]10^{k}[/latex] records. Package A requires 0.0001[latex]n^{2}[/latex] time units and package B requires\n[latex]10n \\log _{{10}} n[/latex] time units to process n records. What is the smallest value of k for\nwhich package B will be preferred over A?",
+    "options": [
+      "12",
+      "10",
+      "6",
+      "5"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=29",
+    "reference": "https://gateoverflow.in/2185/gate2010-12",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2010-CS-50",
+    "chapter": 9,
+    "topic": "Leaf-constrained MST",
+    "why": "Removing the required leaf 0 leaves a tree on {1,2,3,4}. Kruskal there chooses 3–4 for 2, 2–4 for 3 and 1–3 for 4, totaling 9. Attach 0 by just one of its two unit edges. The least feasible cost is 10.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 50,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a complete undirected graph with vertex set {0, 1, 2, 3, 4}. Entry [latex]W_{ij}[/latex] in\nthe matrix W below is the weight of the edge {i, j}. \n\n[latex]\\begin{pmatrix} 0&1 & 8 & 1 &4 \\\\ 1& 0 & 12 & 4 & 9\\\\ 8 & 12 & 0 & 7 & 3\\\\ 1& 4& 7 & 0 &2 \\\\ 4& 9 & 3& 2 &0 \\end{pmatrix}[/latex]\n\nWhat is the minimum possible weight of a spanning tree T in this graph such that\nvertex 0 is a leaf node in the tree T?",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=29",
+    "reference": "https://gateoverflow.in/2355/gate2010-50",
+    "answer": "D"
+  },
+  {
+    "id": "daa-2010-CS-51",
+    "chapter": 10,
+    "topic": "Hop-limited paths",
+    "why": "Direct cost is 12. With two edges the best cost is 9 via 0. For three edges the route 1 → 0 → 4 → 2 costs 1 + 4 + 3 = 8. Reaching 4 within two edges costs at least 5, and entering 2 via 0 or 3 costs at least 9 in total. The cheaper route 1 → 0 → 3 → 4 → 2 uses four edges and is forbidden.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 51,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a complete undirected graph with vertex set {0, 1, 2, 3, 4}. Entry [latex]W_{ij}[/latex] in\nthe matrix W below is the weight of the edge {i, j}. \n\n[latex]\\begin{pmatrix} 0&1 & 8 & 1 &4 \\\\ 1& 0 & 12 & 4 & 9\\\\ 8 & 12 & 0 & 7 & 3\\\\ 1& 4& 7 & 0 &2 \\\\ 4& 9 & 3& 2 &0 \\end{pmatrix}[/latex]\n\nWhat is the minimum possible weight of a path P from vertex 1 to vertex 2 in this\ngraph such that P contains at most 3 edges?",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=29",
+    "reference": "https://gateoverflow.in/43328/gate2010-51",
+    "answer": "B"
+  },
+  {
+    "id": "daa-2010-CS-52",
+    "chapter": 4,
+    "topic": "Reconstructing a probe trace",
+    "why": "In C the first four keys 46, 34, 42 and 23 fill home slots 6, 4, 2 and 3. Key 52 scans from 2 to the first free slot 5. Key 33 then scans from 3 past all four occupied slots to 7. Earlier insertion of either displaced key into a free intermediate position would change the final table.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 52,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A hash table of length 10 uses open addressing with hash function h(k)=k mod 10, and linear probing. After inserting 6 values into an empty hash table,\nthe table is as shown below\n[img:daa131-0.jpg]\n\n Which one of the following choices gives a possible order in which the key values\ncould have been inserted in the table?",
+    "options": [
+      "46, 42, 34, 52, 23, 33",
+      "34, 42, 23, 52, 33, 46",
+      "46, 34, 42, 23, 52, 33",
+      "42, 46, 33, 23, 34, 52"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=31",
+    "reference": "https://gateoverflow.in/2360/gate2010-52",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2010-CS-53",
+    "chapter": 4,
+    "topic": "Counting insertion orders",
+    "why": "For 52 to move from 2 to 5, keys 42, 23 and 34 must already occupy 2 through 4. Key 33 reaches 7 only after 3 through 6 are full, so it must come last. Permute 42, 23 and 34 in six ways, follow them by 52 and place 46 in any of five gaps before 33. Total 30.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 53,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A hash table of length 10 uses open addressing with hash function h(k)=k mod 10, and linear probing. After inserting 6 values into an empty hash table,\nthe table is as shown below\n[img:daa130-0.jpg]\nHow many different insertion sequences of the key values using the same hash\nfunction and linear probing will result in the hash table shown above?",
+    "options": [
+      "10",
+      "20",
+      "30",
+      "40"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=31",
+    "reference": "https://gateoverflow.in/43327/gate2010-53",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2011-CS-25",
+    "chapter": 7,
+    "topic": "Local suffix states",
+    "why": "Compute the array from right to left. A rise from A[i] to A[i+1] extends the saved run by one. Otherwise the new run has length one. Each state uses the already solved next state and the maximum over starts yields the answer. This is linear dynamic programming for contiguous increasing runs.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 25,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "An algorithm to find the length of the longest monotonically increasing sequence of numbers in an array A[0 :n-1] is given below. \n\nLet Li denote the length of the longest monotonically increasing sequence starting at index i in the array \n\n[img:daa115-0.jpg] \nWhich of the following statements is TRUE?",
+    "options": [
+      "The algorithm uses dynamic programming paradigm",
+      "The algorithm has a linear complexity and uses branch and bound paradigm",
+      "The algorithm has a non-linear polynomial complexity and uses branch and\nbound paradigm",
+      "The algorithm uses divide and conquer paradigm."
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=29",
+    "reference": "https://gateoverflow.in/2127/gate2011-25",
+    "answer": "A"
+  },
+  {
+    "id": "daa-2011-CS-37",
+    "chapter": 1,
+    "topic": "Comparing superpolynomial rates",
+    "why": "n log₂ n grows more slowly than n^(3/2) because log n is sublinear in √n. The exponent log₂ n eventually exceeds 3/2. But log₂ of n^(log₂ n) is only (log₂ n)², much smaller than n, the log of 2ⁿ. Thus the order is f₃, f₂, f₄, f₁.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 37,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Which of the given options provides the increasing order of asymptotic\ncomplexity of functions f1, f2, f3 and f4?\n\n [latex]f_{1}(n)=2^{n};[/latex] \n [latex]f_{2}(n)=n^{3/2}; [/latex] \n [latex] f_{3}(n)=nlog_{2}n; [/latex] \n [latex] f_{4}(n)=n^{log_{2}n}[/latex]",
+    "options": [
+      "[latex]f_3, f_2, f_4, f_1[/latex]",
+      "[latex]f_3, f_2, f_1, f_4[/latex]",
+      "[latex]f_2, f_3, f_1, f_4[/latex]",
+      "[latex]f_2, f_3, f_4, f_1[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=29",
+    "reference": "https://gateoverflow.in/2139/gate2011-37",
+    "answer": "A"
+  },
+  {
+    "id": "daa-2011-CS-38",
+    "chapter": 7,
+    "topic": "Matrix multiplication order",
+    "why": "First multiply M2M3 for 100×20×5 = 10000. Prepending M1 costs 10×100×5 = 5000. Multiplying by M4 adds 10×5×80 = 4000. The other four orders cost 25000, 44000, 130000 and 248000. The minimum is therefore 19000.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 38,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Four matrices M1, M2, M3 and M4 of dimensions p x q, q x r, r x s and s x t\nrespectively can be multiplied in several ways with different number of total\nscalar multiplications. For example When multiplied as [latex]((M_{1} \\times  M_{2})\\times (M_{3}\\times M_{4}))[/latex] the total number of scalar multiplications is pqr+rst+prt. When multiplied as [latex](((M_{1}\\times M_{2})\\times M_{3})\\times M_{4})[/latex] , the total number of scalar multiplications is pqr+prs+pst.\nIf p=10, q=100, r=20, s=5 and t=80, then the minimum number of scalar\nmultiplications needed is",
+    "options": [
+      "248000",
+      "44000",
+      "19000",
+      "25000"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=28",
+    "reference": "https://gateoverflow.in/2140/gate2011-38",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2011-CS-54",
+    "chapter": 9,
+    "topic": "Summing forced edges",
+    "why": "Vertex 1 forces edge 1–2 of weight 3 by the singleton cut. For each j from 3 through n the unique cheapest incident edge is (j−2,j) of weight 2j−2. These n−1 forced edges connect both parity chains. Their sum is 3 + 2(2 + … + n−1) = n² − n + 1.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 54,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "An undirected graph G(V, E) contains n (n[latex]>[/latex]2) nodes named v1 , v2 ,...,vn. Two nodes vi , vj are connected if and only if 0[latex]\\lt [/latex]|i-j|[latex]\\leq[/latex]2.  Each edge (vi,vj ) is assigned a weight i+j. A sample graph with n=4 is shown below. \n[img:daa112-0.jpg] \n What will be the cost of the minimum spanning tree (MST) of such a graph with n nodes?",
+    "options": [
+      "[latex]\\frac{1}{12}(11n^{2}-5n)[/latex]",
+      "[latex]n^{2}-n+1[/latex]",
+      "6n-11",
+      "2n+1"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=28",
+    "reference": "https://gateoverflow.in/2162/gate2011-54",
+    "answer": "B"
+  },
+  {
+    "id": "daa-2011-CS-55",
+    "chapter": 9,
+    "topic": "Path in the MST",
+    "why": "For j ≥ 3 the cheapest incident edge of vⱼ joins it to vⱼ₋₂. The edge v₁–v₂ connects the odd and even chains. The tree path is 5 → 3 → 1 → 2 → 4 → 6. Add the endpoint sums 8 + 4 + 3 + 6 + 10 = 31.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 55,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "An undirected graph G(V, E) contains n (n[latex]>[/latex]2) nodes named v1 , v2 ,...,vn. Two nodes vi , vj are connected if and only if 0[latex]\\lt [/latex]|i-j|[latex]\\leq[/latex]2.  Each edge (vi,vj ) is assigned a weight i+j. A sample graph with n=4 is shown below. \n[img:daa111-0.jpg] \nThe length of the path from v5 to v6 in the MST of previous question with n = 10 is",
+    "options": [
+      "11",
+      "25",
+      "31",
+      "41"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=28",
+    "reference": "https://gateoverflow.in/43325/gate2011-55",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2012-CS-16",
+    "chapter": 5,
+    "topic": "Towers of Hanoi",
+    "why": "To move the largest disk, first move the upper n−1 disks to the spare peg. Move the largest disk once and then transfer the smaller stack onto it. Both transfers require the optimal n−1 solution. Hence T(n) = 2T(n−1) + 1, giving 2ⁿ−1 moves from T(0) = 0.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The recurrence relation capturing the optimal execution time of the Towers of Hanoi problem with n discs is",
+    "options": [
+      "T(n) = 2T(n - 2) + 2",
+      "T(n) = 2T(n - 1) + n",
+      "T(n) = 2T(n/2) + 1",
+      "T(n) = 2T(n - 1) + 1"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=27",
+    "reference": "https://gateoverflow.in/48/gate2012-16",
+    "answer": "D"
+  },
+  {
+    "id": "daa-2012-CS-18",
+    "chapter": 1,
+    "topic": "Average versus worst case",
+    "why": "The average is a weighted mean of costs of size-n inputs. It cannot exceed their maximum, so A(n) ≤ W(n) and the big-O bound follows. Equal costs refute strict little-o. Rare expensive inputs can make the average asymptotically smaller, refuting a universal lower bound.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 18,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let W(n) and A(n) denote respectively, the worst case and average case running time of an\nalgorithm executed on an input of size n. Which of the following is ALWAYS TRUE?",
+    "options": [
+      "A(n)=[latex]\\Omega[/latex](W(n))",
+      "A(n) =[latex]\\Theta[/latex](W(n))",
+      "A(n) =O(W(n))",
+      "A(n) = o(W(n))"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=27",
+    "reference": "https://gateoverflow.in/50/gate2012-18",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2012-CS-40",
+    "chapter": 10,
+    "topic": "Strict relaxation",
+    "why": "From S the distances to B, A and D are 3, 4 and 7. Going through B ties D at 7 and does not replace its parent. A reaches C at 5, then E at 6. E reaches T at 10 before D is settled. D also offers 10, so the strict update leaves T’s parent at E. Trace back to obtain SACET.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 40,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the directed graph shown in the figure below. There are multiple shortest paths between\nvertices S and T. Which one will be reported by Dijkstra's shortest path algorithm? Assume that, in\nany iteration, the shortest path to a vertex v is updated only when a strictly shorter path to v is\ndiscovered \n[img:daa105-0.jpg]",
+    "options": [
+      "SDT",
+      "SBDT",
+      "SACDT",
+      "SACET"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=26",
+    "reference": "https://gateoverflow.in/1765/gate2012-40",
+    "answer": "D"
+  },
+  {
+    "id": "daa-2013-CS-6",
+    "chapter": 3,
+    "topic": "Swaps versus comparisons",
+    "why": "Selection sort finds the minimum of the suffix and puts it into the next fixed slot with at most one swap. There are n−1 nontrivial passes. A cyclic shift such as 2,3,…,n,1 needs all n−1 swaps. Thus the swap count is linear although comparisons are quadratic.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 6,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following is the tightest upper bound that represents the number of swaps\nrequired to sort n numbers using selection sort?",
+    "options": [
+      "O(log n)",
+      "O(n)",
+      "O(n log n)",
+      "[latex]O(n^{2})[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=26",
+    "reference": "https://gateoverflow.in/1415/gate2013-6",
+    "answer": "B"
+  },
+  {
+    "id": "daa-2013-CS-19",
+    "chapter": 10,
+    "topic": "Dense Bellman–Ford",
+    "why": "A complete graph has Θ(n²) edges. Standard Bellman–Ford relaxes every edge for up to n−1 rounds, and a final check is only one more scan. Multiplying the round count and edge count yields Θ(n³) in the worst case.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 19,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "What is the time complexity of Bellman-Ford single-source shortest path algorithm on a complete\ngraph of n vertices?",
+    "options": [
+      "[latex]\\Theta (n^{2})[/latex]",
+      "[latex]\\Theta (n^{2} log n)[/latex]",
+      "[latex]\\Theta (n^{3})[/latex]",
+      "[latex]\\Theta (n^{3} log n)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=26",
+    "reference": "https://gateoverflow.in/1441/gate2013-19",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2013-CS-30",
+    "chapter": 3,
+    "topic": "Inverting a time bound",
+    "why": "Write m for the number of keys. Heap sort requires Θ(m log m). For m = log n / log log n, log m = log log n − log log log n, which is Θ(log log n). Their product is Θ(log n), so C fits the budget.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The number of elements that can be sorted in [latex]\\Theta (log n)[/latex] time using heap sort is",
+    "options": [
+      "[latex]\\Theta (1)[/latex]",
+      "[latex]\\Theta (\\sqrt{logn})[/latex]",
+      "[latex]\\Theta (\\frac{log n}{log log n})[/latex]",
+      "[latex]\\Theta (log n)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=25",
+    "reference": "https://gateoverflow.in/1541/gate2013-30",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2013-CS-31",
+    "chapter": 1,
+    "topic": "Summing loop contributions",
+    "why": "There are Θ(n) outer iterations. Doubling j gives Θ(log n) updates for each. Every update adds ⌊n/2⌋ to k. Multiply the update count by the contribution per update to get Θ(n² log n) for the returned value under the usual unbounded arithmetic model.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 31,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following function:\n\n[code]int unknown(int n) {\n    int i, j, k = 0;\n    for (i = n / 2; i <= n; i++)\n        for (j = 2; j <= n; j = j * 2)\n            k = k + n / 2;\n    return (k);\n}[/code]\n\nThe return value of the function is",
+    "options": [
+      "[latex]\\Theta (n^{2})[/latex]",
+      "[latex]\\Theta (n^{2}logn)[/latex]",
+      "[latex]\\Theta (n^{3})[/latex]",
+      "[latex]\\Theta (n^{3}logn)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=25",
+    "reference": "https://gateoverflow.in/1542/gate2013-31",
+    "answer": "B"
+  },
+  {
+    "id": "daa-2014-CS-1-11",
+    "chapter": 8,
+    "topic": "Matrix traversal cost",
+    "why": "Discovering the neighbors of one vertex requires scanning a row of n entries, even if the vertex has small degree. DFS processes each of the n rows once in a full traversal. This gives Θ(n²). The Θ(n+m) expression assumes adjacency lists.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let G be a graph with n vertices and m edges. What is the tightest upper bound on the\nrunning time of Depth First Search on G, when G is represented as an adjacency matrix?",
+    "options": [
+      "[latex]\\Theta (n)[/latex]",
+      "[latex]\\Theta (n+m)[/latex]",
+      "[latex]\\Theta (n^{2})[/latex]",
+      "[latex]\\Theta (m^{2})[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=25",
+    "reference": "https://gateoverflow.in/1771/gate2014-1-11",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2014-CS-1-14",
+    "chapter": 3,
+    "topic": "First-pivot traces",
+    "why": "Sorted input chooses the minimum every time, costing 4 + 3 + 2 + 1 = 10 pivot comparisons. On the second input the first pivot 4 leaves three smaller keys and one larger key. Even the worst arrangement of the three costs only three more comparisons after the initial four. Thus t₁ > t₂.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let P be a quick sort program to sort numbers in ascending order using the first element as\nthe pivot. Let t1 and t2 be the number of comparisons made by P for the inputs [1 2 3 4\n5] and [4 1 5 3 2] respectively. Which one of the following holds?",
+    "options": [
+      "[latex]t_{1}=5[/latex]",
+      "[latex]t_{1} \\lt t_{2}[/latex]",
+      "[latex]t_{1} \\gt t_{2}[/latex]",
+      "[latex]t_{1}=t_{2}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=25",
+    "reference": "https://gateoverflow.in/1780/gate2014-1-14",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2014-CS-1-39",
+    "chapter": 2,
+    "topic": "Simultaneous extrema",
+    "why": "Pair the 100 inputs in 50 comparisons. Only the 50 winners can be largest, and only the 50 losers can be smallest. Each group needs 49 more comparisons. The lower bound matches because 198 candidate eliminations are required and only 50 comparisons between untouched values can guarantee two eliminations. Total 50 + 49 + 49 = 148. The range shown for grading is the secondary source’s tolerance.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 39,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The minimum number of comparisons required to find the minimum and the maximum of\n100 numbers is _________________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=24",
+    "reference": "https://gateoverflow.in/1917/gate2014-1-39",
+    "answer": "147.1–148.1",
+    "ranges": [
+      [
+        147.1,
+        148.1
+      ]
+    ]
+  },
+  {
+    "id": "daa-2014-CS-1-40",
+    "chapter": 4,
+    "topic": "Chain statistics",
+    "why": "The bucket sizes in order from 0 through 8 are 0, 3, 1, 1, 0, 1, 2, 0, 1. Thus the longest chain has 3 and unused buckets give minimum 0. Include empty buckets in the average, giving 9/9 = 1.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 40,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a hash table with 9 slots. The hash function is h(k)=k mod 9.  The collisions are\nresolved by chaining. The following 9 keys are inserted in the order: 5, 28, 19, 15, 20, 33, 12,\n17, 10. The maximum, minimum, and average chain lengths in the hash table, respectively, are",
+    "options": [
+      "3, 0, and 1",
+      "3, 3, and 3",
+      "4, 0, and 1",
+      "3, 0, and 2"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=27",
+    "reference": "https://gateoverflow.in/1918/gate2014-1-40",
+    "answer": "A"
+  },
+  {
+    "id": "daa-2014-CS-1-42",
+    "chapter": 1,
+    "topic": "Counting nested iterations",
+    "why": "For fixed j there are j choices for i and n−j choices for k. Summing j(n−j) gives n times the sum of j minus the sum of j². Simplifying yields (n−1)n(n+1)/6, one sixth of three consecutive integers.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following pseudo code. What is the total number of multiplications to be performed?\n\n[code]D = 2\nfor i = 1 to n do\n   for j = i to n do\n      for k = j + 1 to n do\n           D = D * 3[/code]",
+    "options": [
+      "Half of the product of the 3 consecutive integers",
+      "One-third of the product of the 3 consecutive integers.",
+      "One-sixth of the product of the 3 consecutive integers",
+      "None of the above."
+    ],
+    "source": "https://practicepaper.in/gate-cse/c-programming?page_no=25",
+    "reference": "https://gateoverflow.in/1920/gate2014-1-42",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2014-CS-2-13",
+    "chapter": 5,
+    "topic": "Small merge cost",
+    "why": "The recursion exponent is log₂ 2 = 1. The extra log n work is polynomially below n, for example O(√n). The leaves therefore dominate by the first Master theorem case. The tight result is Θ(n).",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 13,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following correctly determines the solution of the recurrence relation with\nT(1) = 1? \n [latex]T(n)=2T(\\frac{n}{2})+logn[/latex]",
+    "options": [
+      "[latex]\\theta (n)[/latex]",
+      "[latex]\\theta (n logn)[/latex]",
+      "[latex]\\theta (n^{2})[/latex]",
+      "[latex]\\theta (log n)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=24",
+    "reference": "https://gateoverflow.in/1968/gate2014-2-13",
+    "answer": "A"
+  },
+  {
+    "id": "daa-2014-CS-2-14",
+    "chapter": 8,
+    "topic": "Source distances",
+    "why": "A BFS queue processes vertices in nondecreasing edge distance from W. First discovery fixes a parent one level closer to W, and following those parents yields a shortest path to W from every vertex. An omitted edge between siblings may shorten their mutual path, so arbitrary pairs are not covered.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the tree arcs of a BFS traversal from a source node W in an unweighted, connected,\nundirected graph. The tree T formed by the tree arcs is a data structure for computing",
+    "options": [
+      "the shortest path between every pair of vertices",
+      "the shortest path from W to every vertex in the graph.",
+      "the shortest paths from W to only those nodes that are leaves of T.",
+      "the longest path in the graph."
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=24",
+    "reference": "https://gateoverflow.in/1969/gate2014-2-14",
+    "answer": "B"
+  },
+  {
+    "id": "daa-2014-CS-2-37",
+    "chapter": 7,
+    "topic": "Distinct LCS strings",
+    "why": "The whole first string cannot occur in the second. Its initial q,p,q would use positions 2,3,5, leaving only one r. Deleting one symbol from the first string and checking order in the second yields exactly pqrr, qprr and qpqr. Deleting either final r produces the same string. Thus x = 4 and y = 3, giving 34.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 37,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider two strings A=\"qpqrr\" and B=\"pqprqrp\". Let x be the length of the longest\ncommon subsequence (not necessarily contiguous) between A and B and let y be the number\nof such longest common subsequences between A and B. Then x + 10y = ___.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=24",
+    "reference": "https://gateoverflow.in/1996/gate2014-2-37",
+    "answer": "34",
+    "ranges": [
+      [
+        34,
+        34
+      ]
+    ]
+  },
+  {
+    "id": "daa-2014-CS-2-38",
+    "chapter": 6,
+    "topic": "Optimal merging",
+    "why": "Merging sorted lengths a and b costs at most a+b−1 comparisons. Always combine the two shortest sequences. The resulting lengths are 44, 65, 94 and 159. Subtract one comparison per merge to get 43 + 64 + 93 + 158 = 358.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 38,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Suppose P, Q, R, S, T are sorted sequences having lengths 20, 24, 30, 35, 50 respectively.\nThey are to be merged into a single sequence by merging together two sequences at a time.\nThe number of comparisons that will be needed in the worst case by the optimal algorithm for doing this is ____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=23",
+    "reference": "https://gateoverflow.in/1997/gate2014-2-38",
+    "answer": "358",
+    "ranges": [
+      [
+        358,
+        358
+      ]
+    ]
+  },
+  {
+    "id": "daa-2014-CS-2-52",
+    "chapter": 9,
+    "topic": "Kruskal with ties",
+    "why": "All unit edges are acyclic and forced. Contract them. On the left, three different weight-2 edges can join the two components. The long bridge must be used. On the right the remaining triangle vertex has two equal ways to attach. The independent choices give 3 × 1 × 2 = 6.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 52,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The number of distinct minimum spanning trees for the weighted graph below is  \n[img:daa91-0.jpg]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=23",
+    "reference": "https://gateoverflow.in/2019/gate2014-2-52",
+    "answer": "6",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "daa-2014-CS-3-13",
+    "chapter": 8,
+    "topic": "Maximum DFS depth",
+    "why": "Active DFS calls form a simple path. Snake through all nine vertices of the left grid to its bottom-right corner, cross the central connector, then snake through the nine vertices of the right grid. This reaches 19. The connector’s pendant cannot be included while crossing. In the right grid a path from a corner through all nine vertices must end on the same checkerboard color, so it cannot also exit through the middle-right vertex to the pendant. No longer path exists.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 13,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Suppose depth first search is executed on the graph below starting at some unknown vertex. Assume that a recursive call to visit a vertex is made only after first checking that the vertex has not been visited earlier. Then the maximum possible recursion depth (including the initial call) is _________.  \n[img:daa90-0.jpg]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=23",
+    "reference": "https://gateoverflow.in/2047/gate2014-3-13",
+    "answer": "19",
+    "ranges": [
+      [
+        19,
+        19
+      ]
+    ]
+  },
+  {
+    "id": "daa-2014-CS-3-14",
+    "chapter": 3,
+    "topic": "Position versus rank",
+    "why": "The central position need not contain the median value. An adversarial input can make the chosen position hold an extreme at each partition. The work then adds n−1, n−2, …, 1 comparisons, giving a tight quadratic worst case even though the pivot index is central.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "You have an array of n elements. Suppose you implement quick sort by always choosing the central element of the array as the pivot. Then the tightest upper bound for the worst case performance is",
+    "options": [
+      "[latex]O(n^{2})[/latex]",
+      "[latex]O(n logn)[/latex]",
+      "[latex]\\theta (n logn)[/latex]",
+      "[latex]O(n^{3})[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=23",
+    "reference": "https://gateoverflow.in/2048/gate2014-3-14",
+    "answer": "A"
+  },
+  {
+    "id": "daa-2014-CS-3-37",
+    "chapter": 7,
+    "topic": "Optimal next step",
+    "why": "At 9 a unit move leads to 10 and the single shortcut leads to 15. Both cost exactly one step. After either choice use the best continuation, so T(9) = 1 + min(T(10),T(15)). The requested product is 10 × 15 = 150.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 37,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Suppose you want to move from 0 to 100 on the number line. In each step, you either move right by a unit distance or you take a shortcut. A shortcut is simply a pre-specified pair of integers i,j with [latex]i \\lt j[/latex]. Given a shortcut i, j if you are at position i on the number line, you may directly move to j. Suppose T(k) denotes the smallest number of steps needed to move from k to 100. suppose further that there is at most 1 shortcut involving any number, and in particular from 9 there is a shortcut to 15. Let y and z be such that T(9) = 1 + min(T(y), T(z)). Then the value of the product yz is_______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=23",
+    "reference": "https://gateoverflow.in/2071/gate2014-3-37",
+    "answer": "150",
+    "ranges": [
+      [
+        150,
+        150
+      ]
+    ]
+  },
+  {
+    "id": "daa-2014-CS-3-40",
+    "chapter": 4,
+    "topic": "Empty buckets",
+    "why": "On every insertion 97 of the 100 buckets avoid the three specified positions. Because chaining allows repeated hits, the eligible count stays 97. Under independent uniform placement the probability of three successes is (97/100)³.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 40,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a hash table with 100 slots. Collisions are resolved using chaining. Assuming\nsimple uniform hashing, what is the probability that the first 3 slots are unfilled after the first 3 insertions?",
+    "options": [
+      "(97 x 97 x 97)/[latex]100^{3}[/latex]",
+      "(99 x 98 x 97)/[latex]100^{3}[/latex]",
+      "(97 x 96 x 95)/[latex]100^{3}[/latex]",
+      "(97 x 96 x 95)/(3! x [latex]100^{3}[/latex])"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=26",
+    "reference": "https://gateoverflow.in/2074/gate2014-3-40",
+    "answer": "A"
+  },
+  {
+    "id": "daa-2014-CS-3-42",
+    "chapter": 2,
+    "topic": "Binary search bounds",
+    "why": "A smaller target moves the right boundary left of k. A larger one moves the left boundary right of k. On equality both conditions fire, crossing the bounds while retaining the matching k. The final check thus implements binary search.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the C function given below. Assume that the array listA contains n (> 0) elements,\nsorted in ascending order.\n\n[code]int ProcessArray(int *listA, int x, int n) {\n    int i, j, k;\n    i = 0;\n    j = n - 1;\n    do {\n        k = (i + j) / 2;\n        if (x <= listA[k])\n            j = k - 1;\n        if (listA[k] <= x)\n            i = k + 1;\n    } while (i <= j);\n    if (listA[k] == x)\n        return (k);\n    else\n        return -1;\n}[/code]\n\nWhich one of the following statements about the function ProcessArray is CORRECT?",
+    "options": [
+      "It will run into an infinite loop when x is not in listA",
+      "It is an implementation of binary search",
+      "It will always find the maximum element in listA.",
+      "It will return −1 even when x is present in listA."
+    ],
+    "source": "https://practicepaper.in/gate-cse/c-programming?page_no=24",
+    "reference": "https://gateoverflow.in/2076/gate2014-3-42",
+    "answer": "B"
+  },
+  {
+    "id": "daa-2015-CS-1-2",
+    "chapter": 3,
+    "topic": "Quicksort recurrence",
+    "why": "The worst pivot is an extreme. Partitioning costs cn and leaves one nontrivial part of size n−1. The other side contributes only a constant, represented here as T(1). Summing the linear costs over n successive sizes gives Θ(n²).",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 2,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following is the recurrence equation for the worst case time complexity of the Quicksort algorithm for sorting n ( [latex]\\geq[/latex]2) numbers? In the recurrence equations given in the options below, c is a constant.",
+    "options": [
+      "T(n)=2T(n/2)+cn",
+      "T(n)=T(n-1)+T(1)+cn",
+      "T(n)=2T(n-1)+cn",
+      "T(n)=T(n/2)+cn"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=22",
+    "reference": "https://gateoverflow.in/8017/gate2015-1-4",
+    "answer": "B"
+  },
+  {
+    "id": "daa-2015-CS-1-6",
+    "chapter": 6,
+    "topic": "Matching paradigms",
+    "why": "Prim takes a safe cheapest crossing edge, so P matches greedy (ii). Floyd–Warshall reuses distance tables, giving Q–iii. Merge sort divides into halves and combines them, R–iv. Hamiltonian circuit search can try a vertex and undo the choice, S–i. This is option C.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 6,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Match the following:\n\n[img:daa86-0.jpg]",
+    "options": [
+      "P-iii, Q-ii, R-iv, S-i",
+      "P-i, Q-ii, R-iv, S-iii",
+      "P-ii, Q-iii, R-iv, S-i",
+      "P-ii, Q-i, R-iii, S-iv"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=22",
+    "reference": "https://gateoverflow.in/8088/gate2015-1-3",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2015-CS-1-31",
+    "chapter": 1,
+    "topic": "Value versus work",
+    "why": "For each outer iteration, repeated halving sets p to ⌊log₂ n⌋. Only the next loop increments q. Doubling k from 1 until it reaches p contributes about log₂ p increments. Over n−1 rounds this gives Θ(n log log n) for the returned value, even though computing p takes longer.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 31,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following C function. \n[code]int fun1(int n) {\n    int i, j, k, p, q = 0;\n    for (i = 1; i < n; ++i) {\n        p = 0;\n        for (j = n; j > 1; j = j / 2)\n            ++p;\n        for (k = 1; k < p; k = k * 2)\n            ++q;\n    }\n    return q;\n}[/code]\n Which one of the following most closely approximates the return value of the function fun1?",
+    "options": [
+      "[latex]n^{3}[/latex]",
+      "[latex]n(log n)^{2}[/latex]",
+      "[latex]n log n[/latex]",
+      "[latex]n log(log n)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=21",
+    "reference": "https://gateoverflow.in/8263/gate2015-1-54",
+    "answer": "D"
+  },
+  {
+    "id": "daa-2015-CS-1-43",
+    "chapter": 9,
+    "topic": "Lower bounds on omitted edges",
+    "why": "An omitted edge must be strictly heavier than the maximum on its tree path because all weights are distinct. For AB the maximum is 9, for CD it is 15 and for DE it is 6. The smallest legal weights are 10, 16 and 7. These are mutually distinct and unused. Adding 33 to the tree weight 36 gives 69.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 43,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The graph shown below has 8 edges with distinct integer edge weights. The minimum spanning tree (MST) is of weight 36 and contains the edges: {(A, C), (B, C), (B, E), (E, F), (D, F)}. The edge weights of only those edges which are in the MST are given in the figure shown below. The minimum possible sum of weights of all 8 edges of this graph is ___________. \n[img:daa83-0.jpg]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=21",
+    "reference": "https://gateoverflow.in/8313/gate2015-1-53",
+    "answer": "69",
+    "ranges": [
+      [
+        69,
+        69
+      ]
+    ]
+  },
+  {
+    "id": "daa-2015-CS-1-45",
+    "chapter": 8,
+    "topic": "BFS level differences",
+    "why": "An edge lets us reach v in at most d(u)+1 steps and u in at most d(v)+1. Combining the two inequalities bounds the signed difference between −1 and 1. Non-tree edges may lie within a level or across neighboring levels. A difference of 2 is impossible.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 45,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let G = (V, E) be a simple undirected graph, and s be a particular vertex in it called the source. For [latex]x \\in V[/latex], let d(x) denote the shortest distance in G from s to x. A breadth first search (BFS) is performed starting at s. Let T be the resultant BFS tree. If (u,v) is an edge of G that is not in T, then which one of the following CANNOT be the value of d(u)-d(v)?",
+    "options": [
+      "-1",
+      "0",
+      "1",
+      "2"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=22",
+    "reference": "https://gateoverflow.in/8321/gate2015-1-41",
+    "answer": "D"
+  },
+  {
+    "id": "daa-2015-CS-2-22",
+    "chapter": 2,
+    "topic": "Witnesses for both bounds",
+    "why": "Take any three distinct entries and determine their median in at most three comparisons. One sampled value is smaller and another is larger, so this median cannot be a global extreme. The same constant work suffices for any n ≥ 3.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 22,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "An unordered list contains n distinct elements. The number of comparisons to find an element in this list that is neither maximum nor minimum is",
+    "options": [
+      "[latex]\\Theta (n log n)[/latex]",
+      "[latex]\\Theta (n)[/latex]",
+      "[latex]\\Theta (log n)[/latex]",
+      "[latex]\\Theta (1)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=23",
+    "reference": "https://gateoverflow.in/8113/gate2015-2-6",
+    "answer": "D"
+  },
+  {
+    "id": "daa-2015-CS-2-31",
+    "chapter": 6,
+    "topic": "Greedy tableau repair",
+    "why": "Replace 1 by a hole. At each step the smaller of the right and lower neighbors must fill it to respect both inequalities. The forced moves are 2 left, 4 up, 6 left, 18 up and 25 left. The hole now borders only infinity or the table boundary, so it can stay empty. Five entries moved.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 31,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A Young tableau is a 2D array of integers increasing from left to right and from top to bottom. Any unfilled entries are marked with [latex]\\infty[/latex], and hence there cannot be any entry to the right of, or below a [latex]\\infty[/latex]. The following Young tableau consists of unique entries.  \n[img:daa79-0.jpg]\n When an element is removed from a Young tableau, other elements should be moved into its place so that the resulting table is still a Young tableau (unfilled entries may be filled in with a [latex]\\infty[/latex]). The minimum number of entries (other than 1) to be shifted, to remove 1 from the given Young tableau is _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=21",
+    "reference": "https://gateoverflow.in/8148/gate2015-2-38",
+    "answer": "5",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "daa-2015-CS-2-33",
+    "chapter": 4,
+    "topic": "Residue distribution",
+    "why": "For last digits 0 through 9, the cubes end in 0, 1, 8, 7, 4, 5, 6, 3, 2, 9. Each bucket receives one key per complete group of ten. The 2021 inputs give 202 complete groups and one extra key. Squaring merges opposite residues and a subsequent multiplier cannot separate them.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 33,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Which one of the following hash functions on integers will distribute keys most uniformly over 10 buckets numbered 0 to 9 for i ranging from 0 to 2020?",
+    "options": [
+      "h(i)= [latex]i^{2}[/latex] mod 10",
+      "h(i)= [latex]i^{3}[/latex] mod 10",
+      "h(i)=(11*[latex]i^{2}[/latex]) mod 10",
+      "h(i)=(12*[latex]i^{2}[/latex]) mod 10"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=22",
+    "reference": "https://gateoverflow.in/8152/gate2015-2-40",
+    "answer": "B"
+  },
+  {
+    "id": "daa-2015-CS-2-36",
+    "chapter": 6,
+    "topic": "Algorithm classification",
+    "why": "Dijkstra greedily settles the smallest tentative distance (iii). Floyd–Warshall builds a table by allowed intermediates (ii). Binary search discards half of a sorted interval (i). Backtracking follows one branch before undoing choices, which is depth first (iv). These four matches give C.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Given below are some algorithms, and some algorithm design paradigms.\n\n[img:daa80-0.jpg]\n\nMatch the above algorithms on the left to the corresponding design paradigm they follow.",
+    "options": [
+      "1-i, 2-iii, 3-i, 4-v.",
+      "1-iii, 2-iii, 3-i, 4-v",
+      "1-iii, 2-ii, 3-i, 4-iv",
+      "1-iii, 2-ii, 3-i, 4-v."
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=21",
+    "reference": "https://gateoverflow.in/8161/gate2015-2-37",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2015-CS-3-4",
+    "chapter": 1,
+    "topic": "Sum of cubes",
+    "why": "The exact sum is [n(n+1)/2]². Its leading term is n⁴/4, so Θ(n⁴) is tight. A looser upper bound O(n⁵) and lower bound Ω(n³) also hold. The ratio to n⁵ tends to zero, ruling out Θ(n⁵). Thus I, III and IV work.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 4,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the equality [latex]\\sum_{i=0}^{n}i^{3}=X[/latex] and the following choices for X  \n  I.[latex] \\Theta (n^{4}) [/latex]\nII. [latex] \\Theta (n^{5})  [/latex]\n III. [latex]O (n^{5})  [/latex]\n IV. [latex] \\Omega (n^{3})[/latex]  \nThe equality above remains correct if X is replaced by",
+    "options": [
+      "Only I",
+      "Only II",
+      "I or III or IV but not II",
+      "II or III or IV but not I"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=20",
+    "reference": "https://gateoverflow.in/8398/gate2015-3-10",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2015-CS-3-17",
+    "chapter": 4,
+    "topic": "Load factor",
+    "why": "Divide stored records by available buckets. Here α = 2000/25 = 80 records per bucket on average. This is a ratio, not a percentage. Values above one are possible when a slot can hold a chain.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 17,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Given a hash table T with 25 slots that stores 2000 elements, the load factor [latex]\\alpha[/latex] for T is ____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=22",
+    "reference": "https://gateoverflow.in/8414/gate2015-3-12",
+    "answer": "80",
+    "ranges": [
+      [
+        80,
+        80
+      ]
+    ]
+  },
+  {
+    "id": "daa-2015-CS-3-27",
+    "chapter": 3,
+    "topic": "Scaling merge sort",
+    "why": "Use the model T(n) ≈ c n log₂ n. Six minutes is 360 seconds, twelve times the original budget. The target product is 12 × 64 × 6 = 4608. For n = 512 the product is 512 × 9 = 4608, matching the budget.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 27,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Assume that a mergesort algorithm in the worst case takes 30 seconds for an input of size 64. Which of the following most closely approximates the maximum input size of a problem that can be solved in 6 minutes?",
+    "options": [
+      "256",
+      "512",
+      "1024",
+      "2048"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=20",
+    "reference": "https://gateoverflow.in/8480/gate2015-3-27",
+    "answer": "B"
+  },
+  {
+    "id": "daa-2015-CS-3-40",
+    "chapter": 9,
+    "topic": "Shifting an MST",
+    "why": "A spanning tree on 100 vertices has 99 edges regardless of the graph’s 300 edges. Every candidate gains 99 × 5 = 495, so their relative order stays fixed. The new minimum is 500 + 495 = 995.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 40,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let G be a connected undirected graph of 100 vertices and 300 edges. The weight of a minimum spanning tree of G is 500. When the weight of each edge of G is increased by five, the weight of a minimum spanning tree becomes ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=20",
+    "reference": "https://gateoverflow.in/8499/gate2015-3-45",
+    "answer": "995",
+    "ranges": [
+      [
+        995,
+        995
+      ]
+    ]
+  },
+  {
+    "id": "daa-2015-CS-3-42",
+    "chapter": 1,
+    "topic": "Oscillating exponents",
+    "why": "The ratio g(n)/f(n) is n raised to sin n. Integer arguments modulo 2π visit intervals where sin n exceeds 1/2 infinitely often and intervals below −1/2 infinitely often. Thus the ratio grows unbounded along one subsequence and tends to zero along another. Neither eventual one-sided bound holds.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]f(n)=n[/latex] and [latex]g(n)=n^{1+sin \\; n}[/latex] where n is a positive integer. Which of the following statements is/are correct? \nI.   [latex]f(n)=O(g(n)) [/latex]\n II.   [latex]f(n)= \\Omega (g(n))[/latex]",
+    "options": [
+      "Only I",
+      "Only II",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=19",
+    "reference": "https://gateoverflow.in/8501/gate2015-3-54",
+    "answer": "D"
+  },
+  {
+    "id": "daa-2016-CS-1-11",
+    "chapter": 8,
+    "topic": "Counting topological orders",
+    "why": "a is the only initial source and f must come last. The middle four positions interleave the chains b before c and d before e. Choose two of four positions for b,c in that order. The rest are forced, yielding 4 choose 2 = 6.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 11,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the following directed graph: \n[img:daa72-0.jpg] \n\nThe number of different topological orderings of the vertices of the graph is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=18",
+    "reference": "https://gateoverflow.in/39669/gate2016-1-11",
+    "answer": "6",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "daa-2016-CS-1-13",
+    "chapter": 3,
+    "topic": "Worst-case comparisons",
+    "why": "Reverse input forces insertion sort to shift a triangular number of entries. Merge sort does linear work on each of logarithmically many levels. Repeated extreme pivots in quicksort leave subproblems of size n−1, giving quadratic work. The sequence is quadratic, linear-logarithmic, quadratic.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 13,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The worst case running times of Insertion sort, Mergesort and Quicksort, respectively, are:",
+    "options": [
+      "[latex]\\Theta[/latex](n logn), [latex]\\Theta[/latex](n logn), and [latex]\\Theta(n^{2})[/latex]",
+      "[latex]\\Theta (n^{2}),\\Theta(n^{2}), and \\Theta (n logn)[/latex]",
+      "[latex]\\Theta (n^{2}),\\Theta(n logn), and \\Theta (n logn)[/latex]",
+      "[latex]\\Theta (n^{2}),\\Theta(n logn), and \\Theta (n^{2})[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=18",
+    "reference": "https://gateoverflow.in/39660/gate2016-1-13",
+    "answer": "D"
+  },
+  {
+    "id": "daa-2016-CS-1-14",
+    "chapter": 9,
+    "topic": "Edge count under shifts",
+    "why": "A tree on V vertices always uses V−1 edges and gains the same total increment as any competing tree. Paths can use different numbers of edges. With weights 2, 3 and 6, the two-edge cost 5 beats 6. Adding 2 to each makes it 9 versus 8. Only P survives.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let G be a weighted connected undirected graph with distinct positive edge weights. If every edge weight is increased by the same value ,then which of the following statements is/are TRUE?\n\nP: Minimum spanning tree of G does not change \n\nQ: Shortest path between any pair of vertices does not change",
+    "options": [
+      "P only",
+      "Q only",
+      "Neither P nor Q",
+      "Both P and Q"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=18",
+    "reference": "https://gateoverflow.in/39673/gate2016-1-14",
+    "answer": "A"
+  },
+  {
+    "id": "daa-2016-CS-1-34",
+    "chapter": 2,
+    "topic": "Shrinking interval",
+    "why": "Keep a maximum inside the inclusive interval [a,b]. Comparing the endpoints lets us discard the smaller, or either one on a tie. Continue while b differs from a. Stopping with two candidates would skip their final comparison.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 34,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The following function computes the maximum value contained in an integer array p[] of size n (n>=1).\n[code]int max(int *p, int n) {\n    int a = 0, b = n - 1;\n    while (__________) {\n        if (p[a] <= p[b]) {\n            a = a + 1;\n        } else {\n            b = b - 1;\n        }\n    }\n    return p[a];\n}[/code]\n\nThe missing loop condition is",
+    "options": [
+      "a !=n",
+      "b !=0",
+      "b [latex]\\gt[/latex] (a+1)",
+      "b !=a"
+    ],
+    "source": "https://practicepaper.in/gate-cse/c-programming?page_no=18",
+    "reference": "https://gateoverflow.in/39704/gate2016-1-34",
+    "answer": "D"
+  },
+  {
+    "id": "daa-2016-CS-1-38",
+    "chapter": 10,
+    "topic": "Edge replacement",
+    "why": "Remove edge 3–4. The best alternative is 3–2–1–4 costing 5 + 2 + 5 = 12. The two routes with only one intermediate cost 13 each. Above 12 any use of the edge can be improved by substitution. At 12 it ties for shortest between its own endpoints and therefore qualifies.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 38,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the weighted undirected graph with 4 vertices,where the weight of edge {i, j} is given by the entry Wij in the matrix W. \n [latex]W=\\begin{bmatrix} 0 & 2&8 & 5\\\\ 2& 0& 5 &8 \\\\ 8 & 5 & 0& x\\\\ 5&8 & x&0 \\end{bmatrix}[/latex] \nThe largest possible integer value of x, for which at least one shortest path between some pair\nof vertices will contain the edge with weight x is ____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=18",
+    "reference": "https://gateoverflow.in/39731/gate2016-1-38",
+    "answer": "12",
+    "ranges": [
+      [
+        12,
+        12
+      ]
+    ]
+  },
+  {
+    "id": "daa-2016-CS-1-39",
+    "chapter": 9,
+    "topic": "Maximizing an MST cost",
+    "why": "Kruskal always accepts weights 1 and 2 in a simple graph. If 3 closes their triangle it is skipped, but 4 must then reach the remaining vertex. The maximum is therefore 1 + 2 + 4 = 7. Put the three smallest weights on a triangle to attain it.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 39,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let G be a complete undirected graph on 4 vertices, having 6 edges  with weights being 1,2,3,4,5, and 6. The maximum possible weight that a minimum weight spanning tree of G can have is .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=17",
+    "reference": "https://gateoverflow.in/39725/gate2016-1-39",
+    "answer": "7",
+    "ranges": [
+      [
+        7,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "daa-2016-CS-1-40",
+    "chapter": 9,
+    "topic": "Testing cycle claims",
+    "why": "The heaviest edge of a cycle can be exchanged for a lighter edge reconnecting the two sides, so II holds. For I take a triangle with weights 3, 4, 5. Add an external two-edge route of weights 1 and 2 between the endpoints of the 3. Now 3 is lightest on one cycle but heaviest on another and is excluded.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 40,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "G = (V,E) is an undirected simple graph in which each edge has a distinct weight, and e is a particular edge of G. Which of the following statements about the minimum spanning trees (MSTs) of G is/are TRUE? \n\nI. If e is the lightest edge of some cycle in G, then every MST of G includes e \n\nII. If e is the heaviest edge of some cycle in G, then every MST of G excludes e",
+    "options": [
+      "I only",
+      "II only",
+      "both I and II",
+      "neither I nor II"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=17",
+    "reference": "https://gateoverflow.in/39727/gate2016-1-40",
+    "answer": "B"
+  },
+  {
+    "id": "daa-2016-CS-2-11",
+    "chapter": 8,
+    "topic": "Level order bound",
+    "why": "BFS visits all shallower vertices before depth four. A binary tree has at most 1, 2, 4, 8, 16 nodes on levels zero through four. Fill all those levels and let t be the last node on its level. Its one-based rank is 31.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 11,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Breadth First Search(BFS) is started on a binary tree beginning from the root vertex. There is a vertex t at a distance four from the root. If t is the n-th vertex in this BFS traversal, then the maximum possible value of n is______ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=17",
+    "reference": "https://gateoverflow.in/39563/gate2016-2-11",
+    "answer": "31",
+    "ranges": [
+      [
+        31,
+        31
+      ]
+    ]
+  },
+  {
+    "id": "daa-2016-CS-2-13",
+    "chapter": 3,
+    "topic": "Sorted input conventions",
+    "why": "With a first or last pivot, quicksort on sorted input produces a chain of partitions, costing Θ(n²). Bubble sort with early termination stops after one pass. Ordinary merge sort still runs all logarithmic levels. Insertion sort makes one comparison per new item. This gives I and IV under the published solution’s conventions. Pivot choice and the early-exit flag matter here.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 13,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Assume that the algorithms considered here sort the input sequences in ascending order. If the input is already in ascending order, which of the following are TRUE? \n\nI. Quicksort runs in [latex]\\Theta (n^{2})[/latex] time  \n\nII. Bubblesort runs in [latex]\\Theta (n^{2})[/latex] time \n\nIII. Merge sort runs in [latex]\\Theta (n)[/latex] time \n\nIV. Insertion sort runs in [latex]\\Theta (n)[/latex] time",
+    "options": [
+      "I and II only",
+      "I and III only",
+      "II and IV only",
+      "I and IV only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=17",
+    "reference": "https://gateoverflow.in/39561/gate2016-2-13",
+    "answer": "D"
+  },
+  {
+    "id": "daa-2016-CS-2-14",
+    "chapter": 7,
+    "topic": "Intermediate vertices",
+    "why": "At stage k store the shortest distance using only the first k vertices internally. A best path either skips vertex k or splits there into two paths using earlier intermediates. Reusing the previous stage for all pairs is dynamic programming.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The Floyd-Warshall algorithm for all-pair shortest paths computation is based on",
+    "options": [
+      "Greedy paradigm",
+      "Divide-and-Conquer paradigm.",
+      "Dynamic Programming paradigm.",
+      "neither Greedy nor Divide-and-Conquer nor Dynamic Programming paradigm."
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=17",
+    "reference": "https://gateoverflow.in/39570/gate2016-2-14",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2016-CS-2-38",
+    "chapter": 7,
+    "topic": "Matrix chain cost",
+    "why": "Use cost pqr for multiplying p×q by q×r. Form A2A3 for 1000, append A4 for 250, then prepend A1 for 250. The five possible parenthesizations cost 3500, 2500, 3000, 1500 and 1750 respectively when grouped as ((12)3)4, (1(23))4, (12)(34), 1((23)4), 1(2(34)). The minimum is 1500.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 38,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let A1,A2,A3, and A4 be four matrices of dimensions 10x5, 5x20, 20x10, and 10x5, respectively. The minimum number of scalar multiplications required to find the product A1A2A3A4 using the basic matrix multiplication method is __________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=16",
+    "reference": "https://gateoverflow.in/39587/gate2016-2-38",
+    "answer": "1500",
+    "ranges": [
+      [
+        1500,
+        1500
+      ]
+    ]
+  },
+  {
+    "id": "daa-2016-CS-2-39",
+    "chapter": 5,
+    "topic": "Worst branch in a flowchart",
+    "why": "Trace one complete execution through the decisions. The longest route makes one initial call, two on the horizontal branch, one downward and one before returning left. Thus T(n) = 5T(n/2) + Θ(1). Its exponent is log₂ 5 ≈ 2.321928, reported as 2.32 to two decimals. The wider grading interval comes from the secondary source.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 39,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The given diagram shows the flowchart for a recursive function A(n). Assume that all statements, except for the recursive calls, have O(1) time complexity. If the worst case time complexity of this function is [latex]O(n^{\\alpha })[/latex], then the least possible value (accurate up to two decimal places) of [latex]\\alpha[/latex] is .\n[img:daa61-0.jpg]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=16",
+    "reference": "https://gateoverflow.in/39581/gate2016-2-39",
+    "answer": "2.2–2.4",
+    "ranges": [
+      [
+        2.2,
+        2.4
+      ]
+    ]
+  },
+  {
+    "id": "daa-2016-CS-2-41",
+    "chapter": 8,
+    "topic": "Pairing adjacency entries",
+    "why": "Scan all lists and label each entry by the ordered pair (smaller endpoint, larger endpoint), retaining its address. Two stable counting-sort passes on vertex indices group matching pairs in Θ(n+m). Link the two records in each group. Reading list heads and processing both records of every edge gives the matching lower bound.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 41,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "In an adjacency list representation of an undirected simple graph G = (V,E), each edge (u,v) has two adjacency list entries: [v] in the adjacency list of u, and [u] in the adjacency list of v. These are called twins of each other. A twin pointer is a pointer from an adjacency list entry to its twin. If |E|=m and |V|=n, and the memory size is not a constraint, what is the time complexity of the most efficient algorithm to set the twin pointer in each entry in each adjacency list?",
+    "options": [
+      "[latex]\\Theta (n^{2})[/latex]",
+      "[latex]\\Theta (n+m)[/latex]",
+      "[latex]\\Theta (m^{2})[/latex]",
+      "[latex]\\Theta (n^{4})[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=16",
+    "reference": "https://gateoverflow.in/39620/gate2016-2-41",
+    "answer": "B"
+  },
+  {
+    "id": "daa-2017-CS-1-4",
+    "chapter": 1,
+    "topic": "Ordering simple functions",
+    "why": "100/n tends to zero, so it eventually falls below the constant 10. The logarithm grows without bound but more slowly than any positive power. The square root is sublinear. Thus the order is 100/n, 10, log₂ n, √n, n.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 4,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following functions from positive integers to real numbers:\n\n[latex]10,\\sqrt{n},n, log_{2}n,\\frac{100}{n}[/latex].\n\n The CORRECT arrangement of the above functions in increasing order of asymptotic complexity is:",
+    "options": [
+      "[latex]log_{2}n,\\frac{100}{n}, 10,\\sqrt{n},n [/latex]",
+      "[latex]\\frac{100}{n}, 10,log_{2}n, \\sqrt{n}, n [/latex]",
+      "[latex]10, \\frac{100}{n},  \\sqrt{n}, log_{2}n, n [/latex]",
+      "[latex]\\frac{100}{n}, log_{2}n, 10,  \\sqrt{n}, n [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=15",
+    "reference": "https://gateoverflow.in/118703/gate2017-1-4",
+    "answer": "B"
+  },
+  {
+    "id": "daa-2017-CS-1-5",
+    "chapter": 6,
+    "topic": "Design paradigms",
+    "why": "Kruskal makes a safe greedy choice of the next lightest connecting edge (ii). Quicksort partitions and recursively sorts independent parts (i). Floyd–Warshall reuses distances computed for smaller allowed intermediate sets (iii). These correspond to C.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 5,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following table: \n[img:daa58-0.jpg] \nMatch the algorithms to the design paradigms they are based on.",
+    "options": [
+      "P-(ii), Q-(iii),R-(i)",
+      "P-(iii), Q-(i), R-(ii)",
+      "P-(ii), Q-(i), R-(iii)",
+      "P-(i), Q-(ii), R-(iii)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=15",
+    "reference": "https://gateoverflow.in/118707/gate2017-1-5",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2017-CS-1-26",
+    "chapter": 9,
+    "topic": "Distinct weights versus sums",
+    "why": "Every cut has a unique cheapest edge, which forces a unique MST. Shortest paths compare sums instead of individual weights. In a triangle with weights 1, 2 and 3, the direct edge of weight 3 ties the path of cost 1 + 2. Only I follows.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 26,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let G = (V, E) be any connected undirected edge-weighted graph. The weights of the edges in\nE are positive and distinct. Consider the following statements:\n\n(I) Minimum spanning tree of G is always unique. \n\n(II) Shortest path between any two vertices of G is always unique. \n\nWhich of the above statements is/are necessarily true?",
+    "options": [
+      "(I) only",
+      "(II) only",
+      "Both (I) and (II)",
+      "Neither (I) nor (II)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=15",
+    "reference": "https://gateoverflow.in/118306/gate2017-1-26",
+    "answer": "A"
+  },
+  {
+    "id": "daa-2017-CS-1-48",
+    "chapter": 2,
+    "topic": "Boundary probes",
+    "why": "Each probe has two outcomes. Even 30 possible interior boundaries require at least five probes because four distinguish at most 16 cases. Probing the middle and keeping the half that can contain the first 1 handles up to 32 possibilities in five steps.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 48,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let A be an array of 31 numbers consisting of sequence of 0's followed by a sequence of 1's.\nThe problem is to find the smallest index i that A[i] is 1 by probing the minimum numbers of\nlocations in A. The worst case number of probes performed by an optimal algorithm is\n_____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=17",
+    "reference": "https://gateoverflow.in/118331/gate2017-1-48",
+    "answer": "5",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "daa-2017-CS-2-3",
+    "chapter": 1,
+    "topic": "Matching running times",
+    "why": "Hanoi moves 2ⁿ−1 disks counting repeated moves, matching iii. Binary search halves the remaining interval, matching iv. Heap sort performs logarithmic removals across n keys, matching ii. Matrix addition touches n² entries, matching i. The combination is C.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 3,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Match the algorithms with their time complexities: \n[img:daa56-0.jpg]",
+    "options": [
+      "P-(iii),Q-(iv), R-(i), S-(ii)",
+      "P-(iv),Q-(iii), R-(i), S-(ii)",
+      "P-(iii),Q-(iv), R-(ii), S-(i)",
+      "P-(iv),Q-(iii), R-(ii), S-(i)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=15",
+    "reference": "https://gateoverflow.in/118156/gate-cse-2017-set-2-question-03",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2017-CS-2-15",
+    "chapter": 8,
+    "topic": "FIFO discovery order",
+    "why": "Start at P and enqueue O then Q. Processing O discovers N. Processing Q discovers M behind N. N adds nothing new, and M discovers R. The resulting order P O Q N M R is D. For instance, starting at M would require visiting R and Q before the more distant O.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The Breadth First Search (BFS) algorithm has been implemented using the queue data\nstructure. Which one of the following is a possible order of visiting the nodes in the graph\nbelow? \n[img:ds112-0.jpg]",
+    "options": [
+      "MNOPQR",
+      "NQMPOR",
+      "QMNROP",
+      "POQNMR"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=15",
+    "reference": "https://gateoverflow.in/118196/gate2017-2-15",
+    "answer": "D"
+  },
+  {
+    "id": "daa-2017-CS-2-30",
+    "chapter": 5,
+    "topic": "Logarithmic substitution",
+    "why": "Let m = log₂ n and S(m) = T(2ᵐ). The square root halves m, giving S(m) = 2S(m/2) + 1. A full binary recursion tree with Θ(m) leaves has Θ(m) nodes. Substituting back gives Θ(log n).",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the recurrence function \n [latex]T(n)=\\left\\{\\begin{matrix} 2T(\\sqrt{n})+1, & n \\gt 2\\\\ 2,& 0 \\lt n\\leq 2 \\end{matrix}\\right.[/latex] \nThen T(n) in terms of   [latex]\\theta[/latex]   notation is",
+    "options": [
+      "[latex]\\theta (log log n)[/latex]",
+      "[latex]\\theta  (logn)[/latex]",
+      "[latex]\\theta (\\sqrt{n})[/latex]",
+      "[latex]\\theta  (n)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=14",
+    "reference": "https://gateoverflow.in/118623/gate2017-2-30",
+    "answer": "B"
+  },
+  {
+    "id": "daa-2017-CS-2-38",
+    "chapter": 1,
+    "topic": "Harmonic loop sum",
+    "why": "For fixed i, j advances by i, so it makes about n/i visits. The total is n times the harmonic sum 1 + 1/2 + … + 1/n, up to linear rounding error. Since the harmonic sum is Θ(log n), the running time is Θ(n log n).",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 38,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following C function\n[code]int fun(int n) {\n    int i, j;\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j < n; j += i) {\n            printf(\"%d %d\", i, j);\n        }\n    }\n}[/code]\n\ntime complexity of fun in terms of [latex]\\theta[/latex] notation is",
+    "options": [
+      "[latex]\\theta (n\\sqrt{n})[/latex]",
+      "[latex]\\theta (n^{2})[/latex]",
+      "[latex]\\theta (n logn)[/latex]",
+      "[latex]\\theta (n^{2} logn)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=14",
+    "reference": "https://gateoverflow.in/118283/gate2017-2-38",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2017-CS-2-50",
+    "chapter": 6,
+    "topic": "Expected coding length",
+    "why": "Combine the two smallest probabilities repeatedly. First 0.08 + 0.17 = 0.25, then 0.19 + 0.22 = 0.41. The remaining two smaller weights give 0.25 + 0.34 = 0.59. The root contributes 1. Their sum is 2.25 bits per character, or 225 bits for 100 characters.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 50,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A message is made up entirely of characters from the set X= {P,Q,R,S,T}. The table of\nprobabilities for each of the characters is shown below: \n[img:daa52-0.jpg] \nIf a message of 100 characters over X is encoded using Huffman coding, then the expected\nlength of the encoded message in bits is_____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=14",
+    "reference": "https://gateoverflow.in/118395/gate2017-2-50",
+    "answer": "225",
+    "ranges": [
+      [
+        225,
+        225
+      ]
+    ]
+  },
+  {
+    "id": "daa-2018-CS-30",
+    "chapter": 8,
+    "topic": "Edge classification",
+    "why": "An undirected edge between separate DFS branches would have caused the second endpoint to be explored from the first branch. Thus I holds. In BFS the depth difference across an edge is at most one. A triangle has two adjacent depth-one vertices, so equality to one is not guaranteed.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let G be a simple undirected graph. Let TD be a depth first search tree of G. Let TB be a breadth first search tree of G. Consider the following statements. \n\n(I) No edge of G is a cross edge with respect to TD. (A cross edge in G is between two\nnodes neither of which is an ancestor of the other in TD.) \n\n(II) For every edge (u,v) of G, if u is at depth i and v is at depth j in TB, then |i-j|=1.\n\nWhich of the statements above must necessarily be true?",
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=13",
+    "reference": "https://gateoverflow.in/204104/gate2018-30",
+    "answer": "A"
+  },
+  {
+    "id": "daa-2018-CS-31",
+    "chapter": 7,
+    "topic": "Matrix chain pairs",
+    "why": "Multiplying F3F4 first costs 3×16×1 = 48. Prepend F2 for 75 and F1 for 50. This costs 173 for the first four matrices, beating the split (F1F2)(F3F4) at 204. Multiplying by F5 last costs 2000. Any earlier combination with F5 already costs at least 3000. The optimal chain costs 2173 and its only direct original pair is F3F4.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 31,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Assume that multiplying a matrix G1 of dimension p×q with another matrix G2 of\ndimension q×r requires pqr scalar multiplications. Computing the product of n  matrices G1G2G3...Gn can be done by parenthesizing in different ways. Define Gi Gi+1 as an explicitly computed pair for a given parenthesization if they are directly multiplied. For example, in the matrix multiplication chain G1G2G3G4G5G6 using parenthesization (G1(G2G3))(G4(G5G6)), G2G3 and G5G6 are the only explicitly computed pairs. Consider a matrix multiplication chain F1F2F3F4F5, where matrices F1, F2, F3, F4 and F5 are of dimensions 2x25, 25x3, 3x16, 16x1 and 1x1000, respectively. In the parenthesization of F1F2F3F4F5 that minimizes the total number of scalar multiplications, the explicitly computed pairs is/are",
+    "options": [
+      "F1F2 and F3F4 only",
+      "F2F3 only",
+      "F3F4 only",
+      "F1F2 and F4F5 only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=13",
+    "reference": "https://gateoverflow.in/204105/gate2018-31",
+    "answer": "C"
+  },
+  {
+    "id": "daa-2018-CS-47",
+    "chapter": 9,
+    "topic": "Maximizing tied choices",
+    "why": "The edges of weights 1 and 3 connect the central triangle at minimum cost. The left vertex attaches by either of two weight-4 edges. The right vertex can attach by x or 5, and both choices are optimal exactly at x = 5. The two independent ties give 2 × 2 = 4 trees.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 47,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following undirected graph G:\n [img:daa49-0.jpg] \n  Choose a value for x that will maximize the number of minimum weight spanning trees (MWSTs) of G. The number of MWSTs of G for this value of x is ______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=12",
+    "reference": "https://gateoverflow.in/204122/gate2018-47",
+    "answer": "4",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "daa-2018-CS-48",
+    "chapter": 6,
+    "topic": "Greedy versus 0/1 optimum",
+    "why": "The value densities in descending order are 12, 6, 5, 4 for items 4, 1, 3, 2. Greedy takes 4, skips the now oversized 1 and takes 3, earning 44. Item 1 alone earns 60. Without it the best feasible pair earns 52 and all three remaining items exceed capacity. The gap is 60 − 44 = 16.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 48,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the weights and values of items listed below. Note that there is only one unit of each item. \n[img:daa48-0.jpg] \n  The task is to pick a subset of these items such that their total weight is no more than 11 Kgs\nand their total value is maximized. Moreover, no item may be split. The total value of items picked by an optimal algorithm is denoted by  [latex]V_{opt}[/latex]. A greedy algorithm sorts the items by their value-to-weight ratios in descending order and packs them greedily, starting from the first item in the ordered list. The total value of items picked by the greedy algorithm is denoted by [latex]V_{greedy}[/latex].\n\nThe value of [latex]V_{opt}[/latex]-[latex]V_{greedy}[/latex] is ____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=12",
+    "reference": "https://gateoverflow.in/204123/gate2018-48",
+    "answer": "16",
+    "ranges": [
+      [
+        16,
+        16
+      ]
+    ]
+  },
+  {
+    "id": "daa-2019-CS-20",
+    "chapter": 3,
+    "topic": "Extreme pivot probability",
+    "why": "A partition is most unbalanced when the pivot is the smallest or largest element, leaving one side empty. Exactly two of 25 distinct keys do that. Uniform selection gives probability 2/25 = 0.08.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 20,
+    "marks": 1,
+    "type": "NAT",
+    "text": "An array of 25 distinct elements is to be sorted using quicksort. Assume that the pivot element is chosen uniformly at random. The probability that the pivot element gets placed in the worst possible location in the first round of partitioning (rounded off to 2 decimal places) is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=11",
+    "reference": "https://gateoverflow.in/302828/gate2019-cs-20",
+    "answer": "0.08",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        0.08,
+        0.08
+      ]
+    ]
+  },
+  {
+    "id": "daa-2019-CS-25",
+    "chapter": 7,
+    "topic": "Maximum subarray",
+    "why": "Track the best sum ending at the current entry by choosing between starting there and extending the previous suffix. After the two leading negatives, the running totals from index 2 are 6, 9, 8, 6, 19, 23, 14, 13, 17, 29, 26, 26. The maximum 29 occurs on indices 2 through 11.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 25,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a sequence of 14 elements: A = [-5, -10, 6, 3, -1, -2, 13, 4, -9, -1, 4, 12, -3, 0]. The sequence sum [latex]S(i,j)=\\sum_{k=i}^{j}A[k][/latex]. Determine the maximum of S(i,j), where [latex]0 \\leq i \\leq j \\lt 14[/latex]. (Divide and conquer approach may be used). Answer:______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=11",
+    "reference": "https://gateoverflow.in/302823/gate2019-cs-25",
+    "answer": "29",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        29,
+        29
+      ]
+    ]
+  },
+  {
+    "id": "daa-2019-CS-37",
+    "chapter": 2,
+    "topic": "Median of row medians",
+    "why": "Use worst-case linear selection independently on each of the n arrays of length n. This costs O(n²). Apply the same selection algorithm once more to the n row medians in O(n). Sorting every row would add an unnecessary logarithmic factor.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 37,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "There are n unsorted arrays: [latex]A_1,A_2,...,A_n[/latex]. Assume that n is odd. Each of [latex]A_1,A_2,...,A_n[/latex] contains n distinct elements. There are no common elements between any two arrays. The worst-case time complexity of computing the median of the medians of [latex]A_1,A_2,...,A_n[/latex] is ________ .",
+    "options": [
+      "[latex]O(n)[/latex]",
+      "[latex]O(n \\log n)[/latex]",
+      "[latex]O(n^2)[/latex]",
+      "[latex]\\Omega(n^2 \\log n)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=11",
+    "reference": "https://gateoverflow.in/302811/gate2019-cs-37",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "daa-2019-CS-38",
+    "chapter": 9,
+    "topic": "Unique cut minimum",
+    "why": "Distinct weights imply that each cut has exactly one cheapest edge. Under the second condition directly, remove any edge from an MST to expose its fundamental cut. That edge must be cheapest or the tree could be improved. Being uniquely cheapest forces it into every MST. Both conditions suffice.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 38,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let G be any connected, weighted, undirected graph:\n\nI. G has a unique minimum spanning tree if no two edges of G have the same weight.\n\nII. G has a unique minimum spanning tree if, for every cut of G, there is a unique minimum weight edge crossing the cut. \n\nWhich of the above two statements is/are TRUE?",
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=11",
+    "reference": "https://gateoverflow.in/302810/gate2019-cs-38",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "daa-2020-CS-2",
+    "chapter": 5,
+    "topic": "Iterated roots",
+    "why": "After k reductions the argument is n raised to 1/aᵏ. Set this equal to the threshold b and take logs. Then aᵏ = logᵦ n, so k = logₐ(logᵦ n). Each step costs one. The bases matter because the problem treats a and b as parameters.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 2,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "For parameters a and b, both of which are [latex]\\omega(1) , T(n)=T(n^{1/a})+1[/latex], and [latex]T(b)=1[/latex]. Then [latex]T(n)[/latex] is",
+    "options": [
+      "[latex]\\Theta (\\log _a \\log_b n)[/latex]",
+      "[latex]\\Theta (\\log _{ab} n)[/latex]",
+      "[latex]\\Theta (\\log _b \\log_a n)[/latex]",
+      "[latex]\\Theta (\\log _2 \\log_2 n)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=10",
+    "reference": "https://gateoverflow.in/333229/gate2020-cs-2",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "daa-2020-CS-23",
+    "chapter": 4,
+    "topic": "Probe numbering",
+    "why": "For 90 the starting slot is 90 mod 23 = 21. The step is 1 + (90 mod 19) = 15. Probe zero uses the starting slot. Probe one adds one step and wraps, giving (21 + 15) mod 23 = 13.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 23,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a double hashing scheme in which the primary hash function is [latex]h_1(k)=k\\; mod \\; 23[/latex], and the secondary hash function is [latex]h_2(k)=1+(k\\; mod \\; 19)[/latex]. Assume that the table size is 23. Then the address returned by probe 1 in the probe sequence (assume that the probe sequence begins at probe 0) for key value k=90 is_____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=12",
+    "reference": "https://gateoverflow.in/333208/gate2020-cs-23",
+    "answer": "13",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        13,
+        13
+      ]
+    ]
+  },
+  {
+    "id": "daa-2020-CS-31",
+    "chapter": 9,
+    "topic": "Adding one edge",
+    "why": "The new edge forms one cycle with the tree path from u to v. Find the largest weight on that path by DFS in T. The tree ceases to be minimum exactly when the new weight is strictly smaller. The tree has V−1 edges and the path can span all vertices, giving Θ(V) without preprocessing.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 31,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let  [latex]G=(V,E)[/latex] be a weighted undirected graph and let T be a Minimum Spanning Tree (MST) of G maintained using adjacency lists. Suppose a new weighted edge [latex](u,v)\\in V \\times V[/latex] is added to G. The worst case time complexity of determining if T is still an MST of the resultant graph is",
+    "options": [
+      "[latex]\\Theta (|E|+|V|)[/latex]",
+      "[latex]\\Theta (|E||V|)[/latex]",
+      "[latex]\\Theta (|E|\\log |V|)[/latex]",
+      "[latex]\\Theta (|V|)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=10",
+    "reference": "https://gateoverflow.in/333200/gate2020-cs-31",
+    "answer": "D",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "daa-2020-CS-40",
+    "chapter": 10,
+    "topic": "Potential reweighting",
+    "why": "Sum f(u) − f(v) along a path. Each internal vertex appears once with each sign, leaving only f(source) − f(destination). All paths with those endpoints gain the same amount, preserving comparisons and ties for every choice of f.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 40,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]G=(V,E)[/latex] be a directed, weighted graph with weight function [latex]w:E\\rightarrow \\mathbb{R}[/latex]. For some function [latex]f:V\\rightarrow \\mathbb{R}[/latex], for each edge [latex](u,v) \\in E[/latex], define [latex]w'(u,v)[/latex] as [latex]w(u,v)+f(u)-f(v)[/latex]. \n\nWhich one of the options completes the following sentence so that it is TRUE?\n\n\"The shortest paths in G under [latex]w[/latex] are shortest paths under [latex]w'[/latex] too,_________\".",
+    "options": [
+      "for every [latex]f:V\\rightarrow \\mathbb{R}[/latex]",
+      "if and only if [latex]\\forall u \\in V,f(u)[/latex] is positive",
+      "if and only if [latex]\\forall u \\in V,f(u)[/latex] is negative",
+      "if and only if f(u) is the distance from s to u in the graph obtained by adding a new vertex s to G and edges of zero weight from s to every verex of G"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=10",
+    "reference": "https://gateoverflow.in/333191/gate2020-cs-40",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "daa-2020-CS-49",
+    "chapter": 9,
+    "topic": "Constructive lower bound",
+    "why": "Every edge costs at least one and any spanning tree uses 99 edges. Join successive vertices v₁, v₂, …, v₁₀₀ as a chain. Each index difference is one, so the construction attains the lower bound 99.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 49,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a graph [latex]G=(V,E)[/latex], where [latex]V=\\{v_1,v_2,...,v_{100}\\}[/latex], [latex]E=\\{(v_i,v_j)|1\\leq i \\lt j\\leq 100\\}[/latex], and weight of the edge [latex](v_i,v_j)\\; is \\; |i-j|[/latex]. The weight of minimum spanning tree of G is _________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=10",
+    "reference": "https://gateoverflow.in/333182/gate2020-cs-49",
+    "answer": "99",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        99,
+        99
+      ]
+    ]
+  },
+  {
+    "id": "daa-2021-CS-1-2",
+    "chapter": 2,
+    "topic": "Pairwise extrema",
+    "why": "Compare each pair first. Only winners can be maximum and only losers can be minimum. For even n this costs n/2 + 2(n/2−1) comparisons. For odd n seed both extrema with the leftover entry. The tight count is ⌈3n/2⌉ − 2 since each element needs elimination from both races except the two winners and only a first comparison between fresh entries can guarantee two eliminations. For large n this lies in C.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 2,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let P be an array containing n integers. Let t be the lowest upper bound on the number of comparisons of the array elements, required to find the minimum and maximum values in an arbitrary array of n elements. Which one of the following choices is correct?",
+    "options": [
+      "[latex]t \\gt 2n-2[/latex]",
+      "[latex]t \\gt 3\\lceil \\frac{n}{2}\\rceil \\text{ and } t\\leq 2n-2[/latex]",
+      "[latex]t \\gt n \\text{ and } t\\leq 3\\lceil \\frac{n}{2}\\rceil[/latex]",
+      "[latex]t \\gt \\lceil \\log_2(n)\\rceil \\text{ and } t\\leq n[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=10",
+    "reference": "https://gateoverflow.in/357450/gate-cse-2021-set-1-question-2",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "daa-2021-CS-1-3",
+    "chapter": 1,
+    "topic": "Comparing via logarithms",
+    "why": "Take logs of the three functions. Up to constant factors the results are n, (log n)² and √n log n. Since log n grows more slowly than √n, these increase in the order second, third, first. Exponentiation preserves that ordering.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 3,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following three functions.\n\n[latex]f_1=10^n\\; f_2=n^{\\log n}\\;f_3=n^{\\sqrt {n}}[/latex]\n\nWhich one of the following options arranges the functions in the increasing order of asymptotic growth rate?",
+    "options": [
+      "[latex]f_3, f_2, f_1[/latex]",
+      "[latex]f_2, f_1, f_3[/latex]",
+      "[latex]f_1, f_2, f_3[/latex]",
+      "[latex]f_2, f_3, f_1[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=8",
+    "reference": "https://gateoverflow.in/357449/gate-cse-2021-set-1-question-3",
+    "answer": "D",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "daa-2021-CS-1-9",
+    "chapter": 3,
+    "topic": "Sorted input",
+    "why": "On an already sorted array insertion sort compares each new key once with its predecessor, giving seven comparisons. Selection sort uses 28. Last-pivot quicksort also makes the most uneven splits and uses 28. Standard merge sort needs four comparisons per level across three levels, or 12.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 9,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following array.\n\n[latex]\\begin{array}{|l|l|l|l|l|l|l|l|}  \\hline 23&32&45&69&72&73&89&97 \\\\ \\hline\\end{array}[/latex]\n\nWhich algorithm out of the following options uses the least number of comparisons (among the array elements) to sort the above array in ascending order?",
+    "options": [
+      "Selection sort",
+      "Mergesort",
+      "Insertion sort",
+      "Quicksort using the last element as pivot"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=8",
+    "reference": "https://gateoverflow.in/357443/gate-cse-2021-set-1-question-9",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "daa-2021-CS-1-17",
+    "chapter": 9,
+    "topic": "Contracting light edges",
+    "why": "The seven weight-0.1 edges form a forest on nine vertices. They connect the entire top row as one component and the six remaining vertices as another. A spanning tree needs one more edge. Any of the three vertical 0.9 edges between the first two rows works, giving three trees.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 17,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the following undirected graph with edge weights as shown:\n[img:daa37-0.jpg]\nThe number of minimum-weight spanning trees of the graph is __________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=8",
+    "reference": "https://gateoverflow.in/357434/gate-cse-2021-set-1-question-17",
+    "answer": "3",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "daa-2021-CS-1-30",
+    "chapter": 5,
+    "topic": "Unequal splits",
+    "why": "The child sizes sum to n/2 + 2n/5 = 0.9n. Total nonrecursive work by level is bounded by 7n times 1, 0.9, 0.9² and so on. The geometric sum is linear, including constant-size leaves with integer rounding. The root alone costs 7n, giving a matching lower bound.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following recurrence relation.\n\n[latex]T\\left ( n \\right )=\\left\\{\\begin{array} {lcl} T(n/2)+T(2n/5)+7n & \\text{if} \\; n > 0\\\\1 & \\text{if}\\; n=0 \\end{array}\\right.[/latex]\n\nWhich one of the following options is correct?",
+    "options": [
+      "[latex]T(n)=\\Theta (n^{5/2})[/latex]",
+      "[latex]T(n)=\\Theta (n \\log n)[/latex]",
+      "[latex]T(n)=\\Theta (n)[/latex]",
+      "[latex]T(n)=\\Theta ((\\log n)^{5/2})[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=8",
+    "reference": "https://gateoverflow.in/357421/gate-cse-2021-set-1-question-30",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "daa-2021-CS-1-36",
+    "chapter": 10,
+    "topic": "Squaring adjacency",
+    "why": "An entry of M² counts two-edge walks. In the new graph each step can replace either one or two old steps. Group a shortest path of length d into pairs, leaving one single step if d is odd. This gives at most ⌈d/2⌉ steps and hence the diameter bound in A.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]G=(V,E)[/latex] be an undirected unweighted connected graph. The diameter of [latex]G[/latex] is defined as:\n\n[latex]diam(G)=\\displaystyle \\max_{u,v \\in V} \\{ \\text{the length of shortest path between }u \\text{ and }v \\}[/latex]\n\nLet [latex]M[/latex] be the adjacency matrix of [latex]G[/latex].\n\nDefine graph [latex]G_2[/latex] on the same set of vertices with adjacency matrix [latex]N[/latex], where \n\n[latex]N_{ij}=\\left\\{\\begin{array} {lcl} 1 &\\text{if}\\; M_{ij}>0 \\text{ or } P_{ij}>0, \\text{ where }P=M^2\\\\0 &\\text{otherwise} \\end{array}\\right.[/latex]\n\nWhich one of the following statements is true?",
+    "options": [
+      "[latex]diam(G_2)\\leq \\left \\lceil diam(G)/2 \\right \\rceil[/latex]",
+      "[latex]\\left \\lceil diam(G)/2 \\right \\rceil \\lt diam(G_2) \\lt diam(G)[/latex]",
+      "[latex]diam(G_2) =diam(G)[/latex]",
+      "[latex]diam(G) \\lt diam(G_2) \\leq 2 \\; diam(G)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=8",
+    "reference": "https://gateoverflow.in/357415/gate-cse-2021-set-1-question-36",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "daa-2021-CS-1-40",
+    "chapter": 7,
+    "topic": "Rod cutting",
+    "why": "Set R₀ = 0 and maximize p[i] + R(n−i) over first pieces. The best totals for lengths 1 through 7 are 1, 5, 8, 10, 13, 17, 18. Ignoring order, length 7 earns 18 as 7 alone, 6 + 1, or 3 + 2 + 2. Thus A and C hold and a three-piece optimum exists.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 40,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Define [latex]R_n[/latex] to be the maximum amount earned by cutting a rod of length n meters into one or more pieces of integer length and selling them. For [latex]i > 0[/latex], let [latex]p[i][/latex] denote the selling price of a rod whose length is [latex]i[/latex] meters. Consider the array of prices:\n\n[latex]\\text{p}[1]=1,\\text{p}[2]=5,\\text{p}[3]=8,\\text{p}[4]=9,\\text{p}[5]=10,\\text{p}[6]=17,\\text{p}[7]=18[/latex]\n\nwhich of the following statements is/are correct about [latex]R_7[/latex]?",
+    "options": [
+      "[latex]R_7=18[/latex]",
+      "[latex]R_7=19[/latex]",
+      "[latex]R_7[/latex] is achieved by three different solutions.",
+      "[latex]R_7[/latex] cannot be achieved by a solution consisting of three pieces."
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=7",
+    "reference": "https://gateoverflow.in/357411/gate-cse-2021-set-1-question-40",
+    "answer": "AC",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "daa-2021-CS-1-41",
+    "chapter": 8,
+    "topic": "DFS articulation points",
+    "why": "Different DFS root children cannot have an undirected edge between their subtrees. Removing the root separates them exactly when it has at least two children. A leaf has no child subtree to isolate. A nonroot cut vertex may separate just one branch while a different descendant has a back edge to an ancestor, refuting D.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 41,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "An articulation point in a connected graph is a vertex such that removing the vertex and its incident edges disconnects the graph into two or more connected components.\n\nLet T be a DFS tree obtained by doing DFS in a connected undirected graph G.\n\nWhich of the following options is/are correct?",
+    "options": [
+      "Root of T can never be an articulation point in G.",
+      "Root of T is an articulation point in G if and only if it has 2 or more children.",
+      "A leaf of T can be an articulation point in G.",
+      "If u is an articulation point in G such that x is an ancestor of u in T and y is a descendent of u in T, then all paths from x to y in G must pass through u."
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=7",
+    "reference": "https://gateoverflow.in/357410/gate-cse-2021-set-1-question-41",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "daa-2021-CS-1-47",
+    "chapter": 4,
+    "topic": "Bitwise bucket splits",
+    "why": "Group option C by the last two bits. Bucket 00 is empty and 11 holds 7. In 10 the keys 10 and 6 differ at bit three. In 01 the key 9 takes the zero branch, while 5 and 13 take the one branch and split at bit four. This reproduces every leaf in the diagram.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 47,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a dynamic hashing approach for 4-bit integer keys:\n\n1. There is a main hash table of size 4.\n\n2. The 2 least significant bits of a key is used to index into the main hash table.\n\n3. Initially, the main hash table entries are empty.\n\n4. Thereafter, when more keys are hashed into it, to resolve collisions, the set of all keys corresponding to a main hash table entry is organized as a binary tree that grows on demand.\n\n5. First, the 3rd least significant bit is used to divide the keys into left and right subtrees.\n\n6. To resolve more collisions, each node of the binary tree is further sub-divided into left and right subtrees based on the 4th least significant bit.\n\n7. A split is done only if it is needed, i.e., only when there is a collision.\n\nConsider the following state of the hash table.  \n[img:daa124-0.jpg]\n\n  Which of the following sequences of key insertions can cause the above state of the hash table (assume the keys are in decimal notation)?",
+    "options": [
+      "5,9,4,13,10,7",
+      "9,5,10,6,7,1",
+      "10,9,6,7,5,13",
+      "9,5,13,6,10,14"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=9",
+    "reference": "https://gateoverflow.in/357404/gate-cse-2021-set-1-question-47",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "daa-2021-CS-2-1",
+    "chapter": 9,
+    "topic": "Uniqueness and ties",
+    "why": "In a triangle with three equal weights, every edge is minimum and each is omitted by some spanning tree. Thus S1 fails. Distinct weights give a unique lightest edge across each cut. Those forced choices determine a unique MST, proving S2.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 1,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let G be a connected undirected weighted graph. Consider the following two statements.\n\nS1: There exists a minimum weight edge in G which is present in every minimum spanning tree of G.\n\nS2: If every edge in G has distinct weight, then G has a unique minimum spanning tree.\n\nWhich one of the following options is correct?",
+    "options": [
+      "Both S1 and S2 are true",
+      "S1 is true and S2 is false",
+      "S1 is false and S2 is true",
+      "Both S1 and S2 are false"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=7",
+    "reference": "https://gateoverflow.in/357539/gate-cse-2021-set-2-question-1",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "daa-2021-CS-2-8",
+    "chapter": 2,
+    "topic": "Binary search depth",
+    "why": "Accessing the middle entry takes constant work in an array. Each recursive step retains at most half the candidates. The worst case reaches a singleton after about log₂ n halvings. Thus T(n) = T(⌊n/2⌋) + Θ(1) gives Θ(log n).",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 8,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "What is the worst-case number of arithmetic operations performed by recursive binary search on a sorted array of size n?",
+    "options": [
+      "[latex]\\Theta (\\sqrt{n})[/latex]",
+      "[latex]\\Theta ( \\log _2 (n))[/latex]",
+      "[latex]\\Theta ( n^2)[/latex]",
+      "[latex]\\Theta ( n)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=9",
+    "reference": "https://gateoverflow.in/357532/gate-cse-2021-set-2-question-8",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "daa-2021-CS-2-26",
+    "chapter": 6,
+    "topic": "Huffman tie breaking",
+    "why": "Frequencies are 1, 2, 2, 2, 3. Merge 1 with the last tied letter d of weight 2, then merge the remaining two 2s. Merge the two 3s and finally 4 with 6. Total encoded length equals the sum of merge weights, 3 + 4 + 6 + 10 = 23. The longer tied code goes to d as required.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 26,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the string abbccddeee. Each letter in the string must be assigned a binary code satisfying the following properties:\n\nFor any two letters, the code assigned to one letter must not be a prefix of the code assigned to the other letter.\n\nFor any two letters of the same frequency, the letter which occurs earlier in the dictionary order is assigned a code whose length is at most the length of the code assigned to the other letter.\n\nAmong the set of all binary code assignments which satisfy the above two properties, what is the minimum length of the encoded string?",
+    "options": [
+      "21",
+      "23",
+      "25",
+      "30"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=7",
+    "reference": "https://gateoverflow.in/357514/gate-cse-2021-set-2-question-26",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "daa-2021-CS-2-39",
+    "chapter": 5,
+    "topic": "Master theorem",
+    "why": "Compare f(n) with nᵖ where p = logᵦ a. If f is polynomially smaller, leaf work dominates and T = Θ(nᵖ), exactly C. At equal growth a logarithmic factor appears, contradicting D. Taking a = b = 2 refutes A and B because the leaves alone already cost Θ(n) and a linear-log toll sums to Θ(n log² n).",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 39,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "For constants [latex]a\\geq 1[/latex] and [latex]b \\gt 1[/latex], consider the following recurrence defined on the non-negative integers:\n\n[latex]T(n) = a \\cdot T \\left(\\dfrac{n}{b} \\right) + f(n)[/latex]\n\nWhich one of the following options is correct about the recurrence [latex]T(n)[/latex]?",
+    "options": [
+      "if [latex]f(n)[/latex] is [latex]n \\log_2(n)[/latex], then [latex]T(n)[/latex] is [latex]\\Theta(n \\log_2(n))[/latex].",
+      "if [latex]f(n)[/latex] is [latex]\\dfrac{n}{\\log_2(n)}[/latex], then [latex]T(n)[/latex] is [latex]\\Theta(\\log_2(n))[/latex].",
+      "if [latex]f(n)[/latex] is [latex]O(n^{\\log_b(a)-\\epsilon})[/latex] for some [latex]\\epsilon \\gt 0[/latex], then [latex]T(n)[/latex] is [latex]\\Theta(n ^{\\log_b(a)})[/latex].",
+      "if [latex]f(n)[/latex] is [latex]\\Theta(n ^{\\log_b(a)})[/latex], then [latex]T(n)[/latex] is [latex]\\Theta(n ^{\\log_b(a)})[/latex]."
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=7",
+    "reference": "https://gateoverflow.in/357501/gate-cse-2021-set-2-question-39",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "daa-2022-CS-11",
+    "chapter": 1,
+    "topic": "Substituting into growth bounds",
+    "why": "A positive polynomial of degree d grows as Θ(nᵈ), so both expressions grow as Θ(n²ᵈ). This also refutes the strict little-o claim. For f(n) = 2ⁿ, 2^(n²) outgrows 2^(2n). For a positive logarithmic function such as log(n+2), the ratio instead tends to zero, refuting a universal lower bound.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following statements is TRUE for all positive functions [latex]f(n)[/latex]?",
+    "options": [
+      "[latex]f(n^2)=\\theta (f(n)^2)[/latex], where [latex]f(n)[/latex] is a polynomial",
+      "[latex]f(n^2)=o (f(n)^2)[/latex]",
+      "[latex]f(n^2)=O (f(n)^2)[/latex], where [latex]f(n)[/latex] is an exponential function",
+      "[latex]f(n^2)=\\Omega  (f(n)^2)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "A",
+    "scan": "daa29.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "daa-2022-CS-16",
+    "chapter": 4,
+    "topic": "Expected occupancy",
+    "why": "For each key define an indicator of whether it reaches a particular slot. Regardless of parity, the selected uniform function gives probability 1/m. Add the n expectations to obtain n/m. Using two functions does not double the number of insertions.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Suppose we are given [latex]n[/latex] keys, [latex]m[/latex] hash table slots, and two simple uniform hash functions [latex]h_1[/latex] and [latex]h_2[/latex]. Further suppose our hashing scheme uses [latex]h_1[/latex] for the odd keys\nand [latex]h_2[/latex] for the even keys. What is the expected number of keys in a slot?",
+    "options": [
+      "[latex]\\frac{m}{n}[/latex]",
+      "[latex]\\frac{n}{m}[/latex]",
+      "[latex]\\frac{2n}{m}[/latex]",
+      "[latex]\\frac{n}{2m}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "B",
+    "scan": "daa123.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "daa-2022-CS-49",
+    "chapter": 9,
+    "topic": "Early Kruskal choices",
+    "why": "The two lightest edges cannot form a cycle in a simple graph. If the third closes a triangle, the fourth cannot be another internal edge of that triangle, so it joins components. This proves A and B. A unique cheapest cut edge is mandatory, proving C. Distinct weights also make the MST unique, excluding D.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 49,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a simple undirected weighted graph G, all of whose edge weights are distinct. Which of the following statements about the minimum spanning trees of G is/are TRUE?",
+    "options": [
+      "The edge with the second smallest weight is always part of any minimum spanning tree of G .",
+      "One or both of the edges with the third smallest and the fourth smallest weights are part of any minimum spanning tree of G .",
+      "Suppose [latex]S\\subseteq V[/latex] be such that [latex]S\\neq  \\phi [/latex] and [latex]S\\neq  V[/latex] . Consider the edge with the minimum weight such that one of its vertices is in S and the other in V \\ S . Such an edge will always be part of any minimum spanning tree of G .",
+      "G can have multiple minimum spanning trees."
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "ABC",
+    "scan": "daa28.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "daa-2022-CS-58",
+    "chapter": 9,
+    "topic": "Parent choices from a matrix",
+    "why": "An edge to j can originate at i ≥ j. A self-loop cannot be a tree edge, so the parent of j must be larger. Vertices 1, 2, 3, 4 have 4, 3, 2, 1 choices respectively. Following parents strictly increases the label until 5, guaranteeing connectivity and no cycle. The product is 24.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 58,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let [latex]G(V, E)[/latex] be a directed graph, where [latex]V =  \\{1, 2, 3, 4, 5 \\}[/latex] is the set of vertices and\n[latex]E[/latex] is the set of directed edges, as defined by the following adjacency matrix [latex]A[/latex].\n[latex]A[i][j]= \\left \\{ \\begin{matrix}\n1 &1 \\leq j \\leq i \\leq 5  \\\\ \n 0& otherwise\n \\end{matrix} \\right.[/latex]\n [latex]A[i][j]=1 [/latex]indicates a directed edge from node [latex]i [/latex] to node [latex]j [/latex]. A directed spanning tree of [latex]G [/latex], rooted at [latex] r  \\in V[/latex] , is defined as a subgraph [latex]T [/latex] of [latex]G [/latex] such that the undirected\nversion of [latex]T [/latex] is a tree, and [latex]T [/latex] contains a directed path from [latex]r [/latex] to every other vertex in [latex]V [/latex]. The   number   of   such   directed   spanning   trees   rooted   at   vertex  5 is ____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "24",
+    "scan": "ds110.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        24,
+        24
+      ]
+    ]
+  },
+  {
+    "id": "daa-2023-CS-20",
+    "chapter": 4,
+    "topic": "Universal hashing",
+    "why": "A fixed placement rule gives the same bucket for each chosen key every time. Universal hashing randomly selects a function from a family with a bounded pairwise collision probability. For keys chosen independently of that random choice this controls expected collisions. More keys than slots still preclude a collision-free placement.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "An algorithm has to store several keys generated by an adversary in a hash\ntable. The adversary is malicious who tries to maximize the number of collisions.\nLet [latex] k[/latex] be the number of keys, [latex] m[/latex] be the number of slots in the hash table, and [latex] k \\gt m[/latex].\n\nWhich one of the following is the best hashing strategy to counteract the adversary?",
+    "options": [
+      "Division method, i.e., use the hash function [latex]h(k) = k\\;  mod \\; m[/latex]",
+      "Multiplication method, i.e., use the hash function [latex] h(k) =  \\left \\lfloor m(kA -\\left \\lfloor kA \\right \\rfloor ) \\right \\rfloor[/latex], where\n[latex]A[/latex] is a carefully chosen constant.",
+      "Universal hashing method.",
+      "If [latex]k[/latex] is a prime number, use Division method. Otherwise, use Multiplication method"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "C",
+    "scan": "daa122.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "daa-2023-CS-29",
+    "chapter": 1,
+    "topic": "Strict versus weak bounds",
+    "why": "For positive n, f/g = n/n² = 1/n tends to zero. That proves the strict upper bound little-o and therefore also big-O. No positive constant can lower-bound the ratio eventually, ruling out Ω and Θ.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 29,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Let [latex]f[/latex] and [latex]g[/latex] be functions of natural numbers given by [latex]f(n)=n[/latex] and [latex]g(n)=n^2[/latex].\n\nWhich of the following statements is/are TRUE?",
+    "options": [
+      "[latex]f \\in O(g)[/latex]",
+      "[latex]f \\in \\Omega (g)[/latex]",
+      "[latex]f \\in o(g)[/latex]",
+      "[latex]f \\in \\Theta  (g)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "AC",
+    "scan": "daa26.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "daa-2023-CS-54",
+    "chapter": 1,
+    "topic": "Geometric loop sum",
+    "why": "Function 1 increments n + ⌊n/2⌋ + … times, stopping before the size-one round. For n ≥ 2 the sum lies between n and 2n. Function 2 increments exactly 100n times. Their ratio stays between positive constants. Hence A and D hold and neither strict growth relation does.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 54,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider functions Function 1 and Function 2 expressed in pseudocode as\nfollows:\n[img:daa25-0.jpg]\nLet [latex]f_1(n)[/latex] and [latex]f_2(n)[/latex] denote the number of times the statement [latex]\"x = x + 1\"[/latex] is\nexecuted in Function 1 and Function 2, respectively.\n\nWhich of the following statements is/are TRUE?",
+    "options": [
+      "[latex] f_1(n)\\in \\Theta (f_2(n)) [/latex]",
+      "[latex] f_1(n)\\in o (f_2(n)) [/latex]",
+      "[latex] f_1(n)\\in \\omega  (f_2(n)) [/latex]",
+      "[latex] f_1(n)\\in O  (n) [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "AD",
+    "scan": "daa25.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "daa-2023-CS-55",
+    "chapter": 6,
+    "topic": "Greedy graph coloring",
+    "why": "On each edge the later endpoint avoids the earlier endpoint’s color, so the result is proper. At most Δ colors are forbidden at a step, leaving one among 1 through Δ+1. A clique of Δ+1 vertices requires all those colors. Greedy can also exceed the optimum. On the path a–b–c–d, order a,d,b,c gives colors 1,1,2,3 although two suffice. Only A and B hold.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 55,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex]G[/latex] be a simple, finite, undirected graph with vertex set [latex] \\{v_1,...,v_n\\}[/latex]. Let [latex] \\Delta (G)[/latex]  \ndenote the maximum degree of  [latex]G[/latex] and let [latex] N=\\{1,2,...\\} [/latex]  denote the set of all possible\ncolors. Color the vertices of  [latex]G[/latex] using the following greedy strategy:\n[code]for i = 1, …, n\n  color(vᵢ) ← min { j ∈ N such that no\n    neighbor of vᵢ is colored j }[/code]\nWhich of the following statements is/are TRUE?",
+    "options": [
+      "This procedure results in a proper vertex coloring of [latex]G[/latex].",
+      "The number of colors used is at most [latex] \\Delta (G)+1[/latex].",
+      "The number of colors used is at most [latex] \\Delta (G)[/latex].",
+      "The number of colors used is equal to the chromatic number of [latex]G[/latex]."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "AB",
+    "scan": "daa137.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "daa-2023-CS-56",
+    "chapter": 8,
+    "topic": "BFS order counting",
+    "why": "The empty set is a subset of every other vertex, so all seven remaining vertices are direct neighbors of the start. BFS queues them all before processing any one of them. Every permutation of that first adjacency list is feasible, giving 7! = 5040 orders.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 56,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let [latex]U = \\{1, 2, 3\\}[/latex]. Let [latex]2^U[/latex] denote the powerset of  [latex]U[/latex]. Consider an undirected graph\n [latex]G[/latex] whose vertex set is  [latex]2^U[/latex]. For any  [latex]A,B \\in 2^U, (A,B)[/latex] is an edge in  [latex]G[/latex] if and only\nif (i)  [latex]A \\neq B[/latex], and (ii) either [latex]A \\subseteq B[/latex]   or [latex]B \\subseteq A[/latex]. For any vertex [latex]A[/latex] in [latex]G[/latex], the set of\nall possible orderings in which the vertices of [latex]G[/latex] can be visited in a Breadth First\nSearch (BFS) starting from [latex]A[/latex] is denoted by [latex]B(A)[/latex].\n\nIf [latex]\\phi [/latex]  denotes the empty set, then the cardinality of [latex]B(\\phi ) [/latex]  is ____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "5040",
+    "scan": "daa24.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "ranges": [
+      [
+        5040,
+        5040
+      ]
+    ]
+  },
+  {
+    "id": "daa-2024-CS-1-17",
+    "chapter": 1,
+    "topic": "Checking adjacent order",
+    "why": "A pass over N elements inspects N−1 adjacent pairs with constant work per pair. An ordered array may require checking every pair to exclude a late violation. Thus both the upper and lower worst-case bounds are linear.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 17,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Given an integer array of size [latex]N[/latex], we want to check if the array is sorted (in either\nascending or descending order). An algorithm solves this problem by making a\nsingle pass through the array and comparing each element of the array only with its\nadjacent elements. The worst-case time complexity of this algorithm is",
+    "options": [
+      "both [latex]\\mathrm{O}(N) [/latex] and [latex]\\Omega(N) [/latex]",
+      "[latex]\\mathrm{O}(N) [/latex] but not [latex]\\Omega(N) [/latex]",
+      "[latex]\\Omega(N) [/latex] but not [latex]\\mathrm{O}(N) [/latex]",
+      "neither [latex]\\mathrm{O}(N) [/latex] nor [latex]\\Omega(N) [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "A",
+    "scan": "ds109.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "daa-2024-CS-1-34",
+    "chapter": 9,
+    "topic": "Counting spanning trees",
+    "why": "A labeled tree on four vertices is either a star or a path. Choose the star center in four ways. For paths order the four labels in 4! ways and divide by two because reversal gives the same edges. The complete graph supports all 4 + 12 = 16 trees.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 34,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The number of spanning trees in a complete graph of 4 vertices labelled A, B, C,\nand D is _________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "16",
+    "scan": "daa22.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        16,
+        16
+      ]
+    ]
+  },
+  {
+    "id": "daa-2024-CS-1-42",
+    "chapter": 5,
+    "topic": "Square-root recursion",
+    "why": "Divide by n to get S(n) = S(√n) + 1. Taking square roots halves log n, so reaching a constant takes Θ(log log n) levels. Multiply by n for Θ(n log log n). The key uses the usual constant-size stopping rule. The printed recursive case overlaps the base at 1 and requires this convention.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following recurrence relation:\n\n [latex]\nT(n)=\\left\\{\\begin{array}{c}\n\\sqrt{n} T(\\sqrt{n})+n \\text { for } n \\geq 1, \\\\\n1 \\quad \\text { for } n=1 .\n\\end{array}\\right.\n [/latex] \n\nWhich one of the following options is CORRECT?",
+    "options": [
+      "[latex]T(n)=\\Theta(n \\log \\log n) [/latex]",
+      "[latex]T(n)=\\Theta(n \\log n) [/latex]",
+      "[latex]T(n)=\\Theta\\left(n^2 \\log n\\right) [/latex]",
+      "[latex]T(n)=\\Theta\\left(n^2 \\log \\log n\\right) [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "A",
+    "scan": "daa21.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "daa-2024-CS-1-45",
+    "chapter": 8,
+    "topic": "Shared BFS and DFS tree",
+    "why": "A non-tree forward edge would jump from an ancestor to a descendant at least two levels deeper. That would give a shorter route from the root, contradicting BFS depths. A back edge to the root is possible. A later DFS branch can also point to an already completed sibling without changing BFS depths. Only C is forced.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 45,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex] G [/latex] be a directed graph and [latex] T [/latex] a depth first search (DFS) spanning tree in [latex] G [/latex] that is rooted at a vertex [latex] v [/latex]. Suppose [latex] T [/latex] is also a breadth first search (BFS) tree in [latex] G [/latex], rooted at [latex] v [/latex]. Which of the following statements is/are TRUE for every such graph [latex] G [/latex] and tree [latex] T [/latex] ?",
+    "options": [
+      "There are no back-edges in [latex] G [/latex] with respect to the tree [latex] T [/latex]",
+      "There are no cross-edges in [latex] G [/latex] with respect to the tree [latex] T [/latex]",
+      "There are no forward-edges in [latex] G [/latex] with respect to the tree [latex] T [/latex]",
+      "The only edges in [latex] G [/latex] are the edges in [latex] T [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "C",
+    "scan": "daa136.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "daa-2024-CS-1-60",
+    "chapter": 8,
+    "topic": "DFS forest components",
+    "why": "A full DFS starts one search tree per connected component, including singleton trees for isolated vertices. A tree with v vertices has v−1 discovery edges. Summing over c components gives 100−c forest edges. Set 100−c = 40 to obtain c = 60. Non-tree edges in the original graph do not enter this count.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 60,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The number of edges present in the forest generated by the DFS traversal of an undirected graph [latex] G [/latex] with 100 vertices is 40 . The number of connected components in [latex] G [/latex] is ____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "60",
+    "scan": "daa135.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        60,
+        60
+      ]
+    ]
+  },
+  {
+    "id": "daa-2024-CS-2-15",
+    "chapter": 5,
+    "topic": "Characteristic roots",
+    "why": "The equation r² − 5r + 6 = 0 factors as (r−2)(r−3). Thus T(n) = a2ⁿ + b3ⁿ. The two initial values give a + b = 1 and 2a + 3b = 2. Hence b = 0 and T(n) = 2ⁿ exactly. The larger root contributes nothing.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex] T(n) [/latex] be the recurrence relation defined as follows:\n\n [latex]\n\\begin{aligned}\n& T(0)=1, \\\\\n& T(1)=2, \\text { and } \\\\\n& T(n)=5 T(n-1)-6 T(n-2) \\text { for } n \\geq 2\n\\end{aligned}\n [/latex] \n\nWhich one of the following statements is TRUE?",
+    "options": [
+      "[latex] T(n)=\\Theta\\left(2^n\\right)  [/latex]",
+      "[latex] T(n)=\\Theta\\left(n 2^n\\right)  [/latex]",
+      "[latex] T(n)=\\Theta\\left(3^n\\right)  [/latex]",
+      "[latex] T(n)=\\Theta\\left(n 3^n\\right)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "A",
+    "scan": "daa20.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "daa-2024-CS-2-35",
+    "chapter": 7,
+    "topic": "Minimum replacements",
+    "why": "Unchanged positions must form a nondecreasing subsequence. The longest lengths ending at the seven entries are 1, 2, 2, 1, 3, 2, 4. At most four can stay. Keep 2, 3, 4, 6 and fill the gaps to obtain 2, 2, 3, 3, 4, 4, 6. Exactly three changes suffice.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 35,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let [latex] A [/latex] be an array containing integer values. The distance of [latex] A [/latex] is defined as the minimum number of elements in [latex] A [/latex] that must be replaced with another integer so that the resulting array is sorted in non-decreasing order. The distance of the array [latex] [2,5,3,1,4,2,6] [/latex] is _____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "3",
+    "scan": "ds24.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "daa-2024-CS-2-51",
+    "chapter": 9,
+    "topic": "Exchange and parity",
+    "why": "Take a cycle minus one edge and extend that path to a spanning tree. Restoring the omitted edge lets us exchange it with any other cycle edge. Both tree totals are even, so the exchanged edges have equal parity. This holds within each cycle. A unit-weight triangle with an attached weight-2 bridge has even tree totals despite mixed edge parities.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 51,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex]G[/latex] be an undirected connected graph in which every edge has a positive integer weight.  Suppose  that  every  spanning  tree  in  [latex]G[/latex]  has  even  weight.  Which  of  the following statements is/are TRUE for every such graph [latex]G[/latex] ?",
+    "options": [
+      "All edges in [latex]G[/latex] have even weight",
+      "All edges in [latex]G[/latex] have even weight OR all edges in [latex]G[/latex] have odd weight",
+      "In each cycle C in G, all edges in C have even weight",
+      "In each cycle C in G, either all edges in C have even weight OR all edges in C have odd weight"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "D",
+    "scan": "daa19.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "daa-2024-CS-2-59",
+    "chapter": 9,
+    "topic": "Counting equal-weight choices",
+    "why": "All four unit edges form a forest and are forced. Contract them into {a,b,f} and {c,d,e}, leaving g alone. Three weight-2 edges connect g to each group. A cheapest tree selects one on each side. The choices are independent, giving 3 × 3 = 9.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 59,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The number of distinct minimum-weight spanning trees of the following graph\nis _______\n[img:daa18-0.webp]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "9",
+    "scan": "daa18.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        9,
+        9
+      ]
+    ]
+  },
+  {
+    "id": "daa-2025-CS-1-18",
+    "chapter": 10,
+    "topic": "Distances in subgraphs",
+    "why": "Every path in the tree is available in the original graph, so the minimum in G cannot exceed the tree distance. Equality occurs for a graph that is already a tree. In a triangle of weights 2, 2 and 3 the omitted edge gives distance 3 in G and 4 in the MST.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 18,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex]G[/latex] be any undirected graph with positive edge weights, and [latex]T[/latex] be a minimum spanning tree of [latex]G[/latex]. For any two vertices, [latex]u[/latex] and [latex]v[/latex], let [latex]d_1(u, v)[/latex] and [latex]d_2(u, v)[/latex] be the shortest distances between [latex]u[/latex] and [latex]v[/latex] in [latex]G[/latex] and [latex]T[/latex], respectively. Which ONE of the options is CORRECT for all possible [latex]G[/latex], [latex]T[/latex], [latex]u[/latex], and [latex]v[/latex]?",
+    "options": [
+      "[latex]d_1(u, v) = d_2(u, v)[/latex]",
+      "[latex]d_1(u, v) \\leq d_2(u, v)[/latex]",
+      "[latex]d_1(u, v) \\geq d_2(u, v)[/latex]",
+      "[latex]d_1(u, v) \\neq d_2(u, v)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "B",
+    "scan": "daa17.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "daa-2025-CS-1-20",
+    "chapter": 5,
+    "topic": "Normalizing an exponential",
+    "why": "Divide by 2ⁿ and put S(n) = T(n)/2ⁿ. Then S(n) = S(n−1) + n with S(0) = 1. Summing gives 1 + n(n+1)/2. Restore the factor 2ⁿ to obtain Θ(n²2ⁿ).",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following recurrence relation:\n\n[latex]T(n) = 2T(n-1) + n2^n \\quad \\text{for} \\quad n > 0, \\quad T(0) = 1[/latex]\n\nWhich ONE of the following options is CORRECT?",
+    "options": [
+      "[latex]T(n) = \\Theta(n^2 2^n)[/latex]",
+      "[latex]T(n) = \\Theta(n 2^n)[/latex]",
+      "[latex]T(n) = \\Theta((\\log n)^2 2^n)[/latex]",
+      "[latex]T(n) = \\Theta(4^n)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "A",
+    "scan": "daa16.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "daa-2025-CS-1-33",
+    "chapter": 3,
+    "topic": "Adjacent swaps",
+    "why": "Every pair in a strictly decreasing array is inverted. Swapping an adjacent inverted pair removes exactly one inversion and changes no other pair’s relative order. Sorting therefore needs exactly as many swaps as initial inversions. For 30 keys this is 30 × 29 / 2 = 435.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 33,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The pseudocode of a function fun() is given below:\n\n[code]fun(int A[0,...,n-1])\n{\n    for i=0 to n-2\n\tfor j=0 to n-i-2\n\t    if (A[j] > A[j+1])\n\t\tthen swap A[j] and A[j+1]\n}[/code]\n\nLet [latex]A[0, \\dots, 29][/latex] be an array storing 30 distinct integers in descending order. The number of swap operations that will be performed, if the function fun() is called with [latex]A[0, \\dots, 29][/latex] as argument, is __________. (Answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/c-programming?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "435",
+    "scan": "daa132.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        435,
+        435
+      ]
+    ]
+  },
+  {
+    "id": "daa-2025-CS-1-43",
+    "chapter": 8,
+    "topic": "Eccentricity and diameter",
+    "why": "Let u and v be distance 30 apart. For any root r, 30 ≤ d(u,r) + d(r,v), so at least one endpoint is at distance 15 or more. BFS height equals the greatest distance from r. The exact height depends on the chosen root, but 15 is a guaranteed lower bound.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 43,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]G(V, E)[/latex] be an undirected and unweighted graph with 100 vertices. Let [latex]d(u, v)[/latex] denote the number of edges in a shortest path between vertices [latex]u[/latex] and [latex]v[/latex] in [latex]V[/latex]. Let the maximum value of [latex]d(u, v)[/latex], [latex]u, v \\in V[/latex] such that [latex]u \\neq v[/latex], be 30. Let [latex]T[/latex] be any breadth-first-search tree of [latex]G[/latex]. Which ONE of the given options is CORRECT for every such graph [latex]G[/latex]?",
+    "options": [
+      "The height of [latex]T[/latex] is exactly 15.",
+      "The height of [latex]T[/latex] is exactly 30.",
+      "The height of [latex]T[/latex] is at least 15.",
+      "The height of [latex]T[/latex] is at least 30."
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "C",
+    "scan": "daa15.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "daa-2025-CS-1-64",
+    "chapter": 9,
+    "topic": "Forced edge threshold",
+    "why": "Remove BC and consider the path B–D–A–C with weights 1, 6, 3. Its bottleneck is 6. Across the cut {B,D} versus {A,C} the other choices cost 6, 7 and 8. BC is forced exactly below 6. At equality AD can replace it. The greatest integer is 5.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 64,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The maximum value of [latex] x [/latex] such that the edge between the nodes B and C is included in every minimum spanning tree of the given graph is _________. (Answer in integer) \n[img:daa14-0.webp]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "5",
+    "scan": "daa14.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "daa-2025-CS-1-65",
+    "chapter": 4,
+    "topic": "Double hashing and indexing",
+    "why": "The first five keys occupy slots 8, 6, 3, 2 and 1 with zero-based indexing. For 24 the home slot is 2 and the step is 1 + (24 mod 7) = 4. Probe 2, 6 and then 10. This is slot 10 or the eleventh position. The official key accepts the interval 10–11.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 65,
+    "marks": 2,
+    "type": "NAT",
+    "text": "In a double hashing scheme, [latex] h_1(k) = k \\mod 11 [/latex] and [latex] h_2(k) = 1 + (k \\mod 7) [/latex] are the auxiliary hash functions. The size [latex] m [/latex] of the hash table is 11. The hash function for the [latex] i [/latex]-th probe in the open address table is  [latex]\n[h_1(k) + i h_2(k)] \\mod m [/latex]\nThe following keys are inserted in the given order: 63, 50, 25, 79, 67, 24.  \n\nThe slot at which key 24 gets stored is _________. (Answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "10–11",
+    "scan": "daa121.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        10,
+        11
+      ]
+    ]
+  },
+  {
+    "id": "daa-2025-CS-2-20",
+    "chapter": 2,
+    "topic": "Comparison certificates",
+    "why": "Compare any two distinct entries and choose the smaller. The larger is a witness that the selected one cannot be the maximum. Without a comparison the selected position could hold the largest value. One comparison is both necessary and sufficient for N ≥ 2.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider an unordered list of [latex]N [/latex] distinct integers.\n\nWhat is the minimum number of element comparisons required to find an integer in the list that is NOT the largest in the list?",
+    "options": [
+      "1",
+      "[latex]N - 1 [/latex]",
+      "[latex]N [/latex]",
+      "[latex]2N - 1 [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "A",
+    "scan": "ds15.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "daa-2025-CS-2-29",
+    "chapter": 8,
+    "topic": "BFS and DFS properties",
+    "why": "In a triangle DFS may reach a neighbor via two edges despite a direct edge, refuting A. Undirected DFS has no cross edge between separate branches. BFS distances across one edge differ by at most one. Restarting either search at every unvisited vertex identifies all components. Thus B, C and D hold.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 29,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following statements regarding Breadth First Search (BFS) and Depth First Search (DFS) on an undirected simple graph [latex]G [/latex] is/are TRUE?",
+    "options": [
+      "A DFS tree of [latex]G [/latex] is a Shortest Path tree of [latex]G [/latex].",
+      "Every non-tree edge of [latex]G [/latex] with respect to a DFS tree is a forward/back edge.",
+      "If [latex](u, v) [/latex] is a non-tree edge of [latex]G [/latex] with respect to a BFS tree, then the distances from the source vertex [latex]s [/latex] to [latex]u [/latex] and [latex]v [/latex] in the BFS tree are within [latex]\\pm 1 [/latex] of each other.",
+      "Both BFS and DFS can be used to find the connected components of [latex]G [/latex]."
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "BCD",
+    "scan": "daa13.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "daa-2025-CS-2-37",
+    "chapter": 9,
+    "topic": "Uniform weight shifts",
+    "why": "Each spanning tree gains exactly (V−1)α, so their ordering is unchanged. Paths may use different edge counts. Two edges of weight 2 each beat a direct edge of weight 5. Adding 2 per edge makes those costs 8 and 7, reversing the preference.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 37,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]G [/latex] be an edge-weighted undirected graph with positive edge weights. Suppose a positive constant [latex]\\alpha [/latex] is added to the weight of every edge.  \n\nWhich ONE of the following statements is TRUE about the minimum spanning trees (MSTs) and shortest paths (SPs) in [latex]G [/latex] before and after the edge weight update?",
+    "options": [
+      "Every MST remains an MST, and every SP remains an SP.",
+      "MSTs need not remain MSTs, and every SP remains an SP.",
+      "Every MST remains an MST, and SPs need not remain SPs.",
+      "MSTs need not remain MSTs, and SPs need not remain SPs."
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "C",
+    "scan": "daa12.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "daa-2025-CS-2-41",
+    "chapter": 2,
+    "topic": "Bitonic search",
+    "why": "Compare the middle entry with its successor to decide which half contains the peak. Once found, search each monotone side using its own comparison direction. Three logarithmic searches add to Θ(log n). Even a sorted input admits n possible target positions, ruling out constant worst-case comparisons.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 41,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "An array [latex]A [/latex] of length [latex]n [/latex] with distinct elements is said to be bitonic if there is an index [latex]1 \\leq i \\leq n [/latex] such that [latex]A[1..i] [/latex] is sorted in the non-decreasing order and [latex]A[i+1..n] [/latex] is sorted in the non-increasing order.  \n\nWhich ONE of the following represents the best possible asymptotic bound for the worst-case number of comparisons by an algorithm that searches for an element in a bitonic array [latex]A [/latex]?",
+    "options": [
+      "[latex]\\Theta(n) [/latex]",
+      "[latex]\\Theta(1) [/latex]",
+      "[latex]\\Theta(\\log ^2 n) [/latex]",
+      "[latex]\\Theta(\\log n) [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "D",
+    "scan": "ds12.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "daa-2025-CS-2-59",
+    "chapter": 8,
+    "topic": "Two BFS sweeps",
+    "why": "The first BFS on a tree finds a diameter endpoint among the farthest leaves. Starting there, the second BFS reaches the opposite endpoint. In the diagram the central branching vertex has arms of length three toward the far left and far right. No arm is longer. The diameter is six edges.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 59,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following algorithm someAlgo that takes an undirected graph [latex]G[/latex] as input.\n\n[latex]\\texttt{someAlgo(G)}:[/latex]\n\n1. Let [latex]v[/latex] be any vertex in [latex]G[/latex]. Run BFS on [latex]G[/latex] starting at [latex]v[/latex]. Let [latex]u[/latex] be a vertex in [latex]G[/latex] at maximum distance from [latex]v[/latex] as given by the BFS.\n\n2. Run BFS on [latex]G[/latex] again with [latex]u[/latex] as the starting vertex. Let [latex]z[/latex] be the vertex at maximum distance from [latex]u[/latex] as given by the BFS.\n\n3. Output the distance between [latex]u[/latex] and [latex]z[/latex] in [latex]G[/latex].\n\nThe output of [latex]\\texttt{someAlgo(T)}[/latex] for the tree shown in the given figure is __________. (Answer in integer) \n[img:daa11-0.webp]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "6",
+    "scan": "daa11.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "daa-2026-CS-1-17",
+    "chapter": 5,
+    "topic": "Coupled recurrences",
+    "why": "Solve T₂ first. Its recursion exponent is log₄ 5, so the logarithmic extra work is polynomially smaller and T₂ = Θ(n^(log₄ 5)). For T₁ the exponent is log₂ 4 = 2. Since log₄ 5 < 2, the added T₂ term is again polynomially smaller. Thus T₁ = Θ(n²).",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 17,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following recurrence relations: \nFor all [latex]n>1[/latex], \n\n[latex] \\begin{array}{l} T_{1}(n)=4 T_{1}\\left(\\frac{n}{2}\\right)+T_{2}(n) \\\\ T_{2}(n)=5 T_{2}\\left(\\frac{n}{4}\\right)+\\Theta\\left(\\log _{2} n\\right) \\end{array} [/latex] \n\nAssume that for all [latex]n \\leq 1, T_{1}(n)=1[/latex] and [latex]T_{2}(n)=1[/latex]. \nWhich one of the following options is correct?",
+    "options": [
+      "[latex]T_{1}(n)=\\Theta\\left(n^{2}\\right)[/latex]",
+      "[latex]T_{1}(n)=\\Theta\\left(n^{2} \\log _{2} n\\right)[/latex]",
+      "[latex]T_{1}(n)=\\Theta\\left(n^{\\log _{4} 5}\\right)[/latex]",
+      "[latex]T_{1}(n)=\\Theta\\left(n^{\\log _{4} 5} \\log _{2} n\\right)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "A",
+    "scan": "daa10.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "daa-2026-CS-1-24",
+    "chapter": 4,
+    "topic": "Linear probing with wraparound",
+    "why": "The first four keys occupy 8, 9, 7 and 0. Key 11 starts at 7 and passes 7, 8 and 9 to reach 10. Key 24 begins at 9 and passes 10 and 0 before settling at 1. Among 0, 10, 2 and 1 only slot 2 is free.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 24,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Consider a hash table [latex]P[0,1, \\ldots, 10][/latex] that is initially empty. The hash table is maintained using open addressing with linear probing. The hash function used is [latex]h(x)=(x+7) \\bmod 11[/latex].\n\n Consider the following sequence of insertions performed on [latex]P[/latex] :\n\n [latex] \\text { 1,13, 22, 15, 11, } 24 [/latex] \n\nWhich of the following positions in the hash table is/are empty after these insertions are performed?",
+    "options": [
+      "0",
+      "10",
+      "2",
+      "1"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "C",
+    "scan": "daa120.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "daa-2026-CS-1-41",
+    "chapter": 10,
+    "topic": "Edge budgets",
+    "why": "Increasing k keeps every formerly feasible path, so the optimum cannot increase. For S2 take a chain s–a–u–v of unit edges and a direct s–v edge of weight 5. The chain is optimal and contains u–v, yet at k = 1 the distance to u is infinite and that to v is 5. Only S1 holds.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 41,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]G(V, E)[/latex] be an undirected, edge-weighted graph with integer weights. The weight of a path is the sum of the weights of the edges in that path. The length of a path is the number of edges in that path. \n\nLet [latex]s \\in V[/latex] be a vertex in [latex]G[/latex]. For every [latex]u \\in V[/latex] and for every [latex]k \\geq 0[/latex], let [latex]d_{k}(u)[/latex] denote the weight of a shortest path (in terms of weight) from [latex]s[/latex] to [latex]u[/latex] of length at most [latex]k[/latex]. If there is no path from [latex]s[/latex] to [latex]u[/latex] of length at most [latex]k[/latex], then [latex]d_{k}(u)=\\infty[/latex]. \n\nConsider the statements: \n\nS1: For every [latex]k \\geq 0[/latex] and [latex]u \\in V, d_{k+1}(u) \\leq d_{k}(u)[/latex]. \n\nS2: For every [latex](u, v) \\in E[/latex], if [latex](u, v)[/latex] is part of a shortest path (in terms of weight) from [latex]s[/latex] to [latex]v[/latex], then for every [latex]k \\geq 0, d_{k}(u) \\leq d_{k}(v)[/latex]. \n\nWhich one of the following options is correct?",
+    "options": [
+      "Only [latex]\\text{S1}[/latex] is true",
+      "Only [latex]\\text{S2}[/latex] is true",
+      "Both [latex]\\text{S1}[/latex] and [latex]\\text{S2}[/latex] are true",
+      "Neither [latex]\\text{S1}[/latex] nor [latex]\\text{S2}[/latex] is true"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "A",
+    "scan": "daa9.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "daa-2026-CS-1-49",
+    "chapter": 9,
+    "topic": "Cut and cycle rules",
+    "why": "A cycle’s unique heaviest edge can be replaced by a lighter crossing edge, proving A. The lightest edge incident on v is forced by the singleton cut, proving D. A cycle minimum can be bypassed by an even lighter external path. A vertex with just one incident edge needs that edge even though it is also its heaviest.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 49,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex]G(V, E)[/latex] be a simple, undirected, edge-weighted graph with unique edge weights. Which of the following statements about the minimum spanning trees (MST) of [latex]G[/latex] is/are true?",
+    "options": [
+      "In every cycle [latex]C[/latex] of [latex]G[/latex], the edge with the largest weight in [latex]C[/latex] is not in any MST",
+      "In every cycle [latex]C[/latex] of [latex]G[/latex], the edge with the smallest weight in [latex]C[/latex] is in every MST",
+      "For every vertex [latex]v \\in V[/latex], the edge with the largest weight incident on [latex]v[/latex] is not in any MST",
+      "For every vertex [latex]v \\in V[/latex], the edge with the smallest weight incident on [latex]v[/latex] is in every MST"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "AD",
+    "scan": "daa8.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "daa-2026-CS-1-50",
+    "chapter": 8,
+    "topic": "DFS intervals",
+    "why": "DFS intervals are nested or disjoint. D partially overlaps two calls, which is impossible. In B, v is an ancestor of u. The edge u → v would close a directed cycle, impossible in a DAG. A can be a tree edge and C can point to an already completed vertex.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 50,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider the following pseudocode for depth-first search (DFS) algorithm which takes a directed graph [latex]G(V, E)[/latex] as input, where [latex]d[v][/latex] and [latex]f[v][/latex] are the discovery time and finishing time, respectively, of the vertex [latex]v \\in V[/latex]. [code]DFS(G)\n  Unmark every vertex\n  t ← 0\n  For each vertex v\n    If v is unmarked\n      t ← Explore(G, v, t)\n\nExplore(G, v, t)\n  Mark v\n  t ← t + 1\n  d[v] ← t\n  For each edge (v, w)\n    If w is unmarked\n      t ← Explore(G, w, t)\n  t ← t + 1\n  f[v] ← t\n  Return t[/code]\nSuppose that the input directed graph [latex]G(V, E)[/latex] is a directed acyclic graph (DAG). For an edge [latex](u, v) \\in E[/latex], which of the following options will NEVER be correct?",
+    "options": [
+      "[latex]d[u] < d[v] < f[v] < f[u][/latex]",
+      "[latex]d[v] < d[u] < f[u]< f[v][/latex]",
+      "[latex]d[v] < f[v] < d[u] < f[u][/latex]",
+      "[latex]d[u] < d[v] < f[u] < f[v][/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "BD",
+    "scan": "daa7.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "daa-2026-CS-2-24",
+    "chapter": 1,
+    "topic": "Growth rates",
+    "why": "Simplify the base-two exponential to 2^(log₂ n) = n. The log of n! is a sum of logs bounded above by n log n and below by (n/2) log(n/2). Hence the order is log n, cube root of n, n, n log n.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 24,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following functions, where [latex]n[/latex] is a positive integer. \n\n[latex] n^{1 / 3}, \\log (n), \\log (n!), 2^{\\log (n)} [/latex]\n\n Which one of the following options lists the functions in increasing order of asymptotic growth rate?\n Note: Assume the base of log to be [latex]2[/latex].",
+    "options": [
+      "[latex]\\log (n), n^{1 / 3}, 2^{\\log (n)}, \\log (n!)[/latex]",
+      "[latex]n^{1 / 3}, \\log (n), \\log (n!), 2^{\\log (n)}[/latex]",
+      "[latex]\\log (n), n^{1 / 3}, \\log (n!), 2^{\\log (n)}[/latex]",
+      "[latex]2^{\\log (n)}, n^{1 / 3}, \\log (n), \\log (n!)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "A",
+    "scan": "daa6.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "daa-2026-CS-2-25",
+    "chapter": 5,
+    "topic": "Linear recurrences",
+    "why": "A adds one for each unit decrease, giving n. B makes a full binary call tree with n leaves and n−1 internal nodes for power-of-two n. C spends n per level for log₂ n levels. D sums the integers through n. Thus only A and B are linear.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 25,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following can be recurrence relation(s) corresponding to an algorithm with time complexity [latex]\\Theta(n)[/latex]?",
+    "options": [
+      "[latex]T(n)=T(n-1)+1, \\quad T(1)=1[/latex]",
+      "[latex]T(n)=2 T\\left(\\frac{n}{2}\\right)+1, \\quad T(1)=1[/latex]",
+      "[latex]T(n)=2 T\\left(\\frac{n}{2}\\right)+n, \\quad T(1)=1[/latex]",
+      "[latex]T(n)=T(n-1)+n, \\quad T(1)=1[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "AB",
+    "scan": "daa5.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "daa-2026-CS-2-30",
+    "chapter": 4,
+    "topic": "Longest chain",
+    "why": "Reduce each key modulo 9 in insertion order to get 5, 1, 1, 6, 8, 6, 3, 8, 1. Chaining keeps collisions in the original bucket. Bucket 1 holds 28, 19 and 10. The other buckets have at most two entries, so the maximum is 3.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 30,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The keys [latex]5,28,19,15,26,33,12,17,10[/latex] are inserted into a hash table using the hash function [latex]h(k)=k \\bmod 9[/latex]. The collisions are resolved by chaining. After all the keys are inserted, the length of the longest chain is ________. (answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "3",
+    "scan": "daa119.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "daa-2026-CS-2-32",
+    "chapter": 3,
+    "topic": "Merge boundaries",
+    "why": "A merge is void exactly when max(left) ≤ min(right). At the first level only (8,19) and (25,31) pass. At the next level 10 exceeds 8 and 41 exceeds 25, so both merges interleave. At the root 19 ≤ 25. The total is 2 + 0 + 1 = 3.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 32,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider an array [latex]A=[10,7,8,19,41,35,25,31][/latex]. Suppose the merge sort algorithm is executed on array [latex]A[/latex] to sort it in increasing order. The merge sort algorithm will carry out a total of [latex]7[/latex] merge operations. \n\nA merge operation on sorted left array [latex]L[/latex] and sorted right array [latex]R[/latex] is said to be void if the output of the merge operation is the elements of array [latex]L[/latex] followed by the elements of array [latex]R[/latex]. \n\nThe number of void merge operations among these [latex]7[/latex] merge operations is ________. (answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "3",
+    "scan": "daa4.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "daa-2026-CS-2-36",
+    "chapter": 9,
+    "topic": "Edge-disjoint trees",
+    "why": "A ratio of zero is the absolute lower bound. Use the path 1–2–…–n as one tree. For the second, connect 1 to every vertex from 3 through n and attach 2 to 4. These n−1 edges connect all vertices without using any consecutive pair. The intersection is empty.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a complete graph [latex]K_{n}[/latex] with [latex]n[/latex] vertices ( [latex]n>4[/latex] ). Note that multiple spanning trees can be constructed over [latex]K_{n}[/latex]. Each of these spanning trees is represented as a set of edges. The Jaccard coefficient between any two sets is defined as the ratio of the size of the intersection of the two sets to the size of the union of the two sets.\n\n Which one of the following options gives the lowest possible value for the Jaccard coefficient between any two spanning trees of [latex]K_{n}[/latex] ?",
+    "options": [
+      "[latex]\\frac{1}{n}[/latex]",
+      "[latex]\\frac{1}{2 n-3}[/latex]",
+      "[latex]0[/latex]",
+      "[latex]\\frac{1}{n-1}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "C",
+    "scan": "daa3.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "daa-2026-CS-2-37",
+    "chapter": 10,
+    "topic": "DAG shortest paths",
+    "why": "Order the vertices topologically and set the source distance to zero and the others to infinity. When processing a vertex, every possible predecessor has already contributed. Relax each outgoing edge once. Ordering and relaxation both fit Θ(n + m) with adjacency lists, even for negative edge weights.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 37,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]G[/latex] be a weighted directed acyclic graph with [latex]m[/latex] edges and [latex]n[/latex] vertices. Given [latex]G[/latex] and a source vertex [latex]s[/latex] in [latex]G[/latex], which one of the following options gives the worst case time complexity of the fastest algorithm to find the lengths of shortest paths from [latex]s[/latex] to all vertices that are reachable from [latex]s[/latex] in [latex]{G}?[/latex]",
+    "options": [
+      "[latex]\\Theta(m+n)[/latex]",
+      "[latex]\\Theta(m+n \\log (n))[/latex]",
+      "[latex]\\Theta(n m)[/latex]",
+      "[latex]\\Theta\\left(n^{3}\\right)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "A",
+    "scan": "daa2.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "daa-2026-CS-2-38",
+    "chapter": 1,
+    "topic": "Adjacent differences",
+    "why": "Define Δᵢ = A[i+1] − A[i]. The condition is strict increase of the difference sequence. By transitivity, compare each difference only with the preceding one. This takes n−2 tests and constant extra space. An unchecked entry could invalidate an otherwise valid array, giving a linear worst-case lower bound.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 38,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider an array [latex]A[/latex] of integers of size [latex]n[/latex]. The indices of [latex]A[/latex] run from [latex]1[/latex] to [latex]n[/latex]. An algorithm is to be designed to check whether [latex]A[/latex] satisfies the condition given below. \n\n[latex]\\forall i, j \\in\\{1, \\ldots, n-1\\}[/latex] such that [latex]i>j,(A[i+1]-A[i])>(A[j+1]-A[j])[/latex] \n\nWhich one of the following gives the worst case time complexity of the fastest algorithm that can be designed for the problem?",
+    "options": [
+      "[latex]\\Theta(n)[/latex]",
+      "[latex]\\Theta(\\log (n))[/latex]",
+      "[latex]\\Theta(n \\log (n))[/latex]",
+      "[latex]\\Theta\\left(n^{2}\\right)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "A",
+    "scan": "daa1.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "daa-2026-CS-2-39",
+    "chapter": 7,
+    "topic": "Dependency order",
+    "why": "Cell (i,j) reads the cell above and the cell to its left. In B1 the previous row is complete and the previous column in this row is ready. In B2 both dependencies have index sum s−1, processed before diagonal s. Both respect the initialized boundary. B2 performs more tests, but computes the same entries.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 39,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a table [latex]T[/latex], where the elements [latex]T[i][j], 0 \\leq i, j \\leq n[/latex], represent the cost of the optimal solutions of different subproblems of a problem that is being solved using a dynamic programming algorithm. The recursive formulation to compute the table entries is as follows:\n\n [latex] \\begin{array}{ll} T[0][k]=T[k][0]=1 & \\text { for } k=0,1,2, \\ldots, n \\\\ T[i][j]=2 T[i-1][j]+3 T[i][j-1] & \\text { for } 1 \\leq i, j \\leq n \\end{array} [/latex] \n\nConsider the following two algorithms to compute entries of [latex]T[/latex]. Assume that for both the algorithms, for all [latex]0 \\leq i, j \\leq n, T[i][j][/latex] has been initialized to [latex]1[/latex]. \n\n [code]Algorithm B1\n  For i = 1 to n\n    For j = 1 to n\n      T[i][j] = 2 × T[i−1][j] + 3 × T[i][j−1]\n\nAlgorithm B2\n  For s = 2 to 2n\n    For i = 1 to n\n      For j = 1 to n\n        If i + j == s\n          T[i][j] = 2 × T[i−1][j] + 3 × T[i][j−1][/code]\nAlgorithm [latex]B_{k}, k \\in\\{1,2\\}[/latex] is said to be correct if and only if it calculates the correct values of [latex]T[i][j][/latex], for all [latex]0 \\leq i, j \\leq n[/latex], (as per the recursive formulation) at the end of the execution of the algorithm [latex]B_{k}[/latex]. \n\nWhich one of the following statements is true?",
+    "options": [
+      "Both algorithms [latex]B_{1}[/latex] and [latex]B_{2}[/latex] are correct",
+      "Algorithm [latex]B_{1}[/latex] is correct, but algorithm [latex]B_{2}[/latex] is incorrect",
+      "Algorithm [latex]B_{2}[/latex] is correct, but algorithm [latex]B_{1}[/latex] is incorrect",
+      "Both algorithms [latex]B_{1}[/latex] and [latex]B_{2}[/latex] are incorrect"
+    ],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "A",
+    "scan": "daa0.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  }
+]

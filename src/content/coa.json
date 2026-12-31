@@ -1,0 +1,2709 @@
+[
+  {
+    "id": "coa-2010-CS-7",
+    "chapter": 6,
+    "topic": "Parallel refresh",
+    "why": "A refresh operation restores a whole row. The chips refresh in parallel, so the relevant count is the 1024 rows in one chip. At 100 ns per row the full refresh needs 100 × 2¹⁰ ns.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 7,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A main memory unit with a capacity of 4 megabytes is built using 1Mx1-bit\nDRAM chips. Each DRAM chip has 1K rows of cells with 1K cells in each row. The\ntime taken for a single refresh operation is 100 nanoseconds. The time required\nto perform one refresh operation on all the cells in the memory unit is",
+    "options": [
+      "100 nanoseconds",
+      "100 *[latex]2^{10}[/latex] nanoseconds",
+      "100*[latex]2^{20}[/latex] nanoseconds",
+      "3200*[latex]2^{20}[/latex] nanoseconds"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=37",
+    "reference": "https://gateoverflow.in/2178/gate2010-7",
+    "answer": "B"
+  },
+  {
+    "id": "coa-2010-CS-33",
+    "chapter": 5,
+    "topic": "Forwarded operands",
+    "why": "The first three stages precede PO. MUL uses PO in cycles 4–6 and DIV uses it in 7–12. The forwarded quotient lets ADD execute in 13, then SUB uses its result in 14. The last WO takes cycle 15.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 33,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A 5-stage pipelined processor has Instruction Fetch (IF), Instruction Decode (ID),\nOperand Fetch (OF), Perform Operation (PO) and Write Operand (WO) stages.\nThe IF, ID, OF and WO stages take 1 clock cycle each for any instruction. The PO\nstage takes 1 clock cycle for ADD and SUB instructions, 3 clock cycles for MUL\ninstruction, and 6 clock cycles for DIV instruction respectively. Operand\nforwarding is used in the pipeline. What is the number of clock cycles needed to\nexecute the following sequence of instructions?\n\n[img:coa122-0.jpg]",
+    "options": [
+      "13",
+      "15",
+      "17",
+      "19"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=37",
+    "reference": "https://gateoverflow.in/2207/gate2010-33",
+    "answer": "B"
+  },
+  {
+    "id": "coa-2010-CS-48",
+    "chapter": 8,
+    "topic": "Single-level refill",
+    "why": "An L1 block is four words wide, exactly the width of the L2-to-L1 bus. Only one transfer is needed. Read the source block for 20 ns and write the destination for 2 ns to get a 22 ns miss penalty.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 48,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A computer system has an L1 cache, an L2 cache, and a main memory unit\nconnected as shown below. The block size in L1 cache is 4 words. The block size\nin L2 cache is 16 words. The memory access times are 2 nanoseconds.\n20 nanoseconds and 200 nanoseconds for L1 cache, L2 cache and main memory\nunit respectively. \n[img:coa121-0.jpg]\n When there is a miss in L1 cache and a hit in L2 cache, a block is transferred\nfrom L2 cache to L1 cache. What is the time taken for this transfer?",
+    "options": [
+      "2 nanoseconds",
+      "20 nanoseconds",
+      "22 nanoseconds",
+      "88 nanoseconds"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=37",
+    "reference": "https://gateoverflow.in/2352/gate2010-48",
+    "answer": "C"
+  },
+  {
+    "id": "coa-2010-CS-49",
+    "chapter": 8,
+    "topic": "Two-level refill",
+    "why": "A complete L2 block requires 16/4 = 4 transfers. Each reads memory for 200 ns and writes L2 for 20 ns, totaling 880 ns. Moving the required four words from L2 to L1 adds 20 + 2 = 22 ns. The combined penalty is 902 ns.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 49,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A computer system has an L1 cache, an L2 cache, and a main memory unit\nconnected as shown below. The block size in L1 cache is 4 words. The block size\nin L2 cache is 16 words. The memory access times are 2 nanoseconds.\n20 nanoseconds and 200 nanoseconds for L1 cache, L2 cache and main memory\nunit respectively. \n[img:coa120-0.jpg]\nWhen there is a miss in both L1 cache and L2 cache, first a block is transferred\nfrom main memory to L2 cache, and then a block is transferred from L2 cache to\nL1 cache. What is the total time taken for these transfers?",
+    "options": [
+      "222 nanoseconds",
+      "888 nanoseconds",
+      "902 nanoseconds",
+      "968 nanoseconds"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=36",
+    "reference": "https://gateoverflow.in/43329/gate2010-49",
+    "answer": "C"
+  },
+  {
+    "id": "coa-2011-CS-11",
+    "chapter": 9,
+    "topic": "Interrupt priority",
+    "why": "Compare the consequences of delayed service. Keyboard, mouse and disk requests can usually wait for a short service interval. A temperature alarm signals potential hardware damage, so the processor temperature sensor should take priority.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A computer handles several interrupt sources of which the following are relevant for this question. \n\nInterrupt from CPU temperature sensor  (raises interrupt if CPU temperature is too high)\n\nInterrupt from Mouse      (raises Interrupt if the mouse is moved or a button is pressed)           \n                                                                                              Interrupt from Keyboard  (raises Interrupt if a key is pressed or released)\n\nInterrupt from Hard Disk  (raises Interrupt when a disk read is completed)\n\nWhich one of these will be handled at the HIGHEST priority?",
+    "options": [
+      "Interrupt from Hard Disk",
+      "Interrupt from Mouse",
+      "Interrupt from Keyboard",
+      "Interrupt from CPU temp sensor"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=36",
+    "reference": "https://gateoverflow.in/2113/gate2011-11",
+    "answer": "D"
+  },
+  {
+    "id": "coa-2011-CS-21",
+    "chapter": 1,
+    "topic": "Effective address",
+    "why": "The processor adds the constant 20 to the contents of R2 to locate the operand. R2 supplies a base and the constant supplies a displacement. This matches the base indexed option. Immediate addressing would use 20 itself as data.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 21,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a hypothetical processor with an instruction of type LW R1, 20(R2),\nwhich during execution reads a 32-bit word from memory and stores it in a 32-bit\nregister R1. The effective address of the memory location is obtained by the\naddition of constant 20 and the contents of register R2. Which of the following\nbest reflects the Addressing Modes implemented by this instruction for the\noperand in memory?",
+    "options": [
+      "Immediate Addressing",
+      "Register Addressing",
+      "Register Indirect Scaled Addressing",
+      "Base Indexed Addressing"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=36",
+    "reference": "https://gateoverflow.in/2123/gate2011-21",
+    "answer": "D"
+  },
+  {
+    "id": "coa-2011-CS-28",
+    "chapter": 9,
+    "topic": "DMA versus software loop",
+    "why": "Two initialization instructions cost two cycles. Each byte costs two cycles to load, two to store and three for the counter, pointer and branch. Software uses 2 + 500 × 7 = 3502 cycles. DMA uses 20 + 500 × 2 = 1020. The speedup is about 3.4.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "On a non-pipelined sequential processor, a program segment, which is a part of\nthe interrupt service routine, is given to transfer 500 bytes from an I/O device to\nmemory. \n\n[code]Initialize the address register\nInitialize the count to 500\nLOOP: Load a byte from device\n      Store in memory at address given by address register\n      Increment the address register\n      Decrement the count\n      If count != 0 go to LOOP[/code] \n\nAssume that each statement in this program is equivalent to a machine\ninstruction which takes one clock cycle to execute if it is a non-load/store\ninstruction. The load-store instructions take two clock cycles to execute. \n\nThe designer of the system also has an alternate approach of using the DMA\ncontroller to implement the same transfer. The DMA controller requires 20 clock\ncycles for initialization and other overheads. Each DMA transfer cycle takes two clock cycles to transfer one byte of data from the device to the memory. \n\nWhat is the approximate speedup when the DMA controller based design is used\nin place of the interrupt driven program based input-output?",
+    "options": [
+      "3.4",
+      "4.4",
+      "5.1",
+      "6.7"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=36",
+    "reference": "https://gateoverflow.in/2130/gate2011-28",
+    "answer": "A"
+  },
+  {
+    "id": "coa-2011-CS-41",
+    "chapter": 4,
+    "topic": "Asymptotic speedup",
+    "why": "The sequential path takes 5+6+11+8 = 30 ns per instruction. In the filled pipeline the longest stage plus register delay sets a 12 ns interval between results. The limiting speedup is 30/12 = 2.5.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 41,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider an instruction pipeline with four stages (S1, S2, S3 and S4) each with\ncombinational circuit only. The pipeline registers are required between each stage\nand at the end of the last stage. Delays for the stages and for the pipeline\nregisters are as given in the figure. \n[img:coa116-0.jpg] What is the approximate speed up of the pipeline in steady state under ideal conditions when compared to the corresponding non-pipeline implementation?",
+    "options": [
+      "4",
+      "2.5",
+      "1.1",
+      "3"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=36",
+    "reference": "https://gateoverflow.in/2143/gate2011-41",
+    "answer": "B"
+  },
+  {
+    "id": "coa-2011-CS-43",
+    "chapter": 7,
+    "topic": "Write-back metadata",
+    "why": "An 8 KB cache with 32-byte lines has 256 entries. Deduct eight index and five offset bits from 32 for a 19-bit tag. Each entry also needs a valid and modified bit. Total metadata is 256 × 21 = 5376 bits.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 43,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "An 8KB direct mapped write-back cache is organized as multiple blocks, each of\nsize 32-bytes. The processor generates 32-bit addresses. The cache controller\nmaintains the tag information for each cache block comprising of the following.\n1 Valid bit\n1 Modified bit\nAs many bits as the minimum needed to identify the memory block mapped in\nthe cache.\nWhat is the total size of memory needed at the cache controller to store metadata\n(tags) for the cache?",
+    "options": [
+      "4864 bits",
+      "6144bits",
+      "6656bits",
+      "5376bits"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=35",
+    "reference": "https://gateoverflow.in/2145/gate2011-43",
+    "answer": "D"
+  },
+  {
+    "id": "coa-2011-CS-44",
+    "chapter": 8,
+    "topic": "Startup latency",
+    "why": "At 6000 rpm each revolution takes 10 ms. The average wait for a random location is half that, or 5 ms. Add the 10 ms seek for each library. Loading 100 libraries with negligible transfer time costs 1500 ms = 1.5 seconds.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 44,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "An application loads 100 libraries at startup. Loading each library requires exactly\none disk access. The seek time of the disk to a random location is given as 10ms.\nRotational speed of disk is 6000rpm. If all 100 libraries are loaded from random\nlocations on the disk, how long does it take to load all libraries? (The time to\ntransfer data from the disk block once the head has been positioned at the start\nof the block may be neglected)",
+    "options": [
+      "0.5s",
+      "1.5s",
+      "1.25s",
+      "1s"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=35",
+    "reference": "https://gateoverflow.in/2146/gate2011-44",
+    "answer": "B"
+  },
+  {
+    "id": "coa-2012-CS-19",
+    "chapter": 6,
+    "topic": "ROM lookup",
+    "why": "Concatenate the two four-bit operands to form an eight-bit ROM address, selecting one of 256 products. The largest product 15 × 15 = 225 needs eight bits. Therefore the ROM stores 256 × 8 = 2048 bits, or 2 Kbits.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 19,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The amount of ROM needed to implement a 4 bit multiplier is",
+    "options": [
+      "64 bits",
+      "128 bits",
+      "1 Kbits",
+      "2 Kbits"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=33",
+    "reference": "https://gateoverflow.in/51/gate2012-19",
+    "answer": "D"
+  },
+  {
+    "id": "coa-2012-CS-20",
+    "chapter": 5,
+    "topic": "Register renaming",
+    "why": "Assign a new physical destination to each new version of an architectural register. Earlier readers can still use the old version. This eliminates false WAR and WAW conflicts while a true RAW consumer must still wait for its producer.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Register renaming is done in pipelined processors",
+    "options": [
+      "as an alternative to register allocation at compile time",
+      "for efficient access to function parameters and local variables",
+      "to handle certain kinds of hazards",
+      "as part of address translation"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=33",
+    "reference": "https://gateoverflow.in/52/gate2012-20",
+    "answer": "C"
+  },
+  {
+    "id": "coa-2012-CS-54",
+    "chapter": 7,
+    "topic": "Tag derivation",
+    "why": "Four ways give 64 KB per way, so set plus offset occupy 16 bits. Equivalently, 2048 sets need eleven bits and a 32-byte block needs five. A 32-bit address leaves sixteen tag bits.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 54,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A computer has a 256 KByte, 4-way set associative, write back data cache with block size of 32 Bytes. The\nprocessor sends 32 bit addresses to the cache controller. Each cache tag directory entry contains, in addition to address tag, 2 valid bits, 1 modified bit and 1 replacement bit. \n\nThe number of bits in the tag field of an address is",
+    "options": [
+      "11",
+      "14",
+      "16",
+      "27"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=32",
+    "reference": "https://gateoverflow.in/2192/gate2012-54",
+    "answer": "C"
+  },
+  {
+    "id": "coa-2012-CS-55",
+    "chapter": 7,
+    "topic": "Directory overhead",
+    "why": "There are 256 KB/32 = 8192 lines and 2048 sets. Subtract eleven set bits and five offset bits from 32 to get a 16-bit tag. Add two valid, one modified and one replacement bit per line. The directory uses 8192 × 20 = 163840 bits, or 160 Kbits.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 55,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A computer has a 256 KByte, 4-way set associative, write back data cache with block size of 32 Bytes. The\nprocessor sends 32 bit addresses to the cache controller. Each cache tag directory entry contains, in addition to address tag, 2 valid bits, 1 modified bit and 1 replacement bit. \n\nThe size of the cache tag directory is",
+    "options": [
+      "160 Kbits",
+      "136 Kbits",
+      "40 Kbits",
+      "32 Kbits"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=32",
+    "reference": "https://gateoverflow.in/43311/gate2012-55",
+    "answer": "A"
+  },
+  {
+    "id": "coa-2013-CS-20",
+    "chapter": 7,
+    "topic": "Set and line numbers",
+    "why": "Reduce block number j modulo the number of sets v. For set s = j mod v, the k consecutive lines begin at s × k. Including the first line, the last is s × k + k − 1.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In a k-way set associative cache, the cache is divided into v sets, each of which consists of k lines.\nThe lines of a set are placed in sequence one after another. The lines in set s are sequenced before\nthe lines in set (s+1). The main memory blocks are numbered 0 onwards. The main memory block numbered j must be mapped to any one of the cache lines from",
+    "options": [
+      "(j mod v)*k to (j mod v)*k + (k-1)",
+      "(j mod v) to (j mod v)+(k-1)",
+      "(j mod k) to (j mod k)+(v-1)",
+      "(j mod k)*v to (j mod k)*v + (v-1)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=32",
+    "reference": "https://gateoverflow.in/1442/gate2013-20",
+    "answer": "A"
+  },
+  {
+    "id": "coa-2013-CS-28",
+    "chapter": 2,
+    "topic": "Interrupt micro-operations",
+    "why": "Moving the PC through the memory buffer into location X preserves the return address. Loading the PC with Y then redirects execution. Together these operations save the interrupted continuation and enter the service routine.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following sequence of micro-operations. \n\nMBR [latex]\\leftarrow[/latex] PC \n\nMAR [latex]\\leftarrow[/latex] X \n\nPC [latex]\\leftarrow[/latex] Y \n\nMemory [latex]\\leftarrow[/latex] MBR  \n\nWhich one of the following is a possible operation performed by this sequence?",
+    "options": [
+      "Instruction fetch",
+      "Operand fetch",
+      "Conditional branch",
+      "Initiation of interrupt service"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=32",
+    "reference": "https://gateoverflow.in/1539/gate2013-28",
+    "answer": "D"
+  },
+  {
+    "id": "coa-2013-CS-29",
+    "chapter": 8,
+    "topic": "Cylinder addressing",
+    "why": "Each cylinder contains 16 × 64 = 1024 sectors. The first byte is in sector 9 × 64 + 40 = 616 within cylinder 1200. The file needs 42797 × 2 = 85594 sectors. The last relative index is 616 + 85594 − 1 = 86209. Integer division by 1024 advances 84 cylinders to 1284.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 29,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a hard disk with 16 recording surfaces (0-15) having 16384 cylinders (0-16383) and each\ncylinder contains 64 sectors (0-63). Data storage capacity in each sector is 512 bytes. Data are\norganized cylinder-wise and the addressing format is (cylinder no., surface no., sector no.). A file\nof size 42797 KB is stored in the disk and the starting disk location of the file is (1200, 9, 40).\nWhat is the cylinder number of the last sector of the file, if it is stored in a contiguous manner?",
+    "options": [
+      "1281",
+      "1282",
+      "1283",
+      "1284"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=32",
+    "reference": "https://gateoverflow.in/1540/gate2013-29",
+    "answer": "D"
+  },
+  {
+    "id": "coa-2013-CS-45",
+    "chapter": 5,
+    "topic": "Taken branch timing",
+    "why": "The clock is 10 + 1 = 11 ns. I4 is fetched in cycle 4 and reaches EI in cycle 7. Fetch I9 in cycle 8 after the branch resolves. I12 enters in cycle 11 and leaves the fifth stage in cycle 15. Total elapsed time is 165 ns.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 45,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider an instruction pipeline with five stages without any branch prediction: Fetch Instruction\n(FI), Decode Instruction (DI), Fetch Operand (FO), Execute Instruction (EI) and Write Operand\n(WO). The stage delays for FI, DI, FO, EI and WO are 5 ns, 7 ns, 10 ns, 8 ns and 6 ns, respectively.\nThere are intermediate storage buffers after each stage and the delay of each buffer is 1 ns. A\nprogram consisting of 12 instructions I1, I2, I3,..., I12 is executed in this pipelined processor.\nInstruction I4 is the only branch instruction and its branch target is I9. If the branch is taken during\nthe execution of this program, the time (in ns) needed to complete the program is",
+    "options": [
+      "132",
+      "165",
+      "176",
+      "328"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=31",
+    "reference": "https://gateoverflow.in/330/gate2013-45",
+    "answer": "B"
+  },
+  {
+    "id": "coa-2013-CS-46",
+    "chapter": 6,
+    "topic": "Decoder expansion",
+    "why": "Two chips in parallel provide each 16-bit word. Expanding depth from 1K to 16K needs sixteen independently selected banks. Four 2-to-4 decoders provide sixteen outputs. A fifth decodes the upper pair of selection bits to enable one of those four.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 46,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A RAM chip has a capacity of 1024 words of 8 bits each (1K x 8). The number of 2 x 4 decoders\nwith enable line needed to construct a 16K x 16 RAM from 1K x 8 RAM is",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=31",
+    "reference": "https://gateoverflow.in/1555/gate2013-46",
+    "answer": "B"
+  },
+  {
+    "id": "coa-2014-CS-1-9",
+    "chapter": 1,
+    "topic": "Unsigned constant",
+    "why": "Encoding 45 instructions takes six bits and selecting two of 64 registers uses twelve more. The remaining 14 bits hold the immediate. Its largest unsigned value has every bit set, giving 2¹⁴−1 = 16,383.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 9,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A machine has a 32-bit architecture, with 1-word long instructions. It has 64 registers, each of  which is 32 bits long. It needs to support 45 instructions, which have an immediate operand in addition to two register operands. Assuming that the immediate operand is an unsigned integer, the maximum value of the immediate operand is ____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=30",
+    "reference": "https://gateoverflow.in/1767/gate2014-1-9",
+    "answer": "16383",
+    "ranges": [
+      [
+        16383,
+        16383
+      ]
+    ]
+  },
+  {
+    "id": "coa-2014-CS-1-43",
+    "chapter": 4,
+    "topic": "Balanced stages",
+    "why": "Six equal stages give an ideal factor of six. A two-cycle stall on a quarter of the instructions adds 0.5 cycle per instruction. Divide by the effective CPI of 1.5 to obtain speedup 4.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 43,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a 6-stage instruction pipeline, where all stages are perfectly balanced. Assume that\nthere is no cycle-time overhead of pipelining. When an application is executing on this 6-stage pipeline, the speedup achieved with respect to non-pipelined execution if 25% of the instructions incur 2 pipeline stall cycles is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=29",
+    "reference": "https://gateoverflow.in/1921/gate2014-1-43",
+    "answer": "4",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "coa-2014-CS-1-55",
+    "chapter": 3,
+    "topic": "CPU time ratio",
+    "why": "With the same instruction count, CPU time scales as CPI divided by frequency. Thus T2/T1 = 1.2 × f1/f2. Requiring 75% of the original time at f1 = 1 GHz gives f2 = 1.2/0.75 = 1.6 GHz.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 55,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider two processors P1 and P2 executing the same instruction set. Assume that under\nidentical conditions, for the same input, a program running on P2 takes 25% less time but\nincurs 20% more CPI (clock cycles per instruction) as compared to the program running on\nP1. If the clock frequency of P1 is 1GHz, then the clock frequency of P2 (in GHz) is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=29",
+    "reference": "https://gateoverflow.in/1935/gate2014-1-55",
+    "answer": "1.6",
+    "ranges": [
+      [
+        1.6,
+        1.6
+      ]
+    ]
+  },
+  {
+    "id": "coa-2014-CS-2-9",
+    "chapter": 7,
+    "topic": "Word and byte offsets",
+    "why": "Each block holds 8 × 4 = 32 bytes, requiring five offset bits. A 16 KB cache has 512 blocks, grouped into 128 sets of four. Seven set bits leave 32−7−5 = 20 tag bits for the 4 GB address space.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 9,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A 4-way set-associative cache memory unit with a capacity of 16 KB is built using a block\nsize of 8 words. The word length is 32 bits. The size of the physical address space is 4 GB.\nThe number of bits for the TAG field is _____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=29",
+    "reference": "https://gateoverflow.in/1963/gate2014-2-9",
+    "answer": "20",
+    "ranges": [
+      [
+        20,
+        20
+      ]
+    ]
+  },
+  {
+    "id": "coa-2014-CS-2-43",
+    "chapter": 7,
+    "topic": "Block-size tradeoff",
+    "why": "Smaller lines transfer fewer bytes on a refill and thus reduce the transfer component of the miss penalty. They capture fewer nearby words and need more tag entries at equal capacity. There is no guaranteed hit-time improvement.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 43,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "In designing a computer's cache system, the cache block (or cache line) size is an important\nParameter. Which one of the following statements is correct in this context?",
+    "options": [
+      "A smaller block size implies better spatial locality",
+      "A smaller block size implies a smaller cache tag and hence lower cache tag overhead",
+      "A smaller block size implies a larger cache tag and hence lower cache hit time",
+      "A smaller block size incurs a lower cache miss penalty"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=29",
+    "reference": "https://gateoverflow.in/2009/gate2014-2-43",
+    "answer": "D"
+  },
+  {
+    "id": "coa-2014-CS-2-44",
+    "chapter": 7,
+    "topic": "Associativity hardware",
+    "why": "At fixed capacity, doubling the ways halves the set count. One index bit moves into the tag and the output selector must handle twice as many ways. The external memory data bus can still move exactly the same number of bits per transfer.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 44,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "If the associativity of a processor cache is doubled while keeping the capacity and block size\nunchanged, which one of the following is guaranteed to be NOT affected?",
+    "options": [
+      "Width of tag comparator",
+      "Width of set index decoder",
+      "Width of way selection multiplexor",
+      "Width of processor to main memory data bus"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=28",
+    "reference": "https://gateoverflow.in/2010/gate2014-2-44",
+    "answer": "D"
+  },
+  {
+    "id": "coa-2014-CS-2-55",
+    "chapter": 6,
+    "topic": "Interleaved modules",
+    "why": "A module is occupied for 600 ns. Cycling through eight modules at 100 ns intervals revisits each after 800 ns, long enough to be ready. Only the bus limits the initiation rate. One millisecond contains 10,000 slots of 100 ns each.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 55,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a main memory system that consists of 8 memory modules attached to the system\nbus, which is one word wide. When a write request is made, the bus is occupied for 100\nnanoseconds (ns) by the data, address, and control signals. During the same 100 ns, and for\n500 ns thereafter, the addressed memory module executes one cycle accepting and storing the data. The (internal) operation of different memory modules may overlap in time, but only one request can be on the bus at any time. The maximum number of stores (of one word each) that can be initiated in 1 millisecond is ____________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=28",
+    "reference": "https://gateoverflow.in/2022/gate2014-2-55",
+    "answer": "10000",
+    "ranges": [
+      [
+        10000,
+        10000
+      ]
+    ]
+  },
+  {
+    "id": "coa-2014-CS-3-9",
+    "chapter": 4,
+    "topic": "Critical stage",
+    "why": "Take the maximum stage delay separately for each processor. The limiting periods are 2, 1.5, 1 and 1.1 ns in order. The smallest period gives the highest frequency, so P3 can run at 1 GHz.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 9,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following processors (ns stands for nanoseconds).\nAssume that the pipeline registers have zero latency. \n\nP1:  Four-stage pipeline with stage latencies 1 ns, 2 ns, 2 ns, 1 ns. \n\nP2:  Four-stage pipeline with stage latencies 1 ns, 1.5 ns, 1.5 ns, 1.5 ns. \n\nP3:  Five-stage pipeline with stage latencies 0.5 ns, 1 ns, 1 ns, 0.6 ns, 1 ns. \n\nP4:  Five-stage pipeline with stage latencies 0.5 ns, 0.5 ns, 1 ns, 1 ns, 1.1 ns. \n\nWhich processor has the highest peak clock frequency?",
+    "options": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=28",
+    "reference": "https://gateoverflow.in/2043/gate2014-3-9",
+    "answer": "C"
+  },
+  {
+    "id": "coa-2014-CS-3-43",
+    "chapter": 5,
+    "topic": "Branch resolution depth",
+    "why": "Originally the 2.2 ns clock and two lost slots per branch give 2.2 × (1+0.2 × 2) = 3.08 ns per instruction. After splitting, Ex2 is stage six. Five lost slots per branch and a 1 ns clock give 2 ns per instruction. P/Q is 3.08/2 = 1.54.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 43,
+    "marks": 2,
+    "type": "NAT",
+    "text": "An instruction pipeline has five stages, namely, instruction fetch (IF), instruction decode and register fetch (ID/RF), instruction execution (Ex), memory access (MEM), and register write back (WB) with stage latencies 1 ns, 2.2 ns, 2 ns, 1 ns, and 0.75 ns, respectively (ns stands for nanoseconds). To gain in terms of frequency, the designers have decided to split the ID/RF stage into three stages (ID, RF1, RF2) each of latency 2.2/3 ns. Also, the Ex stage is split into two stages (Ex1, Ex2) each of latency 1 ns. The new design has a total of eight pipeline stages. A program has 20% branch instructions which execute in the Ex stage and produce the next instruction pointer at the end of the Ex stage in the old design and at the end of the Ex2 stage in the new design. The IF stage stalls after fetching a branch instruction until the next instruction pointer is computed. All instructions other than the branch instruction have an average CPI of one in both the designs. The execution times of this program on the old and the new design are P and Q nanoseconds, respectively. The value of P/Q is __________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=28",
+    "reference": "https://gateoverflow.in/2077/gate2014-3-43",
+    "answer": "1.5–1.6",
+    "ranges": [
+      [
+        1.5,
+        1.6
+      ]
+    ]
+  },
+  {
+    "id": "coa-2014-CS-3-44",
+    "chapter": 8,
+    "topic": "Read and write mix",
+    "why": "Count 100 instruction fetches plus 60 operand reads, against 40 writes. Mean read time is 0.9 × 1 + 0.1 × 5 = 1.4 ns. Mean write time is 0.9 × 2 + 0.1 × 10 = 2.8 ns. The combined mean is (160 × 1.4 + 40 × 2.8)/200 = 1.68 ns.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 44,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The memory access time is 1 nanosecond for a read operation with a hit in cache, 5\nnanoseconds for a read operation with a miss in cache, 2 nanoseconds for a write operation\nwith a hit in cache and 10 nanoseconds for a write operation with a miss in cache. Execution\nof a sequence of instructions involves 100 instruction fetch operations, 60 memory operand\nread operations and 40 memory operand write operations. The cache hit-ratio is 0.9. The\naverage memory access time (in nanoseconds) in executing the sequence of instructions is\n__________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=28",
+    "reference": "https://gateoverflow.in/2078/gate2014-3-44",
+    "answer": "1.68",
+    "ranges": [
+      [
+        1.68,
+        1.68
+      ]
+    ]
+  },
+  {
+    "id": "coa-2015-CS-1-8",
+    "chapter": 1,
+    "topic": "Three-address format",
+    "why": "An explicit address can identify a register or a memory location. An implied accumulator is selected by the operation itself and consumes no explicit address field. Hence S1 or S2 can be specified by the field.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 8,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "For computers based on three-address instruction formats, each address field can be used to specify which of the following: \n(S1) A memory operand \n(S2) A processor register \n(S3) An implied accumulator register",
+    "options": [
+      "Either S1 or S2",
+      "Either S2 or S3",
+      "Only S2 and S3",
+      "All of S1, S2 and S3"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=27",
+    "reference": "https://gateoverflow.in/8096/gate2015-1-12",
+    "answer": "A"
+  },
+  {
+    "id": "coa-2015-CS-1-38",
+    "chapter": 4,
+    "topic": "Clock-rate penalty",
+    "why": "The old processor takes 4/2.5 = 1.6 ns per instruction. A filled pipeline at 2 GHz completes one every 0.5 ns. For a long stream the ratio is 1.6/0.5 = 3.2.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 38,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a non-pipelined processor with a clock rate of 2.5 gigahertz and average cycles per instruction of four. The same processor is upgraded to a pipelined processor with five stages; but due to the internal pipeline delay, the clock speed is reduced to 2 gigahertz. Assume that there are no stalls in the pipeline. The speed up achieved in this pipelined processor is_________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=26",
+    "reference": "https://gateoverflow.in/8288/gate2015-1-45",
+    "answer": "3.2",
+    "ranges": [
+      [
+        3.2,
+        3.2
+      ]
+    ]
+  },
+  {
+    "id": "coa-2015-CS-1-48",
+    "chapter": 8,
+    "topic": "Scattered reads",
+    "why": "At 10,000 rpm a revolution takes 6 ms. Average rotation is 3 ms and transfer of a sector takes 6/600 = 0.01 ms. Add the 4 ms seek for 7.01 ms per random sector. Multiply by 2000 sectors to get 14,020 ms.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 48,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a disk pack with a seek time of 4 milliseconds and rotational speed of 10000 rotations per minute (RPM). It has 600 sectors per track and each sector can store 512 bytes of data. Consider a file stored in the disk. The file contains 2000 sectors. Assume that every sector access necessitates a seek, and the average rotational latency for accessing each sector is half of the time for one complete rotation. The total time (in milliseconds) needed to read the entire file is ____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=27",
+    "reference": "https://gateoverflow.in/8354/gate2015-1-44",
+    "answer": "14020",
+    "ranges": [
+      [
+        14020,
+        14020
+      ]
+    ]
+  },
+  {
+    "id": "coa-2015-CS-2-24",
+    "chapter": 8,
+    "topic": "Weighted read time",
+    "why": "The given 50 ns is the total miss time. Weight each complete outcome by its probability. Hits contribute 0.8 × 5 = 4 ns and misses contribute 0.2 × 50 = 10 ns, giving 14 ns.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 24,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Assume that for a certain processor, a read request takes 50 nanoseconds on a cache miss and 5 nanoseconds on a cache hit. Suppose while running a program, it was observed that 80% of the processor's read requests result in a cache hit. The average read access time in nanoseconds is __________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=26",
+    "reference": "https://gateoverflow.in/8119/gate2015-2-8",
+    "answer": "14",
+    "ranges": [
+      [
+        14,
+        14
+      ]
+    ]
+  },
+  {
+    "id": "coa-2015-CS-2-42",
+    "chapter": 1,
+    "topic": "Stack growth",
+    "why": "The stack grows to higher addresses and SP points at the occupied top. Each saved two-byte register advances it by two. Saving PC and PSW therefore changes hexadecimal 016E to 0170 and then 0172.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a processor with byte-addressable memory. Assume that all registers, including Program Counter (PC) and Program Status Word (PSW), are of size 2 bytes. A stack in the main memory is implemented from memory location [latex](0100)_{16}[/latex] and it grows upward. The stack pointer (SP) points to the top element of the stack. The current value of SP is [latex](016E)_{16}[/latex]. The CALL instruction is of two words, the first word is the op-code and the second word is the starting address of the subroutine (one word = 2 bytes). The CALL instruction is implemented as follows: \n\nStore the current value of PC in the stack \n\nStore the value of PSW register in the stack \n\nLoad the starting address of the subroutine in PC \n\nThe content of PC just before the fetch of a CALL instruction is [latex](5FA0)_{16}[/latex].  After execution of the CALL instruction, the value of the stack pointer is",
+    "options": [
+      "[latex](016A)_{16}[/latex]",
+      "[latex](016C)_{16}[/latex]",
+      "[latex](0170)_{16}[/latex]",
+      "[latex](0172)_{16}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=26",
+    "reference": "https://gateoverflow.in/8215/gate2015-2-44",
+    "answer": "D"
+  },
+  {
+    "id": "coa-2015-CS-2-44",
+    "chapter": 5,
+    "topic": "Multicycle execution",
+    "why": "Fetch and operand fetch occupy the first two cycles. The single PO stage runs MUL in cycles 3–5 and DIV in 6–10. Forwarding supplies the results for ADD in 11 and SUB in 12. The last write-back finishes in cycle 13.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 44,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the sequence of machine instructions given below:\n\nMUL R5, R0, R1  \n\nDIV R6, R2, R3 \n\nADD R7, R5, R6 \n\nSUB R8, R7, R4 \n\nIn the above sequence, R0 to R8 are general purpose registers. In the instructions shown, the first register stores the result of the operation performed on the second and the third registers. This sequence of instructions is to be executed in a pipelined instruction processor with the following 4 stages: (1) Instruction Fetch and Decode (IF), (2) Operand Fetch (OF), (3) Perform Operation (PO) and (4) Write back the result (WB). The IF, OF and WB stages take 1 clock cycle each for any instruction. The PO stage takes 1 clock cycle for ADD or SUB instruction, 3 clock cycles for MUL instruction and 5 clock cycles for DIV instruction. The pipelined processor uses operand forwarding from the PO stage to the OF stage. \n\nThe number of clock cycles taken for the execution of the above sequence of instructions is ___________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=26",
+    "reference": "https://gateoverflow.in/8218/gate2015-2-43",
+    "answer": "13",
+    "ranges": [
+      [
+        13,
+        13
+      ]
+    ]
+  },
+  {
+    "id": "coa-2015-CS-2-49",
+    "chapter": 8,
+    "topic": "Disk controller delay",
+    "why": "A revolution takes 4 ms, so mean rotation is 2 ms and seek is 4 ms. Moving 512 bytes takes 512/(50 × 10⁶) seconds = 0.01024 ms. Add ten such transfer times for controller overhead to get 6 + 11 × 0.01024 = 6.11264 ms.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 49,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a typical disk that rotates at 15000 rotations per minute (RPM) and has a transfer rate of 50x[latex]10^{6}[/latex]  bytes/sec. If the average seek time of the disk is twice the average rotational delay and the controller's transfer time is 10 times the disk transfer time, the average time (in milliseconds) to read or write a 512-byte sector of the disk is ______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=26",
+    "reference": "https://gateoverflow.in/8251/gate2015-2-32",
+    "answer": "6.1–6.2",
+    "ranges": [
+      [
+        6.1,
+        6.2
+      ]
+    ]
+  },
+  {
+    "id": "coa-2015-CS-3-14",
+    "chapter": 7,
+    "topic": "Hexadecimal fields",
+    "why": "Sixteen bytes per block require one hex digit of offset. The 4096 lines use three hex digits. Split E201F into E, 201 and F from high to low. Its tag is E and its line is 201.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a machine with a byte addressable main memory of [latex]2^{20}[/latex]  bytes, block size of 16 bytes and a direct mapped cache having [latex]2^{12}[/latex] cache lines. Let the addresses of two consecutive bytes in main memory be [latex](E201F)_{16}[/latex] and [latex](E2020)_{16}[/latex]. What are the tag and cache line address (in hex) for main memory address [latex](E201F)_{16}[/latex]?",
+    "options": [
+      "E, 201",
+      "F, 201",
+      "E, E20",
+      "2, 01F"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=25",
+    "reference": "https://gateoverflow.in/8410/gate2015-3-24",
+    "answer": "A"
+  },
+  {
+    "id": "coa-2015-CS-3-47",
+    "chapter": 5,
+    "topic": "Anti-dependence",
+    "why": "I2 and I5 both write R7, an output dependence. I2 reads R3 before I4 writes it, which is an anti-dependence. An in-order read before that write is already safe, so a stall is not inevitable. Only S2 survives.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 47,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following code sequence having five instructions I1 to I5. Each of these instructions has the following format. \n\nOP Ri, Rj, Rk \n\nwhere operation OP is performed on contents of registers Rj and Rk and the result is stored in register Ri. \n\nI1: ADD R1, R2, R3  \n\nI2: MUL R7, R1, R3 \n\nI3: SUB R4, R1, R5 \n\nI4: ADD R3, R2, R4 \n\nI5: MUL R7, R8, R9 \n\n Consider the following three statements. \n\nS1: There is an anti-dependence between instructions I2 and I5 \n\nS2: There is an anti-dependence between instructions I2 and I4  \n                              S3: Within an instruction pipeline an anti-dependence always creates one or more stalls \n\n Which one of above statements is/are correct?",
+    "options": [
+      "Only S1 is true",
+      "Only S2 is true",
+      "Only S1 and S3 are true",
+      "Only S2 and S3 are true"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=25",
+    "reference": "https://gateoverflow.in/8556/gate2015-3-39",
+    "answer": "B"
+  },
+  {
+    "id": "coa-2015-CS-3-51",
+    "chapter": 5,
+    "topic": "Reservation table",
+    "why": "Repeated uses of S1 are four slots apart and those of S2 are two apart. Start separations 2 and 4 are forbidden. A gap of 1 forces a following gap of at least 5 because 1+1 and 1+3 also collide. Thus no schedule averages below 3. Repeating gap 3 attains it.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 51,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following reservation table for a pipeline having three stages S1,S2 and S3.\n[img:coa85-0.jpg]\n The minimum average latency (MAL) is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=25",
+    "reference": "https://gateoverflow.in/8560/gate2015-3-38",
+    "answer": "3",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "coa-2016-CS-1-31",
+    "chapter": 9,
+    "topic": "DMA count register",
+    "why": "A 16-bit count covers a transfer of about 64 KB in byte units. Divide 29,154 KB by 64 KB to get 455 full transfers with 34 KB left. The partial final transfer also requires the bus, bringing the count to 456.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 31,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The size of the data count register of a DMA controller is 16 bits. The processor needs to transfer a file of 29,154 kilobytes from disk to main memory. The memory is byte addressable. The minimum number of times the DMA controller needs to get the control of the system bus from the processor to transfer the file from the disk to main memory is ____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=24",
+    "reference": "https://gateoverflow.in/39698/gate2016-1-31",
+    "answer": "456",
+    "ranges": [
+      [
+        456,
+        456
+      ]
+    ]
+  },
+  {
+    "id": "coa-2016-CS-1-32",
+    "chapter": 4,
+    "topic": "Throughput gain",
+    "why": "The bottleneck changes from 800 ps to 600 ps. Steady throughput is the reciprocal of the bottleneck delay. Its relative increase is (800/600−1) × 100 ≈ 33.33%. The percentage reduction in clock period would give a different number.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 32,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The stage delays in a 4-stage pipeline are 800,500,400 and 300 picoseconds. The first stage (with delay 800 picoseconds) is replaced with a functionally equivalent design involving two stages with respective delays 600 and 350 picoseconds. The throughput increase of the pipeline is ________ percent.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=23",
+    "reference": "https://gateoverflow.in/39691/gate2016-1-32",
+    "answer": "33–34",
+    "ranges": [
+      [
+        33,
+        34
+      ]
+    ]
+  },
+  {
+    "id": "coa-2016-CS-2-10",
+    "chapter": 1,
+    "topic": "Immediate width",
+    "why": "Five bits encode only 32 operations, so the opcode needs six. Each of 24 registers can be selected by five bits. With two such operands the immediate receives 32−6−10 = 16 bits.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 10,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A processor has 40 distinct instructions and 24 general purpose registers. A 32-bit instruction word has an opcode, two register operands and an immediate operand. The number of bits available for the immediate operand field is _______ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=23",
+    "reference": "https://gateoverflow.in/39547/gate2016-2-10",
+    "answer": "16",
+    "ranges": [
+      [
+        16,
+        16
+      ]
+    ]
+  },
+  {
+    "id": "coa-2016-CS-2-30",
+    "chapter": 4,
+    "topic": "Functional-unit throughput",
+    "why": "The two G units deliver the first pair after 3 ns. Two F units then need five batches of 5 ns to complete ten results. G keeps up because it produces pairs faster than F consumes them. The lower bound 3 + 25 = 28 ns is achievable.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 30,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Suppose the functions F and G can be computed in 5 and 3 nano seconds by functional units [latex]U_{F}[/latex] and [latex]U_{G}[/latex], respectively. Given two instances of [latex]U_{F}[/latex] and two instances of [latex]U_{G}[/latex], it is required to implement the computation [latex]F(G(X_{i}))[/latex] for [latex]1\\leq i\\leq 10[/latex]. Ignoring all other delays, the minimum time required to complete this computation is ________ nanoseconds.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=23",
+    "reference": "https://gateoverflow.in/39627/gate-cse-2016-set-2-question-30",
+    "answer": "28",
+    "ranges": [
+      [
+        28,
+        28
+      ]
+    ]
+  },
+  {
+    "id": "coa-2016-CS-2-31",
+    "chapter": 1,
+    "topic": "Byte-aligned instructions",
+    "why": "Twelve operations require four bits. Each of three register fields needs six bits and the immediate takes twelve. The total is 34 bits, which rounds up to five whole bytes per instruction. One hundred instructions occupy 500 bytes.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 31,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a processor with 64 registers  and an instruction set of size twelve. Each instruction has five distinct fields, namely, opcode, two source register identifiers, one destination register identifier, and a twelve-bit immediate value. Each instruction must be stored in memory in byte-aligned fashion. If a program has 100 instructions, the amount of memory (in bytes) consumed by the program text is _____ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=23",
+    "reference": "https://gateoverflow.in/39601/gate2016-2-31",
+    "answer": "500",
+    "ranges": [
+      [
+        500,
+        500
+      ]
+    ]
+  },
+  {
+    "id": "coa-2016-CS-2-32",
+    "chapter": 7,
+    "topic": "Tag by way size",
+    "why": "The capacity per way is 512 KB/8 = 64 KB. The set index and byte offset therefore occupy 16 bits together. Subtract from the 40-bit physical address to leave a 24-bit tag.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 32,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The width of the physical address on a machine is 40 bits. The width of the tag field in a 512KB 8-way set associative cache is ________ bits.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=23",
+    "reference": "https://gateoverflow.in/39622/gate2016-2-32",
+    "answer": "24",
+    "ranges": [
+      [
+        24,
+        24
+      ]
+    ]
+  },
+  {
+    "id": "coa-2016-CS-2-33",
+    "chapter": 4,
+    "topic": "Clock after splitting",
+    "why": "Express the stage times in the ratio 6, 8, 3. The second stage limits the original clock. Splitting it evenly leaves 6, 4, 4, 3 and makes the first stage critical. Frequency varies inversely with period, so the new rate is 3 × 8/6 = 4 GHz.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 33,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a 3GHz (gigahertz) processor with a three-stage pipeline and stage latencies [latex]\\tau _{1}[/latex], [latex]\\tau _{2}[/latex], and [latex]\\tau _{3}[/latex] such that [latex]\\tau _{1}=3\\tau _{2}/4=2\\tau _{3}[/latex]. If the longest pipeline stage is split into two pipeline stages of equal latency, the new frequency is _____ GHz, ignoring delays in the pipeline registers.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=22",
+    "reference": "https://gateoverflow.in/39580/gate2016-2-33",
+    "answer": "3.9–4.1",
+    "ranges": [
+      [
+        3.9,
+        4.1
+      ]
+    ]
+  },
+  {
+    "id": "coa-2016-CS-2-50",
+    "chapter": 8,
+    "topic": "Miss-rate graph",
+    "why": "With miss probability m the mean service time is (1−m) × 1 + m × 10 = 1 + 9m ms. To stay below 6 ms require m below 5/9. At 20 MB the graph shows 60%, still too high. At 30 MB it shows 40%, giving 4.6 ms.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 50,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A file system uses an in-memory cache to cache disk blocks. The miss rate of the cache is shown in the figure. The latency to read a block from the cache is 1 ms and to read a block from the disk is 10ms. Assume that the cost of checking whether a block exists in the cache is negligible. Available cache sizes are in multiples of 10MB. \n[img:coa76-0.jpg] \nThe smallest cache size required to ensure an average read latency of less than 6ms is_________\nMB.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=22",
+    "reference": "https://gateoverflow.in/39592/gate2016-2-50",
+    "answer": "30",
+    "ranges": [
+      [
+        30,
+        30
+      ]
+    ]
+  },
+  {
+    "id": "coa-2017-CS-1-11",
+    "chapter": 1,
+    "topic": "Field addressing",
+    "why": "The register holds the base address of the structure. The grade field follows the 100-element marks array at a fixed displacement X. Add X to R1 to select the field directly. The option written X(R1) implements this addressing mode.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the C struct defined below:\n\n[code]struct data {\n    int marks[100];\n    char grade;\n    int cnumber;\n};\nstruct data student;[/code]\n\nThe base address of student is available in register R1. The field student.grade can be\naccessed efficiently using",
+    "options": [
+      "Post-increment addressing mode. (R1)+",
+      "Pre-decrement addressing mode, -(R1)",
+      "Register direct addressing mode, R1",
+      "Index addressing mode, X(R1), where X is an offset represented in 2's complement 16-bit representation"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=21",
+    "reference": "https://gateoverflow.in/118291/gate2017-1-11",
+    "answer": "D"
+  },
+  {
+    "id": "coa-2017-CS-1-25",
+    "chapter": 8,
+    "topic": "Local versus global misses",
+    "why": "A thousand instructions generate 1400 references. Ten percent miss L1, so only 140 reach L2. Seven L2 misses divided by these 140 lookups give a local miss rate of 0.05. Dividing by the instruction count would measure misses per instruction.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 25,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a two-level cache hierarchy with L1 and L2 caches. An application incurs 1.4\nmemory accesses per instruction on average. For this application, the miss rate of L1 cache 0.1, the L2 cache experiences, on average, 7 misses per 1000 instructions. The miss rate of L2 expressed correct to two decimal places is ___________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=20",
+    "reference": "https://gateoverflow.in/118305/gate2017-1-25",
+    "answer": "0.05",
+    "ranges": [
+      [
+        0.05,
+        0.05
+      ]
+    ]
+  },
+  {
+    "id": "coa-2017-CS-1-49",
+    "chapter": 1,
+    "topic": "PC-relative displacement",
+    "why": "The branch is instruction i+3. By the time its displacement is applied the PC points to i+4. Returning to i therefore requires moving back four instruction lengths. At four bytes each the signed displacement is −16.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 49,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a RISC machine where each instruction is exactly 4 bytes long. Conditional and\nunconditional branch instructions use PC- relative addressing mode with Offset specified in\nbytes to the target location of the branch instruction. Further the Offset is always with respect\nto the address of the next instruction in the program sequence. Consider the following\ninstruction sequence.\n\n[img:coa73-0.jpg]\n\nIf the target of the branch instruction is i, then the decimal value of the Offset is __________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=20",
+    "reference": "https://gateoverflow.in/118332/gate2017-1-49",
+    "answer": "-16",
+    "ranges": [
+      [
+        -16,
+        -16
+      ]
+    ]
+  },
+  {
+    "id": "coa-2017-CS-1-50",
+    "chapter": 4,
+    "topic": "Stage subdivision",
+    "why": "The original clock is 20+2 = 22 ns. Twenty instructions on five stages need 24 cycles, or 528 ns. Splitting creates six stages with a 12+2 = 14 ns clock. Now 25 cycles take 350 ns. Speedup is 528/350 ≈ 1.51.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 50,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Instructions execution in a processor is divided into 5 stages. Instruction Fetch (IF),\nInstruction Decode (ID) , Operand Fetch (OF), Execute (EX), and Write Back (WB), These\nstages take 5,4,20, 10 and 3 nanoseconds (ns) respectively. A pipelined implementation of\nthe processor requires buffering between each pair of consecutive stages with a delay of 2ns. \n\nTwo pipelined implementations of the processor are contemplated.\n\n(i) a naive pipeline implementation (NP) with 5 stages and \n\n(ii) an efficient pipeline (EP) where the OF stage is divided into stages OF1 and OF2\nwith execution times of 12 ns and 8 ns respectively. \n\nThe speedup (correct to two decimal places) achieved by EP over NP in executing 20\nindependent instructions with no hazards is ________________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=20",
+    "reference": "https://gateoverflow.in/118719/gate2017-1-50",
+    "answer": "1.49–1.52",
+    "ranges": [
+      [
+        1.49,
+        1.52
+      ]
+    ]
+  },
+  {
+    "id": "coa-2017-CS-1-51",
+    "chapter": 7,
+    "topic": "LRU conflicts",
+    "why": "There are 128 sets. In set zero the sequence 0,128,256,128 repeats twice per round. After the first three compulsory misses, 128 stays hot while 0 and 256 replace one another. This gives two conflicts in round one and four per later round. Set one behaves identically. Total conflicts equal 2 × (2 + 9 × 4) = 76.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 51,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a 2-way set associative cache with 256 blocks and uses LRU replacement, Initially\nthe cache is empty. Conflict misses are those misses which occur due the contention of\nmultiple blocks for the same cache set. Compulsory misses occur due to first time access to\nthe block. The following sequence of accesses to memory blocks. \n\n(0,128,256,128,0,128,256,128,1,129,257,129,1,129,257,129)\n\nis repeated 10 times. The number of conflict misses experienced by the cache is ___________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=20",
+    "reference": "https://gateoverflow.in/118745/gate2017-1-51",
+    "answer": "76",
+    "ranges": [
+      [
+        76,
+        76
+      ]
+    ]
+  },
+  {
+    "id": "coa-2017-CS-1-54",
+    "chapter": 7,
+    "topic": "Changing associativity",
+    "why": "The block count stays N/B. Grouping sixteen lines per set divides the set count by 16, removing four index bits. With the same block and address sizes those four bits join the original ten tag bits to give fourteen.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 54,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A cache memory unit with capacity of N words and block size of B words is to be designed.\nIf it is designed as a direct mapped cache, the length of the TAG field is 10 bits. If the cache\nunit is now designed as a 16-way set-associative cache, the length of the TAG field is\n______bits.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=20",
+    "reference": "https://gateoverflow.in/118748/gate2017-1-54",
+    "answer": "14",
+    "ranges": [
+      [
+        14,
+        14
+      ]
+    ]
+  },
+  {
+    "id": "coa-2017-CS-2-29",
+    "chapter": 8,
+    "topic": "Solving for miss rates",
+    "why": "Let the local L2 miss rate be m, so L1 misses with probability 2m. The average gives 1 + 2m(8+18m) = 2. Solve 36m² + 16m − 1 = 0. The positive root is 1/18, so L1 and L2 rates are about 0.111 and 0.056 respectively.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 29,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "In a two-level cache system, the access times of [latex]L_{1}[/latex] and [latex]L_{2}[/latex] caches are 1 and 8 clock cycles, respectively. The miss penalty from L2 cache to main memory is 18 clock cycles . The miss rate of [latex]L_{1}[/latex] cache is twice that of [latex]L_{2}[/latex]. The average memory access time (AMAT) of this cache system is 2 cycles. This miss rates of [latex]L_{1}[/latex] and [latex]L_{2}[/latex] respectively are :",
+    "options": [
+      "0.111 and 0.056",
+      "0.056 and 0.111",
+      "0.0892 and 0.1784",
+      "0.1784 and 0.0892"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=19",
+    "reference": "https://gateoverflow.in/118371/gate2017-2-29",
+    "answer": "A"
+  },
+  {
+    "id": "coa-2017-CS-2-45",
+    "chapter": 8,
+    "topic": "Split first-level caches",
+    "why": "After an L1 miss the expected extra delay is 8 + 0.1 × 90 = 17 ns. Instruction reads average 2 + 0.2 × 17 = 5.4 ns. Data reads average 2 + 0.1 × 17 = 3.7 ns. Weight by the read mix to get 0.6 × 5.4 + 0.4 × 3.7 = 4.72 ns.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 45,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The read access times and the hit ratios for different caches in a memory hierarchy are as\ngiven below. \n[img:coa68-0.jpg] \n The read access time of main memory is 90 nanoseconds. Assume that the caches use the referred word-first read policy and the write back policy. Assume that all the caches are direct mapped caches. Assume that the dirty bit is always 0 for all the blocks in the caches. In execution of a program, 60% of memory reads are for instruction fetch and 40% are for memory operand fetch. The average read access time in nanoseconds (up to 2 decimal places) is______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=19",
+    "reference": "https://gateoverflow.in/118597/gate2017-2-45",
+    "answer": "4.72",
+    "ranges": [
+      [
+        4.72,
+        4.72
+      ]
+    ]
+  },
+  {
+    "id": "coa-2017-CS-2-53",
+    "chapter": 7,
+    "topic": "Tag width",
+    "why": "A 32-byte block uses five bits and 512 direct-mapped lines require nine. Remove both from the 32-bit byte address. The remaining 18 bits identify which memory block currently occupies the line.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 53,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a machine with a byte addressable main memory of [latex]2^{32}[/latex] bytes divided into blocks of size 32 bytes. Assume that a direct mapped cache having 512 cache lines is used with this machine. The size of the tag field in bits is ______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=19",
+    "reference": "https://gateoverflow.in/118613/gate2017-2-53",
+    "answer": "18",
+    "ranges": [
+      [
+        18,
+        18
+      ]
+    ]
+  },
+  {
+    "id": "coa-2018-CS-5",
+    "chapter": 2,
+    "topic": "RISC control",
+    "why": "In the classic RISC model, loads and stores handle memory while arithmetic uses registers. Fixed instruction widths simplify decoding. A regular set of operations also lends itself to hardwired control. All three features fit that model.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 5,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following processor design characteristics.\n I. Register-to-register arithmetic operations only\n\nII. Fixed-length instruction format \n\nIII. Hardwired control unit \nWhich of the characteristics above are used in the design of a RISC processor?",
+    "options": [
+      "I and II only",
+      "II and III only",
+      "I and III only",
+      "I, II and III"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=18",
+    "reference": "https://gateoverflow.in/204079/gate2018-5",
+    "answer": "D"
+  },
+  {
+    "id": "coa-2018-CS-9",
+    "chapter": 9,
+    "topic": "Interrupt sequence",
+    "why": "Complete the current instruction (Q), save process state (P) and load the handler address (T). After executing the ISR (R), restore the interrupted state (S). Saving state before redirecting the PC preserves the return point.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 9,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The following are some events that occur after a device controller issues an interrupt while process L is under execution.  \n(P) The processor pushes the process status of L onto the control stack.\n\n(Q) The processor finishes the execution of the current instruction.\n\n(R) The processor executes the interrupt service routine.\n\n(S) The processor pops the process status of L from the control stack.\n\n(T) The processor loads the new PC value based on the interrupt.\n\n Which one of the following is the correct order in which the events above occur?",
+    "options": [
+      "QPTRS",
+      "PTRSQ",
+      "TRPQS",
+      "QTPRS"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=18",
+    "reference": "https://gateoverflow.in/204083/gate2018-9",
+    "answer": "A"
+  },
+  {
+    "id": "coa-2018-CS-23",
+    "chapter": 6,
+    "topic": "DRAM refresh",
+    "why": "Eight four-bit chips supply a 32-bit word and refresh together. In each 2 ms interval the refresh sequence takes 2¹⁴ × 50 ns = 819.2 microseconds. The usable fraction is 1−819.2/2000 = 0.5904, or 59.04%.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 23,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A 32-bit wide main memory unit with a capacity of 1 GB is built using 256M x 4-bit DRAM chips. The number of rows of memory cells in the DRAM chip is [latex]2^{14}[/latex]. The time taken to perform one refresh operation is 50 nanoseconds. The refresh period is 2 milliseconds. The percentage (rounded to the closest integer) of the time available for performing the memory read/write operations in the main memory unit is __________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=17",
+    "reference": "https://gateoverflow.in/204097/gate2018-23",
+    "answer": "59–60",
+    "ranges": [
+      [
+        59,
+        60
+      ]
+    ]
+  },
+  {
+    "id": "coa-2018-CS-34",
+    "chapter": 7,
+    "topic": "General tag formula",
+    "why": "Each way contains 2ᴺ/K bytes. Index and offset together identify one byte within that capacity, taking N−log₂K bits. Subtract from P to get P−N+log₂K tag bits. Splitting the offset into word and byte fields does not change this sum.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 34,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The size of the physical address space of a processor is [latex]2^{P}[/latex] bytes. The word length is [latex]2^{W}[/latex] bytes. The capacity of cache memory is [latex]2^{N}[/latex] Bytes. The size of each cache block is [latex]2^{M}[/latex] words. For a K-way set-associative cache memory, the length (in number of bits) of the\ntag field is",
+    "options": [
+      "[latex]P-N-log_{2}K[/latex]",
+      "[latex]P-N+log_{2}K[/latex]",
+      "[latex]P-N-M-W-log_{2}K[/latex]",
+      "[latex]P-N-M-W+log_{2}K[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=17",
+    "reference": "https://gateoverflow.in/204108/gate2018-34",
+    "answer": "B"
+  },
+  {
+    "id": "coa-2018-CS-50",
+    "chapter": 4,
+    "topic": "Variable operation times",
+    "why": "The PO stage is occupied for 40 × 3 + 35 × 2 + 25 × 1 = 215 cycles. Earlier stages can keep it supplied and WB can drain one result each cycle. Add IF, ID and OF before the first operation and one final WB to get 219 cycles.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 50,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The instruction pipeline of a RISC processor has the following stages: Instruction Fetch (IF), Instruction Decode (ID), Operand Fetch (OF), Perform Operation (PO) and Writeback (WB). The IF, ID, OF and WB stages take 1 clock cycle each for every instruction. Consider a sequence of 100 instructions. In the PO stage, 40 instructions take 3 clock cycles each, 35 instructions take 2 clock cycles each, and the remaining 25 instructions take 1 clock cycle each. Assume that there are no data hazards and no control hazards. \nThe number of clock cycles required for completion of execution of the sequence of instructions is ______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=17",
+    "reference": "https://gateoverflow.in/204125/gate2018-50",
+    "answer": "219",
+    "ranges": [
+      [
+        219,
+        219
+      ]
+    ]
+  },
+  {
+    "id": "coa-2018-CS-51",
+    "chapter": 1,
+    "topic": "Expanding opcodes",
+    "why": "Integer and floating registers need four and six bits. Types 1 and 2 each use twelve operand bits and together take 12 of 16 four-bit prefixes. Extend the four remaining prefixes by two bits to get 16 choices for type 3. Fourteen are used. Extend the last two by four bits to obtain 32 type-4 operations.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 51,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A processor has 16 integer registers (R0, R1,...,R15) and 64 floating point registers (F0, F1,...,F63). It uses a 2-byte instruction format. There are four categories of instructions: Type-1, Type-2, Type-3, and Type-4. Type-1 category consists of four instructions, each with 3 integer register operands (3Rs). Type-2 category consists of eight instructions, each with 2 floating point register operands (2Fs). Type-3 category consists of fourteen instructions, each with one integer register operand and one floating point register operand (1R+1F). Type-4 category consists of N instructions, each with a floating point register operand (1F). \n\nThe maximum value of N is __________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=17",
+    "reference": "https://gateoverflow.in/204126/gate2018-51",
+    "answer": "32",
+    "ranges": [
+      [
+        32,
+        32
+      ]
+    ]
+  },
+  {
+    "id": "coa-2019-CS-1",
+    "chapter": 7,
+    "topic": "Fully associative fields",
+    "why": "Any block may occupy any line, so the address contains no index. The low four bits select a byte in the 16-byte block. Compare all remaining 28 bits against stored tags, giving 28 tag bits and zero index bits.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 1,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A certain processor uses a fully associative cache of size 16 kB, The cache block size is 16 bytes. Assume that the main memory is byte addressable and uses a 32-bit address. How many bits are required for the Tag and the Index fields respectively in the addresses generated by the processor?",
+    "options": [
+      "24 bits and 0 bits",
+      "28 bits and 4 bits",
+      "24 bits and 4 bits",
+      "28 bits and 0 bits"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=15",
+    "reference": "https://gateoverflow.in/302847/gate2019-cs-1",
+    "answer": "D",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "coa-2019-CS-2",
+    "chapter": 6,
+    "topic": "Decoding a range",
+    "why": "The AND gate requires A15 and A14 high, A13 and A12 low and A11 high. This fixes the prefix 11001. Fill the remaining eleven bits first with zeros and then with ones to obtain C800 through CFFF.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 2,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The chip select logic for a certain DRAM chip in a memory system design is shown below. Assume that the memory system has 16 address lines denoted by [latex]A_{15} \\; to \\; A_0[/latex]. What is the range of address (in hexadecimal) of the memory system that can get enabled by the chip select (CS) signal? \n[img:coa59-0.jpg]",
+    "options": [
+      "C800 to CFFF",
+      "CA00 to CAFF",
+      "C800 to C8FF",
+      "DA00 to DFFF"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=15",
+    "reference": "https://gateoverflow.in/302846/gate2019-cs-2",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "coa-2019-CS-45",
+    "chapter": 8,
+    "topic": "Refill bandwidth",
+    "why": "Each miss moves 8 × 4 = 32 bytes. Address acceptance, fetching and transmission occupy 1 + 3 + 8 = 12 cycles. At 60 million cycles/s this permits five million blocks/s. Multiply by 32 to obtain 160 million bytes/s.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 45,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A certain processor deploys a single-level cache. The cache block size is 8 words and the word size is 4 bytes. The memory system uses a 60-MHz clock. To service a cache-miss, the memory controller first takes 1 cycle to accept the starting address of the block, it then takes 3 cycles to fetch all the eight words of the block, and finally transmits the words of the requested block at the rate of 1 word per cycle. The maximum bandwidth for the memory system when the program running on the processor issues a series of read operations is _________[latex]\\times 10^6[/latex] bytes/sec.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=15",
+    "reference": "https://gateoverflow.in/302803/gate2019-cs-45",
+    "answer": "160",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        160,
+        160
+      ]
+    ]
+  },
+  {
+    "id": "coa-2020-CS-3",
+    "chapter": 9,
+    "topic": "Interrupt priority",
+    "why": "A daisy chain grants priority by device position. A vector supplies handler identification directly, making the claim about polling in II false. Periodic device status checks describe actual polling. On a shared bus, the CPU and DMA controller must take turns as bus master, ruling out IV. Thus I and III hold.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 3,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following statements.\n\nI. Daisy chaining is used to assign priorities in attending interrupts.\n\nII. When a device raises a vectored interrupt, the CPU does polling to identify the source of interrupt.\n\nIII. In polling,the CPU periodically checks the status bits to know if any device needs its attention.\n\nIV. During DMA, both the CPU and DMA controller can be bus masters at the same time.\n\nWhich of the above statements is/are TRUE?",
+    "options": [
+      "I and II only",
+      "I and IV only",
+      "I and III only",
+      "III only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=15",
+    "reference": "https://gateoverflow.in/333228/gate2020-cs-3",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "coa-2020-CS-4",
+    "chapter": 2,
+    "topic": "Single-bus micro-operations",
+    "why": "Fetch by copying PC to MAR and starting a read (3), then load IR from MDR (5). Save R1 in TEMP1 (2) so R2 can use the bus while the ALU adds (1). TEMP2 now holds the result for R0 (4). Thus 3, 5, 2, 1, 4.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 4,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following data path diagram. \n[img:coa56-0.jpg]\n Consider an instruction: [latex]R0\\leftarrow R1+R2[/latex]. The following steps are used to execute it over the given data path. Assume that PC is incremented appropriately. The subscripts r and w indicate read and write operations, respectively. \n\n[latex]1. \\; R2_r,TEMP1_r,ALU_{add},TEMP2_w[/latex]  \n  [latex]2. \\; R1_r,TEMP1_w[/latex] \n [latex]3. \\; PC_r,MAR_w,MEM_r[/latex]  \n[latex]4. \\; TEMP2_r,R0_w[/latex] \n [latex]5. \\; MDR_r,IR_w[/latex]\n\nWhich one of the following is the correct order of execution of the above steps?",
+    "options": [
+      "2,1,4,5,3",
+      "1,2,4,3,5",
+      "3,5,2,1,4",
+      "3,5,1,2,4"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=14",
+    "reference": "https://gateoverflow.in/333227/gate2020-cs-4",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "coa-2020-CS-21",
+    "chapter": 8,
+    "topic": "Block refill timing",
+    "why": "A block holds 256/8 = 32 words. Its refill takes 20 + 31 × 5 = 175 ns. Charging every lookup gives 3 + 0.06 × 175 = 13.5 ns. Treating 175 ns as the entire miss time gives 0.94 × 3 + 0.06 × 175 = 13.32 ns, rounded to 13.3. The official key accepts both discrete values.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 21,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A direct mapped cache memory of 1 MB has a block size of 256 bytes. The cache has an access time of 3 ns and a hit rate of 94%. During a cache miss, it takes 20 ns to bring the first word of a block from the main memory, while each subsequent word takes 5 ns. The word size is 64 bits. The average memory access time in ns (round off to 1 decimal place) is______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=14",
+    "reference": "https://gateoverflow.in/333210/gate2020-cs-21",
+    "answer": "13.3 or 13.5",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        13.3,
+        13.3
+      ],
+      [
+        13.5,
+        13.5
+      ]
+    ]
+  },
+  {
+    "id": "coa-2020-CS-30",
+    "chapter": 7,
+    "topic": "Hexadecimal indexing",
+    "why": "There are 65536/(4 × 256) = 64 sets. Drop the final byte, then mask the next byte with 0x3F. The set indices in hexadecimal are 08, 28, 28 and 08. A2 and A3 therefore match, as do A1 and A4.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A computer system with a word length of 32 bits has a 16 MB byte-addressable main memory and a 64 KB, 4-way set associative cache memory with a block size of 256 bytes. Consider the following four physical addresses represented in hexadecimal notation.\n\nA1=0x42C8A4,\n\nA2=0x546888,\n\nA3=0x6A289C,\n A4=0x5E4880\n\nWhich one of the following is TRUE?",
+    "options": [
+      "A1 and A4 are mapped to different cache sets.",
+      "A2 and A3 are mapped to the same cache set.",
+      "A3 and A4 are mapped to the same cache set.",
+      "A1 and A3 are mapped to the same cache set."
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=14",
+    "reference": "https://gateoverflow.in/333201/gate2020-cs-30",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "coa-2020-CS-43",
+    "chapter": 4,
+    "topic": "Mixed stall costs",
+    "why": "The original time is 5/2.5 = 2 ns per instruction. Cache misses add 0.30 × 0.05 × 50 = 0.75 cycles. Branches add 0.10 × 0.50 × 2 = 0.10. The pipeline needs 1.85/2 = 0.925 ns per instruction, giving speedup 2/0.925 ≈ 2.16.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 43,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a non-pipelined processor operating at 2.5 GHz. It takes 5 clock cycles to complete an instruction. You are going to make a 5-stage pipeline out of this processor. Overheads associated with pipelining force you to operate the pipelined processor at 2 GHz. In a given program, assume that 30% are memory instructions, 60% are ALU instructions and the rest are branch instructions. 5% of the memory instructions cause stalls of 50 clock cycles each due to cache misses and 50% of the branch instructions cause stalls of 2 cycles each. Assume that there are no stalls associated with the execution of ALU instructions. For this program, the speedup achieved by the pipelined processor over the non-pipelined processor (round off to 2 decimal places) is________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=14",
+    "reference": "https://gateoverflow.in/333188/gate2020-cs-43",
+    "answer": "2.15–2.18",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        2.15,
+        2.18
+      ]
+    ]
+  },
+  {
+    "id": "coa-2020-CS-44",
+    "chapter": 1,
+    "topic": "Expanding opcodes",
+    "why": "Each register name occupies six bits. An R instruction needs twelve operand bits, giving 16 possible four-bit prefixes. I uses ten operand bits, so four I opcodes fit under each such prefix. Eight I opcodes consume two prefixes, leaving fourteen for R.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 44,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A processor has 64 registers and uses 16-bit instruction format. It has two types of instructions: I-type and R-type. Each I-type instruction contains an opcode, a register name, and a 4-bit immediate value. Each R-type instruction contains an opcode and two register names. If there are 8 distinct I-type opcodes, then the maximum number of distinct R-type opcodes is _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=14",
+    "reference": "https://gateoverflow.in/333187/gate2020-cs-44",
+    "answer": "14",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        14,
+        14
+      ]
+    ]
+  },
+  {
+    "id": "coa-2021-CS-1-22",
+    "chapter": 7,
+    "topic": "Direct mapping",
+    "why": "The 32 KB cache stores 512 blocks of 64 bytes. Use nine bits for the line and six for the byte within it. The tag takes the remaining 32−9−6 = 17 bits.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 22,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a computer system with a byte-addressable primary memory of size [latex]2^{32} \\text{ bytes}[/latex]. Assume the computer system has a direct-mapped cache of size [latex]32 KB (1 KB = 2^{10}  \\text{ bytes})[/latex], and each cache block is of size 64 bytes.\n\nThe size of the tag field is __________ bits.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=11",
+    "reference": "https://gateoverflow.in/357429/gate-cse-2021-set-1-question-22",
+    "answer": "17",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        17,
+        17
+      ]
+    ]
+  },
+  {
+    "id": "coa-2021-CS-1-53",
+    "chapter": 4,
+    "topic": "Pipeline time",
+    "why": "The 160 ns stage limits the clock. Include 5 ns of register overhead per cycle. With five stages the 100th instruction completes on cycle 100+5−1 = 104. Multiplying by 165 ns gives 17,160 ns.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 53,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A five-stage pipeline has stage delays of 150, 120, 150, 160 and 140 nanoseconds. The registers that are used between the pipeline stages have a delay of 5 nanoseconds each.\nThe total time to execute 100 independent instructions on this pipeline, assuming there are no pipeline stalls, is _______ nanoseconds.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=11",
+    "reference": "https://gateoverflow.in/357398/gate-cse-2021-set-1-question-53",
+    "answer": "17160",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        17160,
+        17160
+      ]
+    ]
+  },
+  {
+    "id": "coa-2021-CS-1-55",
+    "chapter": 1,
+    "topic": "Branch target trace",
+    "why": "The initial four-byte MOV loads 10 into R1. Address 1004 is the second instruction, so branching there does not reset the counter. The ten iterations write addresses 3000 through 3009. R3 then reaches 3010 but the branch falls through, leaving that byte at 50.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 55,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following instruction sequence where registers [latex]R_1,R_2 \\text{ and }R_3[/latex] are general purpose and [latex]MEMORY[X][/latex] denotes the content at the memory location [latex]X[/latex].\n\n[latex]\\begin{array}{llc} \\textbf{Instruction} & \\textbf{Semantics} & \\textbf{Instruction Size} \\text{ (bytes)} \\\\ \\hline \\text{MOV } R1, (5000) & R1 \\leftarrow \\text{MEMORY}[5000] & 4 \\\\ \\hline \\text{MOV } R2, (R3) & R2 \\leftarrow \\text{MEMORY}[R3] & 4 \\\\ \\hline \\text{ADD} R2, R1 & R2 \\leftarrow R1 + R2 & 2 \\\\ \\hline \\text{MOV } (R3), R2 & \\text{MEMORY}[R3] \\leftarrow R2 & 4 \\\\ \\hline \\text{INC } R3 & R3 \\leftarrow R3+1 & 2 \\\\ \\hline \\text{DEC } R1 & R1 \\leftarrow R1-1 & 2 \\\\ \\hline \\text{BNZ } 1004 & \\text{Branch if not zero to the} & 2 \\\\ & \\text{given absolute address} \\\\ \\hline \\text{HALT} & \\text{Stop} & 1 \\\\ \\hline \\end{array}[/latex]\n\nAssume that the content of the memory location 5000 is 10, and the content of the register [latex]R_3[/latex] is 3000. The content of each of the memory locations from 3000 to 3020 is 50. The instruction sequence starts from the memory location 1000. All the numbers are in decimal format. Assume that the memory is byte addressable.\n\nAfter the execution of the program, the content of memory location 3010 is ____________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=10",
+    "reference": "https://gateoverflow.in/357397/gate-cse-2021-set-1-question-55",
+    "answer": "50",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        50,
+        50
+      ]
+    ]
+  },
+  {
+    "id": "coa-2021-CS-2-19",
+    "chapter": 7,
+    "topic": "Ways per set",
+    "why": "The 64-byte block uses six offset bits. Subtract 22 tag and six offset bits from 32 to leave four index bits, or 16 sets. The cache has 2048/64 = 32 lines, giving two ways per set.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 19,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a set-associative cache of size 2KB ([latex]1KB=2^{10}[/latex] bytes) with cache block size of 64 bytes. Assume that the cache is byte-addressable and a 32 -bit address is used for accessing the cache. If the width of the tag field is 22 bits, the associativity of the cache is ______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=10",
+    "reference": "https://gateoverflow.in/357521/gate-cse-2021-set-2-question-19",
+    "answer": "2",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "coa-2021-CS-2-20",
+    "chapter": 9,
+    "topic": "Stolen cycles",
+    "why": "The DMA receives 0.005 × 2,000,000 = 10,000 cycles per second. Each carries one eight-bit character. Multiply by eight to get 80,000 bits per second.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 20,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a computer system with DMA support. The DMA module is transferring one 8-bit character in one CPU cycle from a device to memory through cycle stealing at regular intervals. Consider a 2 MHz processor. If 0.5% processor cycles are used for DMA, the data transfer rate of the device is __________ bits per second.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=10",
+    "reference": "https://gateoverflow.in/357520/gate-cse-2021-set-2-question-20",
+    "answer": "80000",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        80000,
+        80000
+      ]
+    ]
+  },
+  {
+    "id": "coa-2021-CS-2-27",
+    "chapter": 7,
+    "topic": "Write allocation",
+    "why": "A write-through L1 propagates every change, so a read miss can discard a victim without writing a dirty line to L2. Allocation on a write miss is a separate choice. Write-back commonly uses write allocate, disproving S2.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 27,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Assume a two-level inclusive cache hierarchy, L1 and L2, where L2 is the larger of the two. Consider the following statements.\n\nS1: Read misses in a write through L1 cache do not result in writebacks of dirty lines to the L2\n\nS2: Write allocate policy must be used in conjunction with write through caches and no-write allocate policy is used with writeback caches.\n\nWhich of the following statements is correct?",
+    "options": [
+      "S1  is true and S2 is false",
+      "S1  is false and S2 is true",
+      "S1  is true and S2 is true",
+      "S1  is false and S2 is false"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=10",
+    "reference": "https://gateoverflow.in/357513/gate-cse-2021-set-2-question-27",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "coa-2021-CS-2-53",
+    "chapter": 5,
+    "topic": "Forwarding speedup",
+    "why": "Four ADDs and four MULs occupy EX for 4 + 8 = 12 cycles. With forwarding, add two stages before EX and two after for 16 cycles. Without it each of seven dependences must wait through MEM and WB before reading in EX, adding 14 cycles. The ratio is 30/16 = 1.875.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 53,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a pipelined processor with 5 stages, Instruction Fetch(IF), Instruction Decode(ID), Execute (EX), Memory Access (MEM), and Write Back (WB). Each stage of the pipeline, except the EX stage, takes one cycle. Assume that the ID stage merely decodes the instruction and the register read is performed in the EX stage. The EX stage takes one cycle for ADD instruction and two cycles for MUL instruction. Ignore pipeline register latencies.\n\nConsider the following sequence of 8 instructions:\n\nADD, MUL, ADD, MUL, ADD, MUL, ADD, MUL\n\nAssume that every MUL instruction is data-dependent on the ADD instruction just before it and every ADD instruction (except the first ADD) is data-dependent on the MUL instruction just before it. The speedup defined as follows.\n\n[latex]\\textit{Speedup} = \\dfrac{\\text{Execution time without operand forwarding}}{\\text{Execution time with operand forwarding}}[/latex]\n\nThe Speedup achieved in executing the given instruction sequence on the pipelined processor (rounded to 2 decimal places) is _____________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=10",
+    "reference": "https://gateoverflow.in/357484/gate-cse-2021-set-2-question-53",
+    "answer": "1.87–1.88",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        1.87,
+        1.88
+      ]
+    ]
+  },
+  {
+    "id": "coa-2022-CS-17",
+    "chapter": 9,
+    "topic": "Bulk transfer",
+    "why": "DMA moves a block between device and memory after CPU setup. Programmed, polling and interrupt-driven CPU transfers spend processor instructions on the data movement itself. For a large block DMA amortizes setup and delivers the highest throughput here.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 17,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following facilitates transfer of bulk data from hard disk to main memory with the highest throughput?",
+    "options": [
+      "DMA based I/O transfer",
+      "Interrupt driven I/O transfer",
+      "Polling based I/O transfer",
+      "Programmed I/O transfer"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "A",
+    "scan": "coa44.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "coa-2022-CS-24",
+    "chapter": 7,
+    "topic": "Dirty eviction",
+    "why": "Write-through keeps the lower copy current and needs no dirty flag. Write-back can defer writes, even on hits, and a read miss can evict a modified LRU line. Thus A, B and D are false. C correctly describes a clean write-through eviction.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 24,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Let WB and WT be two set associative cache organizations that use LRU algorithm for cache block replacement. WB is a write back cache and WT is a write through cache. Which of the following statements is/are FALSE?",
+    "options": [
+      "Each cache block in WB and WT has a dirty bit.",
+      "Every write hit in WB leads to a data transfer from cache to main memory.",
+      "Eviction of a block from WT will not lead to data transfer from cache to main memory.",
+      "A read miss in WB will never lead to eviction of a dirty block from WB."
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "ABD",
+    "scan": "coa43.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "coa-2022-CS-33",
+    "chapter": 8,
+    "topic": "Break-even hit rate",
+    "why": "The original mean latency is 10 + 0.2 × 100 = 30 ns. For the new cache require 15 + (1−h) × 100 ≤ 30. The miss rate can be at most 0.15, so h must reach 0.85.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 33,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A cache memory that has a hit rate of 0.8 has an access latency 10 ns and miss penalty 100 ns. An optimization is done on the cache to reduce the miss rate. However, the optimization results in an increase of cache access latency to 15 ns, whereas the miss penalty is not affected. The minimum hit rate (rounded off to two decimal places) needed after the optimization such that it should not increase the average memory access time is _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "0.85",
+    "scan": "coa42.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        0.85,
+        0.85
+      ]
+    ]
+  },
+  {
+    "id": "coa-2022-CS-40",
+    "chapter": 2,
+    "topic": "Decoder and multiplexer",
+    "why": "The memory needs one of 1024 word lines enabled by a ten-bit address. The register file needs one of 32 selected by five bits. Both are decoding tasks. M then selects one of the two resulting data words through a 2-to-1 multiplexer.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 40,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a digital display system (DDS) shown in the figure that displays the contents of register X. A 16-bit code word is used to load a word in X, either from S or from R. S is a 1024-word memory segment and R is a 32-word register file. Based on the value of mode bit M, T selects an input word to load in X. P and Q interface with the corresponding bits in the code word to choose the addressed word. Which one of the following represents the functionality of P, Q, and T?\n[img:coa41-0.jpg]",
+    "options": [
+      "P is 10:1 multiplexer; \nQ is 5:1 multiplexer; \nT is 2:1 multiplexer",
+      "P is [latex]10:2^{10}[/latex] decoder; \nQ is [latex]5:2^{5}[/latex] decoder; \nT is 2:1 encoder",
+      "P is [latex]10:2^{10}[/latex] decoder; \nQ is [latex]5:2^{5}[/latex] decoder; \nT is 2:1 multiplexer",
+      "P is 1:10 de-multiplexer;\nQ is 1:5 de-multiplexer; \nT is 2:1 multiplexer"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "C",
+    "scan": "coa41.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "coa-2022-CS-54",
+    "chapter": 7,
+    "topic": "Block conflicts",
+    "why": "The cache has 32 lines and six offset bits. P and S share the block beginning at A240, index 9. Q and R differ by one entire cache capacity and compete for index 10. Thus P stays, S always hits and R repeatedly displaces Q. P is still present at the end.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 54,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a system with 2 KB direct mapped data cache with a block size of 64 bytes. The system has a physical address space of 64 KB and a word length of 16 bits. During the execution of a program, four data words P, Q, R, and S are accessed in that order 10 times (i.e., PQRSPQRS...). Hence, there are 40 accesses to data cache altogether. Assume that the data cache is initially empty and no other data words are accessed by the program. The addresses of the first bytes of P, Q, R, and S are 0xA248, 0xC28A, 0xCA8A, and 0xA262, respectively. For the execution of the above program, which of the following statements is/are TRUE with respect to the data cache?",
+    "options": [
+      "Every access to S is a hit.",
+      "Once P is brought to the cache it is never evicted.",
+      "At the end of the execution only R and S reside in the cache.",
+      "Every access to R evicts Q from the cache."
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "ABD",
+    "scan": "coa40.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "coa-2022-CS-61",
+    "chapter": 5,
+    "topic": "Prediction accuracy",
+    "why": "Without prediction the CPI is 1 + 0.3 × 2 = 1.6. Only 20% of branches still pay the penalty with prediction, so CPI becomes 1 + 0.3 × 0.2 × 2 = 1.12. At equal frequency speedup is 1.6/1.12 ≈ 1.43.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 61,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A processor [latex]X_1[/latex] operating at 2 GHz has a standard 5-stage RISC instruction pipeline having a base CPI (cycles per instruction) of one without any pipeline hazards. For a given program P that has 30% branch instructions, control hazards incur 2 cycles stall for every branch. A new version of the processor [latex]X_2[/latex] operating at same clock frequency has an additional branch predictor unit (BPU) that completely eliminates stalls for correctly predicted branches. There is neither any savings nor any additional stalls for wrong predictions. There are no structural hazards and data hazards for [latex]X_1[/latex] and [latex]X_2[/latex]. If the BPU has a prediction accuracy of 80%, the speed up (rounded   off to   two decimal places)   obtained   by [latex]X_2[/latex]    over   [latex]X_1[/latex]   in executing P is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "1.42–1.45",
+    "scan": "coa39.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        1.42,
+        1.45
+      ]
+    ]
+  },
+  {
+    "id": "coa-2023-CS-33",
+    "chapter": 4,
+    "topic": "Balanced throughput",
+    "why": "The slowest stage sets a 20 ns clock. With three stages and no stalls the first completion requires three cycles and the next 99 require one each. The elapsed time is 102 × 20 = 2040 ns.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 33,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a 3-stage pipelined processor having a delay of 10 ns (nanoseconds),\n20 ns, and 14 ns, for the first, second, and the third stages, respectively. Assume\nthat there is no other delay and the processor does not suffer from any pipeline\nhazards. Also assume that one instruction is fetched every cycle.\n\nThe total execution time for executing 100 instructions on this processor is _______\nns",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "2040",
+    "scan": "coa38.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "ranges": [
+      [
+        2040,
+        2040
+      ]
+    ]
+  },
+  {
+    "id": "coa-2023-CS-34",
+    "chapter": 9,
+    "topic": "Polling overhead",
+    "why": "In one second there are 100 polls consuming 100 × 100 microseconds = 10 ms. Processing the one key adds 0.2 ms. The interrupt alternative spends 1 ms in total. The ratio of busy fractions is 10.2/1 = 10.2.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 34,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A keyboard connected to a computer is used at a rate of 1 keystroke per second.\nThe computer system polls the keyboard every 10 ms (milli seconds) to check for\na keystroke and consumes 100 [latex] \\mu s[/latex] (micro seconds) for each poll. If it is determined\nafter polling that a key has been pressed, the system consumes an additional 200\n[latex] \\mu s[/latex] to process the keystroke. Let [latex] T_1[/latex] denote the fraction of a second spent in polling\nand processing a keystroke.\n\nIn an alternative implementation, the system uses interrupts instead of polling.\nAn interrupt is raised for every keystroke. It takes a total of 1 ms for servicing an\ninterrupt and processing a keystroke. Let  [latex] T_2[/latex] denote the fraction of a second spent\nin servicing the interrupt and processing a keystroke.\nThe ratio [latex] \\frac{T_1}{T_2}[/latex]\nis ______ . (Rounded off to one decimal place)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "10.2",
+    "scan": "coa37.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "ranges": [
+      [
+        10.2,
+        10.2
+      ]
+    ]
+  },
+  {
+    "id": "coa-2023-CS-41",
+    "chapter": 1,
+    "topic": "Translating a loop",
+    "why": "Multiplication by eight becomes a left shift by three. Each 32-bit integer occupies four bytes, so both pointers advance by four. Jump back to L01 to repeat the bounds test before another load. The tuple is (3, 4, 4, L01).",
+    "year": 2023,
+    "paper": "CS",
+    "no": 41,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the given C-code and its corresponding assembly code, with a few\noperands U1-U4 being unknown. Some useful information as well as the semantics\nof each unique assembly instruction is annotated as inline comments in the code.\nThe memory is byte-addressable.\n[img:coa36-0.jpg]\nWhich one of the following options is a CORRECT replacement for operands in\nthe position (U1, U2, U3, U4) in the above assembly code?",
+    "options": [
+      "(8, 4, 1, L02)",
+      "(3, 4, 4, L01)",
+      "(8, 1, 1, L02)",
+      "(3, 1, 1, L01)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "B",
+    "scan": "coa36.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "coa-2023-CS-42",
+    "chapter": 6,
+    "topic": "Chip selection",
+    "why": "For address zero inside each chip, clear all ten local address wires. Only IA4 and IA3 vary. Their binary weights are 16 and 8, so the four decoder choices correspond to 0, 8, 16 and 24.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A 4 kilobyte (KB) byte-addressable memory is realized using four 1 KB memory\nblocks. Two input address lines (IA4 and IA3) are connected to the chip select\n(CS) port of these memory blocks through a decoder as shown in the figure. The\nremaining ten input address lines from IA11-IA0 are connected to the address\nport of these blocks. The chip select (CS) is active high. \n[img:coa35-0.jpg]\nThe input memory addresses (IA11-IA0), in decimal, for the starting locations\n(Addr=0) of each block (indicated as X1, X2, X3, X4 in the figure) are among the\noptions given below. Which one of the following options is CORRECT?",
+    "options": [
+      "(0, 1, 2, 3)",
+      "(0, 1024, 2048, 3072)",
+      "(0, 8, 16, 24)",
+      "(0, 0, 0, 0)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "C",
+    "scan": "coa35.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "coa-2023-CS-64",
+    "chapter": 7,
+    "topic": "Tag without block size",
+    "why": "Index and offset together select a byte within one way. Each way holds 64 KB/8 = 8192 bytes, requiring 13 bits. The remaining 32−13 = 19 bits form the tag regardless of the block size.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 64,
+    "marks": 2,
+    "type": "NAT",
+    "text": "An 8-way set associative cache of size 64 KB (1 KB = 1024 bytes) is used in a\nsystem with 32-bit address. The address is sub-divided into TAG, INDEX, and\nBLOCK OFFSET.\n\nThe number of bits in the TAG is ____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "19",
+    "scan": "coa34.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "ranges": [
+      [
+        19,
+        19
+      ]
+    ]
+  },
+  {
+    "id": "coa-2024-CS-1-15",
+    "chapter": 9,
+    "topic": "I/O mechanisms",
+    "why": "Polling repeatedly spends CPU time checking readiness, while interrupts let the CPU do other work between events. This contradicts C. Cycle stealing uses isolated bus cycles, burst DMA amortizes control overhead and a vector speeds up dispatch.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following statements is FALSE?",
+    "options": [
+      "In the cycle stealing mode of DMA, one word of data is transferred between an I/O\ndevice and main memory in a stolen cycle",
+      "For bulk data transfer, the burst mode of DMA has a higher throughput than the\ncycle stealing mode",
+      "Programmed I/O mechanism has a better CPU utilization than the interrupt driven\nI/O mechanism",
+      "The CPU can start executing an interrupt service routine faster with vectored\ninterrupts than with non-vectored interrupts"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "C",
+    "scan": "coa33.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "coa-2024-CS-1-30",
+    "chapter": 5,
+    "topic": "Forwarding",
+    "why": "A bypass sends an older result to a younger instruction without waiting for register write-back. A MEM output can feed EX through an added path and selector. If a consumer needs data before it exists, a stall remains. The added hardware makes D false.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 30,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Consider a 5-stage pipelined processor with Instruction Fetch (IF), Instruction Decode (ID), Execute (EX), Memory Access (MEM), and Register Writeback (WB) stages. Which of the following statements about forwarding is/are CORRECT?",
+    "options": [
+      "In a pipelined execution, forwarding means the result from a source stage of an\nearlier instruction is passed on to the destination stage of a later instruction",
+      "In forwarding, data from the output of the MEM stage can be passed on to the\ninput of the EX stage of the next instruction",
+      "Forwarding cannot prevent all pipeline stalls",
+      "Forwarding does not require any extra hardware to retrieve the data from the\npipeline stages"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "ABC",
+    "scan": "coa32.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "coa-2024-CS-1-53",
+    "chapter": 7,
+    "topic": "Write policies",
+    "why": "LRU can select a dirty victim on a read miss in a write-back cache. A write hit can set its dirty bit. Write-through keeps memory current, so a displaced block needs no write-back on a read or write miss. These facts select B and C.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 53,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider two set-associative cache memory architectures: WBC, which uses the\nwrite back policy, and WTC, which uses the write through policy. Both of them use\nthe LRU (Least Recently Used) block replacement policy. The cache memory is\nconnected to the main memory. Which of the following statements is/are TRUE?",
+    "options": [
+      "A read miss in WBC never evicts a dirty block",
+      "A read miss in WTC never triggers a write back operation of a cache block to\nmain memory",
+      "A write hit in WBC can modify the value of the dirty bit of a cache block",
+      "A write miss in WTC always writes the victim cache block to main memory\nbefore loading the missed block to the cache"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "BC",
+    "scan": "coa31.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "coa-2024-CS-1-54",
+    "chapter": 8,
+    "topic": "Disk geometry",
+    "why": "A track holds 2¹² × 2¹⁰ = 2²² bytes. One cylinder includes a track on each of 32 surfaces, or 2²⁷ bytes. Divide 512 × 2³⁰ by 2²⁷ to get 4096 cylinders.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 54,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a 512 GB hard disk with 32 storage surfaces. There are 4096 sectors per\ntrack and each sector holds 1024 bytes of data. The number of cylinders in the hard\ndisk is ____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "4096",
+    "scan": "coa30.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        4096,
+        4096
+      ]
+    ]
+  },
+  {
+    "id": "coa-2024-CS-1-56",
+    "chapter": 8,
+    "topic": "Cache stall CPI",
+    "why": "Every instruction needs a fetch, costing 0.02 × 100 = 2 extra cycles on average. Only a quarter also access data, adding 0.25 × 0.08 × 100 = 2 cycles. CPI falls from 2+2+2 = 6 to 2 with a perfect cache, giving speedup 3.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 56,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A given program has 25% load/store instructions. Suppose the ideal CPI (cycles per\ninstruction) without any memory stalls is 2. The program exhibits 2% miss rate on\ninstruction cache and 8% miss rate on data cache. The miss penalty is 100 cycles.\nThe speedup (rounded off to two decimal places) achieved with a perfect cache (i.e.,\nwith NO data or instruction cache misses) is _________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "3",
+    "scan": "coa28.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "coa-2024-CS-2-11",
+    "chapter": 9,
+    "topic": "Cycle stealing",
+    "why": "One percent of 4 million cycles gives 40,000 DMA transfers per second. Each stolen cycle carries eight bytes or 64 bits. Multiplying gives 2,560,000 bits/s, written 25,60,000 in the choices.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider  a  computer  with  a  4  MHz  processor.  Its  DMA  controller  can  transfer 8 bytes in 1 cycle from a device to main memory through cycle stealing at regular intervals. Which one of the following is the data transfer rate (in bits per second) of the DMA controller if 1% of the processor cycles are used for DMA?",
+    "options": [
+      "2,56,000",
+      "3,200",
+      "25,60,000",
+      "32,000"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "C",
+    "scan": "coa27.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "coa-2024-CS-2-31",
+    "chapter": 5,
+    "topic": "Register dependencies",
+    "why": "I1 writes R3 and I2 reads it, giving RAW. I1 and I3 both write R3, giving WAW. I2 reads before I3 writes R3, giving WAR on that register. I3 produces R3 for I4, giving RAW. Only the first description matches.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 31,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "An instruction format has the following structure:\n\nInstruction Number: [latex]Opcode \\; \\; destination reg, \\;\\; source reg-1, \\;\\;source reg-2[/latex]\n\nConsider the following sequence of instructions to be executed in a pipelined\nprocessor:\n\nI1: DIV R3, R1, R2 \n\nI2: SUB R5, R3, R4 \n\nI3: ADD R3, R5, R6 \n\nI4: MUL R7, R3, R8 \n\nWhich of the following statements is/are TRUE",
+    "options": [
+      "There is a RAW dependency on R3 between I1 and I2",
+      "There is a WAR dependency on R3 between I1 and I3",
+      "There is a RAW dependency on R3 between I2 and I3",
+      "There is a WAW dependency on R3 between I3 and I4"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "A",
+    "scan": "coa26.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "coa-2024-CS-2-53",
+    "chapter": 8,
+    "topic": "Random sector reads",
+    "why": "At 6000 rpm one rotation takes 10 ms. A random sector requires an average 5 ms of rotation, 5 ms seek and 10/500 = 0.02 ms of transfer. Since the sectors are scattered, repeat all three costs 3000 times to obtain 30.06 seconds.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 53,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a disk with the following specifications: rotation speed of 6000 RPM,\naverage seek time of 5 milliseconds, 500 sectors/track, 512-byte sectors.\nA file has content stored in 3000 sectors located randomly on the disk. Assuming\naverage rotational latency, the total time (in seconds, rounded off to 2 decimal\nplaces) to read the entire file from the disk is _______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "29.5–30.5",
+    "scan": "coa25.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        29.5,
+        30.5
+      ]
+    ]
+  },
+  {
+    "id": "coa-2024-CS-2-57",
+    "chapter": 1,
+    "topic": "Opcode capacity",
+    "why": "Sixteen registers require four bits each and eight modes need three bits. Reserve 8 + 3 + 16 = 27 bits for the two registers, mode and scalar. Five opcode bits remain, supporting 32 choices for every mode.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 57,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A processor with 16 general purpose registers uses a 32-bit instruction format. The\ninstruction format consists of an opcode field, an addressing mode field, two register\noperand fields, and a 16-bit scalar field. If 8 addressing modes are to be supported,\nthe maximum number of unique opcodes possible for every addressing mode\nis _________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "32",
+    "scan": "coa24.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        32,
+        32
+      ]
+    ]
+  },
+  {
+    "id": "coa-2024-CS-2-58",
+    "chapter": 4,
+    "topic": "Effective CPI",
+    "why": "Start from one cycle per instruction. Data hazards add 0.2 × 2 cycles and control hazards add 0.2 × 3 cycles on average. Effective CPI is 2. The clocks match, so the speedup is 6/2 = 3.0.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 58,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A non-pipelined instruction execution unit operating at 2 GHz takes an average of\n6 cycles to execute an instruction of a program P. The unit is then redesigned to\noperate on a 5-stage pipeline at 2 GHz. Assume that the ideal throughput of the\npipelined unit is 1 instruction per cycle. In the execution of program P,\n20% instructions incur an average of 2 cycles stall due to data hazards and\n20% instructions incur an average of 3 cycles stall due to control hazards. The\nspeedup (rounded off to one decimal place) obtained by the pipelined design over\nthe non-pipelined design is ________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "2.9–3.1",
+    "scan": "coa23.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        2.9,
+        3.1
+      ]
+    ]
+  },
+  {
+    "id": "coa-2024-CS-2-61",
+    "chapter": 1,
+    "topic": "Field budgeting",
+    "why": "Each type contains 75 operations, requiring seven bits plus the type bit, so Y = 8. Each register needs six bits. The R format leaves X = 32−8−18 = 6. The I format leaves Z = 32−8−12 = 12. Hence X + 2Y + Z = 34.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 61,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A processor uses a 32-bit instruction format and supports byte-addressable memory\naccess. The ISA of the processor has 150 distinct instructions. The instructions are\nequally divided into two types, namely R-type and I-type, whose formats are shown\nbelow.\n\n[img:coa22-0.webp]\n\nIn the OPCODE, 1 bit is used to distinguish between I-type and R-type instructions\nand the remaining bits indicate the operation. The processor has 50 architectural\nregisters, and all register fields in the instructions are of equal size.\n\nLet X be the number of bits used to encode the UNUSED field, Y be the number\nof bits used to encode the OPCODE field, and Z be the number of bits used to\nencode the immediate value/address field. The value of X + 2Y + Z is ______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "34",
+    "scan": "coa22.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        34,
+        34
+      ]
+    ]
+  },
+  {
+    "id": "coa-2025-CS-1-11",
+    "chapter": 9,
+    "topic": "Interrupt entry",
+    "why": "Finish the current instruction so the PC identifies the continuation. Save that PC before replacing it with the ISR entry address. The required ordering is iii, i, ii. Loading the handler first would lose the return address.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Suppose a program is running on a non-pipelined single processor computer system. The computer is connected to an external device that can interrupt the processor asynchronously. The processor needs to execute the interrupt service routine (ISR) to serve this interrupt. The following steps (not necessarily in order) are taken by the processor when the interrupt arrives:\n\n     (i) The processor saves the content of the program counter.\n\n(ii) The program counter is loaded with the start address of the ISR.\n\n(iii) The processor finishes the present instruction.\n\nWhich ONE of the following is the CORRECT sequence of steps?",
+    "options": [
+      "(iii), (i), (ii)",
+      "(i), (iii), (ii)",
+      "(i), (ii), (iii)",
+      "(iii), (ii), (i)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "A",
+    "scan": "coa21.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "coa-2025-CS-1-27",
+    "chapter": 2,
+    "topic": "ALU operand paths",
+    "why": "Trace the two input multiplexers independently. Each can pass its own register or an immediate to the ALU. Register/register, register/immediate and immediate/immediate are therefore possible. The exclusivity claim in D fails.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 27,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "A partial data path of a processor is given in the figure, where [latex]RA[/latex], [latex]RB[/latex], and [latex]RZ[/latex] are 32-bit registers. Which option(s) is/are CORRECT related to arithmetic operations using the data path as shown? \n[img:coa20-0.webp]",
+    "options": [
+      "The data path can implement arithmetic operations involving two registers.",
+      "The data path can implement arithmetic operations involving one register and one immediate value.",
+      "The data path can implement arithmetic operations involving two immediate values.",
+      "The data path can only implement arithmetic operations involving one register and one immediate value."
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "ABC",
+    "scan": "coa20.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "coa-2025-CS-1-36",
+    "chapter": 7,
+    "topic": "Tag storage",
+    "why": "There are 2¹⁴/2⁴ = 2¹⁰ cache lines. Remove ten index and four offset bits from each 20-bit address to get six tag bits. Storing just those tags takes 6 × 2¹⁰ bits. Valid and dirty flags are separate.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a memory system with 1M bytes of main memory and 16K bytes of cache memory. Assume that the processor generates 20-bit memory address, and the cache block size is 16 bytes. If the cache uses direct mapping, how many bits will be required to store all the tag values? [Assume memory is byte addressable, 1K = [latex]2^{10}[/latex], 1M = [latex]2^{20}[/latex].]",
+    "options": [
+      "[latex]6 \\times 2^{10}[/latex]",
+      "[latex]8 \\times 2^{10}[/latex]",
+      "[latex]2^{12}[/latex]",
+      "[latex]2^{14}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "A",
+    "scan": "coa19.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "coa-2025-CS-1-37",
+    "chapter": 1,
+    "topic": "Immediate field",
+    "why": "Six bits distinguish 50 operations and six select one of 64 registers. R1 serves as both input and destination, so encode it only once. The immediate can use all 32−6−6 = 20 remaining bits.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 37,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A processor has 64 general-purpose registers and 50 distinct instruction types. An instruction is encoded in 32-bits. What is the maximum number of bits that can be used to store the immediate operand for the given instruction?\n\n ADD  R1, #25       // R1 = R1 + 25",
+    "options": [
+      "16",
+      "20",
+      "22",
+      "24"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "B",
+    "scan": "coa18.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "coa-2025-CS-1-53",
+    "chapter": 8,
+    "topic": "Inclusive access times",
+    "why": "The diagram already includes earlier lookup costs in the later times. The three disjoint outcomes have probabilities 0.95, 0.05 × 0.85 and 0.05 × 0.15. Weight 10, 20 and 200 ns respectively to get 9.5 + 0.85 + 1.5 = 11.85 ns.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 53,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A computer has a memory hierarchy consisting of two-level cache (L1 and L2) and a main memory. If the processor needs to access data from memory, it first looks into L1 cache. If the data is not found in L1 cache, it goes to L2 cache. If it fails to get the data from L2 cache, it goes to main memory, where the data is definitely available. Hit rates and access times of various memory units are shown in the figure. The average memory access time in nanoseconds (ns) is _________. (rounded off to two decimal places) \n[img:coa17-0.webp]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "11.83–11.87",
+    "scan": "coa17.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        11.83,
+        11.87
+      ]
+    ]
+  },
+  {
+    "id": "coa-2025-CS-2-28",
+    "chapter": 1,
+    "topic": "Architectural state",
+    "why": "A program names the architecturally visible registers, so the ISA defines their number. Different implementations can execute the same binary with different clock rates, cache sizes and numbers of cache levels. Only D is part of that contract.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 28,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following is/are part of an Instruction Set Architecture of a processor?",
+    "options": [
+      "The size of the cache memory",
+      "The clock frequency of the processor",
+      "The number of cache memory levels",
+      "The total number of registers"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "D",
+    "scan": "coa16.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "coa-2025-CS-2-39",
+    "chapter": 7,
+    "topic": "Address partition",
+    "why": "A one-byte block needs zero offset bits. Twelve index bits select 4096 lines, giving 4 KB of data. The additional four tag bits make a 16-bit address, covering 64 KB of byte-addressable memory.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 39,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "For a direct-mapped cache, 4 bits are used for the tag field and 12 bits are used to index into a cache block. The size of each cache block is one byte. Assume that there is no other information stored for each cache block.  \n\nWhich ONE of the following is the CORRECT option for the sizes of the main memory and the cache memory in this system (byte addressable), respectively?",
+    "options": [
+      "64 KB and 4 KB",
+      "128 KB and 16 KB",
+      "64 KB and 8 KB",
+      "128 KB and 6 KB"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "A",
+    "scan": "coa15.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "coa-2025-CS-2-55",
+    "chapter": 8,
+    "topic": "Local miss rates",
+    "why": "Pay 1 ns on every reference. The 10% L1 misses add 10 ns each, and 20% of those also add 100 ns. The weighted time is 1 + 0.10 × (10 + 0.20 × 100) = 4 ns.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 55,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Given a computing system with two levels of cache (L1 and L2) and a main memory. The first level (L1) cache access time is 1 nanosecond (ns) and the \"hit rate\" for L1 cache is 90% while the processor is accessing the data from L1 cache. Whereas, for the second level (L2) cache, the \"hit rate\" is 80% and the \"miss penalty\" for transferring data from L2 cache to L1 cache is 10 ns. The \"miss penalty\" for the data to be transferred from main memory to L2 cache is 100 ns. \n\nThen the average memory access time in this system in nanoseconds is ___________ . (rounded off to one decimal place)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "4",
+    "scan": "coa14.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "coa-2025-CS-2-56",
+    "chapter": 4,
+    "topic": "Pipeline fill and drain",
+    "why": "The longest stage needs 250 ns. The latch adds 10 ns to the period, making it 260 ns. The first instruction takes five cycles and the next 999 finish one per cycle. Thus 1004 × 260 ns = 261.04 microseconds.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 56,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A 5-stage instruction pipeline has stage delays of 180, 250, 150, 170, and 250, respectively, in nanoseconds. The delay of an inter-stage latch is 10 nanoseconds. Assume that there are no pipeline stalls due to branches and other hazards. The time taken to process 1000 instructions in microseconds is __________ . (rounded off to two decimal places)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "260.2–261.2",
+    "scan": "coa13.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "ranges": [
+      [
+        260.2,
+        261.2
+      ]
+    ]
+  },
+  {
+    "id": "coa-2025-CS-2-61",
+    "chapter": 3,
+    "topic": "Instruction mix",
+    "why": "Multiply each dynamic count by its CPI. In units of 10⁸ cycles the four contributions are 4.5, 6, 6.6 and 3.9. Together they require 2.1 × 10⁹ cycles. Divide 6.3 seconds by that count to get 3 ns per cycle.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 61,
+    "marks": 2,
+    "type": "NAT",
+    "text": "An application executes [latex]6.4 \\times 10^8[/latex] number of instructions in 6.3 seconds. There are four types of instructions, the details of which are given in the table. The duration of a clock cycle in nanoseconds is _________. (rounded off to one decimal place)\n\n[latex] \\begin{array}{|c|c|c|}\n\\hline\n\\text{Instruction type} & \\text{Clock cycles required per instruction (CPI)} & \\text{Number of instructions executed} \\\\\n\\hline\n\\text{Branch} & 2 & 2.25 \\times 10^8 \\\\\n\\text{Load} & 5 & 1.20 \\times 10^8 \\\\\n\\text{Store} & 4 & 1.65 \\times 10^8 \\\\\n\\text{Arithmetic} & 3 & 1.30 \\times 10^8 \\\\\n\\hline\n\\end{array} [/latex]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "3",
+    "scan": "coa12.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "coa-2026-CS-1-14",
+    "chapter": 1,
+    "topic": "Addressing modes",
+    "why": "An immediate field supplies a constant. Indirection follows a pointer. Varying an index selects array elements, while a fixed displacement from the record base selects a field. The mapping is P–4, Q–2, R–1, S–3.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Match each addressing mode in [latex]\\textbf{List I}[/latex] with a data element or an element of a data structure (in a high-level language) in [latex]\\textbf{List II}[/latex]:\n\n  [latex] \\begin{array}{|l|l|} \\hline {\\textbf{List I}} & {\\textbf{List II}} \\\\ \\hline \\hline P.\\ \\text{Immediate} & 1.\\ \\text{Element of an array} \\\\ \\hline Q.\\ \\text{Indirect} & 2.\\ \\text{Pointer} \\\\ \\hline R.\\ \\text{Base with index} & 3.\\ \\text{Element of a record} \\\\ \\hline S.\\ \\text{Base with offset/displacement} & 4.\\ \\text{Constant} \\\\ \\hline \\end{array} [/latex]",
+    "options": [
+      "[latex]{P}-4, {Q}-3, {R}-1, {~S}-2[/latex]",
+      "[latex]{P}-4, {Q}-2, {R}-1, {~S}-3[/latex]",
+      "[latex]{P}-1, {Q}-4, {R}-3, {~S}-2[/latex]",
+      "[latex]{P}-2, {Q}-3, {R}-1, {~S}-4[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "B",
+    "scan": "coa11.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "coa-2026-CS-1-15",
+    "chapter": 1,
+    "topic": "Load-store ISA",
+    "why": "Only loads and stores may reference memory. Fetch X and Y into separate registers, add them to a register destination, then store that result to Z. Only D keeps every operand of ADD in a register.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a processor [latex]\\text{P}[/latex] whose instruction set architecture is the load-store architecture. The instruction format is such that the first operand of any instruction is the destination operand. \n\nWhich one of the following sequences of instructions corresponds to the high-level language statement [latex]{Z}={X}+{Y}[/latex] ?\n Note: X, Y, and Z are memory operands. R[latex]0[/latex], R[latex]1[/latex], and R[latex]2[/latex] are registers.",
+    "options": [
+      "ADD Z, X, Y",
+      "LOAD R[latex]0[/latex], X \nADD Z, R[latex]0[/latex], Y",
+      "ADD R[latex]0[/latex], X, Y \nSTORE Z, R[latex]0[/latex]",
+      "LOAD R[latex]0[/latex], X \nLOAD R[latex]1[/latex], Y \nADD R[latex]2[/latex], R[latex]0[/latex], R[latex]1[/latex] \nSTORE Z, R[latex]2[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "D",
+    "scan": "coa10.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "coa-2026-CS-1-16",
+    "chapter": 5,
+    "topic": "True dependence",
+    "why": "A later read can arrive before an earlier write has produced its value. That is RAW, the hazard in the conventional in-order pipeline assumed by the key. Two reads do not conflict. WAR and WAW become hazards when the design permits reads or writes to occur out of order.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following dependencies among the register operands of different instructions can cause a data hazard in a pipelined processor?",
+    "options": [
+      "Read-after-read",
+      "Read-after-write",
+      "Write-after-read",
+      "Write-after-write"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "B",
+    "scan": "coa9.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "coa-2026-CS-1-38",
+    "chapter": 7,
+    "topic": "Associativity and tag width",
+    "why": "Direct mapping has 2²³/2⁷ = 2¹⁶ lines, so M = 32−16−7 = 9. Grouping 2ᴸ lines per set reduces the index by L bits. The block offset is unchanged, so those bits move into the tag and N = M + L.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 38,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The size of the physical address space of a processor is [latex]2^{32}[/latex] bytes. The capacity of a cache memory unit is [latex]2^{23}[/latex] bytes. The cache block size is [latex]128[/latex] bytes. The cache memory unit can be built as a direct mapped cache or as a [latex]K[/latex]-way set-associative cache, where [latex]K=2^{L}[/latex] and [latex]L \\in\\{1,2,3\\}[/latex]. Let the length of the TAG field be [latex]M[/latex] bits for the direct mapped cache, and [latex]N[/latex] bits for the set-associative cache. \n\n Which one of the following options is true?",
+    "options": [
+      "[latex]N=M+L[/latex]",
+      "[latex]N=M-L[/latex]",
+      "[latex]N=M+K[/latex]",
+      "[latex]N=M-K[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "A",
+    "scan": "coa8.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "coa-2026-CS-1-59",
+    "chapter": 8,
+    "topic": "Disk service time",
+    "why": "The head moves 5 + 7 + 5 = 17 tracks, costing 17 ms. A revolution takes 60000/15000 = 4 ms. Each of 30 random sectors costs half a rotation on average plus 4/400 ms transfer time. Total time is 17 + 30 × 2.01 = 77.3 ms.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 59,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a hard disk with a rotational speed of [latex]15000[/latex] rpm. The time to move the read/write head from a track to its adjacent track is [latex]1[/latex] millisecond. Initially, the head is on track [latex]0[/latex]. The number of sectors per track is [latex]400[/latex]. The sector size is [latex]1024[/latex] bytes. It is necessary to transfer data from [latex]10[/latex] randomly located sectors in each of the following tracks in the order: [latex]5, 12[/latex] and [latex]7[/latex].\n\n The total time for the data transfer (in milliseconds) from the hard disk is ________. (rounded off to one decimal place)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "77.3",
+    "scan": "coa7.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf",
+    "ranges": [
+      [
+        77.3,
+        77.3
+      ]
+    ]
+  },
+  {
+    "id": "coa-2026-CS-1-60",
+    "chapter": 5,
+    "topic": "Structural stalls",
+    "why": "Round each EX duration up to whole 1 ns cycles, then subtract the one normal cycle. LOAD, IMUL, FADD and FSUB add one each for 15+10+10+5 = 40 cycles. IDIV and FMUL add two each for 40 more. FDIV adds 5 × 3 = 15. Total extra cycles equal 95.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 60,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The EX stage of a pipelined processor performs the memory read operations for LOAD instructions, and the operations for the arithmetic and logic instructions. Let [latex]t_{E X}[/latex] denote the time taken by the EX stage to perform the operation for an instruction. For each instruction type, the values of [latex]t_{E X}[/latex] and [latex]M[/latex] (the number of instructions of that type in a sequence of [latex]100[/latex] instructions for a program P ), are given in the table below. \n\nThe duration of the pipeline clock cycle is [latex]1[/latex] nanosecond. Assume that the latch time for the interstage buffers in the pipeline is negligible. \n\n[latex] \\begin{array}{|l|c|c|} \\hline \\text{Instruction} & \\begin{array}{c} t_{EX}\\ \\text{in} \\\\ \\text{nanoseconds} \\end{array} & M \\\\ \\hline \\text{LOAD} & 1.8 & 15 \\\\ \\hline \\text{IMUL} & 1.5 & 10 \\\\ \\hline \\text{IDIV} & 2.5 & 5 \\\\ \\hline \\text{FADD} & 1.7 & 10 \\\\ \\hline \\text{FSUB} & 1.7 & 5 \\\\ \\hline \\text{FMUL} & 2.8 & 15 \\\\ \\hline \\text{FDIV} & 3.2 & 5 \\\\ \\hline \\begin{array}{l} \\text{All other} \\\\ \\text{instructions} \\end{array} & \\begin{array}{c} \\text{Less than} \\\\ 1.0 \\end{array} & 35 \\\\ \\hline \\end{array} [/latex] \n\nWhen program [latex]\\text{P}[/latex] is executed, the number of clock cycles for which the pipeline is stalled due to structural hazards in the EX stage is ________. (answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "95",
+    "scan": "coa6.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf",
+    "ranges": [
+      [
+        95,
+        95
+      ]
+    ]
+  },
+  {
+    "id": "coa-2026-CS-2-18",
+    "chapter": 9,
+    "topic": "Interrupt identification",
+    "why": "A vectored request identifies the handler directly. A non-vectored entry usually needs additional identification work, making S1 true. In a daisy chain, hardware passes the grant along the devices until a requester accepts it. Individual CPU polling is unnecessary, so S2 is false.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 18,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following two statements about interrupt handling mechanisms in a CPU.\n\n [latex]\\text{S1}[/latex]: In non-vectored interrupt mechanism, it usually takes more time to start the Interrupt Service Routine (ISR) when compared to that in a vectored interrupt mechanism. \n\n[latex]\\text{S2}[/latex]: In daisy-chain interrupt mechanism, the CPU polls all the input devices individually to determine the source of the interrupt. \n\nWhich one of the following options is correct with respect to [latex]\\text{S1}[/latex] and [latex]\\text{S2}?[/latex]",
+    "options": [
+      "Both [latex]\\text{S1}[/latex] and [latex]\\text{S2}[/latex] are true",
+      "Both [latex]\\text{S1}[/latex] and [latex]\\text{S2}[/latex] are false",
+      "[latex]\\text{S1}[/latex] is true and [latex]\\text{S2}[/latex] is false",
+      "[latex]\\text{S1}[/latex] is false and [latex]\\text{S2}[/latex] is true"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "C",
+    "scan": "coa5.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "coa-2026-CS-2-44",
+    "chapter": 1,
+    "topic": "Expanding opcodes",
+    "why": "Two-byte instructions have 16 bits and each register needs four. M uses 14 operand bits, R uses 12 and C uses 10. Count encodings in units of 2¹⁰. Of 64 units, two M operations consume 32 and seven R operations consume 28. Four C opcodes fit.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 44,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a processor that has [latex]16[/latex] general purpose registers and it uses [latex]2[/latex]-byte instruction format for all its instructions. Variable-sized opcodes are permitted. There are three different types of instructions; M-type, R-type, and C-type. Each M-type instruction has [latex]2[/latex] register operands and a [latex]6[/latex]-bit immediate operand. Each Rtype instruction has [latex]3[/latex] register operands. Each C-type instruction has a register operand and a [latex]6[/latex] -bit offset value. If there are [latex]2[/latex] unique M-type opcodes and [latex]7[/latex] unique R-type opcodes, which one of the following options gives the maximum number of unique opcodes possible for C-type instructions?",
+    "options": [
+      "8",
+      "4",
+      "64",
+      "16"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "B",
+    "scan": "coa4.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "coa-2026-CS-2-52",
+    "chapter": 7,
+    "topic": "Conflict trace",
+    "why": "Drop the last hex digit for the 16-byte offset. There are 256 lines, so take the next two digits as index. P and R share block 845B3. S has a different tag at the same B3 index. Each S displaces that block and P reloads it before R. Q remains at B2 after its first miss.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 52,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a system with a processor and a [latex]4[/latex] KB direct mapped cache with block size of [latex]16[/latex] bytes. The system has a [latex]16[/latex] MB physical memory. Four words [latex]{P}, {Q}, {R}[/latex], and S are accessed by the processor in the same order [latex]10[/latex] times. That is, there are a total of [latex]40[/latex] memory references in the sequence [latex]{P}, {Q}, {R}, {S}, {P}, {Q}, {R}, {S}, \\ldots[/latex] \n\nAssume that the cache memory is initially empty. The physical addresses of the words are given below ([latex]1[/latex] word [latex]=1[/latex] byte). \n\n[latex]\\text{P: 0x845B32, Q: 0x845B26, R: 0x845B36, S: 0x846B32}[/latex]\n\n Which of the following statements is/are true? \nNote: [latex]1 {~K}=2^{10}[/latex] and [latex]1 {M}=2^{20}[/latex]",
+    "options": [
+      "Every access to [latex]\\text{P}[/latex] results in a cache miss",
+      "Every access to [latex]\\text{R}[/latex] results in a cache hit",
+      "Every access to [latex]\\text{Q}[/latex] results in a cache miss",
+      "Except the first access to [latex]\\text{S}[/latex], all subsequent accesses to [latex]\\text{S}[/latex] result in cache hits"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "AB",
+    "scan": "coa3.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "coa-2026-CS-2-56",
+    "chapter": 7,
+    "topic": "Inferring the index",
+    "why": "Write 0xA2C28 as 1010 0010 1100 0010 1000. Index 176 must end in 10110000, which leaves six low offset bits. Include the three preceding zeros in the index. Extending farther includes a one and changes its value. The maximum is 11 index bits plus 6 offset bits, or 2¹⁷ bytes = 128 KB.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 56,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a system with [latex]1[/latex] MB physical memory and a word length of [latex]1[/latex] byte. The system uses a direct mapped cache, with block numbers starting from [latex]0[/latex]. The word with physical address [latex]\\text{0xA2C28}[/latex] is mapped to the cache block number [latex]176_{10}[/latex]. The maximum possible size of the cache (in KB ) for this configuration is ________. (answer in integer) \nNote: [latex]1 {~K}=2^{10}[/latex] and [latex]1 {M}=2^{20}[/latex]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "128",
+    "scan": "coa1.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        128,
+        128
+      ]
+    ]
+  },
+  {
+    "id": "coa-2026-CS-2-57",
+    "chapter": 4,
+    "topic": "Speedup with stalls",
+    "why": "Each original instruction takes 5/1.6 = 3.125 ns. In the pipeline, 30% of instructions add two cycles, so average CPI is 1 + 0.30 × 2 = 1.6. At 1.2 GHz this takes 1.333 ns per instruction. Divide old time by new time to get 2.34.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 57,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A non-pipelined instruction execution unit that operates at [latex]1.6[/latex] GHz clock takes an average of [latex]5[/latex] clock cycles to complete the execution of an instruction. To improve the performance, the system was pipelined with a goal of achieving an average throughput of one instruction per clock cycle. However, it could operate only at [latex]1.2[/latex] GHz due to pipeline overheads. While executing a program in the pipelined design, [latex]30 \\%[/latex] of instructions encountered a stall of [latex]2[/latex] cycles due to pipeline hazards. The speed-up obtained by the pipelined design over the non-pipelined one for this program is ________(rounded off to two decimal places) \nNote: [latex]1 {G}=10^{9}[/latex]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-organization?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "2.3–2.4",
+    "scan": "coa0.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        2.3,
+        2.4
+      ]
+    ]
+  }
+]

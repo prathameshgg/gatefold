@@ -1,0 +1,38 @@
+{
+  "name": "gate",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test tests/*.ts",
+    "dev": "vite",
+    "build": "tsc && vite build && node scripts/offline.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test:browser": "node tests/browser.mjs",
+    "audit": "node scripts/audit.mjs",
+    "test:mobile": "node tests/mobile.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/outfit": "^6.0.1",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
+    "katex": "^0.19.5",
+    "lucide-react": "^1.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

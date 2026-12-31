@@ -1,0 +1,1186 @@
+[
+  {
+    "id": "la-2010-CS-29",
+    "chapter": 5,
+    "topic": "Trace and determinant equations",
+    "why": "The trace condition gives 2 + y = 4 + 8 = 12, so y = 10. The determinant condition gives 2y − 3x = 4 × 8 = 32. Substituting 10 yields x = −4.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 29,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following matrix [latex]A=\\begin{bmatrix} 2 & 3\\\\ x&y \\end{bmatrix}[/latex] \n If the eigenvalues of A are 4 and 8, then",
+    "options": [
+      "x = 4, y = 10",
+      "x = 5, y = 8",
+      "x = -3,y = 9",
+      "x = -4, y = 10"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=12",
+    "reference": "https://gateoverflow.in/1155/gate2010-29",
+    "answer": "D"
+  },
+  {
+    "id": "la-2011-CS-40",
+    "chapter": 5,
+    "topic": "Triangular spectrum",
+    "why": "The matrix tI − A is upper triangular. Its determinant is (t − 1)(t − 4)(t − 3), independent of the entries above the diagonal. The roots are 1, 4 and 3.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 40,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the matrix as given below. \n[latex]\\begin{bmatrix} 1 & 2&3 \\\\ 0& 4 & 7\\\\ 0&0 & 3 \\end{bmatrix}[/latex] \n Which one of the following provides the CORRECT values of eigenvalues of the matrix?",
+    "options": [
+      "1,4,3",
+      "3,7,3",
+      "7,3,2",
+      "1,2,3"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=12",
+    "reference": "https://gateoverflow.in/2142/gate2011-40",
+    "answer": "A"
+  },
+  {
+    "id": "la-2012-CS-11",
+    "chapter": 5,
+    "topic": "Reducing a high power",
+    "why": "Direct multiplication gives A² = 2I. Thus A¹⁹ = (A²)⁹A = 512A. The original trace is zero and determinant is −2, so the original eigenvalues are ±√2. Scaling gives ±512√2.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let A be the 2x2 matrix with elements [latex]a_{11}=a_{12}=a_{21}=+1[/latex] and [latex]a_{22}=-1[/latex]. Then the eigenvalues of\nthe matrix [latex]A^{19}[/latex] are",
+    "options": [
+      "1024 and -1024",
+      "1024[latex]\\sqrt{2}[/latex] and -1024[latex]\\sqrt{2}[/latex]",
+      "4[latex]\\sqrt{2}[/latex] and -4[latex]\\sqrt{2}[/latex]",
+      "512[latex]\\sqrt{2}[/latex] and -512[latex]\\sqrt{2}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=11",
+    "reference": "https://gateoverflow.in/43/gate2012-11",
+    "answer": "D"
+  },
+  {
+    "id": "la-2013-CS-3",
+    "chapter": 3,
+    "topic": "Determinant-preserving operations",
+    "why": "Call the columns u,v,w. In A they become u,v+w,u+v. Removing u from the last column and then v from the middle leaves u,w,v, reversing the determinant sign. B adds the first column to both others. C and D subtract or add the next row, working from top to bottom. These preserve the determinant, so only A differs in general.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 3,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following does NOT equal  \n [latex]\\begin{vmatrix} 1 & x&x^{2} \\\\ 1& y & y^{2}\\\\ 1&z & z^{2} \\end{vmatrix}[/latex]?",
+    "options": [
+      "[latex]\\begin{vmatrix} 1 & x(x+1)&x+1 \\\\ 1& y(y+1) & y+1\\\\ 1&z(z+1) & z+1 \\end{vmatrix}[/latex]",
+      "[latex]\\begin{vmatrix} 1 & (x+1)&x^{2}+1 \\\\ 1& (y+1) & y^{2}+1\\\\ 1& (z+1) & z^{2}+1 \\end{vmatrix}[/latex]",
+      "[latex]\\begin{vmatrix} 0& x-y & x^{2}-y^2 \\\\ 0& y-z & y^{2}- z^2 \\\\ 1&z & z^{2} \\end{vmatrix}[/latex]",
+      "[latex]\\begin{vmatrix} 2& x+y &x^{2}+y^2 \\\\ 2& y+z & y^{2}+z^2\\\\ 1&z & z^{2} \\end{vmatrix}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=11",
+    "reference": "https://gateoverflow.in/1412/gate2013-3",
+    "answer": "A"
+  },
+  {
+    "id": "la-2014-CS-1-4",
+    "chapter": 4,
+    "topic": "A redundant fourth equation",
+    "why": "Subtract equation one from equation two to obtain equation four. From the first and third, y = (1 − 3x)/2 and z = (5 + x)/2. Inserting these into the second gives 15x = −33. Thus the unique solution is (−11/5,19/5,7/5).",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 4,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the following system of equations: \n     3x + 2y = 1 \n\n4x + 7z = 1 \n\nx + y + z = 3 \n\nx - 2y + 7z = 0 \n\nThe number of solutions for this system is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=11",
+    "reference": "https://gateoverflow.in/1757/gate2014-1-4",
+    "answer": "1",
+    "ranges": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "la-2014-CS-1-5",
+    "chapter": 6,
+    "topic": "Orthogonality under symmetry",
+    "why": "Let Au = λu and Av = μv. Symmetry gives λuᵀv = (Au)ᵀv = uᵀAv = μuᵀv. Since λ and μ differ, cancellation forces uᵀv = 0. Positive definiteness is stronger than needed.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 5,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The value of the dot product of the eigenvectors corresponding to any pair of different eigenvalues of a 4-by-4 symmetric positive definite matrix is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=11",
+    "reference": "https://gateoverflow.in/1760/gate2014-1-5",
+    "answer": "0",
+    "ranges": [
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "la-2014-CS-1-6",
+    "chapter": 3,
+    "topic": "Repeated rows and Rolle’s theorem",
+    "why": "At either endpoint the first row repeats another row, so both endpoint determinants vanish. All entries are smooth here, and Rolle’s theorem gives I. At π/4 expansion gives √2(3 − √3)/3 − 1/2, which is nonzero. The mean value theorem between π/6 and π/4 gives a nonzero derivative somewhere, proving II.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 6,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let the function \n [latex]f(\\theta)=\\begin{vmatrix} \\sin\\theta & \\cos\\theta & \\tan\\theta \\\\ \\sin(\\frac{\\pi}{6}) & \\cos(\\frac{\\pi}{6}) & \\tan(\\frac{\\pi}{6})\\\\ \\sin(\\frac{\\pi}{3})& \\cos(\\frac{\\pi}{3}) & \\tan(\\frac{\\pi}{3}) \\end{vmatrix}[/latex] \n  where [latex]\\theta \\in [\\frac{\\pi}{6},\\frac{\\pi}{3}][/latex] and [latex]f'(\\theta )[/latex] denote the derivative of  f with respect to [latex]\\theta[/latex] . Which of the following\nstatements is/are TRUE? \n(I) There exists [latex]\\theta \\in (\\frac{\\pi}{6},\\frac{\\pi}{3})[/latex] such that [latex]f'(\\theta )=0[/latex] \n (II) There exists [latex]\\theta \\in (\\frac{\\pi}{6},\\frac{\\pi}{3})[/latex] such that [latex]f'(\\theta )\\neq 0[/latex]",
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "source": "https://practicepaper.in/gate-cse/engineering-mathematics?page_no=20",
+    "reference": "https://gateoverflow.in/1763/gate2014-1-6",
+    "answer": "C"
+  },
+  {
+    "id": "la-2014-CS-2-4",
+    "chapter": 3,
+    "topic": "Rank of an outer product",
+    "why": "The product has columns u, 9u and 5u for u = (2,−4,7)ᵀ. All lie on the same line. The resulting 3 × 3 matrix has rank one, so its determinant vanishes.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 4,
+    "marks": 1,
+    "type": "NAT",
+    "text": "If the matrix A is such that  \n[latex]A = \\begin{bmatrix} 2\\\\ -4\\\\ 7 \\end{bmatrix}\\begin{bmatrix} 1 &9 &5 \\end{bmatrix}[/latex] \n Then the determinant of A is equal to ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=10",
+    "reference": "https://gateoverflow.in/1956/gate2014-2-4",
+    "answer": "0",
+    "ranges": [
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "la-2014-CS-2-47",
+    "chapter": 5,
+    "topic": "All-ones blocks",
+    "why": "Reorder both rows and columns as 1,5,2,3,4. This similarity transformation gives two all-ones blocks of sizes 2 and 3. Each size-k block has eigenvalue k on the constant vector and zero on its orthogonal complement. Multiply only 2 and 3 to obtain 6.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 47,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The product of the non-zero eigenvalues of the matrix \n[latex]\\begin{bmatrix} 1 & 0&0 & 0&1 \\\\ 0& 1& 1 & 1 & 0\\\\ 0& 1& 1& 1&0 \\\\ 0 & 1 & 1 & 1 & 0\\\\ 1&0 & 0&0 & 1 \\end{bmatrix}[/latex] \n is_______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=10",
+    "reference": "https://gateoverflow.in/2013/gate2014-2-47",
+    "answer": "6",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "la-2014-CS-3-4",
+    "chapter": 5,
+    "topic": "Signs of eigenvalues",
+    "why": "A negative product of real eigenvalues requires an odd number of negative factors. Positive trace alone allows 2 and −1. A positive determinant alone allows −1 and −1. The list 3,−1,−1 even gives positive trace and determinant together, ruling out D.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 4,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following statements is TRUE about every n x n matrix with only real\neigenvalues?",
+    "options": [
+      "If the trace of the matrix is positive and the determinant of the matrix is negative, at least one of its eigenvalues is negative.",
+      "If the trace of the matrix is positive, all its eigenvalues are positive.",
+      "If the determinant of the matrix is positive, all its eigenvalues are positive.",
+      "If the product of the trace and determinant of the matrix is positive, all its eigenvalues are positive."
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=10",
+    "reference": "https://gateoverflow.in/2038/gate2014-3-4",
+    "answer": "A"
+  },
+  {
+    "id": "la-2014-CS-3-5",
+    "chapter": 2,
+    "topic": "Intersection of subspaces",
+    "why": "The dimension formula gives dim(V₁ ∩ V₂) = 4 + 4 − dim(V₁ + V₂) ≥ 2. The bound is attainable. Span the first four coordinate vectors for V₁ and the last four for V₂. Only directions three and four are shared.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 5,
+    "marks": 1,
+    "type": "NAT",
+    "text": "If V1 and V2 are 4-dimensional subspaces of a 6-dimensional vector space V, then the smallest possible dimension of  V1[latex]\\cap[/latex]V2 is _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=9",
+    "reference": "https://gateoverflow.in/2039/gate2014-3-5",
+    "answer": "2",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "la-2015-CS-1-18",
+    "chapter": 7,
+    "topic": "Unit upper triangular factor",
+    "why": "Since U has diagonal ones, the first column of L is (2,4). The top-right entry of LU gives 2u₁₂ = 2, hence u₁₂ = 1. The bottom-right entry gives 4 × 1 + l₂₂ = 9, so l₂₂ = 5.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 18,
+    "marks": 1,
+    "type": "NAT",
+    "text": "In the LU decomposition of the matrix [latex]\\begin{bmatrix} 2 & 2\\\\ 4&9 \\end{bmatrix}[/latex], if the diagonal elements of U are both 1, then the lower diagonal entry [latex]l_{22}[/latex] of L is________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=9",
+    "reference": "https://gateoverflow.in/8241/gate2015-1-23",
+    "answer": "5",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "la-2015-CS-1-36",
+    "chapter": 5,
+    "topic": "Recovering missing entries",
+    "why": "Trace equals the eigenvalue sum, so 1 + a = −1 + 7 = 6 and a = 5. Determinant equals the product, giving a − 4b = −7. Substituting 5 gives b = 3.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following 2x2 matrix A where two elements are unknown and are marked by a and b. The eigenvalues of this matrix are -1 and 7. What are the values of a and b? \n[latex]A=\\begin{pmatrix} 1 & 4\\\\ b&a \\end{pmatrix}[/latex].",
+    "options": [
+      "a = 6, b = 4",
+      "a = 4, b = 6",
+      "a = 3, b = 5",
+      "a = 5, b =3"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=9",
+    "reference": "https://gateoverflow.in/8285/gate2015-1-49",
+    "answer": "D"
+  },
+  {
+    "id": "la-2015-CS-2-5",
+    "chapter": 5,
+    "topic": "Two by two characteristic equation",
+    "why": "Trace is 4 + 1 = 5 and determinant is 4 − 10 = −6. Form t² − 5t − 6 = (t − 6)(t + 1). The two eigenvalues are 6 and −1, so take 6.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 5,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The larger of the two eigenvalues of the matrix [latex]\\begin{bmatrix} 4 & 5\\\\ 2&1 \\end{bmatrix}[/latex] is _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=8",
+    "reference": "https://gateoverflow.in/8051/gate2015-2-5",
+    "answer": "6",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "la-2015-CS-2-27",
+    "chapter": 3,
+    "topic": "Dependent columns",
+    "why": "Column three is 15 times column one, so the initial determinant is zero. Adding another row to a row preserves the determinant. Subtracting another column from a column preserves it as well. No numerical expansion is needed.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 27,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Perform the following operations on the matrix [latex]\\begin{bmatrix} 3 & 4&45 \\\\ 7& 9& 105\\\\ 13&2 & 195 \\end{bmatrix}[/latex]. \n (i) Add the third row to the second row \n(ii) Subtract the third column from the first column. \nThe determinant of the resultant matrix is___________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=8",
+    "reference": "https://gateoverflow.in/8131/gate2015-2-47",
+    "answer": "0",
+    "ranges": [
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "la-2015-CS-3-15",
+    "chapter": 6,
+    "topic": "Finding an eigenspace",
+    "why": "For eigenvalue 1 solve (A − I)v = 0. The first row gives −y + 2z = 0 and the third gives x + 2y = 0. Thus y = 2z and x = −4z. Setting z = 1 gives (−4,2,1), and every nonzero multiple works.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In the given matrix [latex]\\begin{bmatrix} 1 & -1&2 \\\\ 0& 1 & 0\\\\ 1&2 & 1 \\end{bmatrix}[/latex], one of the eigenvalues is 1. The eigenvectors corresponding to the eigenvalue 1 are",
+    "options": [
+      "{[latex]\\alpha (4,2,1)|\\alpha \\neq 0,\\alpha \\in \\mathbb{R}[/latex]}",
+      "{[latex]\\alpha (-4,2,1)|\\alpha \\neq 0,\\alpha \\in \\mathbb{R}[/latex]}",
+      "{[latex]\\alpha (\\sqrt{2},0,1)|\\alpha \\neq 0,\\alpha \\in \\mathbb{R}[/latex]}",
+      "{[latex]\\alpha (-\\sqrt{2},0,1)|\\alpha \\neq 0,\\alpha \\in \\mathbb{R}[/latex]}"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=8",
+    "reference": "https://gateoverflow.in/8411/gate2015-3-13",
+    "answer": "B"
+  },
+  {
+    "id": "la-2015-CS-3-33",
+    "chapter": 4,
+    "topic": "Nontrivial homogeneous solutions",
+    "why": "A nonzero solution requires determinant zero. Expansion gives 3pqr − p³ − q³ − r³. Factor it as −(p + q + r)((p − q)² + (q − r)² + (r − p)²)/2. Over the reals either the sum vanishes or all three numbers coincide.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 33,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "If the following system has non-trivial solution,\n px+qy+rz=0 \n qx+ry+pz=0 \n rx+py+qz=0,\n then which one of the following options is TRUE?",
+    "options": [
+      "p-q+r=0 or p=q=-r",
+      "p+q-r=0 or p=-q=r",
+      "p+q+r=0 or p=q=r",
+      "p-q+r=0 or p=-q=-r"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=8",
+    "reference": "https://gateoverflow.in/8490/gate2015-3-42",
+    "answer": "C"
+  },
+  {
+    "id": "la-2016-CS-1-5",
+    "chapter": 5,
+    "topic": "Complex conjugate pairs",
+    "why": "A real matrix has a real characteristic polynomial. The root 2 + i forces 2 − i to be a root as well. These and 3 exhaust the three eigenvalues. Their product is (4 + 1) × 3 = 15.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 5,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Two eigen values of a 3x3 real matrix P are (2+[latex]\\sqrt{-1}[/latex]) and 3. The determinant of P is __________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=8",
+    "reference": "https://gateoverflow.in/39634/gate2016-1-5",
+    "answer": "15",
+    "ranges": [
+      [
+        15,
+        15
+      ]
+    ]
+  },
+  {
+    "id": "la-2016-CS-2-4",
+    "chapter": 4,
+    "topic": "Counting equations",
+    "why": "For m < n, the equations x = 0 and x = 1 in three variables conflict. For m > n, the equations x = 1 and 2x = 2 in one variable agree. This refutes I and II. When m = n, choosing the identity as coefficient matrix proves III.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 4,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the systems, each consisting of m linear equations in n variables.\n\nI. If m [latex]\\lt[/latex] n, then all such systems have a solution \n\nII. If m [latex]\\gt[/latex] n, then none of these systems has a solution \n\nIII. If m = n, then there exists a system which has a solution \n\n Which one of the following is CORRECT?",
+    "options": [
+      "I, II and III are true",
+      "Only II and III are true",
+      "Only III is true",
+      "None of them is true"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=7",
+    "reference": "https://gateoverflow.in/39545/gate-cse-2016-set-2-question-04",
+    "answer": "C"
+  },
+  {
+    "id": "la-2016-CS-2-6",
+    "chapter": 3,
+    "topic": "Inverse transpose",
+    "why": "The determinant of A is the product 1 × 2 × 4 = 8. Inversion takes the reciprocal and transposition preserves it. The exact result is 1/8 = 0.125, inside the accepted rounding interval.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 6,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Suppose that the eigen values of matrix A are 1, 2, 4. The determinant of [latex](A^{-1})^{T}[/latex] is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=7",
+    "reference": "https://gateoverflow.in/39549/gate2016-2-6",
+    "answer": "0.124–0.126",
+    "ranges": [
+      [
+        0.124,
+        0.126
+      ]
+    ]
+  },
+  {
+    "id": "la-2017-CS-1-3",
+    "chapter": 4,
+    "topic": "Consistency and a null direction",
+    "why": "The right side is the sum of the columns, so the all-ones vector solves the system. The given dependence means Ac = 0 for a nonzero c. Adding tc to the all-ones vector produces a distinct solution for each real t.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 3,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex]c_{1}....c_{n}[/latex]  be scalars, not all zero, such that [latex]\\sum_{i=1}^{n}c_{i}a_{i}=0[/latex]\n where [latex]a_{i}[/latex] are column vectors in [latex]R^{n}[/latex]. Consider the set of linear equations Ax = b \n\nwhere A=[latex]a_{1}....a_{n}[/latex] and b=[latex]\\sum_{i=1}^{n}a_{i}[/latex]. The set of equations has",
+    "options": [
+      "a unique solution at  [latex]x=J_{n}[/latex] where [latex]J_{n}[/latex] denotes a n-dimensional vector of all 1",
+      "no solution",
+      "infinitely many solutions",
+      "finitely many solutions"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=7",
+    "reference": "https://gateoverflow.in/118282/gate2017-1-3",
+    "answer": "C"
+  },
+  {
+    "id": "la-2017-CS-1-31",
+    "chapter": 6,
+    "topic": "Squared entries and spectrum",
+    "why": "For a real symmetric matrix the squared entries sum to tr(AᵀA), the sum of squared eigenvalues. Rank two leaves two nonzero eigenvalues whose squares sum to 50. At least one has magnitude at most 5. Taking both equal to 5 meets the bound and refutes strict inequality in II.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 31,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let A be nxn real valued square symmetric matrix of rank 2 with [latex]\\sum_{i=1}^{n}\\sum_{j=1}^{n}A^{2}_{ij}=50[/latex]. Consider\nthe following statements. \n\n(I) One eigen value must be in [-5, 5]   \n      (II) The eigen value with the largest magnitude must be strictly greater than 5. \n\nWhich of the above statements about eigen values of A is/are necessarily CORRECT?",
+    "options": [
+      "Both (I) and (II)",
+      "(I) only",
+      "(II) only",
+      "Neither (I) nor (II)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=7",
+    "reference": "https://gateoverflow.in/118312/gate2017-1-31",
+    "answer": "B"
+  },
+  {
+    "id": "la-2017-CS-2-22",
+    "chapter": 2,
+    "topic": "A nonzero minor",
+    "why": "The rows of P + Q are (0,−1,−2), (8,9,10) and (8,8,8). The third is the sum of the first two, hence rank is at most two. The first two rows and columns give a minor of determinant 8, so rank is exactly two.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 22,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let [latex]P=\\begin{bmatrix} 1 & 1&-1 \\\\ 2&-3 & 4\\\\ 3 &-2 & 3 \\end{bmatrix} [/latex] and [latex] Q=\\begin{bmatrix} -1 & -2&-1 \\\\ 6 & 12& 6\\\\ 5&10 & 5 \\end{bmatrix}[/latex] be two matrices.\nThen the rank of P +Q is _____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=6",
+    "reference": "https://gateoverflow.in/118363/gate2017-2-22",
+    "answer": "2",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "la-2017-CS-2-52",
+    "chapter": 5,
+    "topic": "Factoring a characteristic polynomial",
+    "why": "Substituting 2 gives 8 − 16 + 2a + 30 = 0, so a = −11. Divide by t − 2 to get t² − 2t − 15 = (t − 5)(t + 3). The absolute values of the three roots are 2, 5 and 3. Choose 5.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 52,
+    "marks": 2,
+    "type": "NAT",
+    "text": "If the characteristic polynomial of 3x3 matrix M over R ( the set of real numbers) is\n[latex]\\lambda ^{3}-4\\lambda ^{2}+a\\lambda +30,a\\in R[/latex], and one eigenvalue of M is 2, then the largest among the absolute values of the eigenvalues of M is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=6",
+    "reference": "https://gateoverflow.in/118618/gate2017-2-52",
+    "answer": "5",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "la-2018-CS-17",
+    "chapter": 6,
+    "topic": "An outer product eigenpair",
+    "why": "Apply A to u to obtain u(vᵀu) = 3u. Any vector perpendicular to v, such as (1,−1), maps to zero. These independent directions account for eigenvalues 3 and 0. The larger one is 3.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 17,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a matrix [latex]A=uv^{T}\\; where \\; u=\\begin{bmatrix} 1\\\\ 2 \\end{bmatrix},v=\\begin{bmatrix} 1\\\\ 1 \\end{bmatrix}[/latex]  Note that [latex]v^{T}[/latex]  denotes the transpose of v. The largest eigenvalue of A is _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=6",
+    "reference": "https://gateoverflow.in/204091/gate2018-17",
+    "answer": "3",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "la-2018-CS-26",
+    "chapter": 6,
+    "topic": "Defective matrices",
+    "why": "Only one eigenvector direction is available in dimension two. Distinct eigenvalues would give independent directions, so the eigenvalue repeats and diagonalization fails. It may still be nonzero. In a basis starting with (1,4), a Jordan block with diagonal 1 and upper entry 1 is invertible and has just that eigenvector direction.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 26,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a matrix P whose only eigenvectors are the multiples of [latex]\\begin{bmatrix} 1\\\\ 4 \\end{bmatrix}[/latex]. \n\nConsider the following statements. \n\n(I) P does not have an inverse \n\n(II) P has a repeated eigenvalue \n\n(III) P cannot be diagonalized \n\nWhich one of the following options is correct?",
+    "options": [
+      "Only I and III are necessarily true",
+      "Only II is necessarily true",
+      "Only I and II are necessarily true",
+      "Only II and III are necessarily true"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=5",
+    "reference": "https://gateoverflow.in/204100/gate2018-26",
+    "answer": "D"
+  },
+  {
+    "id": "la-2019-CS-9",
+    "chapter": 3,
+    "topic": "Invertibility criterion",
+    "why": "If X has an inverse then det(X) det(X⁻¹) = det I = 1, so det X cannot vanish. Conversely a nonzero determinant permits the inverse adj(X)/det(X). Both implications hold.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 9,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let X be a square matrix. Consider the following two statements on X.\n\nI. X is invertible\n\nII. Determinant of X is non-zero \n\nWhich one of the following is TRUE?",
+    "options": [
+      "I implies II; II does not imply I",
+      "II implies I; I does not imply II",
+      "I does not imply II; II does not imply I",
+      "I and II are equivalent statements"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=5",
+    "reference": "https://gateoverflow.in/302839/gate2019-cs-9",
+    "answer": "D",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "la-2019-CS-44",
+    "chapter": 3,
+    "topic": "Vandermonde determinant",
+    "why": "The eigenvalue product equals det R. Each row is (1,t,t²,t³) for t = 2,3,4,5. The Vandermonde formula multiplies every later value minus every earlier value. The six gaps are 1,2,3,1,2,1, with product 12.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 44,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following matrix R:  \n[latex]\\begin{bmatrix} 1 & 2 & 4 & 8\\\\ 1& 3 & 9 &27 \\\\ 1 & 4 & 16 &64 \\\\ 1 & 5 & 25 &125 \\end{bmatrix}[/latex]\n The absolute value of the product of Eigenvalues of R is _________ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=5",
+    "reference": "https://gateoverflow.in/302804/gate2019-cs-44",
+    "answer": "12",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        12,
+        12
+      ]
+    ]
+  },
+  {
+    "id": "la-2020-CS-27",
+    "chapter": 2,
+    "topic": "Rank and determinant identities",
+    "why": "The column space of A + B lies in the sum of the two column spaces, giving III. Determinants multiply, giving II. Take A = B = I₂ to test the others. The product has rank 2 instead of 4, and det(2I₂) = 4 exceeds 1 + 1.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 27,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let A and B be two nxn matrices over real numbers. Let rank(M) and det(M) denote the rank and determinant of a matrix M, respectively. Consider the following statements. \n\nI.    rank(AB)=rank (A)rank (B)\n\nII.  det(AB)=det(A)det(B)\n\nIII. rank(A+B) [latex]\\leq[/latex] rank (A) + rank (B)\n\nIV. det(A+B) [latex]\\leq[/latex] det(A) + det(B)\n\nWhich of the above statements are TRUE?",
+    "options": [
+      "I and II only",
+      "I and IV only",
+      "II and III only",
+      "III and IV only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=5",
+    "reference": "https://gateoverflow.in/333204/gate2020-cs-27",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "la-2021-CS-1-36",
+    "chapter": 1,
+    "topic": "Squaring a graph",
+    "why": "A positive entry of M² means a walk of length two. Thus the new graph can cover either one or two original edges per step. Group a shortest original path into consecutive pairs and one final edge if needed. A path of length d becomes at most ⌈d/2⌉ steps. Taking the maximum proves A.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]G=(V,E)[/latex] be an undirected unweighted connected graph. The diameter of [latex]G[/latex] is defined as:\n\n[latex]diam(G)=\\displaystyle \\max_{u,v \\in V} \\{ \\text{the length of shortest path between }u \\text{ and }v \\}[/latex]\n\nLet [latex]M[/latex] be the adjacency matrix of [latex]G[/latex].\n\nDefine graph [latex]G_2[/latex] on the same set of vertices with adjacency matrix [latex]N[/latex], where \n\n[latex]N_{ij}=\\left\\{\\begin{array} {lcl} 1 &\\text{if}\\; M_{ij}>0 \\text{ or } P_{ij}>0, \\text{ where }P=M^2\\\\0 &\\text{otherwise} \\end{array}\\right.[/latex]\n\nWhich one of the following statements is true?",
+    "options": [
+      "[latex]diam(G_2)\\leq \\left \\lceil diam(G)/2 \\right \\rceil[/latex]",
+      "[latex]\\left \\lceil diam(G)/2 \\right \\rceil \\lt diam(G_2) \\lt diam(G)[/latex]",
+      "[latex]diam(G_2) =diam(G)[/latex]",
+      "[latex]diam(G) \\lt diam(G_2) \\leq 2 \\; diam(G)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2021-set-1?page_no=8",
+    "reference": "https://gateoverflow.in/357415/gate-cse-2021-set-1-question-36",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "la-2021-CS-1-52",
+    "chapter": 5,
+    "topic": "Constant row sums",
+    "why": "Write the matrix as J − I, where J is all ones. The all-ones vector has eigenvalue 4 − 1 = 3. On the three-dimensional space of vectors whose coordinates sum to zero, J vanishes, giving eigenvalue −1. These account for all four dimensions.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 52,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following matrix.\n[latex]\\begin{pmatrix} 0 & 1 & 1 & 1\\\\ 1& 0& 1 & 1\\\\ 1& 1 & 0 & 1 \\\\1 & 1 & 1 & 0 \\end{pmatrix}[/latex]\nThe largest eigenvalue of the above matrix is __________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=4",
+    "reference": "https://gateoverflow.in/357399/gate-cse-2021-set-1-question-52",
+    "answer": "3",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "la-2021-CS-2-24",
+    "chapter": 2,
+    "topic": "Nullity from a spanning vector",
+    "why": "The stated direction spans the solution space, so its dimension is at most one. A 4 × 5 matrix has at most four pivots, forcing at least one free variable. Nullity is therefore exactly one and rank is 5 − 1 = 4.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 24,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Suppose that P is a 4x5 matrix such that every solution of the equation Px=0 is a scalar multiple of [latex]\\begin{bmatrix} 2 & 5 & 4 &3 & 1 \\end{bmatrix}^T[/latex]. The rank of P is _______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=4",
+    "reference": "https://gateoverflow.in/357516/gate-cse-2021-set-2-question-24",
+    "answer": "4",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "la-2022-CS-20",
+    "chapter": 1,
+    "topic": "Cyclic trace",
+    "why": "Expand tr(AB) as the sum of AᵢⱼBⱼᵢ over i from 1 to m and j from 1 to n. Reverse the summation order and commute the scalar factors to obtain tr(BA). This works even when the two products have different sizes. Square C and D are a special case.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following two statements with respect to the matrices [latex]A_{m  \\times n},B_{n  \\times m},C_{n  \\times n}  \\text{ and }D_{n  \\times n},[/latex]\n\n Statement 1: [latex]tr(AB) = tr(BA)[/latex]  \n Statement 2: [latex]tr(CD) = tr(DC)[/latex]  \n\nwhere[latex]tr()[/latex] represents the trace of a matrix. Which one of the following holds?",
+    "options": [
+      "Statement 1 is correct and Statement 2 is wrong.",
+      "Statement 1 is wrong and Statement 2 is correct.",
+      "Both Statement 1 and Statement 2 are correct.",
+      "Both Statement 1 and Statement 2 are wrong."
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "C",
+    "scan": "la17.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "la-2022-CS-37",
+    "chapter": 1,
+    "topic": "Triangles from the trace",
+    "why": "Each diagonal entry of A³ counts length-three closed walks from that vertex. Without loops such a walk visits three distinct vertices. Each triangle contributes three possible starts and two directions. Divide the trace by six.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 37,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a simple undirected unweighted graph with at least three vertices. If [latex]A[/latex] is the adjacency matrix of the graph, then the number of 3-cycles in the graph is given by the trace of",
+    "options": [
+      "[latex]A^3[/latex]",
+      "[latex]A^3[/latex] divided by 2",
+      "[latex]A^3[/latex] divided by 3",
+      "[latex]A^3[/latex] divided by 6"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=10",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "D",
+    "scan": "dm45.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "la-2022-CS-45",
+    "chapter": 7,
+    "topic": "Elimination and substitution",
+    "why": "Use unit diagonal L. Subtract row one from row two and twice row one from row three. The trailing rows become (0,2,1 | 3) and (0,−1,−1 | −1). Thus L₃₂ = −1/2. Add half the new second row to the third to get (0,0,−1/2 | 1/2). Back substitution gives x₃ = −1, x₂ = 2 and x₁ = 0.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 45,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider solving the following system of simultaneous equations using LU decomposition.\n[latex] \\begin{aligned}\nx_1+x_2-2x_3&=4 \\\\\nx_1+3x_2-x_3&=7 \\\\\n 2x_1+x_2-5x_3&=7 \n \\end{aligned}[/latex]\nwhere L and U are denoted as\n[latex]L= \\begin{bmatrix}\nL_{11} & 0 & 0 \\\\ \n L_{21}& L_{22} & 0 \\\\ \nL_{31} & L_{32} & L_{33}\n \\end{bmatrix}, U= \\begin{bmatrix}\nU_{11} & U_{12} & U_{13} \\\\ \n 0& U_{22} & U_{23} \\\\ \n0 & 0 & U_{33}\n \\end{bmatrix}[/latex]\nWhich one of the following is the correct combination of values for [latex]L32, U33,[/latex] and [latex]x_1[/latex]?",
+    "options": [
+      "[latex]L_{32}=2,U_{33}=-\\frac{1}{2},x_1=-1[/latex]",
+      "[latex]L_{32}=2,U_{33}=2,x_1=-1[/latex]",
+      "[latex]L_{32}=-\\frac{1}{2},U_{33}=2,x_1=0[/latex]",
+      "[latex]L_{32}=-\\frac{1}{2},U_{33}=-\\frac{1}{2},x_1=0[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "D",
+    "scan": "la16.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "la-2022-CS-52",
+    "chapter": 1,
+    "topic": "Walks in a matrix",
+    "why": "The diagonal of A² sums squared adjacency bits, giving degrees. A three-vertex path has no length-two walk between adjacent vertices. A triangle plus an isolate satisfies the edge bound yet contains a cycle. Two disjoint edges have no zero row but are disconnected.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 52,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Which of the properties hold for the adjacency matrix [latex]A[/latex] of a simple undirected unweighted graph having [latex]n[/latex] vertices?",
+    "options": [
+      "The diagonal entries of [latex]A^2[/latex] are the degrees of the vertices of the graph.",
+      "If the graph is connected, then none of the entries of [latex]A^{n-1}+I_n[/latex] can be zero.",
+      "If the sum of all the elements of [latex]A[/latex] is at most 2(n-1), then the graph must be acyclic.",
+      "If there is at least a 1 in each of A's rows and columns, then the graph must be connected."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "A",
+    "scan": "dm42.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "la-2022-CS-53",
+    "chapter": 6,
+    "topic": "Testing candidate directions",
+    "why": "Multiply each vector by the matrix. A maps to itself, C maps to (−3,0,6,6) and D maps to (0,3,−9,0). The latter two scale by 3. For B the second coordinate becomes −8 + 3 = −5, although it started at zero. No scalar can do that.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 53,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Which of the following is/are the eigenvector(s) for the matrix given below?\n[latex] \\begin{pmatrix}\n-9 &-6  &-2  &-4  \\\\ \n -8& -6 & -3 & -1 \\\\ \n20 & 15 & 8 & 5 \\\\ \n 32&  21&  7&12 \n \\end{pmatrix}[/latex]",
+    "options": [
+      "[latex]\\begin{pmatrix}\n-1\\\\ \n1\\\\ \n0\\\\\n1\n\\end{pmatrix}[/latex]",
+      "[latex]\\begin{pmatrix}\n1\\\\ \n0\\\\ \n-1\\\\\n0\n\\end{pmatrix}[/latex]",
+      "[latex]\\begin{pmatrix}\r\n-1\\\\ \r\n0\\\\ \r\n2\\\\\r\n2\r\n\\end{pmatrix}[/latex]",
+      "[latex]\\begin{pmatrix}\n0\\\\ \n1\\\\ \n-3\\\\\n0\n\\end{pmatrix}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "ACD",
+    "scan": "la15.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "la-2023-CS-18",
+    "chapter": 3,
+    "topic": "Recognizing a row exchange",
+    "why": "Rows one and three of A are exchanged to form B, reversing the determinant sign. To check nonvanishing, clear column one below its pivot. The remaining rows are (−7,−10,−13), (−2,−8,−10) and (−1,−2,−7). Their determinant is −160. Thus the sum of the two determinants vanishes while their product does not.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 18,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex] A=\\begin{bmatrix}\n1 & 2 & 3 &4 \\\\ \n 4&  1& 2 &3 \\\\ \n 3& 4 & 1 &2 \\\\ \n2 &3  &4  &1 \n\\end{bmatrix}[/latex] and [latex] B=\\begin{bmatrix}\n 3& 4 & 1 &2 \\\\\n 4&  1& 2 &3 \\\\ \n 1 & 2 & 3 &4 \\\\ \n2 &3  &4  &1 \n\\end{bmatrix}[/latex]\nLet det(A) and det(B) denote the determinants of the matrices A and B,\nrespectively.\n\nWhich one of the options given below is TRUE?",
+    "options": [
+      "det(A) = det(B)",
+      "det(B) = - det(A)",
+      "det(A)=0",
+      "det(AB) = det(A) + det(B)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "B",
+    "scan": "la14.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "la-2023-CS-30",
+    "chapter": 5,
+    "topic": "Self-loops and trace",
+    "why": "The eigenvalue sum equals the trace. Only vertices 3 and 4 have loops. Entering one per loop on the diagonal gives 1 + 1 = 2. The convention that counts both ends of a loop puts 2 at each vertex and gives 4. The official key accepts either number, excluding intermediate values.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 30,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let A be the adjacency matrix of the graph with vertices {1, 2, 3, 4, 5}.\n[img:la13-0.jpg]\nLet [latex]\\lambda _1,\\lambda _2,\\lambda _3,\\lambda _4,\\; and \\; \\lambda _5[/latex] be the five eigenvalues of A. Note that these eigenvalues\nneed not be distinct.\nThe value of [latex]\\lambda _1+\\lambda _2+\\lambda _3+ \\lambda _4+  \\lambda _5 \n =[/latex] _____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "2 or 4",
+    "scan": "la13.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "ranges": [
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "la-2024-CS-1-12",
+    "chapter": 5,
+    "topic": "Product via row dependence",
+    "why": "The first and third rows add to twice the second. The matrix is singular and therefore has a zero eigenvalue. Its eigenvalue product, equal to the determinant, must be zero.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 12,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The product of all eigenvalues of the matrix [latex]\\begin{bmatrix}\n1 & 2 & 3\\\\ \n4 & 5 &6 \\\\ \n7 &8  & 9\n\\end{bmatrix}[/latex] is",
+    "options": [
+      "[latex]-1[/latex]",
+      "[latex]0[/latex]",
+      "[latex]1[/latex]",
+      "[latex]2[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "B",
+    "scan": "la12.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "la-2024-CS-1-49",
+    "chapter": 2,
+    "topic": "Dimension versus support",
+    "why": "Rank is at most n, so nullity is at least m − n. The zero matrix has nullity m and disproves B. For [1 1], both entries of any nonzero solution must be nonzero, disproving C. For [I₂ 0] only the last of three coordinates can be nonzero, disproving D.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 49,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex] A [/latex] be any [latex] n \\times m [/latex] matrix, where [latex] m > n [/latex]. Which of the following statements is/are TRUE about the system of linear equations [latex] A x=0 [/latex] ?",
+    "options": [
+      "There exist at least [latex] m-n [/latex] linearly independent solutions to this system",
+      "There exist [latex] m-n [/latex] linearly independent vectors such that every solution is a linear combination of these vectors",
+      "There exists a non-zero solution in which at least [latex] m-n [/latex] variables are 0",
+      "There exists a solution in which at least [latex] n [/latex] variables are non-zero"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "A",
+    "scan": "la11.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "la-2024-CS-2-17",
+    "chapter": 1,
+    "topic": "Involutory adjacency matrix",
+    "why": "A being its own inverse means A²=I. For an undirected simple graph the diagonal entry at v counts two-step walks out and back, one per neighbor. Every vertex therefore has degree one. The graph consists of disjoint edges covering every vertex, a perfect matching.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 17,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex] A  [/latex] be the adjacency matrix of a simple undirected graph [latex]G[/latex]. Suppose [latex]A[/latex] is its own inverse. Which one of the following statements is always TRUE?",
+    "options": [
+      "[latex]G[/latex] is a cycle",
+      "[latex]G[/latex] is a perfect matching",
+      "[latex]G[/latex] is a complete graph",
+      "There is no such graph [latex]G[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "B",
+    "scan": "dm24.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "la-2024-CS-2-47",
+    "chapter": 3,
+    "topic": "Swapping two rows",
+    "why": "One row swap reverses the determinant sign, preserving whether it is nonzero. Swapping rows of diag(1,2) breaks symmetry. Swapping rows of the matrix with rows (0,1) and (1,0) gives I, changing the trace from 0 to 2.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 47,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex]A[/latex]  be an [latex] n \\times n[/latex]  matrix over the set of all real numbers [latex]R[/latex]. Let [latex]B[/latex]  be a matrix obtained from [latex]A[/latex] by swapping two rows. Which of the following statements is/are TRUE?",
+    "options": [
+      "The determinant of [latex]B[/latex] is the negative of the determinant of [latex]A[/latex]",
+      "If [latex]A[/latex] is invertible, then [latex]B[/latex] is also invertible",
+      "If [latex]A[/latex] is symmetric, then [latex]B[/latex] is also symmetric",
+      "If the trace of [latex]A[/latex] is zero, then the trace of [latex]B[/latex] is also zero"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "AB",
+    "scan": "la9.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "la-2025-CS-1-23",
+    "chapter": 4,
+    "topic": "Exceptional parameter values",
+    "why": "The determinant 1 − k² is nonzero except at k = ±1, so infinitely many values give a unique solution. At k = 1 the same left side must equal both 1 and −1, which is impossible. At k = −1 the equations coincide after a sign change. Exactly one value gives each exceptional case.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 23,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Consider the given system of linear equations for variables [latex]x[/latex] and [latex]y[/latex], where [latex]k[/latex] is a real-valued constant. Which of the following option(s) is/are CORRECT?\n\n[latex]x + k y = 1[/latex]\n\n[latex]k x + y = -1[/latex]",
+    "options": [
+      "There is exactly one value of [latex]k[/latex] for which the above system of equations has no solution.",
+      "There exist an infinite number of values of [latex]k[/latex] for which the system of equations has no solution.",
+      "There exists exactly one value of [latex]k[/latex] for which the system of equations has exactly one solution.",
+      "There exists exactly one value of [latex]k[/latex] for which the system of equations has an infinite number of solutions."
+    ],
+    "source": "https://practicepaper.in/gate-cse/engineering-mathematics?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "AD",
+    "scan": "la53.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "la-2025-CS-1-41",
+    "chapter": 5,
+    "topic": "Odd powers of a matrix",
+    "why": "A has trace zero and determinant −2, so its eigenvalues are ±√2. Each eigenvector retains its direction under powers, with eigenvalue raised to that power. The exponent 13 is odd, giving ±2⁶√2 = ±64√2.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 41,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]A[/latex] be a 2x2 matrix as given:\n\n[latex]A = \\left[\\begin{array}{cc} 1 & 1 \\\\ 1 & -1 \\end{array}\\right][/latex]\n\nWhat are the eigenvalues of the matrix [latex]A^{13}[/latex]?",
+    "options": [
+      "[latex]1,-1[/latex]",
+      "[latex]2\\sqrt{2}, -2\\sqrt{2}[/latex]",
+      "[latex]4\\sqrt{2}, -4\\sqrt{2}[/latex]",
+      "[latex]64\\sqrt{2}, -64\\sqrt{2}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "D",
+    "scan": "la8.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "la-2025-CS-2-11",
+    "chapter": 1,
+    "topic": "Squaring to a scalar",
+    "why": "The diagonal entries of A² are 1 + 4 and 4 + 1. The off-diagonal terms cancel because 2 − 2 = 0. Thus A² = 5I and A⁸ = (5I)⁴ = 625I.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "If [latex] A = \\begin{pmatrix} 1 & 2 \\\\ 2 & -1 \\end{pmatrix}, [/latex]\nthen which ONE of the following is [latex]A^8 [/latex]?",
+    "options": [
+      "[latex]\\begin{pmatrix} 25 & 0 \\\\ 0 & 25 \\end{pmatrix} [/latex]",
+      "[latex]\\begin{pmatrix} 125 & 0 \\\\ 0 & 125 \\end{pmatrix} [/latex]",
+      "[latex]\\begin{pmatrix} 625 & 0 \\\\ 0 & 625 \\end{pmatrix} [/latex]",
+      "[latex]\\begin{pmatrix} 3125 & 0 \\\\ 0 & 3125 \\end{pmatrix} [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "C",
+    "scan": "la7.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "la-2025-CS-2-14",
+    "chapter": 1,
+    "topic": "Periodic matrix powers",
+    "why": "Multiplying L² = L⁻¹ by L gives L³ = I. Reduce the exponent modulo three to get M = L⁸ = (L³)²L² = L² = N. Thus M − N is the zero matrix of order three and its determinant is zero.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex]L [/latex], [latex]M [/latex], and [latex]N [/latex] be non-singular matrices of order 3 satisfying the equations \n\n[latex] L^2 = L^{-1}, \\quad M = L^8, \\quad N = L^2. [/latex]\n\nWhich ONE of the following is the value of the determinant of [latex](M - N) [/latex]?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "A",
+    "scan": "la6.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "la-2025-CS-2-44",
+    "chapter": 7,
+    "topic": "Solving with triangular factors",
+    "why": "Put Y = UX. Then LY = Q followed by UX = Y recovers the original system. Since det L = 1, det P equals the product of the pivots of U, proving B and C. Symmetry need not pass to the factors. For example, take L with a single 1 below the diagonal and U = Lᵀ. Then LU is symmetric while neither factor is.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 44,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a system of linear equations [latex]P X = Q [/latex] where [latex]P \\in \\mathbb{R}^{3 \\times 3} [/latex] and [latex]Q \\in \\mathbb{R}^{3 \\times 1} [/latex].  \nSuppose [latex]P [/latex] has an [latex]LU [/latex] decomposition, [latex]P = LU [/latex], where\n\n[latex] L = \\begin{bmatrix} 1 & 0 & 0 \\\\ l_{21} & 1 & 0 \\\\ l_{31} & l_{32} & 1 \\end{bmatrix} \\quad \\text{and} \\quad U = \\begin{bmatrix} u_{11} & u_{12} & u_{13} \\\\ 0 & u_{22} & u_{23} \\\\ 0 & 0 & u_{33} \\end{bmatrix} [/latex]\n\nWhich of the following statement(s) is/are TRUE?",
+    "options": [
+      "The system [latex]P X = Q [/latex] can be solved by first solving [latex]L Y = Q [/latex] and then [latex]U X = Y [/latex].",
+      "If [latex]P [/latex] is invertible, then both [latex]L [/latex] and [latex]U [/latex] are invertible.",
+      "If [latex]P [/latex] is singular, then at least one of the diagonal elements of [latex]U [/latex] is zero.",
+      "If [latex]P [/latex] is symmetric, then both [latex]L [/latex] and [latex]U [/latex] are symmetric."
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "ABC",
+    "scan": "la5.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "la-2026-CS-1-12",
+    "chapter": 2,
+    "topic": "Binary parity constraints",
+    "why": "Work modulo 2. Choose the top-left 3 × 3 block freely. Its row and column sums determine the three remaining bits on each border. Both rules for the last corner give the parity of the same nine bits. There are 9 free bits and hence 2⁹ = 512 matrices.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 12,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider [latex]4 \\times 4[/latex] matrices with their elements from [latex]\\{\\mathbf{0}, \\mathbf{1}\\}[/latex]. The number of such matrices with even number of [latex]\\mathbf{1}[/latex] s in every row and every column is",
+    "options": [
+      "512",
+      "1025",
+      "1023",
+      "255"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "A",
+    "scan": "la4.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "la-2026-CS-1-13",
+    "chapter": 5,
+    "topic": "Maximum multiplicity",
+    "why": "The characteristic polynomial has degree n, so no root can occur more than n times. Taking M = I gives (t − 1)ⁿ and attains the bound. The same example even has n independent eigenvectors for that eigenvalue.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 13,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "For [latex]n>1[/latex], the maximum multiplicity of any eigenvalue of an [latex]n \\times n[/latex] matrix with elements from [latex]\\mathbb{R}[/latex] is",
+    "options": [
+      "[latex]n[/latex]",
+      "[latex]n-1[/latex]",
+      "[latex]1[/latex]",
+      "[latex]n+1[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "A",
+    "scan": "la3.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "la-2026-CS-1-20",
+    "chapter": 2,
+    "topic": "A known null vector",
+    "why": "Multiplication by the second coordinate vector selects column two. This column is zero, so the determinant vanishes. Every nonzero scalar multiple of the given vector also belongs to the kernel. Rank need not be one, as the zero matrix shows.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 20,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Let [latex]n>1[/latex]. Consider an [latex]n \\times n[/latex] matrix [latex]M[/latex] with its elements from [latex]\\mathbb{R}[/latex]. Let the vector [latex](0,1,0,0, \\ldots, 0) \\in \\mathbb{R}^{n}[/latex] be in the null space of [latex]M[/latex]. \nWhich of the following options is/are always correct?",
+    "options": [
+      "Determinant of [latex]M[/latex] is [latex]1[/latex]",
+      "Determinant of [latex]M[/latex] is [latex]0[/latex]",
+      "Rank of [latex]M[/latex] is [latex]1[/latex]",
+      "There are at least two non-zero vectors in the null space of [latex]M[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "BD",
+    "scan": "la2.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "la-2026-CS-2-31",
+    "chapter": 4,
+    "topic": "Dependent equations",
+    "why": "Eliminate x by subtracting a times the first equation from the second when a² = 16. For infinitely many solutions both coefficient rows must be proportional, forcing a = ±4. The right sides must have the same ratio, so 24 = ab. Both sign choices give the same product.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 31,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the system of linear equations given below.\n\n [latex] \\begin{array}{c} a x+y=b \\\\ 16 x+a y=24 \\end{array} [/latex] \n\nSuppose the values of [latex]a[/latex] and [latex]b[/latex] are chosen such that the system of linear equations produce multiple solutions. Then the product of [latex]a[/latex] and [latex]b[/latex] is ________. (answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "24",
+    "scan": "la1.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        24,
+        24
+      ]
+    ]
+  },
+  {
+    "id": "la-2026-CS-2-62",
+    "chapter": 3,
+    "topic": "Scaling a determinant",
+    "why": "Each of the four rows of 2A is twice the corresponding row of A. Multilinearity supplies a separate factor of 2 for every row. Hence det(2A) = 2⁴ det(A) = 16 × 3 = 48.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 62,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The determinant of a [latex]4 \\times 4[/latex] matrix [latex]A[/latex] is [latex]3[/latex]. The value of the determinant of [latex]2 A[/latex] is ________. (answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/linear-algebra?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "48",
+    "scan": "la0.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        48,
+        48
+      ]
+    ]
+  }
+]

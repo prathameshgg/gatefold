@@ -1,0 +1,2375 @@
+[
+  {
+    "id": "cn-2010-CS-47",
+    "chapter": 5,
+    "topic": "Common prefix",
+    "why": "Both suffixes are in 64–127, so even /26 keeps them together. A /27 cuts this interval at 96. Then .91 lies in 64–95 and .113 in 96–127. Avoid the mask ending in 224.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 47,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Suppose computers A and B have IP addresses 10.105.1.113 and 10.105.1.91\nrespectively and they both use the same net mask N. Which of the values of N\ngiven below should not be used if A and B should belong to the same network?",
+    "options": [
+      "255.255.255.0",
+      "255.255.255.128",
+      "255.255.255.192",
+      "255.255.255.224"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=46",
+    "reference": "https://gateoverflow.in/2349/gate2010-47",
+    "answer": "D"
+  },
+  {
+    "id": "cn-2010-CS-54",
+    "chapter": 4,
+    "topic": "Unused links",
+    "why": "Test each edge against the cheapest alternative between its endpoints. R1–R2 costs 6 versus 3+2 through R3. R4–R6 costs 8 versus 1+4 through R5. Even R3–R5 at 9 beats the detour 2+7+1. Only the two dominated links are unused.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 54,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a network with 6 routers R1 to R6 connected with links having\nweights as shown in the following diagram \n[img:cn131-0.jpg]\n  All the routers use the distance vector based routing algorithm to update their\nrouting tables. Each router starts with its routing table initialized to contain an\nentry for each neighbour with the weight of the respective connecting link.\nAfter all the routing tables stabilize, how many links in the network will never\nbe used for carrying any data?",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=46",
+    "reference": "https://gateoverflow.in/2362/gate2010-54",
+    "answer": "C"
+  },
+  {
+    "id": "cn-2010-CS-55",
+    "chapter": 4,
+    "topic": "Recomputed shortest paths",
+    "why": "The original unused links R1–R2 and R4–R6 now cost 2 each. Both become useful. R5–R6 costs 4 but R5–R4–R6 costs 1+2 = 3. The remaining direct links have no cheaper detour, so exactly one goes unused.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 55,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Linked question context — Count links unused after distance-vector routing converges on the original graph before applying the change below.\n\nConsider a network with 6 routers R1 to R6 connected with links having\nweights as shown in the following diagram \n[img:cn130-0.jpg]\nSuppose the weights of all unused links in the previous question are changed\nto 2 and the distance vector algorithm is used again until all routing tables\nstabilize. How many links will now remain unused?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=45",
+    "reference": "https://gateoverflow.in/43326/gate2010-55",
+    "answer": "B"
+  },
+  {
+    "id": "cn-2011-CS-52",
+    "chapter": 4,
+    "topic": "Synchronous update",
+    "why": "N3 reaches N2 and N4 at cost 2 each. Using N2’s advertised vector, N1 costs 2+1 = 3 and N5 costs 2+3 = 5. Via N4 those costs would be 10 and 6. Keep zero for N3 itself to get (3, 2, 0, 2, 5).",
+    "year": 2011,
+    "paper": "CS",
+    "no": 52,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a network with five nodes, N1 to N5, as shown below  \n[img:cn126-0.jpg] \n The network uses a Distance Vector Routing protocol. Once the routes have stabilized, the distance vectors at different nodes are as following. N1: (0, 1, 7, 8, 4) N2: (1, 0, 6, 7, 3) N3: (7, 6, 0, 2, 6) N4: (8, 7, 2, 0, 4) N5: (4, 3, 6, 4, 0) Each distance vector is the distance of the best known path at the instance to nodes, N1 to N5, where the distance to itself is 0. Also, all links are symmetric and the cost is identical in both directions. In each round, all nodes exchange their distance vectors with their respective neighbors. Then all nodes update their distance vectors. In between two rounds, any change in cost of a link will cause the two incident nodes to change only that entry in their distance vectors. \n\n The cost of link N2-N3 reduces to 2(in both directions). After the next round of updates, what will be the new distance vector at node, N3?",
+    "options": [
+      "(3, 2, 0, 2, 5)",
+      "(3, 2, 0, 2, 6)",
+      "(7, 2, 0, 2, 5)",
+      "(7, 2, 0, 2, 6)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=45",
+    "reference": "https://gateoverflow.in/2160/gate2011-52",
+    "answer": "A"
+  },
+  {
+    "id": "cn-2011-CS-53",
+    "chapter": 4,
+    "topic": "Failure update",
+    "why": "N2 now advertises infinity to N1. N4 still advertises 8 because the preceding synchronous round used N3’s old distance. N3 must therefore use its link of cost 2 to N4 and add 8. The temporary estimate is 10 even though N1 is disconnected.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 53,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Linked question context — The cost of N2–N3 decreased to 2 in both directions and one update round took place.\n\nConsider a network with five nodes, N1 to N5, as shown below  \n[img:cn125-0.jpg] \n The network uses a Distance Vector Routing protocol. Once the routes have stabilized, the distance vectors at different nodes are as following. N1: (0, 1, 7, 8, 4) N2: (1, 0, 6, 7, 3) N3: (7, 6, 0, 2, 6) N4: (8, 7, 2, 0, 4) N5: (4, 3, 6, 4, 0) Each distance vector is the distance of the best known path at the instance to nodes, N1 to N5, where the distance to itself is 0. Also, all links are symmetric and the cost is identical in both directions. In each round, all nodes exchange their distance vectors with their respective neighbors. Then all nodes update their distance vectors. In between two rounds, any change in cost of a link will cause the two incident nodes to change only that entry in their distance vectors. \n\nAfter the update in the previous question, the link N1-N2 goes down. N2 will\nreflect this change immediately in its distance vector cost as, [latex]\\infty[/latex]. After the NEXT\nROUND of update, what will be the cost to N1 in the distance vector of N3?",
+    "options": [
+      "3",
+      "9",
+      "10",
+      "0"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=44",
+    "reference": "https://gateoverflow.in/43317/gate2011-53",
+    "answer": "C"
+  },
+  {
+    "id": "cn-2012-CS-10",
+    "chapter": 1,
+    "topic": "Protocol data units",
+    "why": "At the application layer the unit is a message. Encapsulation can turn it into TCP segments, IP datagrams and finally link frames. The question asks for the unit before those headers are added.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 10,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The protocol data unit (PDU) for the application layer in the Internet stack is",
+    "options": [
+      "Segment",
+      "Datagram",
+      "Message",
+      "Frame"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=42",
+    "reference": "https://gateoverflow.in/42/gate2012-10",
+    "answer": "C"
+  },
+  {
+    "id": "cn-2012-CS-34",
+    "chapter": 5,
+    "topic": "Subdivision",
+    "why": "The /20 covers third octets 128–143. A needs a /21 and B a /22. The /21 starting at 136 covers 136–143, leaving room for B at 128–131 and the ISP at 132–135. Both boundaries are aligned.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 34,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "An Internet Service Provider (ISP) has the following chunk of CIDR-based IP addresses available\nwith it: 245.248.128.0/20. The ISP wants to give half of this chunk of addresses to Organization A,\nand a quarter to Organization B, while retaining the remaining with itself. Which of the following is\na valid allocation of addresses to A and B?",
+    "options": [
+      "245.248.136.0/21 and 245.248.128.0/22",
+      "245.248.128.0/21 and 245.248.128.0/22",
+      "245.248.132.0/22 and 245.248.132.0/21",
+      "245.248.136.0/24 and 245.248.132.0/21"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=42",
+    "reference": "https://gateoverflow.in/1752/gate2012-34",
+    "answer": "A"
+  },
+  {
+    "id": "cn-2012-CS-44",
+    "chapter": 1,
+    "topic": "Store and forward",
+    "why": "Each link adds 1 ms serialization and 1 ms travel. The first packet crosses all three in 6 ms. The remaining 999 packets emerge at 1 ms intervals since the links overlap. Total time is 6+999 = 1005 ms.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 44,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a source computer (S) transmitting a file of size [latex]10^{6}[/latex] bits to a destination computer (D)\nover a network of two routers (R1 and R2) and three links (L1, L2, and L3). L1 connects S to R1; L2\nconnects R1 to R2; and L3 connects R2 to D. Let each link be of length 100 km. Assume signals\ntravel over each link at a speed of [latex]10^{8}[/latex] meters per second. Assume that the link bandwidth on each\nlink is 1Mbps. Let the file be broken down into 1000 packets each of size 1000 bits. Find the total\nsum of transmission and propagation delays in transmitting the file from S to D?",
+    "options": [
+      "1005 ms",
+      "1010 ms",
+      "3000 ms",
+      "3003 ms"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=41",
+    "reference": "https://gateoverflow.in/2153/gate2012-44",
+    "answer": "A"
+  },
+  {
+    "id": "cn-2012-CS-45",
+    "chapter": 7,
+    "topic": "AIMD trace",
+    "why": "The first five window sizes are 2, 4, 8, 9 and 10 MSS. Timeout sets the new threshold to 5. Using the given restart size of 2 and capping slow start at the threshold, rounds six through ten use 2, 4, 5, 6 and 7 MSS.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 45,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider an instance of TCP's Additive Increase Multiplicative Decrease (AIMD) algorithm where\nthe window size at the start of the slow start phase is 2 MSS and the threshold at the start of the first\ntransmission is 8 MSS. Assume that a timeout occurs during the fifth transmission. Find the\ncongestion window size at the end of the tenth transmission.",
+    "options": [
+      "8 MSS",
+      "14 MSS",
+      "7 MSS",
+      "12 MSS"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=41",
+    "reference": "https://gateoverflow.in/2156/gate2012-45",
+    "answer": "C"
+  },
+  {
+    "id": "cn-2013-CS-14",
+    "chapter": 1,
+    "topic": "Layer visits",
+    "why": "Both endpoints and the two routers inspect network-layer information once each. The three links each require framing at the sender and link-layer processing at the receiver. That totals four network and six link visits.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Assume that source S and destination D are connected through two intermediate routers labeled R.\nDetermine how many times each packet has to visit the network layer and the data link layer during\na transmission from S to D. \n[img:cn117-0.jpg]",
+    "options": [
+      "Network layer - 4 times and Data link layer - 4 times",
+      "Network layer - 4 times and Data link layer - 3 times",
+      "Network layer - 4 times and Data link layer - 6 times",
+      "Network layer - 2 times and Data link layer - 6 times"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=41",
+    "reference": "https://gateoverflow.in/1436/gate2013-14",
+    "answer": "C"
+  },
+  {
+    "id": "cn-2013-CS-36",
+    "chapter": 3,
+    "topic": "Cable length",
+    "why": "A 10,000-bit frame at 500 Mbps lasts 20 microseconds. The one-way propagation budget is half of that for collision detection. Multiply 10 microseconds by 200,000 km/s to obtain 2 km.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Determine the maximum length of the cable (in km) for transmitting data at a rate of 500 Mbps in\nan Ethernet LAN with frames of size 10,000 bits. Assume the signal speed in the cable to be\n2,00,000 km/s.",
+    "options": [
+      "1",
+      "2",
+      "2.5",
+      "5"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=40",
+    "reference": "https://gateoverflow.in/1547/gate2013-36",
+    "answer": "B"
+  },
+  {
+    "id": "cn-2013-CS-37",
+    "chapter": 6,
+    "topic": "Fragment byte range",
+    "why": "MF = 0 with a nonzero offset identifies the last fragment. Its first byte is 300 × 8 = 2400. HLEN counts 32-bit words, so 400−40 = 360 payload bytes end at 2400+360−1 = 2759.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 37,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "In an IPv4 datagram, the M bit is 0, the value of HLEN is 10, the value of total length is 400 and\nthe fragment offset value is 300. The position of the datagram, the sequence numbers of the first\nand the last bytes of the payload, respectively are",
+    "options": [
+      "Last fragment, 2400 and 2789",
+      "First fragment, 2400 and 2759",
+      "Last fragment, 2400 and 2759",
+      "Middle fragment, 300 and 689"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=40",
+    "reference": "https://gateoverflow.in/1548/gate2013-37",
+    "answer": "C"
+  },
+  {
+    "id": "cn-2014-CS-1-23",
+    "chapter": 4,
+    "topic": "Routing convergence",
+    "why": "Link-state routers compute shortest paths over a full graph, typically spending more local computation but learning changes quickly by flooding. Split horizon suppresses advertisements back toward the source but cannot exclude every multi-router loop. Thus S1 and S3 hold.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 23,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following three statements about link state and distance vector routing protocols,\nfor a large network with 500 network nodes and 4000 links \n\n[S1] The computational overhead in link state protocols is higher than in distance vector\nprotocols. \n\n[S2] A distance vector protocol (with split horizon) avoids persistent routing loops, but not\na link state protocol. \n\n[S3] After a topology change, a link state protocol will converge faster than a distance\nvector protocol. \n\nWhich one of the following is correct about S1, S2, and S3?",
+    "options": [
+      "S1, S2, and S3 are all true",
+      "S1, S2, and S3 are all false.",
+      "S1 and S2 are true, but S3 is false",
+      "S1 and S3 are true, but S2 is false."
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=37",
+    "reference": "https://gateoverflow.in/1790/gate2014-1-23",
+    "answer": "D"
+  },
+  {
+    "id": "cn-2014-CS-1-25",
+    "chapter": 9,
+    "topic": "Name resolution and HTTP",
+    "why": "Resolve the name to find the address (4), establish TCP with that address (2), issue the HTTP request (1), then receive the HTTP response (3). A request cannot precede its transport connection in this model.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 25,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Identify the correct order in which the following actions take place in an interaction between\na web browser and a web server. \n\n1. The web browser requests a webpage using HTTP. \n\n2. The web browser establishes a TCP connection with the web server. \n\n3. The web server sends the requested webpage using HTTP.\n\n4. The web browser resolves the domain name using DNS.",
+    "options": [
+      "4,2,1,3",
+      "1,2,3,4",
+      "4,1,2,3",
+      "2,4,1,3"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=37",
+    "reference": "https://gateoverflow.in/1792/gate2014-1-25",
+    "answer": "A"
+  },
+  {
+    "id": "cn-2014-CS-1-26",
+    "chapter": 3,
+    "topic": "Token access",
+    "why": "A complete trip around 2000 m of cable takes 10 microseconds. After the monitor releases the token, each of the other nine stations may hold it for two more microseconds. The maximum normal absence is 10 + 18 = 28 microseconds.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 26,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a token ring network with a length of 2km having 10 stations including a monitoring station. The propagation speed of the signal is 2x[latex]10^{8}[/latex] m/s and the token transmission time is ignored. If each station is allowed to hold the token for 2 [latex]\\mu[/latex]sec, the minimum time for which the monitoring station should wait (in [latex]\\mu[/latex]sec) before assuming that the token is lost is _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=36",
+    "reference": "https://gateoverflow.in/1793/gate2014-1-26",
+    "answer": "28–30",
+    "ranges": [
+      [
+        28,
+        30
+      ]
+    ]
+  },
+  {
+    "id": "cn-2014-CS-1-27",
+    "chapter": 7,
+    "topic": "Recovery time",
+    "why": "At timeout halve the threshold to 16 KB and restart with one 2 KB segment. Three successful rounds reach 4, 8 and 16 KB. Then eight additive steps of 2 KB restore 32 KB. Eleven rounds of 100 ms take 1100 ms.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 27,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let the size of congestion window of a TCP connection be 32 KB when a timeout occurs. The round trip time of the connection is 100 msec and the maximum segment size used is 2kB. The time taken (in msec) by the TCP connection to get back to 32KB congestion window is ______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=36",
+    "reference": "https://gateoverflow.in/1794/gate2014-1-27",
+    "answer": "1100–1300",
+    "ranges": [
+      [
+        1100,
+        1300
+      ]
+    ]
+  },
+  {
+    "id": "cn-2014-CS-1-28",
+    "chapter": 1,
+    "topic": "Selective repeat utilization",
+    "why": "A 1024-byte frame takes about 5.46 ms. To cover 60% of a 105.46 ms cycle, use ceil(0.6 × 105.46/5.46) = 12 frames. Selective repeat needs at least 24 distinct numbers for that window. Four bits supply 16, five supply 32.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 28,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a selective repeat sliding window protocol that uses a frame size of 1 KB to send\ndata on a 1.5 Mbps link with a one-way latency of 50 msec. To achieve a link utilization of\n60%, the minimum number of bits required to represent the sequence number field is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=36",
+    "reference": "https://gateoverflow.in/1795/gate2014-1-28",
+    "answer": "5",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "cn-2014-CS-2-23",
+    "chapter": 4,
+    "topic": "Routing families",
+    "why": "RIP exchanges destination distances with neighbors, the distance-vector approach. OSPF distributes local connectivity information so every router can build a topology and run a shortest-path computation. That makes OSPF link state.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 23,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following is TRUE about the interior gateway routing protocols - Routing\nInformation Protocol (RIP) and Open Shortest Path First (OSPF)?",
+    "options": [
+      "RIP uses distance vector routing and OSPF uses link state routing",
+      "OSPF uses distance vector routing and RIP uses link state routing",
+      "Both RIP and OSPF use link state routing",
+      "Both RIP and OSPF use distance vector routing"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=36",
+    "reference": "https://gateoverflow.in/1981/gate2014-2-23",
+    "answer": "A"
+  },
+  {
+    "id": "cn-2014-CS-2-24",
+    "chapter": 8,
+    "topic": "Listening sockets",
+    "why": "bind assigns the local endpoint. listen marks the socket passive and lets the kernel queue connection requests. accept retrieves an established connection, while connect initiates an active open.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 24,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following socket API functions converts an unconnected active TCP socket\ninto a passive socket?",
+    "options": [
+      "connect",
+      "bind",
+      "listen",
+      "accept"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=36",
+    "reference": "https://gateoverflow.in/1982/gate2014-2-24",
+    "answer": "C"
+  },
+  {
+    "id": "cn-2014-CS-2-26",
+    "chapter": 1,
+    "topic": "Header overhead",
+    "why": "With n packets and three links, the pipeline needs n+2 packet times. At one byte per microsecond each packet takes 1000/n+100 microseconds. For n equal to 1, 10 and 20 the totals are 3300, 2400 and 3300 microseconds. Extra headers cancel the pipeline gain at 20.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 26,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the store and forward packet switched network given below. Assume that the\nbandwidth of each link is [latex]10^{6}[/latex] bytes / sec. A user on host A sends a file of size [latex]10^{3}[/latex] bytes to\nhost B through routers R1 and R2 in three different ways. In the first case a single packet\ncontaining the complete file is transmitted from A to B. In the second case, the file is split\ninto 10 equal parts, and these packets are transmitted from A to B. In the third case, the file is split into 20 equal parts and these packets are sent from A to B. Each packet contains 100\nbytes of header information along with the user data. Consider only transmission time and\nignore processing, queuing and propagation delays. Also assume that there are no errors\nduring transmission. Let T1, T2 and T3 be the times taken to transmit the file in the first,\nsecond and third case respectively. Which one of the following is CORRECT?\n[img:cn106-0.jpg]",
+    "options": [
+      "[latex]T1 \\lt T2 \\lt T3[/latex]",
+      "[latex]T1 \\gt T2 \\gt T3[/latex]",
+      "[latex]T2=T3, T3 \\lt T1[/latex]",
+      "[latex]T1=T3, T3 \\gt T2[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=35",
+    "reference": "https://gateoverflow.in/1985/gate2014-2-26",
+    "answer": "D"
+  },
+  {
+    "id": "cn-2014-CS-2-28",
+    "chapter": 9,
+    "topic": "Requests versus connections",
+    "why": "The HTML and its embedded image are distinct resources. The browser first learns the image reference from the HTML and issues another request. Persistent HTTP can send both requests over one TCP connection to S.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A graphical HTML browser resident at a network client machine Q accesses a static HTML\nwebpage from a HTTP server S. The static HTML page has exactly one static embedded\nimage which is also at S. Assuming no caching, which one of the following is correct about\nthe HTML webpage loading (including the embedded image)?",
+    "options": [
+      "Q needs to send at least 2 HTTP requests to S, each necessarily in a separate TCP\nconnection to server S",
+      "Q needs to send at least 2 HTTP requests to S, but a single TCP connection to server S is sufficient",
+      "A single HTTP request from Q to S is sufficient, and a single TCP connection between Q and S is necessary for this",
+      "A single HTTP request from Q to S is sufficient, and this is possible without any TCP connection between Q and S"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=35",
+    "reference": "https://gateoverflow.in/1987/gate2014-2-28",
+    "answer": "B"
+  },
+  {
+    "id": "cn-2014-CS-3-23",
+    "chapter": 1,
+    "topic": "Layer boundaries",
+    "why": "Bit synchronization is a physical-layer timing function. The link layer groups bits into frames and its MAC sublayer shares the medium. Routing and end-to-end process delivery belong to network and transport respectively, leaving B mismatched.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 23,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In the following pairs of OSI protocol layer/sub-layer and its functionality, the\nINCORRECT pair is",
+    "options": [
+      "Network layer and Routing",
+      "Data Link Layer and Bit synchronization",
+      "Transport layer and End-to-end process communication",
+      "Medium Access Control sub-layer and Channel sharing"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=35",
+    "reference": "https://gateoverflow.in/2057/gate2014-3-23",
+    "answer": "B"
+  },
+  {
+    "id": "cn-2014-CS-3-25",
+    "chapter": 6,
+    "topic": "Forwarded fragments",
+    "why": "Forwarding decrements TTL, requiring a new IPv4 header checksum. An outgoing link may also force fragmentation. A later fragment then arrives with a nonzero offset before reassembly. The question asks what may change, so include all three fields.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 25,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Host A (on TCP/IP v4 network A) sends an IP datagram D to host B (also on TCP/IP V4\nnetwork B). Assume that no error occurred during the transmission of D. When D reaches B, which of the following IP header field(s) may be different from that of the original datagram D?\n\n(i) TTL \n(ii) Checksum \n (iii) Fragment Offset",
+    "options": [
+      "(i) only",
+      "(i) and (ii) only",
+      "(ii) and (iii) only",
+      "(i), (ii) and (iii)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=34",
+    "reference": "https://gateoverflow.in/2059/gate2014-3-25",
+    "answer": "D"
+  },
+  {
+    "id": "cn-2014-CS-3-26",
+    "chapter": 5,
+    "topic": "Longest prefix",
+    "why": "The second octet 23 lies within 16–31 under /12 and 22–23 under /15. It misses the /14 starting at 28 and the /16 requiring 19. The more precise /15 sends the packet to interface 1.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 26,
+    "marks": 2,
+    "type": "NAT",
+    "text": "An IP router implementing Classless Inter-domain routing (CIDR) receives a packet with address 131.23.151.76. The router's routing table has the following entries:  \n[img:cn100-0.jpg]  \n The identifier of the output interface on which this packet will be forwarded is _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=34",
+    "reference": "https://gateoverflow.in/2060/gate2014-3-26",
+    "answer": "1",
+    "ranges": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "cn-2014-CS-3-28",
+    "chapter": 6,
+    "topic": "Fragment fields",
+    "why": "The IP payload is 4384 bytes. Two pieces of 1480 leave 1424 bytes. The third starts at offset 2960/8 = 370 and has total length 1424+20 = 1444. It is last, so MF is zero.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "An IP router with a Maximum Transmission Unit (MTU) of 1500 bytes has received an IP packet of size 4404 bytes with an IP header of length 20 bytes. The values of the relevant fields in the header of the third IP fragment generated by the router for this packet are",
+    "options": [
+      "MF bit: 0, Datagram Length: 1444; Offset: 370",
+      "MF bit: 1, Datagram Length: 1424; Offset: 185",
+      "MF bit: 1, Datagram Length: 1500; Offset: 370",
+      "MF bit: 0, Datagram Length: 1424; Offset: 2960"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=34",
+    "reference": "https://gateoverflow.in/2062/gate2014-3-28",
+    "answer": "A"
+  },
+  {
+    "id": "cn-2015-CS-1-19",
+    "chapter": 7,
+    "topic": "Flow control",
+    "why": "A segment with m as its first byte and k data bytes advances the stream to m+k. Receiver buffer space changes as data arrives and the application reads it. Thus I and III are false. In the stated model the timeout includes a margin over estimated RTT and the advertised window limits outstanding data.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 19,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Suppose two hosts use a TCP connection to transfer a large file. Which of the following statements is/are FALSE with respect to the TCP connection?\n\nI. If the sequence number of a segment is m, then the sequence number of the subsequent segment is always m+1.\n\nII. If the estimated round trip time at any given point of time is t sec, the value of the retransmission timeout is always set to greater than or equal to t sec. \n\nIII. The size of the advertised window never changes during the course of the TCP connection.\n\nIV. The number of unacknowledged bytes at the sender is always less than or equal to the advertised window.",
+    "options": [
+      "III only",
+      "I and III only",
+      "I and IV only",
+      "II and IV only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=31",
+    "reference": "https://gateoverflow.in/8217/gate2015-1-13",
+    "answer": "B"
+  },
+  {
+    "id": "cn-2015-CS-1-29",
+    "chapter": 3,
+    "topic": "Slotted access",
+    "why": "Exactly one node must transmit. For each possible sender multiply its probability by the three silence probabilities. The four mutually exclusive terms are 0.0336, 0.0756, 0.1296 and 0.2016. Their sum is 0.4404.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 29,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a LAN with four nodes [latex]S_{1},S_{2},S_{3} \\; and \\; S_{4}[/latex] . Time is divided into fixed-size slots, and a node can begin its transmission only at the beginning of a slot. A collision is said to have occurred if more than one node transmit in the same slot. The probabilities of generation of a frame in a time slot by [latex]S_{1},S_{2},S_{3} \\; and \\;  S_{4}[/latex] are 0.1, 0.2, 0.3 and 0.4, respectively. The probability of sending a frame in the first slot without any collision by any of these four stations is _____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=30",
+    "reference": "https://gateoverflow.in/8253/gate2015-1-29",
+    "answer": "0.4–0.46",
+    "ranges": [
+      [
+        0.4,
+        0.46
+      ]
+    ]
+  },
+  {
+    "id": "cn-2015-CS-1-53",
+    "chapter": 1,
+    "topic": "Minimum frame size",
+    "why": "At 50% utilization, sending must last as long as waiting. Round-trip propagation is 40 ms, so the minimum length is 64,000 × 0.040 = 2560 bits. Convert to 320 bytes.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 53,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Suppose that the stop-and-wait protocol is used on a link with a bit rate of 64 kilobits per second and 20 milliseconds propagation delay. Assume that the transmission time for the acknowledgement and the processing time at nodes are negligible. Then the minimum frame size in bytes to achieve a link utilization of at least 50% is______________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=30",
+    "reference": "https://gateoverflow.in/8363/gate2015-1-26",
+    "answer": "320",
+    "ranges": [
+      [
+        320,
+        320
+      ]
+    ]
+  },
+  {
+    "id": "cn-2015-CS-2-8",
+    "chapter": 1,
+    "topic": "Stop-and-wait delay",
+    "why": "A packet occupies 8000/10⁶ = 8 ms of channel time. At 25% efficiency a cycle takes 32 ms. The remaining 24 ms is round-trip propagation, giving 12 ms one way.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 8,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A link has a transmission speed of [latex]10^{6}[/latex] bits/sec. It uses data packets of size 1000 bytes each. Assume that the acknowledgment has negligible transmission delay, and that its propagation delay is the same as the data propagation delay. Also assume that the processing delays at nodes are negligible. The efficiency of the stop-and-wait protocol in this setup is exactly 25%. The value of the one-way propagation delay (in milliseconds) is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=30",
+    "reference": "https://gateoverflow.in/8056/gate2015-2-24",
+    "answer": "12",
+    "ranges": [
+      [
+        12,
+        12
+      ]
+    ]
+  },
+  {
+    "id": "cn-2015-CS-2-13",
+    "chapter": 9,
+    "topic": "HTTP cookies",
+    "why": "A cookie is stored data passed in headers such as Set-Cookie and Cookie. A site can set an expiry and recognize repeat visits. A cookie can raise privacy concerns, but the browser does not execute it as a program. That makes A the incorrect statement.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 13,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following statements is NOT correct about HTTP cookies?",
+    "options": [
+      "A cookie is a piece of code that has the potential to compromise the security of an Internet user",
+      "A cookie gains entry to the user's work area through an HTTP header",
+      "A cookie has an expiry date and time",
+      "Cookies can be used to track the browsing pattern of a user at a particular site"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=30",
+    "reference": "https://gateoverflow.in/8063/gate2015-2-25",
+    "answer": "A"
+  },
+  {
+    "id": "cn-2015-CS-2-20",
+    "chapter": 8,
+    "topic": "Server call order",
+    "why": "After socket creation, bind selects a local address and port. listen makes the socket passive. accept returns a connected descriptor for one client. Use recv on that descriptor to read the client’s bytes.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Identify the correct order in which a server process must invoke the function calls accept, bind, listen, and recv according to UNIX socket API.",
+    "options": [
+      "listen, accept, bind, recv",
+      "bind, listen, accept, recv",
+      "bind, accept, listen, recv",
+      "accept, listen, bind, recv"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=27",
+    "reference": "https://gateoverflow.in/8108/gate2015-2-23",
+    "answer": "B"
+  },
+  {
+    "id": "cn-2015-CS-2-34",
+    "chapter": 7,
+    "topic": "Window scaling",
+    "why": "An unscaled 16-bit field allows 65,535 bytes. Equate this to bandwidth × RTT in bytes to get 65535 × 8/1048560 = 0.5 s. TCP allows a maximum left shift of 14, giving 65535 × 2¹⁴ bytes.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 34,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Assume that the bandwidth for a TCP connection is 1048560 bits/sec. Let [latex]\\alpha[/latex] be the value of RTT in milliseconds (rounded off to the nearest integer) after which the TCP window scale option is needed. Let [latex]\\beta[/latex] be the maximum possible window size with window scale option. Then the values of [latex]\\alpha[/latex] and [latex]\\beta[/latex] are",
+    "options": [
+      "63 milliseconds, 65535 x [latex]2^{14}[/latex]",
+      "63 milliseconds, 65535 x [latex]2^{16}[/latex]",
+      "500 milliseconds, 65535 x [latex]2^{14}[/latex]",
+      "500 milliseconds, 65535 x [latex]2^{16}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=29",
+    "reference": "https://gateoverflow.in/8154/gate2015-2-28",
+    "answer": "C"
+  },
+  {
+    "id": "cn-2015-CS-2-41",
+    "chapter": 5,
+    "topic": "Longest prefix",
+    "why": "Suffix 171 belongs to 170–171 through interface 0. For 167 the /23 via R2 wins over the /22 via R3. No specific range covers 163, so use default R4. For 165 the /22 via R3 applies. The mapping is a, c, e, d.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 41,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following routing table at an IP router: \n[img:cn90-0.jpg]\n For each IP address in Group I identify the correct choice of the next hop from Group II using the entries from the routing table above.\n[img:cn90-1.jpg]",
+    "options": [
+      "i-a, ii-c, iii-e, iv-d",
+      "i-a, ii-d, iii-b, iv-e",
+      "i-b, ii-c, iii-d, iv-e",
+      "i-b, ii-c, iii-e, iv-d"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=29",
+    "reference": "https://gateoverflow.in/8213/gate2015-2-26",
+    "answer": "A"
+  },
+  {
+    "id": "cn-2015-CS-2-52",
+    "chapter": 6,
+    "topic": "Last fragment offset",
+    "why": "Add the UDP header once to get 8888 bytes of IP payload. The available space is 1500−20 = 1480 bytes. Six full fragments carry 8880 bytes, leaving eight for a seventh. Its offset counts preceding eight-byte units, giving 8880/8 = 1110.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 52,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Host A sends a UDP datagram containing 8880 bytes of user data to host B over an Ethernet LAN. Ethernet frames may carry data up to 1500 bytes (i.e. MTU=1500 bytes). Size of UDP header is 8 bytes and size of IP header is 20 bytes. There is no option field in IP header. How many total number of IP fragments will be transmitted and what will be the contents of offset field in the last fragment?",
+    "options": [
+      "6 and 925",
+      "6 and 7400",
+      "7 and 1110",
+      "7 and 8880"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=29",
+    "reference": "https://gateoverflow.in/8255/gate2015-2-27",
+    "answer": "C"
+  },
+  {
+    "id": "cn-2015-CS-3-6",
+    "chapter": 3,
+    "topic": "Signal speed",
+    "why": "1250 bytes occupy 10,000/10⁸ = 0.0001 s. At the collision detection limit this equals the round trip over 2 km. Dividing 2 km by 0.0001 s yields 20,000 km/s.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 6,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a CSMA/CD network that transmits data at a rate of 100 Mbps ([latex]10^{8}[/latex] bits per second) over a 1 km (kilometer) cable with no repeaters. If the minimum frame size required for this network is 1250 bytes, what is the signal speed (km/sec) in the cable?",
+    "options": [
+      "8000",
+      "10000",
+      "16000",
+      "20000"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=29",
+    "reference": "https://gateoverflow.in/8400/gate2015-3-25",
+    "answer": "D"
+  },
+  {
+    "id": "cn-2015-CS-3-22",
+    "chapter": 7,
+    "topic": "TCP stream semantics",
+    "why": "A single TCP connection carries independent byte streams in both directions, so I holds. Selective acknowledgement is an available TCP option. Application write boundaries need not survive at the receiver, ruling out a message stream.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 22,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following statements.\n\nI. TCP connections are full duplex \n\nII. TCP has no option for selective acknowledgement \n\nIII. TCP connections are message streams",
+    "options": [
+      "Only I is correct",
+      "Only I and III are correct",
+      "Only II and III are correct",
+      "All of I, II and III are correct"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=29",
+    "reference": "https://gateoverflow.in/8425/gate2015-3-9",
+    "answer": "A"
+  },
+  {
+    "id": "cn-2015-CS-3-28",
+    "chapter": 1,
+    "topic": "Full utilization",
+    "why": "One-way travel is 8 × 10⁶/(4 × 10⁶) = 2 s. A packet takes 0.02 s to send. The first ACK returns after 4.02 s, so the window needs 201 slots. Go-Back-N permits 2^m−1 outstanding frames. Seven bits give 127 and eight give 255.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 28,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a network connecting two systems located 8000 kilometers apart. The bandwidth of the network is 500x[latex]10^{6}[/latex] bits per second. The propagation speed of the media is 4x[latex]10^{6}[/latex] meters per second. It is needed to design a Go-Back-N sliding window protocol for this network. The average packet size is [latex]10^{7}[/latex] bits. The network is to be used to its full capacity. Assume that processing delays at nodes are negligible. Then, the minimum size in bits of the sequence number field has to be ___________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=28",
+    "reference": "https://gateoverflow.in/8481/gate2015-3-37",
+    "answer": "8",
+    "ranges": [
+      [
+        8,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "cn-2015-CS-3-36",
+    "chapter": 1,
+    "topic": "Packet switching",
+    "why": "Each 5000-bit packet occupies one link for 500 microseconds. The first reaches the far end after 500 + 20 + 35 + 500 + 20 = 1075 microseconds. The second follows one packet time later because the links work concurrently. Total elapsed time is 1575 microseconds.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 36,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Two hosts are connected via a packet switch with [latex]10^{7}[/latex] bits per second links. Each link has a propagation delay of 20 microseconds. The switch begins forwarding a packet 35 microseconds after it receives the same. If 10000 bits of data are to be transmitted between the two hosts using a packet size of 5000 bits, the time elapsed between the transmission of the first bit of data and the reception of the last bit of the data in microseconds is____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=28",
+    "reference": "https://gateoverflow.in/8495/gate2015-3-46",
+    "answer": "1575",
+    "ranges": [
+      [
+        1575,
+        1575
+      ]
+    ]
+  },
+  {
+    "id": "cn-2015-CS-3-38",
+    "chapter": 5,
+    "topic": "Broadcast boundary",
+    "why": "A /27 groups 32 consecutive suffixes. The address .144 falls in .128–.159. Reserve .128 as network and .159 as broadcast, making .158 the last assignable address.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 38,
+    "marks": 2,
+    "type": "NAT",
+    "text": "In the network 200.10.11.144/27, the fourth octet (in decimal) of the last IP address of the network which can be assigned to a host is ____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=28",
+    "reference": "https://gateoverflow.in/8497/gate2015-3-36",
+    "answer": "158",
+    "ranges": [
+      [
+        158,
+        158
+      ]
+    ]
+  },
+  {
+    "id": "cn-2016-CS-1-53",
+    "chapter": 6,
+    "topic": "Fragment count",
+    "why": "The original IP payload is 1000−20 = 980 bytes. The new MTU leaves 80 aligned data bytes per fragment. Twelve fragments carry 960 bytes, leaving 20 data bytes for a thirteenth.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 53,
+    "marks": 2,
+    "type": "NAT",
+    "text": "An IP datagram of size 1000 bytes arrives at a router. The router has to forward this packet on a link whose MTU (maximum transmission unit)is 100bytes. Assume that the size of the IP header is 20bytes. \n The number of fragments that the IP datagram will be divided into for transmission is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=25",
+    "reference": "https://gateoverflow.in/39712/gate2016-1-53",
+    "answer": "13",
+    "ranges": [
+      [
+        13,
+        13
+      ]
+    ]
+  },
+  {
+    "id": "cn-2016-CS-1-55",
+    "chapter": 1,
+    "topic": "Asymmetric rates",
+    "why": "The data frame takes 8000/80000 = 0.1 s. The smaller ACK also takes 800/8000 = 0.1 s because the reverse link is slower. Include two propagation delays for 0.4 s per cycle. Each cycle delivers 1000 bytes, or 2500 bytes/s.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 55,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A sender uses the Stop-and Wait ARQ protocol for reliable transmission of frames. Frames are of size 1000 bytes and the transmission rate at the sender is 80Kbps(1Kbps=1000 bits/second). Size of an acknowledgement is 100bytes and the transmission rate at the receiver is 8Kbps. The one-way propagation delay is 100milliseconds. \nAssuming no frame is lost, the sender throughput is _____bytes/second.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=24",
+    "reference": "https://gateoverflow.in/39696/gate2016-1-55",
+    "answer": "2500",
+    "ranges": [
+      [
+        2500,
+        2500
+      ]
+    ]
+  },
+  {
+    "id": "cn-2016-CS-2-24",
+    "chapter": 3,
+    "topic": "Ethernet backoff",
+    "why": "Shared Ethernet keeps listening during transmission. After a collision a station sends a jam signal and aborts the damaged frame. Random delays from a growing range make another simultaneous start less likely.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 24,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In an Ethernet local area network,which one of the following statements is TRUE?",
+    "options": [
+      "A station stops to sense the channel once it starts transmitting a frame.",
+      "The purpose of the jamming signal is to pad the frames that are smaller than the minimum frame size.",
+      "A station continues to transmit the packet even after the collision is detected.",
+      "The exponential backoff mechanism reduces the probability of collision on\nretransmissions."
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=24",
+    "reference": "https://gateoverflow.in/39543/gate2016-2-24",
+    "answer": "D"
+  },
+  {
+    "id": "cn-2016-CS-2-25",
+    "chapter": 9,
+    "topic": "Browser startup",
+    "why": "A fresh host resolves the server name through DNS. It then uses that IP address to initiate TCP with SYN. The browser can issue its HTTP GET after establishing the connection.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 25,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Identify the correct sequence in which the following packets are transmitted on the network by a host when a browser requests a webpage from a remote server,assuming that the host has just been restarted.",
+    "options": [
+      "HTTP GET request, DNS query, TCP SYN",
+      "DNS query, HTTP GET request, TCP SYN",
+      "DNS query,TCP SYN, HTTP GET request",
+      "TCP SYN, DNS query, HTTP GET request"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=24",
+    "reference": "https://gateoverflow.in/39572/gate2016-2-25",
+    "answer": "C"
+  },
+  {
+    "id": "cn-2016-CS-2-53",
+    "chapter": 3,
+    "topic": "Collision window",
+    "why": "The sender must remain active for a full signal round trip of 2 × 40 microseconds. At 20 million bits/s this is 1600 bits. Divide by eight to report 200 bytes.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 53,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A network has a data transmission bandwidth of [latex]20 \\times 10^{6}[/latex] bits per second. It uses CSMA/CD in the MAC layer. The maximum signal propagation time from one node to another node is 40 microseconds. The minimum size of a frame in the network is  ______ bytes.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=24",
+    "reference": "https://gateoverflow.in/39589/gate2016-2-53",
+    "answer": "200",
+    "ranges": [
+      [
+        200,
+        200
+      ]
+    ]
+  },
+  {
+    "id": "cn-2016-CS-2-54",
+    "chapter": 3,
+    "topic": "Wireless MAC",
+    "why": "The standard channel plan permits at least three nonoverlapping channels, for example 1, 6 and 11 in the conventional 2.4 GHz plan. RTS/CTS reserves the medium to avoid collisions. Ordinary unicast delivery uses ACKs. This leaves I and III.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 54,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "For the IEEE802.11 MAC protocol for wireless communication,which of the following\nstatements is/are TRUE?\n\nI. At least three non-overlapping channels are available for transmissions.\n\nII. The RTS-CTS mechanism is used for collision detection.\n\nIII. Unicast frames are ACKed.",
+    "options": [
+      "All I,II,and III",
+      "I and III only",
+      "II and III only",
+      "II only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=23",
+    "reference": "https://gateoverflow.in/39593/gate2016-2-54",
+    "answer": "B"
+  },
+  {
+    "id": "cn-2016-CS-2-55",
+    "chapter": 1,
+    "topic": "Window sizing",
+    "why": "A 1024-byte frame takes 64 ms. Cover 64 + 300 = 364 ms until the first ACK, requiring ceil(364/64) = 6 frames. Selective repeat needs at least twice the window in sequence numbers to distinguish old frames. Twelve positions require four bits.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 55,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a [latex]128 \\times 10^{3}[/latex] bits/second satellite communication link with one way propagation delay of 150 milliseconds. Selective retransmission(repeat) protocol is used on this link to send data with a frame size of 1 kilobyte. Neglect the transmission time of acknowledgement. The minimum number of bits required for the sequence number field to achieve 100% utilization is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=23",
+    "reference": "https://gateoverflow.in/39577/gate2016-2-55",
+    "answer": "4",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "cn-2017-CS-1-14",
+    "chapter": 7,
+    "topic": "Active close",
+    "why": "Sending FIN puts the client in FIN-WAIT-1. The ACK confirms its sending half has closed, moving it into FIN-WAIT-2. It enters TIME-WAIT only after the other FIN arrives and is acknowledged.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a TCP client and a TCP server running on two different machines. After completing\ndata transfer, the TCP client calls close to terminate the connection and a FIN segment is\nsent to the TCP server. Server-side TCP responds by sending an ACK which is received by\nthe client-side TCP. As per the TCP connections state diagram (RFC 793), in which state does\nthe client-side TCP connection wait for the FIN from the server-side TCP?",
+    "options": [
+      "LAST-ACK",
+      "TIME-WAIT",
+      "FIN-WAIT-1",
+      "FIN-WAIT-2"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=21",
+    "reference": "https://gateoverflow.in/118194/gate2017-1-14",
+    "answer": "D"
+  },
+  {
+    "id": "cn-2017-CS-1-32",
+    "chapter": 2,
+    "topic": "CRC codeword",
+    "why": "Write the generator as 1011 and shift the information bits left three places. XOR division of 01011011000 by 1011 leaves 101. Restore the original eight bits, including the leading zero, and append 101 to obtain 01011011101.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 32,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A computer network uses polynomials over GF(2) for error checking with 8 bits as\ninformation bits and uses [latex]x^{3}+x+1[/latex] as the generator polynomial to generate the check bits. In\nthis network, the message 01011011 is transmitted as",
+    "options": [
+      "01011011010",
+      "01011011011",
+      "01011011101",
+      "01011011100"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=20",
+    "reference": "https://gateoverflow.in/118313/gate2017-1-32",
+    "answer": "C"
+  },
+  {
+    "id": "cn-2017-CS-1-45",
+    "chapter": 1,
+    "topic": "Payload efficiency",
+    "why": "The useful part is 1980−20 = 1960 bytes, or 15.68 ms at 1 Mbps. Sending both frames takes 16 ms. Add 1.50 ms propagation and two 0.25 ms processing delays. Useful time divided by 18 ms gives 87.11%.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 45,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The values of parameters for the Stop-and-Wait ARQ protocol are as given below:\n\nBit rate of the transmission channel = 1Mbps \n\nPropagation delay from sender to receiver = 0.75 ms \n\nTime to process a frame = 0.25ms \n\nNumber of bytes in the information frame =1980 \n\nNumber of bytes in the acknowledge frame = 20          \n                               Number of overhead bytes in the information frame = 20 \n\nAssume that there are no transmission errors. Then the transmission efficiency ( expressed in\npercentage) of the Stop-and - Wait ARQ protocol for the above parameters is _________(\ncorrect to 2 decimal places)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=20",
+    "reference": "https://gateoverflow.in/118328/gate2017-1-45",
+    "answer": "86.5–89.5",
+    "ranges": [
+      [
+        86.5,
+        89.5
+      ]
+    ]
+  },
+  {
+    "id": "cn-2017-CS-2-9",
+    "chapter": 4,
+    "topic": "RIP and OSPF",
+    "why": "RIP distributes distance vectors using UDP. OSPF floods link states and runs directly over IP, with no TCP connection. Thus I, II and IV hold and III fails.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 9,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following statements about the routing protocols, Routing Information Protocol\n(RIP) and Open Shortest Path First (OSPF) in an IPv4 network. \n\nI. RIP uses distance vector routing  \n\nII. RIP packets are sent using UDP  \n\nIII. OSPF packets are sent using TCP \n\nIV. OSPF operation is based on link-state routing \n\nWhich of the statements above are CORRECT?",
+    "options": [
+      "I and IV only",
+      "I, II and III only",
+      "I, II and IV only",
+      "II, III and IV only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=20",
+    "reference": "https://gateoverflow.in/118338/gate2017-2-9",
+    "answer": "C"
+  },
+  {
+    "id": "cn-2017-CS-2-18",
+    "chapter": 8,
+    "topic": "Connected datagram sockets",
+    "why": "On Linux, connect on a datagram socket sets a default peer and filters incoming datagrams to that peer. Calling connect again can replace it without a TCP-style handshake. A succession of peers differs from simultaneous connected associations, so only II holds.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 18,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider socket API on a Linux machine that supports connected UDP sockets. A connected\nUDP socket is a UDP socket on which connect function has already been called. Which of the\nfollowing statements is/are CORRECT ?\n\nI. A connected UDP socket can be used to communicate with multiple peers\nsimultaneously.\n\nII. A process can successfully call connect function again for an already connected UDP\nsocket.",
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=20",
+    "reference": "https://gateoverflow.in/118209/gate2017-2-18",
+    "answer": "B"
+  },
+  {
+    "id": "cn-2017-CS-2-35",
+    "chapter": 1,
+    "topic": "Transmission and propagation",
+    "why": "Convert 50,000 bytes to 400,000 bits. Serialization takes 400,000/10⁶ s = 400 ms. Separately, the signal covers 10⁷ metres at 2 × 10⁸ m/s in 50 ms. Keep the order p then q.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 35,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider two hosts X and Y, connected by a single direct link of rate [latex]10^{6}[/latex] bits/sec . The\ndistance between the two hosts is 10,000 km and the propagation speed along the link is\n2x[latex]10^{8}[/latex] m/sec . Host X sends a file of 50,000 bytes as one large message to host Y\ncontinuously. Let the transmission and propagation delays be p milliseconds and q\nmilliseconds, respectively . Then the values of p and q are",
+    "options": [
+      "p = 50 and q = 100",
+      "p = 50 and q = 400",
+      "p = 100 and q = 50",
+      "p = 400 and q = 50"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=19",
+    "reference": "https://gateoverflow.in/118537/gate2017-2-35",
+    "answer": "D"
+  },
+  {
+    "id": "cn-2018-CS-14",
+    "chapter": 7,
+    "topic": "Per-ACK growth",
+    "why": "In ordinary slow start each new segment acknowledged adds one MSS. A window of k segments produces about k such ACKs over an RTT, increasing the window to about 2k. Only statement iv describes that time scale.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following statements regarding the slow start phase of the TCP congestion control algorithm. Note that [latex]cwnd[/latex] stands for the TCP congestion window and MSS denotes the Maximum Segment Size. \n\n (i) The cwnd increases by 2 MSS on every successful acknowledgment. \n\n(ii) The cwnd approximately doubles on every successful acknowledgement.  \n\n(iii) The cwnd increases by 1 MSS every round trip time. \n\n(iv) The cwnd approximately doubles every round trip time. \n\nWhich one of the following is correct?",
+    "options": [
+      "Only (ii) and (iii) are true",
+      "Only (i) and (iii) are true",
+      "Only (iv) is true",
+      "Only (i) and (iv) are true"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=16",
+    "reference": "https://gateoverflow.in/204088/gate2018-14",
+    "answer": "C"
+  },
+  {
+    "id": "cn-2018-CS-25",
+    "chapter": 7,
+    "topic": "Sequence wrap",
+    "why": "A return to the starting byte number takes a complete 2³²-byte cycle regardless of the initial value. At 10⁹ bits/s this takes 8 × 2³²/10⁹ ≈ 34.36 seconds, rounding to 34.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 25,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a long-lived TCP session with an end-to-end bandwidth of 1 Gbps (= [latex]10^{9} [/latex] bits-per-second). The session starts with a sequence number of 1234. The minimum time (in seconds, rounded to the closest integer) before this sequence number can be used again is _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=16",
+    "reference": "https://gateoverflow.in/204099/gate2018-25",
+    "answer": "34–35",
+    "ranges": [
+      [
+        34,
+        35
+      ]
+    ]
+  },
+  {
+    "id": "cn-2018-CS-54",
+    "chapter": 6,
+    "topic": "Fragment offset",
+    "why": "After reserving 20 bytes the MTU permits 580 bytes. Round down to 576 for alignment. Two pieces precede the third, so its offset is 2 × 576/8 = 144. TCP header bytes count as part of the IP payload.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 54,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider an IP packet with a length of 4,500 bytes that includes a 20-byte IPv4 header and a 40-byte TCP header. The packet is forwarded to an IPv4 router that supports a Maximum Transmission Unit (MTU) of 600 bytes. Assume that the length of the IP header in all the outgoing fragments of this packet is 20 bytes. Assume that the fragmentation offset value stored in the first fragment is 0. \n\nThe fragmentation offset value stored in the third fragment is _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=16",
+    "reference": "https://gateoverflow.in/204129/gate2018-54",
+    "answer": "144",
+    "ranges": [
+      [
+        144,
+        144
+      ]
+    ]
+  },
+  {
+    "id": "cn-2018-CS-55",
+    "chapter": 3,
+    "topic": "Carrier sensing",
+    "why": "Q can defer only if P’s leading edge reaches it within the five sensing units. Solve d/10 ≤ 5 to get 50 metres. The 20-unit packet duration cannot extend the listening interval once Q starts sending.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 55,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a simple communication system where multiple nodes are connected by a shared broadcast medium (like Ethernet or wireless). The nodes in the system use the following carrier-sense based medium access protocol. A node that receives a packet to transmit will carrier-sense the medium for 5 units of time. If the node does not detect any other transmission in this duration, it starts transmitting its packet in the next time unit. If the node detects another transmission, it waits until this other transmission finishes, and then begins to carrier-sense for 5 time units again. Once they start to transmit, nodes do not perform any collision detection and continue transmission even if a collision occurs. All transmissions last for 20 units of time. Assume that the transmission signal travels at the speed of 10 meters per unit time in the medium. \nAssume that the system has two nodes P and Q, located at a distance d meters from each other. P starts transmitting a packet at time t=0 after successfully completing its carrier-sense phase. Node Q has a packet to transmit at time t=0 and begins to carrier-sense the medium. \nThe maximum distance d (in meters, rounded to the closest integer) that allows Q to\nsuccessfully avoid a collision between its proposed transmission and P's ongoing\ntransmission is _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=16",
+    "reference": "https://gateoverflow.in/204130/gate2018-55",
+    "answer": "50",
+    "ranges": [
+      [
+        50,
+        50
+      ]
+    ]
+  },
+  {
+    "id": "cn-2019-CS-28",
+    "chapter": 5,
+    "topic": "Subnet membership",
+    "why": "The final mask byte 252 makes blocks of four. M at .2 belongs to .0–.3. N at .5 and P at .6 both belong to .4–.7. Only N and P share a subnet.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider three machines M, N and P with IP addresses 100.10.5.2, 100.10.5.5 and 100.10.5.6 respectively. The subnet mask is set to 255.255.255.252 for all the three machines. Which one of the following is true?",
+    "options": [
+      "M, N and P all belong to the same subnet",
+      "Only M and N belong to the same subnet",
+      "Only N and P belong to the same subnet",
+      "M, N, and P belong to three different subnets"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=14",
+    "reference": "https://gateoverflow.in/302820/gate2019-cs-28",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "cn-2019-CS-49",
+    "chapter": 3,
+    "topic": "Ethernet switch ports",
+    "why": "Connecting n switches in a tree consumes two ports per edge, leaving 8n−2(n−1) = 6n+2 host ports. Two switches give only 14. Three give 20 and can connect all 15 machines.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 49,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider that 15 machines need to be connected in a LAN using 8-port Ethernet switches. Assume that these switches do not have any separate up link ports. The minimum number of switches needed is ___________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=13",
+    "reference": "https://gateoverflow.in/302799/gate2019-cs-49",
+    "answer": "3",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "cn-2020-CS-25",
+    "chapter": 9,
+    "topic": "Nonpersistent connections",
+    "why": "First retrieve the text document. The five images are five separate resources. Nonpersistent HTTP needs a fresh connection per resource, so even parallel retrieval uses six TCP connections in total.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 25,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Assume that you have made a request for a web page through your web browser to a web server. Initially the browser cache is empty. Further, the browser is configured to send HTTP requests in non-persistent mode. The web page contains text and five very small images.The minimum number of TCP connections required to display the web page completely in your browser is__________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=13",
+    "reference": "https://gateoverflow.in/333206/gate2020-cs-25",
+    "answer": "6",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "cn-2020-CS-38",
+    "chapter": 5,
+    "topic": "CIDR allocation",
+    "why": "1500 machines need a /21 block of 2048 addresses. Its third octet must start on a multiple of eight and lie within 0–127 for the parent /17. Reject 84 for misalignment and 144 for leaving the parent. Both 104 and 64 work.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 38,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "An organization requires a range of IP address to assign one to each of its 1500 computers. The organization has approached an Internet Service Provider (ISP) for this task. The ISP uses CIDR and serves the requests from the available IP address space 202.61.0.0/17. The ISP wants to assign an address space to the organization which will minimize the number of routing entries in the ISP’s router using route aggregation. Which of the following address spaces are potential candidates from which the ISP can allot any one of the organization? \n\nI.  202.61.84.0/21\nII.  202.61.104.0/21\nIII. 202.61.64.0/21\nIV.  202.61.144.0/21",
+    "options": [
+      "I and II only",
+      "II and III only",
+      "III and IV only",
+      "I and IV only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=13",
+    "reference": "https://gateoverflow.in/333193/gate2020-cs-38",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "cn-2020-CS-55",
+    "chapter": 7,
+    "topic": "Threshold crossing",
+    "why": "60/6 gives ten complete RTTs. Starting at 2 KB, the first four doublings produce 4, 8, 16 and 32 KB. The remaining six rounds each add 2 KB, reaching 44 KB. This stays under the 50 KB advertised limit.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 55,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a TCP connection between a client and a server with the following specifications; the round trip time is 6 ms, the size of the receiver advertised window is 50 KB, slow-start threshold at the client is 32 KB, and the maximum segment size is 2 KB. The connection is established at time t=0. Assume that there are no timeouts and errors during transmission. Then the size of the congestion window (in KB) at time t+60 ms after all acknowledgements are processed is _______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=12",
+    "reference": "https://gateoverflow.in/333176/gate2020-cs-55",
+    "answer": "44",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        44,
+        44
+      ]
+    ]
+  },
+  {
+    "id": "cn-2021-CS-1-44",
+    "chapter": 8,
+    "topic": "Server restart",
+    "why": "Reboot discards the established socket state and releases the listening port for reuse. A silent client without keepalive may never notice. If it transmits on the old connection, the rebooted stack can reject the stale segment with RST. FIN would indicate an orderly shutdown by a surviving connection.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 44,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "A TCP server application is programmed to listen on port number P on host S. A TCP client is connected to the TCP server over the network.\n\nConsider that while the TCP connection was active, the server machine S crashed and rebooted. Assume that the client does not use the TCP keepalive timer. Which of the following behaviors is/are possible?",
+    "options": [
+      "If the client was waiting to receive a packet, it may wait indefinitely.",
+      "The TCP server application on S can listen on P after reboot.",
+      "If the client sends a packet after the server reboot, it will receive a RST segment.",
+      "If the client sends a packet after the server reboot, it will receive a FIN segment."
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=10",
+    "reference": "https://gateoverflow.in/357407/gate-cse-2021-set-1-question-44",
+    "answer": "ABC",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "cn-2021-CS-1-45",
+    "chapter": 6,
+    "topic": "Fragment loss",
+    "why": "The first link carries 1420 bytes intact. R splits the 1400 bytes into 800 and 600, adding a header to each. Only the first contains TCP ports. If one piece is lost, reassembly fails. TCP at P must recover the data because R has no IP retransmission service.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 45,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider two hosts P and Q connected through a router R. The maximum transfer unit (MTU) value of the link between P and R is 1500 bytes, and between R and Q is 820 bytes.\n\nA TCP segment of size 1400 bytes was transferred from P to Q through R, with IP identification value as 0x1234. Assume that the IP header size is 20 bytes. Further, the packet is allowed to be fragmented, i.e., Don't Fragment (DF) flag in the IP header is not set by P.\n\nWhich of the following statements is/are correct?",
+    "options": [
+      "Two fragments are created at R and the IP datagram size carrying the second fragment is 620 bytes.",
+      "If the second fragment is lost, R will resend the fragment with the IP identification value 0x1234.",
+      "If the second fragment is lost, P is required to resend the whole TCP segment.",
+      "TCP destination port can be determined by analysing only the second fragment."
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=10",
+    "reference": "https://gateoverflow.in/357406/gate-cse-2021-set-1-question-45",
+    "answer": "AC",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "cn-2021-CS-1-49",
+    "chapter": 1,
+    "topic": "Window utilization",
+    "why": "Data transmission takes 2 ms and the reverse ACK takes 0.01 ms. Add 200 ms of propagation to get 202.01 ms. Solve 2W/202.01 = 0.5 for W ≈ 50.50. Use 51 whole frames to meet the target.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 49,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the sliding window flow-control protocol operating between a sender and a receiver over a full-duplex error-free link. Assume the following:\n\nThe time taken for processing the data frame by the receiver is negligible.\n\nThe time taken for processing the acknowledgement frame by the sender is negligible.\n\nThe sender has infinite number of frames available for transmission.\n\nThe size of the data frame is 2,000 bits and the size of the acknowledgement frame is 10 bits.\n\nThe link data rate in each direction is 1 Mbps ([latex]= 10^6[/latex] bits per second).\n\nOne way propagation delay of the link is 100 milliseconds.\n\nThe minimum value of the sender's window size in terms of the number of frames, (rounded to the nearest  integer)  needed  to achieve a link utilization of 50% is _____________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=10",
+    "reference": "https://gateoverflow.in/357402/gate-cse-2021-set-1-question-49",
+    "answer": "50–52",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        50,
+        52
+      ]
+    ]
+  },
+  {
+    "id": "cn-2021-CS-2-7",
+    "chapter": 7,
+    "topic": "SYN acknowledgement",
+    "why": "Q opens its own sequence space with SYN and sequence Y. The ACK flag validates the acknowledgement field, which advances X by one because P’s SYN occupies one position. FIN stays clear during setup.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 7,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the three-way handshake mechanism followed during TCP connection establishment between hosts P and Q. Let X and Y be two random 32-bit starting sequence numbers chosen by P and Q respectively. Suppose P sends a TCP connection request message to Q with a TCP segment having SYN bit =1, SEQ number =X, and ACK bit =0. Suppose Q accepts the connection request. Which one of the following choices represents the information present in the TCP segment header that is sent by Q to P?",
+    "options": [
+      "SYN  bit =1, SEQ number =X+1, ACK bit =0, ACK number =Y, FIN bit =0",
+      "SYN  bit =0, SEQ number =X+1, ACK bit =0, ACK number =Y, FIN bit =1",
+      "SYN  bit =1, SEQ number =Y, ACK bit =1, ACK number =X+1, FIN bit =0",
+      "SYN  bit =1, SEQ number =Y, ACK bit =1, ACK number =X, FIN bit =0"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=10",
+    "reference": "https://gateoverflow.in/357533/gate-cse-2021-set-2-question-7",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "cn-2021-CS-2-34",
+    "chapter": 2,
+    "topic": "CRC check bits",
+    "why": "The coefficients of x³ + x + 1 give 1011. Append three zeros to 11000. XOR with 10110000 to get 01110000, with 01011000 to get 00101000 and with 00101100 to get 00000100. The low three bits are 100.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 34,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the cyclic redundancy check (CRC) based error detecting scheme having the generator polynomial [latex]X^3+X+1[/latex]. Suppose the message [latex]m_4m_3m_2m_1m_0=11000[/latex] is to be transmitted. Check bits [latex]c_2c_1c_0[/latex] are appended at the end of the message by the transmitter using the above CRC scheme. The transmitted bit string is denoted by [latex]m_4m_3m_2m_1m_0c_2c_1c_0[/latex]. The value of the checkbit sequence [latex]c_2c_1c_0[/latex] is",
+    "options": [
+      "101",
+      "110",
+      "100",
+      "111"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=10",
+    "reference": "https://gateoverflow.in/357506/gate-cse-2021-set-2-question-34",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "cn-2021-CS-2-45",
+    "chapter": 4,
+    "topic": "Distance-vector update",
+    "why": "Add R’s own costs to the advertised values in X, Y, Z order. For P the totals are 10, 8 and 10, so choose Y. For Q they are 7, 8 and 13, so store cost 7 via X. Only B and C agree.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 45,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a computer network using the distance vector routing algorithm in its network layer. The partial topology of the network is shown below.\n[img:cn44-0.jpg]\n\nThe objective is to find the shortest-cost path from the router R to routers P and Q. Assume that R does not initially know the shortest routes to P and Q. Assume that R has three neighboring routers denoted as X, Y and Z. During one iteration, R measures its distance to its neighbors X, Y, and Z as 3, 2 and 5, respectively. Router R gets routing vectors from its neighbors that indicate that the distance to router P from routers X, Y and Z are 7, 6 and 5, respectively. The routing vector also indicates that the distance to router Q from routers X, Y and Z are 4, 6 and 8 respectively. Which of the following statement(s) is/are correct with respect to the new routing table of R, after updation during this iteration?",
+    "options": [
+      "The distance from R to P will be stored as 10",
+      "The distance from R to Q will be stored as 7",
+      "The next hop router for a packet from R to P is Y",
+      "The next hop router for a packet from R to Q is Z"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=9",
+    "reference": "https://gateoverflow.in/357495/gate-cse-2021-set-2-question-45",
+    "answer": "BC",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "cn-2021-CS-2-54",
+    "chapter": 3,
+    "topic": "Pure ALOHA",
+    "why": "A 1000-bit frame lasts 1 ms. Starts within one frame time on either side cause overlap, a 2 ms vulnerable period. The mean number of competing starts there is 1000 × 0.002 = 2. Poisson probability of zero is exp(−2), giving 1000 exp(−2) ≈ 135 successful frames/s.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 54,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a network using the pure ALOHA medium access control protocol, where each frame is of length 1,000 bits. The channel transmission rate is 1 Mbps (=[latex]10^6[/latex] bits per second). The aggregate number of transmissions across all the nodes (including new frame transmissions and retransmitted frames due to collisions) is modelled as a Poisson process with a rate of 1,000 frames per second. Throughput is defined as the average number of frames successfully transmitted per second. The throughput of the network (rounded to the nearest integer) is ______________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=9",
+    "reference": "https://gateoverflow.in/357483/gate-cse-2021-set-2-question-54",
+    "answer": "130–140",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        130,
+        140
+      ]
+    ]
+  },
+  {
+    "id": "cn-2022-CS-22",
+    "chapter": 5,
+    "topic": "Subnet boundaries",
+    "why": "Count each distinct routed segment once. The two Ethernet LANs contribute two regardless of host count. The central router has separate links to the two lower routers, the server and the firewall. Those four plus two LANs give six internal subnets.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 22,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider an enterprise network with two Ethernet segments, a web server and a firewall, connected via three routers as shown below.\n[img:cn42-0.jpg]\nWhat is the number of subnets inside the enterprise network?",
+    "options": [
+      "3",
+      "12",
+      "6",
+      "8"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "C",
+    "scan": "cn42.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "cn-2022-CS-35",
+    "chapter": 9,
+    "topic": "Iterative DNS",
+    "why": "Trace each referral from the root to in, then org.in, then gate.org.in. The last authoritative server supplies the host address. Each of the four servers exchanges one query and one response with the resolver.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 35,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the resolution of the domain name [latex]www.gate.org.in[/latex] by a DNS resolver. Assume that no resource records are cached anywhere across the DNS servers and that iterative query mechanism is used in the resolution. The number of DNS query-response pairs involved in completely resolving the domain name is .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "4",
+    "scan": "cn41.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "cn-2022-CS-55",
+    "chapter": 5,
+    "topic": "Exact aggregation",
+    "why": "The third octets covered are 164–167, including the more specific 166–167, and 168–171. Two aligned /22 blocks cover these ranges exactly. A single /21 would need a starting multiple of eight, and 164 fails that test.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 55,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider routing table of an organization's router shown below:\n[latex] \n \\begin{array}{|l|l|l|}\nSubnet Number          & Subnet Mask              & Next Hop                 \\\\  \n 12.20.164.0 &  255.255.252.0 &  R1            \\\\  \n 12.20.170.0 &  255.255.254.0 &  R2            \\\\  \n 12.20.168.0 &  255.255.254.0 &  Interface 0   \\\\  \n 12.20.166.0 &  255.255.254.0 &  Interface 1   \\\\  \n default     & ~                        &  R3      \\\\  \\hline     \n \\end{array}\n [/latex]\nWhich of the following prefixes in CIDR notation can be collectively used to correctly aggregate all of the subnets in the routing table?",
+    "options": [
+      "12.20.164.0/20",
+      "12.20.164.0/22",
+      "12.20.164.0/21",
+      "12.20.168.0/22"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "BD",
+    "scan": "cn40.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "cn-2022-CS-57",
+    "chapter": 4,
+    "topic": "Stale distance vectors",
+    "why": "If P advertises its old path through Q first, Q can mistake it for an alternate path to R and point back at P. If Q first announces loss of reachability, P discards its stale route. Symmetry gives each first update probability 1/2.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 57,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a network with three routers P, Q, R shown in the figure below. All the links have cost of unity.\n[img:cn39-0.jpg]\nThe routers exchange distance vector routing information and have converged on the routing tables, after which the link Q-R fails. Assume that P and Q send out routing updates at random times, each at the same average rate. The probability of a routing loop formation (rounded off to one decimal place) between P and Q, leading to count-to-infinity problem, is ____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "0.5",
+    "scan": "cn39.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        0.5,
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "cn-2022-CS-59",
+    "chapter": 1,
+    "topic": "Last-bit arrival",
+    "why": "Propagation takes 2.1 × 10⁶/(3 × 10⁸) = 7 ms. Serializing 8000 bits at 100 Mbps adds 0.08 ms. The last bit arrives after 7.08 ms. No return trip is requested.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 59,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a 100 Mbps link between an earth station (sender) and a satellite (receiver) at an altitude of 2100 km. The signal propagates at a speed of [latex]3  \\times 10^8[/latex] m/s. The time taken (in milliseconds, rounded off to two decimal places) for the receiver to completely receive a packet of 1000 bytes transmitted by the sender is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "7.07–7.09",
+    "scan": "cn38.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        7.07,
+        7.09
+      ]
+    ]
+  },
+  {
+    "id": "cn-2022-CS-60",
+    "chapter": 7,
+    "topic": "Byte numbering",
+    "why": "In 60 seconds a 1 Gbps stream carries 60 × 10⁹/8 = 7.5 billion bytes. TCP counts bytes. A 32-bit field has only about 4.29 billion positions, while 33 bits provide about 8.59 billion.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 60,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the data transfer using TCP over a 1 Gbps link. Assuming that the maximum segment lifetime (MSL) is set to 60 seconds, the minimum number of bits required for the sequence number field of the TCP header, to prevent the sequence number space from wrapping around during the MSL is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "33",
+    "scan": "cn37.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        33,
+        33
+      ]
+    ]
+  },
+  {
+    "id": "cn-2023-CS-17",
+    "chapter": 1,
+    "topic": "Stop-and-wait utilization",
+    "why": "For a fixed frame, utilization is transmission time divided by transmission time plus round-trip propagation. A longer link increases waiting and a higher rate shortens useful transmission time. Together they minimize the fraction spent sending.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 17,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Suppose two hosts are connected by a point-to-point link and they are configured\nto use Stop-and-Wait protocol for reliable data transfer. Identify in which one of\nthe following scenarios, the utilization of the link is the lowest.",
+    "options": [
+      "Longer link length and lower transmission rate",
+      "Longer link length and higher transmission rate",
+      "Shorter link length and lower transmission rate",
+      "Shorter link length and higher transmission rate"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "B",
+    "scan": "cn36.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "cn-2023-CS-25",
+    "chapter": 4,
+    "topic": "Link-state routing",
+    "why": "OSPF floods link states within an autonomous system and uses Dijkstra to compute routes. Areas support hierarchy. The question asks for incorrect claims, so select Bellman–Ford and inter-domain operation.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 25,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following statements is/are INCORRECT about\nthe OSPF (Open Shortest Path First) routing protocol used in the Internet?",
+    "options": [
+      "OSPF implements Bellman-Ford algorithm to find shortest paths.",
+      "OSPF uses Dijkstra's shortest path algorithm to implement least-cost path routing",
+      "OSPF is used as an inter-domain routing protocol",
+      "OSPF implements hierarchical routing."
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "AC",
+    "scan": "cn35.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "cn-2023-CS-50",
+    "chapter": 7,
+    "topic": "Sequence space",
+    "why": "At 100 Mbps, 120 seconds can place 100 × 10⁶ × 120/8 = 1.5 billion bytes into the stream. Reusing a byte number within that lifetime is unsafe. 2³⁰ is too small, but every listed length of at least 31 bits works. RTT measures a different interval.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 50,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Suppose you are asked to design a new reliable byte-stream transport protocol\nlike TCP. This protocol, named myTCP, runs over a 100 Mbps network with Round\nTrip Time of 150 milliseconds and the maximum segment lifetime of 2 minutes.\n\nWhich of the following is/are valid lengths of the Sequence Number field in the\nmyTCP header?",
+    "options": [
+      "30 bits",
+      "32 bits",
+      "34 bits",
+      "36 bits"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "BCD",
+    "scan": "cn34.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "cn-2023-CS-52",
+    "chapter": 9,
+    "topic": "Parallel HTTP and pipelining",
+    "why": "Three uncached DNS levels cost 3 RTTs. Opening TCP and retrieving HTML add 2. Ten objects in groups of five require two more setup-and-fetch cycles for nonpersistent HTTP, totaling 9. On the existing persistent connection a pipelined batch adds just 1 RTT, totaling 6.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 52,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Suppose in a web browser, you click on the www.gate-2023.in URL. The browser\ncache is empty. The IP address for this URL is not cached in your local host, so\na DNS lookup is triggered (by the local DNS server deployed on your local host)\nover the 3-tier DNS hierarchy in an iterative mode. No resource records are cached\nanywhere across all DNS servers.\n\nLet RTT denote the round trip time between your local host and DNS servers\nin the DNS hierarchy. The round trip time between the local host and the web\nserver hosting www.gate-2023.in is also equal to RTT. The HTML file associated\nwith the URL is small enough to have negligible transmission time and negligible\nrendering time by your web browser, which references 10 equally small objects on\nthe same web server.\n\nWhich of the following statements is/are CORRECT about the minimum elapsed\ntime between clicking on the URL and your browser fully rendering it?",
+    "options": [
+      "7 RTTs, in case of non-persistent HTTP with 5 parallel TCP connections.",
+      "5 RTTs, in case of persistent HTTP with pipelining.",
+      "9 RTTs, in case of non-persistent HTTP with 5 parallel TCP connections.",
+      "6 RTTs, in case of persistent HTTP with pipelining."
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "CD",
+    "scan": "cn33.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "cn-2023-CS-65",
+    "chapter": 5,
+    "topic": "Longest prefix",
+    "why": "The /27 at .64 covers only .64–.95, excluding .118. The /24 for 200.150.68.0 includes it and wins over the broader /19 and /16. Its interface identifier is 3.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 65,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The forwarding table of a router is shown below.\n[latex]\\begin{array}{|c|c|c|c|}\n\\hline \\\\\nSubnet \\; Number&Subnet \\;Mask&Interface ID \\\\ \\hline\n200.150.0.0 &255.255.0.0& 1\\\\ \\hline\n200.150.64.0 &255.255.224.0 &2\\\\ \\hline\n200.150.68.0 &255.255.255.0 &3\\\\ \\hline\n200.150.68.64 &255.255.255.224 &4 \\\\ \\hline\nDefault & &0\\\\ \\hline\n\\end{array} [/latex]  \nA packet addressed to a destination address 200.150.68.118 arrives at the router.\nIt will be forwarded to the interface with ID _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "3",
+    "scan": "cn32.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "cn-2024-CS-1-16",
+    "chapter": 9,
+    "topic": "Page request order",
+    "why": "With an empty cache, resolve the name first (ii). Use the resulting address to send SYN (iv). Fetch the index (i) over that connection, then request the image (iii) once the index reveals its URL.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A user starts browsing a webpage hosted at a remote server. The browser opens a\nsingle TCP connection to fetch the entire webpage from the server. The webpage\nconsists of a top-level index page with multiple embedded image objects. Assume\nthat all caches (e.g., DNS cache, browser cache) are all initially empty. The\nfollowing packets leave the user's computer in some order.\n\n(i) HTTP GET request for the index page\n\n(ii) DNS request to resolve the web server's name to its IP address\n\n(iii) HTTP GET request for an image object\n\n(iv) TCP SYN to open a connection to the web server\n\nWhich one of the following is the CORRECT chronological order (earliest in time\nto latest) of the packets leaving the computer ?",
+    "options": [
+      "(iv), (ii), (iii), (i)",
+      "(ii), (iv), (iii), (i)",
+      "(ii), (iv), (i), (iii)",
+      "(iv), (ii), (i), (iii)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "C",
+    "scan": "cn31.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "cn-2024-CS-1-29",
+    "chapter": 7,
+    "topic": "Initial sequence numbers",
+    "why": "P chooses an initial sequence number without a fixed zero starting point. Its SYN consumes one position, even without payload. Q therefore acknowledges the next expected position, N_P + 1.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 29,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "TCP client P successfully establishes a connection to TCP server [latex]\\mathrm{Q} [/latex]. Let [latex]N_P [/latex] denote the sequence number in the SYN sent from [latex]\\mathrm{P} [/latex] to [latex]\\mathrm{Q} [/latex]. Let [latex]N_Q [/latex] denote the acknowledgement number in the SYN ACK from Q to P. Which of the following statements is/are CORRECT?",
+    "options": [
+      "The sequence number [latex]N_P [/latex] is chosen randomly by [latex]\\mathrm{P} [/latex]",
+      "The sequence number [latex]N_P [/latex] is always 0 for a new connection",
+      "The acknowledgement number [latex]N_Q [/latex] is equal to [latex]N_P [/latex]",
+      "The acknowledgement number [latex]N_Q [/latex] is equal to [latex]N_P+1 [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "AD",
+    "scan": "cn30.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "cn-2024-CS-1-31",
+    "chapter": 6,
+    "topic": "Outbound NAT",
+    "why": "Translate the private source address to the public address. Changing header bits requires updating the IPv4 header checksum. The destination remains the remote peer and replacing one fixed-width address leaves total length unchanged.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 31,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following fields is/are modified in the IP header of a packet going out\nof a network address translation (NAT) device from an internal network to an\nexternal network?",
+    "options": [
+      "Source IP",
+      "Destination IP",
+      "Header Checksum",
+      "Total Length"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "AC",
+    "scan": "cn29.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "cn-2024-CS-1-36",
+    "chapter": 1,
+    "topic": "Packet pipeline",
+    "why": "Each 1000-byte chunk needs 8000 bits / 1 Mbps = 8 ms per link. The first arrives after 16 ms. Overlap at Q allows one more every 8 ms. The final time is 16 + 999 × 8 = 8008 ms.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a network path [latex]\\mathrm{P}-\\mathrm{Q}-\\mathrm{R} [/latex] between nodes [latex]\\mathrm{P} [/latex] and [latex]\\mathrm{R} [/latex] via router [latex]\\mathrm{Q} [/latex]. Node [latex]\\mathrm{P} [/latex] sends a file of size [latex]10^6 [/latex] bytes to [latex]R [/latex] via this path by splitting the file into chunks of [latex]10^3 [/latex] bytes each. Node [latex]P [/latex] sends these chunks one after the other without any wait time between the successive chunk transmissions. Assume that the size of extra headers added to these chunks is negligible, and that the chunk size is less than the MTU.\n\nEach of the links [latex]\\mathrm{P}-\\mathrm{Q} [/latex] and [latex]\\mathrm{Q}-\\mathrm{R} [/latex] has a bandwidth of [latex]10^6 \\mathrm{bits} / \\mathrm{sec} [/latex], and negligible propagation latency. Router [latex]Q [/latex] immediately transmits every packet it receives from [latex]P [/latex] to [latex]R [/latex], with negligible processing and queueing delays. Router [latex]Q [/latex] can simultaneously receive on link [latex]P-Q [/latex] and transmit on [latex]\\operatorname{link} Q-R [/latex].\n\nAssume P starts transmitting the chunks at time [latex]t=0 [/latex].\nWhich one of the following options gives the time (in seconds, rounded off to 3 decimal places) at which [latex]\\mathrm{R} [/latex] receives all the chunks of the file?",
+    "options": [
+      "8",
+      "8.008",
+      "15.992",
+      "16"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "B",
+    "scan": "cn28.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "cn-2024-CS-1-58",
+    "chapter": 5,
+    "topic": "Overlapping routes",
+    "why": "R2 covers suffixes 128–255, but R4 wins 192–255 with its longer /26. Thus only .132 and .191 use R2. The .16, .72 and .205 packets go to R1, R3 and R4 respectively. Two destinations at 20 packets each give 40.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 58,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the entries shown below in the forwarding table of an IP router. Each entry consists of an IP prefix and the corresponding next hop router for packets whose destination IP address matches the prefix. The notation \"[latex] \\mathrm{/N} [/latex]\" in a prefix indicates a subnet mask with the most significant [latex] \\mathrm{N} [/latex] bits set to 1. \n\n [latex]\n\\begin{array}{|l|c|}\n\\hline Prefix & Next\\;  hop \\; router \\\\\n\\hline  10.1.1.0 / 24  & R1 \\\\\n\\hline 10.1.1.128 / 25  & R2 \\\\\n\\hline  10.1.1.64 / 26 & R3 \\\\\n\\hline 10.1.1.192 / 26  & R4 \\\\\n\\hline\n\\end{array}[/latex]\n\nThis router forwards 20 packets each to 5 hosts. The IP addresses of the hosts are 10.1.1.16, 10.1.1.72, 10.1.1.132, 10.1.1.191, and 10.1.1.205. The number of packets forwarded via the next hop router R2 is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "40",
+    "scan": "cn27.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        40,
+        40
+      ]
+    ]
+  },
+  {
+    "id": "cn-2024-CS-1-65",
+    "chapter": 6,
+    "topic": "Refragmentation",
+    "why": "Strip the original header to get 1400 data bytes. Align 542−20 down to 520, producing 520, 520 and 360. At the next MTU the aligned limit is 336. Each 520 becomes 336 + 184 and 360 becomes 336 + 24, giving six pieces.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 65,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider sending an IP datagram of size 1420 bytes (including 20 bytes of IP header) from a sender to a receiver over a path of two links with a router between them. The first link (sender to router) has an MTU (Maximum Transmission Unit) size of 542 bytes, while the second link (router to receiver) has an MTU size of 360 bytes. The number of fragments that would be delivered at the receiver is _____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "6",
+    "scan": "cn26.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "cn-2024-CS-2-23",
+    "chapter": 3,
+    "topic": "Ethernet next hop",
+    "why": "The IP destination stays Y across this ordinary routed path. The local Ethernet frame must reach R’s interface on X’s LAN. S transparently forwards that frame using its MAC table. Neither S nor the remote host Y supplies the destination MAC for this hop.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 23,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Node X has a TCP connection open to node Y. The packets from X to Y go through\nan intermediate IP router R. Ethernet switch S is the first switch on the network path\nbetween X and R. Consider a packet sent from X to Y over this connection.\n\nWhich of the following statements is/are TRUE about the destination IP and MAC\naddresses on this packet at the time it leaves X?",
+    "options": [
+      "The destination IP address is the IP address of R",
+      "The destination IP address is the IP address of Y",
+      "The destination MAC address is the MAC address of S",
+      "The destination MAC address is the MAC address of Y"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "B",
+    "scan": "cn25.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "cn-2024-CS-2-28",
+    "chapter": 6,
+    "topic": "Fragmentation rules",
+    "why": "With fragmentation allowed, a forwarding IPv4 router may split a datagram to meet the outgoing MTU. Fragments can follow different paths. The destination collects them and reassembles the original, so intermediate routers need no reassembly state.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 28,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following statements about IPv4 fragmentation is/are TRUE?",
+    "options": [
+      "The fragmentation of an IP datagram is performed only at the source of the datagram",
+      "The fragmentation of an IP datagram is performed at any IP router which finds that the size of the datagram to be transmitted exceeds the MTU",
+      "The reassembly of fragments is performed only at the destination of the datagram",
+      "The reassembly of fragments is performed at all intermediate routers along the path from the source to the destination"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "BC",
+    "scan": "cn24.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "cn-2024-CS-2-38",
+    "chapter": 5,
+    "topic": "Prefix aggregation",
+    "why": "This range contains two adjacent /24s. Their third octets 2 and 3 differ only in the last bit, so the first 23 bits agree. The lower address is aligned on the required even boundary.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 38,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Which  one  of  the  following  CIDR  prefixes  exactly  represents  the  range  of IP addresses 10.12.2.0 to 10.12.3.255?",
+    "options": [
+      "10.12.2.0/23",
+      "10.12.2.0/24",
+      "10.12.0.0/22",
+      "10.12.2.0/22"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "A",
+    "scan": "cn22.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "cn-2024-CS-2-54",
+    "chapter": 7,
+    "topic": "Timeout recovery",
+    "why": "Halving 12 gives a threshold of 6 MSS. A timeout restarts the congestion window at 1 MSS. Two successful slow-start rounds double it to 2 and then 4 MSS. It is still below 6 when the third round begins.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 54,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a TCP connection operating at a point of time with the congestion window\nof size 12 MSS (Maximum Segment Size), when a timeout occurs due to packet\nloss. Assuming that all the segments transmitted in the next two RTTs (Round Trip\nTime) are acknowledged correctly, the congestion window size (in MSS) during the\nthird RTT will be _________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "4",
+    "scan": "cn21.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "cn-2024-CS-2-55",
+    "chapter": 3,
+    "topic": "Collision detection",
+    "why": "The most distant signal takes 500/(2 × 10⁸) = 2.5 microseconds to arrive. A collision at that end must propagate back while the sender is still active. At 10⁸ bits/s a 5 microsecond round trip requires 500 bits.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 55,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider an Ethernet segment with a transmission speed of [latex]10^8[/latex] bits/sec and a\nmaximum segment length of 500 meters. If the speed of propagation of the signal\nin the medium is [latex]2 \\times 10^8[/latex] meters/sec, then the minimum frame size (in bits) required\nfor collision detection is _________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "500",
+    "scan": "cn20.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        500,
+        500
+      ]
+    ]
+  },
+  {
+    "id": "cn-2025-CS-1-16",
+    "chapter": 1,
+    "topic": "Layer responsibilities",
+    "why": "The network layer selects packet routes. Transport provides end-to-end communication on the hosts. The link layer frames data and handles local transmission errors. In the order given this gives I, III, II.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Identify the ONE CORRECT matching between the OSI layers and their corresponding functionalities as shown.\n\n[latex]\\begin{array}{|l|l|}\n    \\hline\n    \\textbf{OSI Layers} & \\textbf{Functionalities} \\\\ \n    \\hline\n    \\text{(a) Network layer} & \\text{(I) Packet routing} \\\\ \n    \\hline\n    \\text{(b) Transport layer} & \\text{(II) Framing and error handling} \\\\ \n    \\hline\n    \\text{(c) Datalink layer} & \\text{(III) Host to host communication} \\\\ \n    \\hline\n\\end{array}[/latex]",
+    "options": [
+      "(a)-(I), (b)-(II), (c)-(III)",
+      "(a)-(I), (b)-(III), (c)-(II)",
+      "(a)-(II), (b)-(I), (c)-(III)",
+      "(a)-(III), (b)-(II), (c)-(I)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "B",
+    "scan": "cn19.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "cn-2025-CS-1-22",
+    "chapter": 7,
+    "topic": "Handshake flags",
+    "why": "P1 asks to synchronize sequence numbers with SYN. P2 acknowledges that SYN and announces the other initial number, so both SYN and ACK are set. P3 only needs ACK. These are exactly B and D.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 22,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Consider the 3-way handshaking protocol for TCP connection establishment. Let the three packets exchanged during the connection establishment be denoted as P1, P2, and P3, in order. Which of the following option(s) is/are TRUE with respect to TCP header flags that are set in the packets?",
+    "options": [
+      "P3: SYN = 1, ACK = 1",
+      "P2: SYN = 1, ACK = 1",
+      "P2: SYN = 0, ACK = 1",
+      "P1: SYN = 1"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "BD",
+    "scan": "cn18.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "cn-2025-CS-1-40",
+    "chapter": 5,
+    "topic": "Longest prefix",
+    "why": "The third octet 109 falls in 64–127, matching the /18 through E3. It also matches E1’s /16. The /17 starts at 128 and the /24 needs 255, so E3 is the most specific match.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 40,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A packet with the destination IP address 145.36.109.70 arrives at a router whose routing table is shown. Which interface will the packet be forwarded to?\n\n    [latex]\\begin{array}{|c|c|c|}\n    \\hline\n    \\textbf{Subnet Address} & \\textbf{Subnet Mask (in CIDR notation)} & \\textbf{Interface} \\\\ \n    \\hline\n    145.36.0.0 & /16 & E1 \\\\ \n    \\hline\n    145.36.128.0 & /17 & E2 \\\\ \n    \\hline\n    145.36.64.0 & /18 & E3 \\\\ \n    \\hline\n    145.36.255.0 & /24 & E4 \\\\ \n    \\hline\n    \\text{Default} & -- & E5 \\\\ \n    \\hline\n\\end{array}[/latex]",
+    "options": [
+      "[latex]E3[/latex]",
+      "[latex]E1[/latex]",
+      "[latex]E2[/latex]",
+      "[latex]E5[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "A",
+    "scan": "cn17.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "cn-2025-CS-1-57",
+    "chapter": 6,
+    "topic": "Refragmentation",
+    "why": "With a 20-byte header the first MTU permits 8 × floor(4980/8) = 4976 data bytes per nonfinal fragment. Three such pieces leave 72 bytes. At the second router the aligned limit is 2976. Each large piece becomes 2976 + 2000, while the tail fits intact. The receiver sees 3 × 2 + 1 = 7 fragments.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 57,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Suppose a message of size 15000 bytes is transmitted from a source to a destination using IPv4 protocol via two routers as shown in the figure. Each router has a defined maximum transmission unit (MTU) as shown in the figure, including IP header. The number of fragments that will be delivered to the destination is _________. (Answer in integer)\n\n[img:cn16-0.webp]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "7",
+    "scan": "cn16.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        7,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "cn-2025-CS-2-17",
+    "chapter": 4,
+    "topic": "Routing algorithms",
+    "why": "A distance-vector router improves an estimate by adding a neighbor’s advertised distance to the cost of reaching that neighbor. This is Bellman–Ford. A link-state router knows the topology and runs Dijkstra from itself.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 17,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the routing protocols given in List I and the names given in List II:\n\n[latex]\\begin{array}{|c l|c l|}\n    \\hline\n    \\textbf{List I} & & \\textbf{List II} & \\\\ \n    \\hline\n    \\text{(i)} & \\text{Distance vector routing} & \\text{(a)} & \\text{Bellman-Ford} \\\\ \n    \\hline\n    \\text{(ii)} & \\text{Link state routing} & \\text{(b)} & \\text{Dijkstra} \\\\ \n    \\hline\n\\end{array}\n[/latex]\n\nFor matching of items in List I with those in List II, which ONE of the following options is CORRECT?",
+    "options": [
+      "(i) - (a) and (ii) - (b)",
+      "(i) - (a) and (ii) - (a)",
+      "(i) - (b) and (ii) - (a)",
+      "(i) - (b) and (ii) - (b)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "A",
+    "scan": "cn14.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "cn-2025-CS-2-23",
+    "chapter": 6,
+    "topic": "MTU and last fragment",
+    "why": "IPv4 must carry the UDP header once, so the data to split is 7488 + 8 = 7496 bytes. Each fragment has its own 20-byte IP header, leaving 1480 bytes, already divisible by eight. Five full pieces consume 7400 bytes. Add the final header to the remaining 96 for a sixth fragment of 116 bytes.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 23,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a network that uses Ethernet and IPv4. Assume that IPv4 headers do not use any options field. Each Ethernet frame can carry a maximum of 1500 bytes in its data field. A UDP segment is transmitted. The payload (data) in the UDP segment is 7488 bytes. \n\nWhich ONE of the following choices has the CORRECT total number of fragments transmitted and the size of the last fragment including IPv4 header?",
+    "options": [
+      "5 fragments, 1488 bytes",
+      "6 fragments, 88 bytes",
+      "6 fragments, 108 bytes",
+      "6 fragments, 116 bytes"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "D",
+    "scan": "cn12.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "cn-2025-CS-2-36",
+    "chapter": 1,
+    "topic": "Stop-and-wait utilization",
+    "why": "The frame occupies the transmitter for 3000/2000 = 1.5 s. Add two propagation times of 0.1 s each for a 1.7 s cycle. Only 1.5/1.7 of that cycle carries data, giving 88.235…%. The closest listed value is 88.23%.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Suppose we are transmitting frames between two nodes using the Stop-and-Wait protocol. The frame size is 3000 bits. The transmission rate of the channel is 2000 bps (bits/second) and the propagation delay between the two nodes is 100 milliseconds. Assume that the processing times at the source and destination are negligible. Also, assume that the size of the acknowledgement packet is negligible.  \nWhich ONE of the following most accurately gives the channel utilization for the above scenario in percentage?",
+    "options": [
+      "88.23",
+      "93.75",
+      "85.44",
+      "66.67"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "A",
+    "scan": "cn11.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "cn-2026-CS-1-18",
+    "chapter": 7,
+    "topic": "TCP connection states",
+    "why": "TCP establishes a full-duplex stream with SYN, SYN+ACK and ACK. Each peer controls the end of its own sending direction with FIN. The two FINs can cross in flight, producing simultaneous close.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 18,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "With respect to a TCP connection between a client and a server, which one of the following statements is true?",
+    "options": [
+      "The client and server use a two-way handshake mechanism before the start of data transmission",
+      "The server cannot initiate closing of the connection before the client initiates closing of the connection",
+      "The TCP connection is half-duplex",
+      "The client and server can initiate closing of the connection at the same time"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "D",
+    "scan": "cn10.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "cn-2026-CS-1-19",
+    "chapter": 9,
+    "topic": "Persistent HTTP",
+    "why": "An HTTP/1.1 connection can remain open for more objects or even another page on the same server. Pipelining also permits a subsequent request before the prior response finishes. A direct TCP connection has a fixed remote endpoint, so it cannot simply address a different server.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 19,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following statements is/are true with respect to the interaction of a web browser with a web server using HTTP [latex]1.1[/latex]?",
+    "options": [
+      "HTTP [latex]1.1[/latex] facilitates downloading multiple objects of the same webpage over the same TCP connection, if the objects are stored in the same server",
+      "HTTP [latex]1.1[/latex] facilitates downloading multiple objects of the same webpage over the same TCP connection, even if they are stored in different servers",
+      "HTTP [latex]1.1[/latex] facilitates sending a request for downloading one object without waiting for a previously requested object to be downloaded completely",
+      "HTTP [latex]1.1[/latex] facilitates downloading multiple webpages on the same server to be downloaded over a single TCP connection"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "ACD",
+    "scan": "cn9.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "cn-2026-CS-1-44",
+    "chapter": 7,
+    "topic": "Slow start rounds",
+    "why": "Round k sends 2^(k−1) segments and ends with 2^k−1 sent cumulatively. Ten rounds cover 1023 segments and eleven cover 2047. Segment 2000 belongs to round eleven, starting after ten 1 ms intervals. Its window is still below threshold.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 44,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A TCP sender successfully establishes a connection with a TCP receiver and starts the transmission of segments. The TCP congestion control mechanism's slow-start threshold is set to [latex]10000[/latex] segments. Assume that the round-trip time is fixed at [latex]1[/latex] millisecond. Assume that the sender always has data to send, the segments are numbered from [latex]1[/latex], and no segment is lost. Let [latex]t[/latex] denote the time (in milliseconds) at which the transmission of segment number [latex]2000[/latex] starts. \n\nWhich one of the following options is correct?",
+    "options": [
+      "[latex]9 \\leq t < 10[/latex]",
+      "[latex]10 \\leq t < 11[/latex]",
+      "[latex]11 \\leq t < 12[/latex]",
+      "[latex]12 \\leq t < 13[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "B",
+    "scan": "cn8.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "cn-2026-CS-1-45",
+    "chapter": 1,
+    "topic": "Window utilization",
+    "why": "Serializing a frame takes 1000/100000 = 10 ms. From the start of the first frame until its ACK returns takes 10 + 2 × 100 = 210 ms. Cover this whole interval with 21 frame slots. Twenty would leave an idle slot.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 45,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the implementation of sliding window protocol over a lossless link, with a window size of [latex]W[/latex] frames, where each frame is of size [latex]1000[/latex] bits (including header). The bandwidth of the link is [latex]100 {kbps}\\left(1 {k}=10^{3}\\right)[/latex] and the one-way propagation delay is [latex]100[/latex] milliseconds. Assume that processing times at the sender and receiver are zero and the transmission time of acknowledgements is also zero. Which one of the following options gives the minimum size of [latex]W[/latex] (in number of frames) required to achieve [latex]100\\%[/latex] link utilization?",
+    "options": [
+      "10",
+      "21",
+      "20",
+      "11"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "B",
+    "scan": "cn7.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "cn-2026-CS-1-56",
+    "chapter": 5,
+    "topic": "Block alignment",
+    "why": "4096 addresses fall short, so reserve 8192, a /19. The parent /15 spans second octets 16 and 17. A /19 starts at multiples of 32 in the third octet. The starts 0, 64 and 32 qualify, while 24 sits inside a block.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 56,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "An ISP having an address block [latex]202.16.0.0/15[/latex] assigns a block of [latex]6000[/latex] IP addresses to a client, using the classless internet domain routing (CIDR) super-netting approach. Which of the following address blocks can be assigned by the ISP?",
+    "options": [
+      "[latex]202.16.0.0/19[/latex]",
+      "[latex]202.17.64.0/19[/latex]",
+      "[latex]202.16.32.0/19[/latex]",
+      "[latex]202.17.24.0/19[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "ABC",
+    "scan": "cn6.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "cn-2026-CS-2-21",
+    "chapter": 1,
+    "topic": "Bottleneck throughput",
+    "why": "Convert the file once to 32 million bits. With negligible overhead the continuous transfer is limited by the slowest link, 0.5 million bits/s. Dividing gives 64 s. The other links carry the stream concurrently.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 21,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a file of size [latex]4[/latex] million bytes being transferred between two hosts connected via a path consisting of three consecutive links of bandwidth [latex]2[/latex] Mbps , [latex]500[/latex] kbps , and [latex]1[/latex] Mbps , respectively. All processing delays and propagation delays are negligible. Assume that there is no other background traffic over the path and no other additional overhead to transfer the file. \n\nWhich one of the following is the total time (in seconds) to transfer the file? \nNote: [latex]1 {M}=10^{6}, 1 {k}=10^{3}[/latex]",
+    "options": [
+      "731",
+      "64",
+      "8",
+      "16"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "B",
+    "scan": "cn5.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "cn-2026-CS-2-33",
+    "chapter": 5,
+    "topic": "Usable host addresses",
+    "why": "240 has four leading ones. With the two full octets this is /20, leaving 12 host bits. The block contains 4096 addresses. Reserve the all-zero and all-one host parts to leave 4094 interfaces.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 33,
+    "marks": 1,
+    "type": "NAT",
+    "text": "If an IP network uses a subnet mask of [latex]255.255.240.0[/latex], the maximum number of IP addresses that can be assigned to network interfaces is ________. (answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "4094",
+    "scan": "cn3.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        4094,
+        4094
+      ]
+    ]
+  },
+  {
+    "id": "cn-2026-CS-2-43",
+    "chapter": 2,
+    "topic": "CRC division",
+    "why": "The divisor 1001 has degree three. Append three zeroes and XOR away the leading term at each step. The successive nonzero tails of 110001011000 are 10001011000, 11011000, 1001000 and 100. Keep the last three bits as the remainder.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 43,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the transmission of data bits [latex]110001011[/latex] over a link that uses Cyclic Redundancy Check (CRC) code for error detection. If the generator bit pattern is given to be [latex]1001[/latex], which one of the following options shows the remainder bit pattern appended to the data bits before transmission?",
+    "options": [
+      "011",
+      "101",
+      "000",
+      "100"
+    ],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "D",
+    "scan": "cn2.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "cn-2026-CS-2-58",
+    "chapter": 7,
+    "topic": "Slow start threshold",
+    "why": "Start with one MSS = 2 KB. The sending windows in successive rounds are 2, 4, 8 and 16 KB. The fourth round reaches the threshold and starts congestion avoidance. The receiver allows 48 KB throughout, so it never limits this sequence.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 58,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a new TCP connection between a sender and a receiver. The receiver advertised window is constant at [latex]48[/latex] KB, the maximum segment size (MSS) is [latex]2[/latex] KB, and the slow start threshold for TCP congestion control is [latex]16[/latex] KB. Assume that there are no timeouts or duplicate acknowledgements. The number of rounds of transmission required for the congestion control algorithm of the TCP connection to reach the congestion avoidance phase is ________. (answer in integer) \nNote: [latex]1 {~K}=2^{10}[/latex]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "4",
+    "scan": "cn1.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "cn-2026-CS-2-65",
+    "chapter": 1,
+    "topic": "Link utilization and byte numbering",
+    "why": "At full rate the link sends 100,000,000/8 = 12,500,000 bytes/s. A one-way trip takes 3,000,000 × 5 ns = 15 ms, so even a round trip occupies only 375,000 bytes. The stricter constraint is 60 s of distinct numbers, or 750,000,000 values. This exceeds 2²⁹ but fits in 2³⁰.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 65,
+    "marks": 2,
+    "type": "NAT",
+    "text": "It is necessary to design a link-layer protocol between two hosts that are directly connected over a lossless link of length [latex]3000[/latex] kilometers. Assume that the link bandwidth is [latex]10^8[/latex] bits per second and that the propagation delay in the link is [latex]5[/latex] nanoseconds per meter. Every transmitted data byte is assigned a unique sequence number.\n\nLet [latex]N[/latex] be the minimum number of bits needed for the sequence number field in the protocol header such that:\n\n(i) the sequence numbers do not wrap around before [latex]60[/latex] seconds, and\n\n(ii) the maximum utilization of the link is achieved.\n\nThe value of [latex]N[/latex] is ______. (answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "30",
+    "scan": "cn0.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        30,
+        30
+      ]
+    ]
+  }
+]

@@ -1,0 +1,3517 @@
+[
+  {
+    "id": "dm-2010-CS-1",
+    "chapter": 8,
+    "topic": "Degree totals of trees",
+    "why": "Grouping vertices by degree shows that ξ is the sum of all degrees, hence twice the edge count. A tree with n vertices has n−1 edges, so ξ=2(n−1). Equal values force equal vertex counts even for differently shaped trees.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 1,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let G=(V, E) be a graph. Define [latex]\\xi (G)=\\sum_{d}i_{d}*d[/latex] , where [latex]i_{d}[/latex] is the number of\nvertices of degree d in G. If S and T are two different trees with [latex]\\xi (S)=\\xi (T)[/latex] , then",
+    "options": [
+      "|S|= 2|T|",
+      "|S|=|T|-1",
+      "|S|=|T|",
+      "|S|=|T|+1"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=45",
+    "reference": "https://gateoverflow.in/1147/gate2010-1",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2010-CS-3",
+    "chapter": 4,
+    "topic": "Free off-diagonal pairs",
+    "why": "Five elements give 25 ordered pairs. Reflexivity requires all five diagonal pairs. Each remaining ordered pair is an independent yes-or-no choice, with no symmetry or transitivity constraint. Hence the count is 2²⁰.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 3,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "What is the possible number of reflexive relations on a set of 5 elements?",
+    "options": [
+      "[latex]2^{10}[/latex]",
+      "[latex]2^{15}[/latex]",
+      "[latex]2^{20}[/latex]",
+      "[latex]2^{25}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=45",
+    "reference": "https://gateoverflow.in/1149/gate2010-3",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2010-CS-4",
+    "chapter": 6,
+    "topic": "Cube roots of unity",
+    "why": "Write the roots as powers of ω with exponents 0,1,2. Multiplication adds exponents modulo three, preserving the set. Identity is 1 and the two nonidentity elements are mutual inverses. Associativity is inherited from multiplication. Only one operation is specified, giving a cyclic group.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 4,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the set S = {1, [latex]\\omega ,\\omega ^{2}[/latex]}, where [latex]\\omega[/latex] and [latex]\\omega ^{2}[/latex] are cube roots of unity. If * denotes the multiplication operation, the structure (S, *) forms",
+    "options": [
+      "A group",
+      "A ring",
+      "An integral domain",
+      "A field"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=45",
+    "reference": "https://gateoverflow.in/1150/gate2010-4",
+    "answer": "A"
+  },
+  {
+    "id": "dm-2010-CS-28",
+    "chapter": 7,
+    "topic": "Degree sequence obstructions",
+    "why": "IV needs degree eight on just eight vertices, exceeding seven. In II the top four demand 24 incidences. At most 12 come from edges within those four and the others supply only 10 more. I and III pass Havel–Hakimi. Removing their universal vertex leaves respectively (5,4,3,3,2,1,0) and (5,5,3,3,2,1,1), both reducible to zeros.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The degree sequence of a simple graph is the sequence of the degrees of the\nnodes in the graph in decreasing order. Which of the following sequences can not\nbe the degree sequence of any graph? \n\nI. 7, 6, 5, 4, 4, 3, 2, 1 \n II. 6, 6, 6, 6, 3, 3, 2, 2 \n III. 7, 6, 6, 4, 4, 3, 2, 2\n  IV. 8, 7, 7, 6, 4, 2, 1, 1",
+    "options": [
+      "I and II",
+      "III and IV",
+      "IV only",
+      "II and IV"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=44",
+    "reference": "https://gateoverflow.in/1154/gate2010-28",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2010-CS-30",
+    "chapter": 2,
+    "topic": "Scope of times and people",
+    "why": "Fix an arbitrary person x. The formula supplies a person y and a time t when x fails to fool y. Those choices may depend on x. Consequently nobody fools every person at every time. The statement imposes no common victim or common time.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Suppose the predicate F(x,y,t) is used to represent the statement that person x\ncan fool person y at time t. which one of the statements below expresses best\nthe meaning of the formula [latex]\\forall x \\exists y \\exists t(\\neg F (x, y, t))[/latex]?",
+    "options": [
+      "Everyone can fool some person at some time",
+      "No one can fool everyone all the time",
+      "Everyone cannot fool some person all the time",
+      "No one can fool some person at some time"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=44",
+    "reference": "https://gateoverflow.in/1156/gate2010-30",
+    "answer": "B"
+  },
+  {
+    "id": "dm-2011-CS-17",
+    "chapter": 7,
+    "topic": "Redrawing without crossings",
+    "why": "Embed K₄ using a triangle and an interior vertex connected to its three corners. Draw Q₃ as two nested squares with corresponding corners linked across the annular region. Both drawings avoid crossings. Crossings in a supplied drawing alone cannot establish nonplanarity.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 17,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "K4 and Q3 are graphs with the following structures \n[img:dm184-0.jpg] Which one of the following statements is TRUE in relation to these graphs?",
+    "options": [
+      "K4 is planar while Q3 is not",
+      "Both K4 and Q3 are planar",
+      "Q3 is planar while K4 is not",
+      "Neither K4 not Q3 is planar"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=44",
+    "reference": "https://gateoverflow.in/2119/gate2011-17",
+    "answer": "B"
+  },
+  {
+    "id": "dm-2011-CS-30",
+    "chapter": 2,
+    "topic": "Characterizing primes",
+    "why": "The existential equation x=y·z with positive integer z tests whether y divides x. The implication restricts every such divisor to 1 or x. The separate condition excludes 1 itself. Exactly the positive primes meet these requirements.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Which one of the following options is CORRECT given three positive integers x, y\nand z, and a predicate \n [latex]P(x)=\\neg(x=1)\\wedge \\forall y\\,[(\\exists z\\,(x=y z))\\Rightarrow ((y=x)\\vee (y=1))][/latex]",
+    "options": [
+      "P(x) being true means that x is a prime number",
+      "P(x) being true means that x is a number other than 1",
+      "P(x) is always true irrespective of the value of x",
+      "P(x) being true means that x has exactly two factors other than 1 and x"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=43",
+    "reference": "https://gateoverflow.in/2132/gate2011-30",
+    "answer": "A"
+  },
+  {
+    "id": "dm-2012-CS-1",
+    "chapter": 1,
+    "topic": "Valid rain inference",
+    "why": "Let rain imply no play. Observing play contradicts the consequence of rain and proves no rain by modus tollens. Observing no rain leaves other reasons for cancellation possible. The second inference denies the antecedent, so only the first is valid.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 1,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following logical inferences.\n\nI1: If it rains then the cricket match will not be played. \n\nThe cricket match was played. \n\nInference: There was no rain. \n\nI2: If it rains then the cricket match will not be played. \n\nIt did not rain. \n\nInference: The cricket match was played. \n\nWhich of the following is TRUE?",
+    "options": [
+      "Both I1 and I2 are correct inferences",
+      "I1 is correct but I2 is not a correct inference",
+      "I1 is not correct but I2 is a correct inference",
+      "Both I1 and I2 are not correct inferences"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=42",
+    "reference": "https://gateoverflow.in/33/gate2012-1",
+    "answer": "B"
+  },
+  {
+    "id": "dm-2012-CS-13",
+    "chapter": 2,
+    "topic": "Some real numbers",
+    "why": "Some requires a witness. The same witness must belong to both the real and rational sets, giving an existential conjunction. A disjunction could satisfy only one condition, and an implication could be true simply because its premise is false.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 13,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "What is the correct translation of the following statement into mathematical logic? \n\n\"Some real numbers are rational\"",
+    "options": [
+      "[latex]\\exists x (real(x) \\vee rational(x))[/latex]",
+      "[latex]\\forall x (real(x) \\rightarrow  rational(x)) [/latex]",
+      "[latex]\\exists x (real(x) \\wedge rational(x))[/latex]",
+      "[latex]\\exists x (rational(x) \\rightarrow real(x))[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=42",
+    "reference": "https://gateoverflow.in/45/gate2012-13",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2012-CS-17",
+    "chapter": 7,
+    "topic": "Bounded regions",
+    "why": "Euler gives F=2−V+E=2−10+15=7 total faces. Exactly one is the unbounded exterior region in a plane drawing. The question counts only bounded regions, leaving six.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 17,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let G be a simple undirected planar graph on 10 vertices with 15 edges. If G is a connected graph,\nthen the number of bounded faces in any embedding of G on the plane is equal to",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=41",
+    "reference": "https://gateoverflow.in/49/gate2012-17",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2012-CS-26",
+    "chapter": 7,
+    "topic": "Matching graph structure",
+    "why": "Identify the five-cycle and its unique degree-four vertex. That vertex also carries a leaf and a two-edge path. B has exactly this structure when the curved edge is followed. A and D have the wrong cycle lengths and C lacks the required degree-four vertex.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 26,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Which of the following graphs is isomorphic to \n[img:dm175-0.jpg]\n[img:dm175-1.jpg]",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=41",
+    "reference": "https://gateoverflow.in/1611/gate2012-26",
+    "answer": "B"
+  },
+  {
+    "id": "dm-2012-CS-37",
+    "chapter": 3,
+    "topic": "Two output values",
+    "why": "There are 2ⁿ binary output tables. Missing either codomain element forces the entire table to be constant. For a nonempty domain these are exactly two distinct maps. Remove them to leave 2ⁿ−2 surjections.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 37,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "How many onto (or surjective) functions are there from an n-element ( [latex]n \\geq 2[/latex] ) set to a 2-element set?",
+    "options": [
+      "[latex]2^{n}[/latex]",
+      "[latex]2^{n}-1[/latex]",
+      "[latex]2^{n}-2[/latex]",
+      "[latex]2(2^{n}-2)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=41",
+    "reference": "https://gateoverflow.in/1759/gate2012-37",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2013-CS-1",
+    "chapter": 6,
+    "topic": "Testing associativity",
+    "why": "The sum of the two squares is unchanged by swapping inputs. For 1,1,2 the left grouping gives 2²+2²=8, while the right gives 1²+5²=26. One counterexample suffices to disprove associativity.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 1,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A binary operation [latex]\\oplus[/latex] on a set of integers is defined as [latex] x \\oplus y= x^{2}+y^{2}[/latex]. Which one of the following statements is TRUE about [latex]\\oplus[/latex] ?",
+    "options": [
+      "Commutative but not associative",
+      "Both commutative and associative",
+      "Associative but not commutative",
+      "Neither commutative nor associative"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=40",
+    "reference": "https://gateoverflow.in/59/gate2013-1",
+    "answer": "A"
+  },
+  {
+    "id": "dm-2013-CS-24",
+    "chapter": 10,
+    "topic": "Counting random triangles",
+    "why": "There are C(8,3)=56 unordered vertex triples. Under the usual independent-edge random graph model each requires three specific edges, giving probability (1/2)³. Sum their indicator expectations to obtain 56/8=7. The triangle indicators themselves need not be independent.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 24,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider an undirected random graph of eight vertices. The probability that there is an edge\nbetween a pair of vertices is 1/2. What is the expected number of unordered cycles of length three?",
+    "options": [
+      "[latex]1/8[/latex]",
+      "1",
+      "7",
+      "8"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=40",
+    "reference": "https://gateoverflow.in/1535/gate2013-24",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2013-CS-25",
+    "chapter": 7,
+    "topic": "Handshaking parity",
+    "why": "Every edge supplies two degree contributions, even when a loop contributes twice at one vertex. The total degree is therefore even. Even-degree terms do not affect parity, so the number of odd-degree terms must itself be even. Both claims follow.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 25,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which of the following statements is/are TRUE for undirected graphs?\n\nP: Number of odd degree vertices is even. \n\nQ: Sum of degrees of all vertices is even.",
+    "options": [
+      "P only",
+      "Q only",
+      "Both P and Q",
+      "Neither P nor Q"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=40",
+    "reference": "https://gateoverflow.in/1536/gate2013-25",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2013-CS-26",
+    "chapter": 7,
+    "topic": "Line graph counterexamples",
+    "why": "Each cycle edge meets exactly its two neighbors, producing another cycle. In K₄ opposite edges do not meet, disproving clique preservation. A star with five leaves is both planar and a tree, yet its line graph is K₅ because every pair of edges meets. K₅ is neither planar nor a tree.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 26,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The line graph L(G) of a simple graph G is defined as follows: \n\n   There is exactly one vertex v(e) in L(G) for each edge e in G. \n\n   For any two edges e and e' in G, L(G) has an edge between v(e) and v(e'), if and only if e and e'  are incident with the same vertex in G. \n\nWhich of the following statements is/are TRUE? \n\n(P) The line graph of a cycle is a cycle.\n\n(Q) The line graph of a clique is a clique.\n\n(R) The line graph of a planar graph is planar.\n\n(S) The line graph of a tree is a tree.",
+    "options": [
+      "P only",
+      "P and R only",
+      "R only",
+      "P, Q and S only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=39",
+    "reference": "https://gateoverflow.in/1537/gate2013-26",
+    "answer": "A"
+  },
+  {
+    "id": "dm-2013-CS-27",
+    "chapter": 2,
+    "topic": "An empty intersection",
+    "why": "The forbidden witness is a person who is both a friend and perfect. Put a negation outside the existential conjunction. This also works with no friends at all, whereas asserting the existence of an imperfect friend would fail in that case.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 27,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "What is the logical translation of the following statement? \n\n\"None of my friends are perfect.\"",
+    "options": [
+      "[latex]\\exists x(F(x)\\wedge \\neg P(x))[/latex]",
+      "[latex]\\exists x(\\neg F(x)\\wedge P(x))[/latex]",
+      "[latex]\\exists x(\\neg F(x)\\wedge \\neg P(x))[/latex]",
+      "[latex]\\neg \\exists x( F(x) \\wedge P(x))[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=39",
+    "reference": "https://gateoverflow.in/1538/gate2013-27",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2014-CS-1-1",
+    "chapter": 2,
+    "topic": "Negating a universal",
+    "why": "All that glitters is gold means every glittering object satisfies gold. To refute it, exhibit one object satisfying glitters and failing gold. Negation of the universal changes the quantifier and makes the two conditions a conjunction. It need not rule out other glittering gold objects.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 1,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the statement \n \"Not all that glitters is gold\"\n Predicate glitters(x)  is true if x glitters  and predicate gold(x) is true if x is gold. Which one of the following logical formulae represents the above statement?",
+    "options": [
+      "[latex]\\forall x:glitters(x)\\Rightarrow \\neg gold(x)[/latex]",
+      "[latex]\\forall x:gold(x)\\Rightarrow glitters(x)[/latex]",
+      "[latex]\\exists x:gold(x)\\wedge \\neg glitters(x)[/latex]",
+      "[latex]\\exists x:glitters(x)\\wedge \\neg gold(x)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=38",
+    "reference": "https://gateoverflow.in/769/gate2014-1-1",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2014-CS-1-11",
+    "chapter": 8,
+    "topic": "Matrix traversal cost",
+    "why": "A DFS visits each vertex at most once, but testing all possible neighbors requires scanning a complete row of n matrix entries. In a full traversal n rows are inspected, for Θ(n²) time even when many entries are zero.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let G be a graph with n vertices and m edges. What is the tightest upper bound on the\nrunning time of Depth First Search on G, when G is represented as an adjacency matrix?",
+    "options": [
+      "[latex]\\Theta (n)[/latex]",
+      "[latex]\\Theta (n+m)[/latex]",
+      "[latex]\\Theta (n^{2})[/latex]",
+      "[latex]\\Theta (m^{2})[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=37",
+    "reference": "https://gateoverflow.in/1771/gate2014-1-11",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2014-CS-1-13",
+    "chapter": 5,
+    "topic": "Topological orders",
+    "why": "Both P and S must precede R, and R must precede Q. P and S are initially independent sources. Remove them in either order, then R and finally Q. This gives PSRQ and SPRQ, with no other available placement.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 13,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the directed graph given below. \n[img:dm160-0.jpg]\n Which one of the following is TRUE?",
+    "options": [
+      "The graph does not have any topological ordering",
+      "Both PQRS and SRQP are topological orderings",
+      "Both PSRQ and SPRQ are topological orderings.",
+      "PSRQ is the only topological ordering"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=37",
+    "reference": "https://gateoverflow.in/1779/gate2014-1-13",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2014-CS-1-37",
+    "chapter": 10,
+    "topic": "Distinct subset weights",
+    "why": "There are 31 coins. At ten grams each the baseline is 310 grams. The excess 13 is the sum of sample sizes from heavier bags. Its unique binary decomposition is 8+4+1, selecting bags 4,3,1. Their labels multiply to 12.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 37,
+    "marks": 2,
+    "type": "NAT",
+    "text": "There are 5 bags labelled 1 to 5. All the coins in a given bag have the same weight. Some\nbags have coins of weight 10 gm, others have coins of weight 11 gm. I pick 1, 2, 4, 8, 16\ncoins respectively from bags 1 to 5. Their total weight comes out to 323 gm. Then the product\nof the labels of the bags having 11 gm coins is ___.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=37",
+    "reference": "https://gateoverflow.in/1915/gate2014-1-37",
+    "answer": "12",
+    "ranges": [
+      [
+        12,
+        12
+      ]
+    ]
+  },
+  {
+    "id": "dm-2014-CS-1-49",
+    "chapter": 11,
+    "topic": "Ordered sums",
+    "why": "The final part is either 1 or 2. Removing it leaves a pennant of sum n−1 or n−2, respectively. Begin with one empty sum and one way to make 1. The counts for sums 2 through 10 are 2,3,5,8,13,21,34,55,89.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 49,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A pennant is a sequence of numbers, each number being 1 or 2. An n-pennant is a sequence of numbers with sum equal to n. For example, (1,1,2) is a 4-pennant. The set of all possible 1- pennants is {(1)}, the set of all possible 2-pennants is {(2), (1,1)}and the set of all 3-pennants is {(2,1), (1,1,1), (1,2)}. Note that the pennant (1,2) is not the same as the pennant (2,1). The number of 10- pennants is _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=36",
+    "reference": "https://gateoverflow.in/1929/gate2014-1-49",
+    "answer": "88.9–89.1",
+    "ranges": [
+      [
+        88.9,
+        89.1
+      ]
+    ]
+  },
+  {
+    "id": "dm-2014-CS-1-50",
+    "chapter": 3,
+    "topic": "Functions on functions",
+    "why": "Four input bits give 16 possible arguments. Each Boolean function selects one bit at each argument, so |S|=2¹⁶. A function on S selects one bit per such function, giving N=2 raised to |S|. The first logarithm returns |S| and the second returns 16.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 50,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let S denote the set of all functions f:[latex]{\\{0,1\\}}^{4} \\rightarrow \\{0,1\\}[/latex]. Denote by N the number of functions from S to the set {0,1}. The value of  [latex]log_{2} log_{2}N[/latex] is______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=36",
+    "reference": "https://gateoverflow.in/1930/gate2014-1-50",
+    "answer": "16",
+    "ranges": [
+      [
+        16,
+        16
+      ]
+    ]
+  },
+  {
+    "id": "dm-2014-CS-1-51",
+    "chapter": 7,
+    "topic": "Grid adjacencies",
+    "why": "Count each edge once by orientation. There are 12·11 horizontal and the same number vertical. Each of the 11² unit squares supplies two diagonals. Thus 2·132+2·121=506. The separate directions avoid double counting endpoint order.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 51,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider an undirected graph G where self-loops are not allowed. The vertex set of G is {(i,j):1[latex]\\leq[/latex]i[latex]\\leq[/latex]12, 1[latex]\\leq[/latex]j[latex]\\leq[/latex]12}. There is an edge between (a,b) and (c,d) if |a-c|[latex]\\leq[/latex]1 and |b-d| [latex]\\leq[/latex]1. The number of edges in the graph is ____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=36",
+    "reference": "https://gateoverflow.in/1931/gate2014-1-51",
+    "answer": "506",
+    "ranges": [
+      [
+        506,
+        506
+      ]
+    ]
+  },
+  {
+    "id": "dm-2014-CS-1-52",
+    "chapter": 7,
+    "topic": "Testing graphical sequences",
+    "why": "In C two isolates leave four possible nonisolated vertices. Each of the three degree-three vertices must connect to all other active vertices, forcing the fourth degree to be three rather than one. A is three independent edges, B a six-cycle and D a degree-three center with one arm extended and an isolate.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 52,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "An ordered n-tuple ([latex]d_{1}, d_{2} ,... , d_{n}[/latex]) with [latex]d_{1}\\geq d_{2} \\geq ... \\geq d_{n}[/latex] is called graphic if there exists a simple undirected graph with n vertices having degrees [latex]d_{1}, d_{2} ,... , d_{n}[/latex] respectively. Which of the following 6-tuples is NOT graphic?",
+    "options": [
+      "(1, 1, 1, 1, 1, 1)",
+      "(2, 2, 2, 2, 2, 2)",
+      "(3, 3, 3, 1, 0, 0)",
+      "(3, 2, 1, 1, 1, 0)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=36",
+    "reference": "https://gateoverflow.in/1932/gate2014-1-52",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2014-CS-1-53",
+    "chapter": 1,
+    "topic": "Exactly two truths",
+    "why": "Split on r. When r is true exactly one of p,q must hold, expressed by negating their biconditional. When r is false both p and q must hold. Join these disjoint cases with OR to obtain B.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 53,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Which one of the following propositional logic formulas is TRUE when exactly two of p, q,\nand r are TRUE?",
+    "options": [
+      "[latex]((p\\leftrightarrow q)\\wedge r) \\vee (p\\wedge q\\wedge \\sim r)[/latex]",
+      "[latex](\\sim (p\\leftrightarrow q)\\wedge r)\\vee (p\\wedge q\\wedge \\sim r)[/latex]",
+      "[latex]((p\\rightarrow q)\\wedge r) \\vee (p\\wedge q\\wedge \\sim r)[/latex]",
+      "[latex](\\sim (p\\leftrightarrow q)\\wedge r)\\wedge (p\\wedge q\\wedge \\sim r)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=36",
+    "reference": "https://gateoverflow.in/1933/gate2014-1-53",
+    "answer": "B"
+  },
+  {
+    "id": "dm-2014-CS-2-3",
+    "chapter": 9,
+    "topic": "Balancing the parts",
+    "why": "With a vertices on one side the other side has 12−a. Even a complete bipartite graph has at most a(12−a)=36−(a−6)² edges. Equal sides attain 36 by including every cross edge.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 3,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The maximum number of edges in a bipartite graph on 12 vertices is _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=35",
+    "reference": "https://gateoverflow.in/1955/gate2014-2-3",
+    "answer": "36",
+    "ranges": [
+      [
+        36,
+        36
+      ]
+    ]
+  },
+  {
+    "id": "dm-2014-CS-2-49",
+    "chapter": 10,
+    "topic": "Square-free factors",
+    "why": "Factor 2014=2·1007=2·19·53. Each prime occurs once and can be included or omitted independently. The eight resulting positive divisors include the empty product one and the product of all three primes.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 49,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The number of distinct positive integral factors of 2014 is ____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=35",
+    "reference": "https://gateoverflow.in/2015/gate2014-2-49",
+    "answer": "8",
+    "ranges": [
+      [
+        8,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "dm-2014-CS-2-50",
+    "chapter": 5,
+    "topic": "First differing membership",
+    "why": "Scan membership bits in increasing integer order. At the first difference the subset containing that element is declared smaller. The full set therefore precedes every proper subset and the empty set follows every nonempty one. Both extrema exist.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 50,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following relation on subsets of the set S of integers between 1 and 2014. For\ntwo distinct subsets U and V of S we say U[latex]\\lt[/latex]V if the minimum element in the symmetric\ndifference of the two sets is in U. \n\nConsider the following two statements: \n\nS1: There is a subset of S that is larger than every other subset. \n\nS2: There is a subset of S that is smaller than every other subset. \n\nWhich one of the following is CORRECT?",
+    "options": [
+      "Both S1 and S2 are true",
+      "S1 is true and S2 is false",
+      "S2 is true and S1 is false",
+      "Neither S1 nor S2 is true"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=34",
+    "reference": "https://gateoverflow.in/2016/gate2014-2-50",
+    "answer": "A"
+  },
+  {
+    "id": "dm-2014-CS-2-51",
+    "chapter": 7,
+    "topic": "Complement of a cycle",
+    "why": "Every vertex of a cycle has degree two. Its complement has degree n−3. Isomorphism forces n−3=2, giving n=5. This is attainable because following every second vertex around a pentagon traces its complement as another five-cycle.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 51,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A cycle on n vertices is isomorphic to its complement. The value of n is _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=34",
+    "reference": "https://gateoverflow.in/2018/gate2014-2-51",
+    "answer": "5",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "dm-2014-CS-2-53",
+    "chapter": 1,
+    "topic": "Refuting a tautology",
+    "why": "For B set a,b,c all false. The outer premise a → c is true, but ¬b is true and a∧c is false, so the consequent fails. The remaining statements follow from implication transitivity, dropping a conjunct, or retaining an already true premise.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 53,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Which one of the following Boolean expressions is NOT a tautology?",
+    "options": [
+      "[latex]((a\\rightarrow b)\\wedge (b\\rightarrow c))\\rightarrow (a\\rightarrow c)[/latex]",
+      "[latex](a\\rightarrow c)\\rightarrow (\\sim b\\rightarrow (a\\wedge c))[/latex]",
+      "[latex](a\\wedge b\\wedge c)\\rightarrow (c\\wedge a)[/latex]",
+      "[latex]a\\rightarrow (b\\rightarrow a)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=34",
+    "reference": "https://gateoverflow.in/2020/gate2014-2-53",
+    "answer": "B"
+  },
+  {
+    "id": "dm-2014-CS-3-1",
+    "chapter": 1,
+    "topic": "Equivalent exclusions",
+    "why": "Write G and C for good and cheap. P says G → ¬C. Its contrapositive is C → ¬G, exactly Q. Both prohibit a phone from being good and cheap at once. Thus both directions of implication and the equivalence hold.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 1,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following statements:\n\nP: Good mobile phones are not cheap \n\nQ: Cheap mobile phones are not good \n\nL: P implies Q \n\nM: Q implies P \n\nN: P is equivalent to Q \n\nWhich one of the following about L, M, and N is CORRECT?",
+    "options": [
+      "Only L is TRUE.",
+      "Only M is TRUE.",
+      "Only N is TRUE.",
+      "L, M and N are TRUE."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=34",
+    "reference": "https://gateoverflow.in/2035/gate2014-3-1",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2014-CS-3-2",
+    "chapter": 3,
+    "topic": "Inverse images",
+    "why": "An input belongs to the inverse image of S∩T exactly when its output belongs to both S and T. This gives the intersection of the two inverse images without requiring an inverse function. Direct images can overlap even for disjoint inputs under a constant map. Taking equal nonempty inputs also refutes additivity of union sizes.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 2,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let x and Y be finite sets and f:x[latex]\\rightarrow[/latex]Y be a function. Which one of the following statements is TRUE?",
+    "options": [
+      "For any subsets A and B of x, |f(A[latex]\\cup[/latex]B)|=|f(A)|+|f(B)|",
+      "For any subsets A and B of x, f(A[latex]\\cap[/latex]B) =f(A)[latex]\\cap[/latex]f(B)",
+      "For any subsets A and B of x, |f(A[latex]\\cap[/latex]B)| = min{|f (A)| ,|f(B)|}",
+      "For any subsets S and T of Y, [latex]f^{-1}(S\\cap T)=f^{-1}(S)\\cap f^{-1}(T)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=34",
+    "reference": "https://gateoverflow.in/2036/gate2014-3-2",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2014-CS-3-3",
+    "chapter": 6,
+    "topic": "Divisibility filter",
+    "why": "A subgroup partitions the group into cosets of equal size. Its order must divide 15, leaving 1,3,5,15. Being proper excludes 15 and the lower bound excludes 1 and 3. Only 5 remains.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 3,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let G be a group with 15 elements. Let L be a subgroup of G. It is known that L[latex]\\neq[/latex]G and that the size of L is at least 4. The size of L is _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=33",
+    "reference": "https://gateoverflow.in/2037/gate2014-3-3",
+    "answer": "5",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "dm-2014-CS-3-13",
+    "chapter": 8,
+    "topic": "Longest active DFS path",
+    "why": "Simultaneously active calls form a simple path. A path crossing both grids uses the middle connector but cannot visit its pendant. The left grid admits a nine-vertex snake ending at the connector. In the right grid one may visit all nine, or reach the side pendant after at most eight grid vertices by checkerboard parity. Thus 9+1+9=19 is attainable and maximal.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 13,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Suppose depth first search is executed on the graph below starting at some unknown vertex. Assume that a recursive call to visit a vertex is made only after first checking that the vertex has not been visited earlier. Then the maximum possible recursion depth (including the initial call) is _________.  \n[img:dm141-0.jpg]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=33",
+    "reference": "https://gateoverflow.in/2047/gate2014-3-13",
+    "answer": "19",
+    "ranges": [
+      [
+        19,
+        19
+      ]
+    ]
+  },
+  {
+    "id": "dm-2014-CS-3-49",
+    "chapter": 3,
+    "topic": "Involutions on an odd set",
+    "why": "Applying f twice returns the input, so f is its own inverse and is onto. Its cycles have length one or two. An odd number of elements forces at least one fixed point. Swapping 0 and 1 and fixing the rest disproves the claim that every point must be fixed.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 49,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the set of all functions f:{0,1,...,2014}[latex]\\rightarrow[/latex]{0,1...,2014} such that f(f(i))=i, for 0[latex]\\leq[/latex]i[latex]\\leq[/latex]2014 . Consider the following statements. \n\nP. For each such function it must be the case that for every i, f(i) = i, \n\nQ. For each such function it must be the case that for some i,f(i) = i, \n\nR. Each such function must be onto. \n\nWhich one of the following is CORRECT?",
+    "options": [
+      "P, Q and R are true",
+      "Only Q and R are true",
+      "Only P and Q are true",
+      "Only R is true"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=33",
+    "reference": "https://gateoverflow.in/2083/gate2014-3-49",
+    "answer": "B"
+  },
+  {
+    "id": "dm-2014-CS-3-50",
+    "chapter": 6,
+    "topic": "Two involutions",
+    "why": "Both generators equal their inverses. Since (xy)²=e, xy also equals its inverse yx. Commute identical letters together and cancel pairs. Only e,x,y,xy remain. Independent flips of two bits realize all four possibilities, so the bound is tight.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 50,
+    "marks": 2,
+    "type": "NAT",
+    "text": "There are two elements x,y in a group (G,*) such that every element in the group can be\nwritten as a product of some number of x's and y's in some order. It is known that \n\nx * x = y * y = x * y *x * y = y* x * y *x = e \n\nwhere e is the identity element. The maximum number of elements in such a group is\n_______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=33",
+    "reference": "https://gateoverflow.in/2084/gate2014-3-50",
+    "answer": "4",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "dm-2014-CS-3-51",
+    "chapter": 8,
+    "topic": "Summing component sizes",
+    "why": "Each component of a forest is a tree, including isolated vertices. If its size is s it contributes s−1 edges. Summing the sizes gives n, and subtracting one for each of the k components gives n−k.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 51,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "If G is a forest with n vertices and k connected components, how many edges does G have?",
+    "options": [
+      "[latex]\\left \\lfloor n/k \\right \\rfloor[/latex]",
+      "[latex]\\left \\lceil n/k \\right \\rceil[/latex]",
+      "n - k",
+      "n - k +1"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=32",
+    "reference": "https://gateoverflow.in/2085/gate2014-3-51",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2014-CS-3-52",
+    "chapter": 7,
+    "topic": "A face lower bound",
+    "why": "The minimum degree gives 2E≥3n. For c components Euler’s formula gives F=E−n+1+c. Substitution yields F≥n/2+1+c, which is at least n/2+2 because c≥1. This uses the exterior face.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 52,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]\\delta[/latex] denote the minimum degree of a vertex in a graph. For all planar graphs on n vertices with [latex]\\delta \\geq 3[/latex], which one of the following is TRUE?",
+    "options": [
+      "In any planar embedding, the number of faces is at least [latex]\\frac{n}{2}+2[/latex]",
+      "In any planar embedding, the number of faces is less than [latex]\\frac{n}{2}+2[/latex]",
+      "There is a planar embedding in which the number of faces is less than [latex]\\frac{n}{2}+2[/latex]",
+      "There is a planar embedding in which the number of faces is at most [latex]\\frac{n}{\\delta +1}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=32",
+    "reference": "https://gateoverflow.in/2086/gate2014-3-52",
+    "answer": "A"
+  },
+  {
+    "id": "dm-2014-CS-3-53",
+    "chapter": 2,
+    "topic": "Not every day",
+    "why": "The universal claim is that every rainy day is cold. Negating it changes the universal to an existential and negates the implication. An implication fails precisely when its premise is true and its conclusion false. One rainy day that is not cold suffices.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 53,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The CORRECT formula for the sentence, \"not all rainy days are cold\" is",
+    "options": [
+      "[latex]\\forall d(Rainy(d)\\wedge \\sim Cold(d))[/latex]",
+      "[latex]\\forall d(\\sim Rainy(d)\\rightarrow  Cold(d))[/latex]",
+      "[latex]\\exists d(\\sim Rainy(d) \\rightarrow  Cold(d))[/latex]",
+      "[latex]\\exists d(Rainy(d)\\wedge \\sim Cold(d))[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=32",
+    "reference": "https://gateoverflow.in/2087/gate2014-3-53",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2015-CS-1-5",
+    "chapter": 3,
+    "topic": "Composing rational functions",
+    "why": "Substitution gives g(h(x))=1/(1−x) and h(g(x))=(x−1)/x. Their quotient is −x/(1−x)², exactly h(x)/g(x). Keep the original restrictions x≠0,1 when cancelling factors.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 5,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "If [latex]g(x)=1-x[/latex] and [latex]h(x)=\\frac{x}{x-1}[/latex], then [latex]\\frac{g(h(x))}{h(g(x))}[/latex] is:",
+    "options": [
+      "[latex]\\frac{h(x)}{g(x)}[/latex]",
+      "[latex]\\frac{-1}{x}[/latex]",
+      "[latex]\\frac{g(x)}{h(x)}[/latex]",
+      "[latex]\\frac{x}{(1-x)^{2}}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=31",
+    "reference": "https://gateoverflow.in/8025/gate2015-1-1",
+    "answer": "A"
+  },
+  {
+    "id": "dm-2015-CS-1-14",
+    "chapter": 1,
+    "topic": "Negating equivalence",
+    "why": "A biconditional combines both implications, or equivalently requires both values true or both false. A and B express the implications and D lists the agreeing assignments. C lists the two disagreeing assignments. Testing p=q=true immediately separates C.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following is NOT equivalent to [latex]p\\leftrightarrow q[/latex]?",
+    "options": [
+      "[latex](\\neg p\\vee q)\\wedge (p\\vee \\neg q)[/latex]",
+      "[latex](\\neg p\\vee q)\\wedge (q \\rightarrow p)[/latex]",
+      "[latex](\\neg p \\wedge  q)\\vee (p \\wedge \\neg q)[/latex]",
+      "[latex](\\neg p \\wedge \\neg q)\\vee (p \\wedge  q)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=31",
+    "reference": "https://gateoverflow.in/8209/gate2015-1-9",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2015-CS-1-16",
+    "chapter": 3,
+    "topic": "Membership versus inclusion",
+    "why": "The empty set belongs to every power set and is a subset of every set. Both 5 and the singleton {6} belong to A, so their pair is an element of its power set. For that pair to be a subset of the power set, 5 itself would have to be a subset of A. It is an atomic element here. Thus I, II and III hold.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "For a set A, the power set of A is denoted by [latex]2^{A}[/latex]. If A={5,{6},{7}}, which of the following options are TRUE? \n\nI. [latex]\\phi \\in 2^{A}[/latex] \n\nII. [latex]\\phi \\subseteq 2^{A}[/latex] \n\nIII. {5,{6}} [latex]\\in 2^{A}[/latex] \n\nIV. {5,{6}}[latex]\\subseteq 2^{A}[/latex]",
+    "options": [
+      "I and III only",
+      "II and III only",
+      "I, II and III only",
+      "I, II and IV only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=30",
+    "reference": "https://gateoverflow.in/8238/gate2015-1-10",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2015-CS-1-28",
+    "chapter": 1,
+    "topic": "Exclusive or",
+    "why": "The table gives one exactly for unequal inputs, which is addition modulo two. Swapping the inputs leaves the sum unchanged. Either parenthesization of three inputs gives their total modulo two. Hence the operator is both commutative and associative.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The binary operator [latex]\\neq[/latex] is defined by the following truth table. \n[img:dm131-0.jpg]\n Which one of the following is true about the binary operator [latex]\\neq[/latex]?",
+    "options": [
+      "Both commutative and associative",
+      "Commutative but not associative",
+      "Not commutative but associative",
+      "Neither commutative nor associative"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=30",
+    "reference": "https://gateoverflow.in/8226/gate2015-1-30",
+    "answer": "A"
+  },
+  {
+    "id": "dm-2015-CS-1-34",
+    "chapter": 5,
+    "topic": "A distributive identity",
+    "why": "If x is bottom or top the identity holds regardless of y,z, already giving 2/5 of all triples. Choose x,y,z as the three distinct middle elements. Then y meet z is bottom, making the left side x, while both joins on the right are top. Thus the probability exceeds 1/5 but is below one.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 34,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Suppose L={p,q,r,s,t} is a lattice represented by the following Hasse diagram:\n[img:dm130-0.jpg]\n For any [latex]x,y\\in L[/latex] not necessarily distinct, [latex]x\\vee y[/latex] and [latex]x\\wedge y[/latex] are join and meet of x,y respectively. Let [latex]L^{3}=\\{(x,y,z):x,y,z\\in L\\}[/latex] be the set of all ordered triplets of the elements of L. Let [latex]P_{r} [/latex] be the probability that an element [latex](x,y,z)\\in L^{3}[/latex] chosen equiprobably satisfies [latex]x\\vee (y \\wedge z)=(x\\vee y)\\wedge (x\\vee z)[/latex] . Then",
+    "options": [
+      "[latex]P_{r} [/latex]=0",
+      "[latex]P_{r} [/latex]=1",
+      "[latex]0 \\lt P_{r} \\leq \\frac{1}{5}[/latex]",
+      "[latex]\\frac{1}{5} \\lt P_{r} \\lt 1[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=30",
+    "reference": "https://gateoverflow.in/8281/gate2015-1-32",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2015-CS-1-45",
+    "chapter": 8,
+    "topic": "Level differences",
+    "why": "For any undirected edge append that edge to a shortest path to either endpoint. This gives d(u)≤d(v)+1 and d(v)≤d(u)+1. A nontree edge may join equal or adjacent layers, so differences −1,0,1 are possible. A difference of two violates the bounds.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 45,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let G = (V, E) be a simple undirected graph, and s be a particular vertex in it called the source. For [latex]x \\in V[/latex], let d(x) denote the shortest distance in G from s to x. A breadth first search (BFS) is performed starting at s. Let T be the resultant BFS tree. If (u,v) is an edge of G that is not in T, then which one of the following CANNOT be the value of d(u)-d(v)?",
+    "options": [
+      "-1",
+      "0",
+      "1",
+      "2"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=29",
+    "reference": "https://gateoverflow.in/8321/gate2015-1-41",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2015-CS-1-49",
+    "chapter": 11,
+    "topic": "Strings containing a pair",
+    "why": "Partition by prefixes 0, 10 and 11. The first two need a suffix already containing 11, giving aₙ₋₁ and aₙ₋₂. Prefix 11 guarantees success with any remaining bits, contributing 2ⁿ⁻². These disjoint cases exhaust all strings of length at least two.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 49,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]a_{n}[/latex] represent the number of bit strings of length n containing two consecutive 1s. What is the recurrence relation for [latex]a_{n}[/latex]?",
+    "options": [
+      "[latex]a_{n-2}+a_{n-1}+2^{n-2}[/latex]",
+      "[latex]a_{n-2}+2a_{n-1}+2^{n-2}[/latex]",
+      "[latex]2a_{n-2}+a_{n-1}+2^{n-2}[/latex]",
+      "[latex]2a_{n-2}+2a_{n-1}+2^{n-2}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=30",
+    "reference": "https://gateoverflow.in/8355/gate-cse-2015-set-1-question-49",
+    "answer": "A"
+  },
+  {
+    "id": "dm-2015-CS-1-54",
+    "chapter": 7,
+    "topic": "Triangular faces",
+    "why": "Every edge contributes two face incidences, so 3F=2E. Substitute F=2E/3 into 10−E+F=2. This gives E/3=8 and E=24. Count the exterior face too.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 54,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let G be a connected planar graph with 10 vertices. If the number of edges on each face is three, then the number of edges in G is ___________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=30",
+    "reference": "https://gateoverflow.in/8364/gate2015-1-34",
+    "answer": "24",
+    "ranges": [
+      [
+        24,
+        24
+      ]
+    ]
+  },
+  {
+    "id": "dm-2015-CS-2-3",
+    "chapter": 1,
+    "topic": "Chaining implications",
+    "why": "Write C for known corrupt, E for elected and K for kind. The first statement C → ¬E gives E → ¬C by contraposition. Combine it with K → E to obtain K → ¬C. Neither premise grants its converse.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 3,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following two statements.\n\nS1: If a candidate is known to be corrupt, then he will not be elected \n\nS2: If a candidate is kind, he will be elected \n\nWhich one of the following statements follows from S1 and S2 as per sound inference rules of logic?",
+    "options": [
+      "If a person is known to be corrupt, he is kind",
+      "If a person is not known to be corrupt, he is not kind",
+      "If a person is kind, he is not known to be corrupt",
+      "If a person is not kind, he is not known to be corrupt"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=29",
+    "reference": "https://gateoverflow.in/8049/gate2015-2-1",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2015-CS-2-9",
+    "chapter": 10,
+    "topic": "Independent exponents",
+    "why": "Factor 2100 as 2²·3·5²·7. Each positive divisor selects a power of each prime from zero through its exponent. Multiplying the independent choice counts gives 3·2·3·2=36, including one and the original number.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 9,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The number of divisors of 2100 is _____ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=29",
+    "reference": "https://gateoverflow.in/8058/gate2015-2-4",
+    "answer": "36",
+    "ranges": [
+      [
+        36,
+        36
+      ]
+    ]
+  },
+  {
+    "id": "dm-2015-CS-2-16",
+    "chapter": 4,
+    "topic": "A shared divisor",
+    "why": "A common divisor works in either order, proving symmetry. The distinctness requirement excludes every diagonal pair. For transitivity, 2 relates to 6 and 6 relates to 3, but 2 and 3 have no common factor greater than one. Thus only symmetry holds.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let R be the relation on the set of positive integers such that aRb if and only if a and b are distinct and have a common divisor other than 1. Which one of the following statements about R is true?",
+    "options": [
+      "R is symmetric and reflexive but not transitive",
+      "R is reflexive but not symmetric and not transitive",
+      "R is transitive but not reflexive and not symmetric",
+      "R is symmetric but not reflexive and not transitive"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=29",
+    "reference": "https://gateoverflow.in/8089/gate2015-2-3",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2015-CS-2-18",
+    "chapter": 3,
+    "topic": "Counting the empty choice",
+    "why": "The integers from zero through ten give eleven distinct elements. For a subset decide independently whether each element belongs. All binary patterns count, including the all-zero pattern. Hence the power set has 2¹¹=2048 members.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 18,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The cardinality of the power set of { 0, 1, 2,..., 10 } is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=29",
+    "reference": "https://gateoverflow.in/8092/gate2015-2-2",
+    "answer": "2048",
+    "ranges": [
+      [
+        2048,
+        2048
+      ]
+    ]
+  },
+  {
+    "id": "dm-2015-CS-2-28",
+    "chapter": 7,
+    "topic": "Self-complementary graphs",
+    "why": "The graph and its complement have equal edge counts and together partition all n(n−1)/2 possible edges. Each must have n(n−1)/4 edges. Since consecutive integers are coprime, one of them must be divisible by four. This leaves residues zero and one modulo four.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A graph is self-complementary if it is isomorphic to its complement. For all self-complementary graphs on n vertices, n is",
+    "options": [
+      "A multiple of 4",
+      "Even",
+      "Odd",
+      "Congruent to 0 mod 4, or, 1 mod 4"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=28",
+    "reference": "https://gateoverflow.in/8134/gate2015-2-51",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2015-CS-2-40",
+    "chapter": 3,
+    "topic": "Counting surjections",
+    "why": "There are 3⁴ unrestricted maps. For each missing output subtract the 2⁴ maps into the other two values. Each constant map has now been subtracted twice, so restore three maps. The total is 81−48+3=36.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 40,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The number of onto functions (surjective functions) from set x={1,2,3,4} to set Y={a,b,c} is __________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=28",
+    "reference": "https://gateoverflow.in/8212/gate2015-2-48",
+    "answer": "36",
+    "ranges": [
+      [
+        36,
+        36
+      ]
+    ]
+  },
+  {
+    "id": "dm-2015-CS-2-50",
+    "chapter": 8,
+    "topic": "Bridge criterion",
+    "why": "If an edge lies on a simple cycle, the rest of that cycle supplies an alternative path between its endpoints. Any path using the edge can take that detour after deletion. Hence a bridge belongs to no cycle. In a tree every edge is a bridge, while clique edges of size at least three lie on triangles.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 50,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "In a connected graph, a bridge is an edge whose removal disconnects a graph. Which one of the following statements is true?",
+    "options": [
+      "A tree has no bridges",
+      "A bridge cannot be part of a simple cycle",
+      "Every edge of a clique with size [latex]\\geq[/latex] 3 is a bridge (A clique is any complete subgraph of a graph)",
+      "A graph with bridges cannot have a cycle"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=28",
+    "reference": "https://gateoverflow.in/8252/gate2015-2-52",
+    "answer": "B"
+  },
+  {
+    "id": "dm-2015-CS-2-54",
+    "chapter": 3,
+    "topic": "Counting injections",
+    "why": "A function chooses two ordered outputs from twenty possibilities, giving 20² choices. For an injection the second output must avoid the first, leaving 20·19 choices. Uniform selection gives 380/400=0.95.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 54,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let X and Y denote the sets containing 2 and 20 distinct objects respectively and F denote the set of all possible functions defined from X to Y. Let f be randomly chosen from F. The probability of f being one-to-one is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=28",
+    "reference": "https://gateoverflow.in/8257/gate2015-2-49",
+    "answer": "0.95",
+    "ranges": [
+      [
+        0.95,
+        0.95
+      ]
+    ]
+  },
+  {
+    "id": "dm-2015-CS-3-5",
+    "chapter": 10,
+    "topic": "Sorted digits",
+    "why": "A nondecreasing word is determined by the counts of 1, 2 and 3. Those counts are nonnegative and sum to four. Insert two dividers among four identical marks, allowing empty groups. The six positions give C(6,2)=15.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 5,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The number of 4 digit numbers having their digits in non-decreasing order (from left to right) constructed by using the digits belonging to the set {1, 2, 3} is____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=27",
+    "reference": "https://gateoverflow.in/8399/gate2015-3-15",
+    "answer": "15",
+    "ranges": [
+      [
+        15,
+        15
+      ]
+    ]
+  },
+  {
+    "id": "dm-2015-CS-3-23",
+    "chapter": 3,
+    "topic": "Difference of complements",
+    "why": "Membership in X minus Y means being in X and outside Y. This is exactly membership in the complement of Y minus the complement of X. The empty set refutes equal complement sizes. Two five-element subsets of a six-element set must overlap, and arbitrary pairs need not be nested.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 23,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Suppose U is the power set of the set S={1,2,3,4,5,6}. For any T[latex]\\in[/latex]U, let |T| denote the number of elements in T and T' denote the complement of T. For any T,R[latex]\\in[/latex]U, let T\\R be the set of all elements in T which are not in R. Which one of the following is true?",
+    "options": [
+      "[latex]\\forall X\\in U \\; (|X|=|X'|)[/latex]",
+      "[latex]\\exists X\\in U \\; \\exists Y\\in U \\; [/latex] [latex](|X|=5,\\; |Y|=5 \\; and \\;  X \\cap  Y=\\phi )[/latex]",
+      "[latex]\\forall X\\in U \\; \\forall Y\\in U \\;[/latex] [latex] (|X|=2,\\; |Y|=3 \\; and \\; X \\setminus  Y=\\phi )[/latex]",
+      "[latex]\\forall X \\in U \\; \\forall Y\\in U\\; (X \\setminus  Y=Y' \\setminus  X')[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=27",
+    "reference": "https://gateoverflow.in/8426/gate2015-3-2",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2015-CS-3-24",
+    "chapter": 1,
+    "topic": "Truthful and lying speakers",
+    "why": "Let T mean the person is truthful and H mean heads. The spoken claim is H ↔ T. If T is true, the claim must be true, forcing H. If T is false the claim must be false, again forcing H because H and T must differ. The toss is heads in either case.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 24,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In a room there are only two types of people, namely Type 1 and Type 2. Type 1 people always tell the truth and Type 2 people always lie. You give a fair coin to a person in that room, without knowing which type he is from and tell him to toss it and hide the result from you till you ask for it. Upon asking, the person replies the following \n\n \"The result of the toss is head if and only if I am telling the truth.\" \n\n Which of the following options is correct?",
+    "options": [
+      "The result is head",
+      "The result is tail",
+      "If the person is of Type 2, then the result is tail",
+      "If the person is of Type 1, then the result is tail"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=27",
+    "reference": "https://gateoverflow.in/8427/gate2015-3-16",
+    "answer": "A"
+  },
+  {
+    "id": "dm-2015-CS-3-41",
+    "chapter": 4,
+    "topic": "Swapping ordered pairs",
+    "why": "Rearrange p−s=q−r as p+r=q+s. Exchanging the two ordered pairs preserves both sums, proving symmetry. Relating (p,q) to itself requires 2p=2q, which fails for (1,2). Thus the relation is not reflexive.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 41,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let R be a relation on the set of ordered pairs of positive integers such that [latex]((p,q),(r,s)) \\in R[/latex] if and only if [latex]p-s=q-r[/latex]. Which one of the following is true about R?",
+    "options": [
+      "Both reflexive and symmetric",
+      "Reflexive but not symmetric",
+      "Not reflexive but symmetric",
+      "Neither reflexive nor symmetric"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=27",
+    "reference": "https://gateoverflow.in/8500/gate2015-3-50",
+    "answer": "C"
+  },
+  {
+    "id": "dm-2016-CS-1-1",
+    "chapter": 1,
+    "topic": "Negating the conjunction",
+    "why": "Apply De Morgan to get (p∧¬q)∨(r∧s). A perfect square at least two cannot be prime, eliminating the second alternative. The first requires a noncomposite integer among 8,9,10,11,12. Only 11 works.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 1,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let p,q, r, s represent the following propositions.\n\np:  x[latex]\\in[/latex]{8,9,10,11,12} \n\nq:  x is a composite number \n\nr:  x is a perfect square \n\ns:  x is a prime number \n\nThe integer x[latex]\\geq[/latex]2 which satisfies [latex]\\neg((p\\Rightarrow q)\\wedge (\\neg r \\vee \\neg s))[/latex] is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=26",
+    "reference": "https://gateoverflow.in/39663/gate2016-1-1",
+    "answer": "11",
+    "ranges": [
+      [
+        11,
+        11
+      ]
+    ]
+  },
+  {
+    "id": "dm-2016-CS-1-2",
+    "chapter": 11,
+    "topic": "Avoiding adjacent ones",
+    "why": "Split valid strings by their first digit. A leading 0 allows any valid suffix of length n−1. A leading 1 forces 0 next, leaving a valid suffix of length n−2. The disjoint cases give aₙ=aₙ₋₁+aₙ₋₂, starting with 1 empty word and two one-bit words.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 2,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex]a_{n}[/latex] be the number of n-bit strings that do NOT contain two consecutive 1s. Which one of the following is the recurrence relation for [latex]a_{n}[/latex]?",
+    "options": [
+      "[latex]a_{n}=a_{n-1}+2a_{n-2}[/latex]",
+      "[latex]a_{n}=a_{n-1}+a_{n-2}[/latex]",
+      "[latex]a_{n}=2a_{n-1}+a_{n-2}[/latex]",
+      "[latex]a_{n}=2a_{n-1}+2a_{n-2}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=26",
+    "reference": "https://gateoverflow.in/39636/gate2016-1-2",
+    "answer": "B"
+  },
+  {
+    "id": "dm-2016-CS-1-11",
+    "chapter": 10,
+    "topic": "Interleaving two chains",
+    "why": "The source a must come first and the sink f last. Between them preserve b before c and d before e. Choose two of four positions for b,c and place d,e in order in the remaining slots. This gives C(4,2)=6.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 11,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the following directed graph: \n[img:dm109-0.jpg] \n\nThe number of different topological orderings of the vertices of the graph is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=26",
+    "reference": "https://gateoverflow.in/39669/gate2016-1-11",
+    "answer": "6",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "dm-2016-CS-1-26",
+    "chapter": 12,
+    "topic": "Three shifted factors",
+    "why": "Each factor is x³/(1−x). Cubing leaves x⁹ times (1−x)⁻³. The desired coefficient is therefore that of x³ in the latter series. Equivalently distribute three extra powers among three factors, giving C(5,2)=10.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 26,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The coefficient of [latex]x^{12}[/latex] in [latex](x^{3}+x^{4}+x^{5}+x^{6}+. . . )^{3}[/latex] is ______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2016-set-1?page_no=6",
+    "reference": "https://gateoverflow.in/39693/gate2016-1-26",
+    "answer": "10",
+    "ranges": [
+      [
+        10,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "dm-2016-CS-1-27",
+    "chapter": 11,
+    "topic": "Telescoping differences",
+    "why": "The initial 8 equals 6·1²+2·1. Sum the increments from 1 to 99. The square sum contributes 99·100·199 and the linear sum 99·100. Together they give 1,980,000. Dividing by 10⁴ yields K=198.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 27,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the recurrence relation [latex]a_{1}[/latex]=8, [latex]a_{n}=6n^{2}+2n+a_{n-1}[/latex]. Let [latex]a_{99}= K  \\times  10^{4}[/latex]. The value of K is .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=26",
+    "reference": "https://gateoverflow.in/39714/gate2016-1-27",
+    "answer": "197.9–198.1",
+    "ranges": [
+      [
+        197.9,
+        198.1
+      ]
+    ]
+  },
+  {
+    "id": "dm-2016-CS-1-28",
+    "chapter": 3,
+    "topic": "Orbits of a function",
+    "why": "Halve even n. For odd n combine the steps to reach (n+5)/2, smaller whenever n>5. Among 1 through 5, the values 1,2,3,4 are linked and 5 returns to itself. Divisibility by 5 is preserved in both directions. Assign one output to multiples of 5 and another elsewhere to attain two.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 28,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A function [latex]f:\\mathbb{N}^{+}\\rightarrow \\mathbb{N}^{+}[/latex], defined on the set of positive integers [latex]\\mathbb{N}^{+}[/latex], satisfies the following properties:\n\nf(n)=f(n/2)   if n  is even \n\nf(n)=f(n+5)   if n is odd \n\nLet R={[latex]i|\\exists j:f(j)=i[/latex]} be the set of distinct values that f takes. The maximum possible size of R is ____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=25",
+    "reference": "https://gateoverflow.in/39717/gate2016-1-28",
+    "answer": "2",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "dm-2016-CS-2-1",
+    "chapter": 1,
+    "topic": "Consequences of modus ponens",
+    "why": "P is true and its implication to Q forces Q true. Test the expressions under this unique assignment. Q, true, P∨Q and ¬Q∨P all hold. The literal false fails because the premise is satisfiable. Four expressions follow.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 1,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the following expressions:\n\n(i) false \n\n(ii) Q \n\n(iii) true \n\n(iv) [latex]P\\vee Q[/latex] \n\n(v) [latex]\\neg Q \\vee P[/latex] \n\nThe number of expressions given above that are logically implied by [latex]P \\wedge (P \\Rightarrow Q)[/latex] is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=25",
+    "reference": "https://gateoverflow.in/39568/gate2016-2-1",
+    "answer": "4",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "dm-2016-CS-2-3",
+    "chapter": 9,
+    "topic": "Planar color bound",
+    "why": "The four-color theorem guarantees a proper coloring of every simple planar graph with at most four colors. Draw K₄ as a triangle with the fourth vertex inside joined to every corner. It is planar and its four pairwise adjacent vertices force four colors.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 3,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The minimum number of colours that is sufficient to vertex-colour any planar graph is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=25",
+    "reference": "https://gateoverflow.in/39553/gate2016-2-3",
+    "answer": "4",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "dm-2016-CS-2-11",
+    "chapter": 8,
+    "topic": "Latest BFS position",
+    "why": "BFS completes every earlier layer before reaching depth four. A binary tree has at most 2ⁱ vertices at depth i. Filling the first five levels and visiting t last at depth four realizes 1+2+4+8+16=31. Deeper vertices cannot appear earlier.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 11,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Breadth First Search(BFS) is started on a binary tree beginning from the root vertex. There is a vertex t at a distance four from the root. If t is the n-th vertex in this BFS traversal, then the maximum possible value of n is______ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=24",
+    "reference": "https://gateoverflow.in/39563/gate2016-2-11",
+    "answer": "31",
+    "ranges": [
+      [
+        31,
+        31
+      ]
+    ]
+  },
+  {
+    "id": "dm-2016-CS-2-26",
+    "chapter": 4,
+    "topic": "Either-coordinate order",
+    "why": "A pair relates to itself since each coordinate equals itself. For transitivity try (3,3), (4,1), (2,2). The first comparison succeeds on the first coordinate and the next on the second. Neither coordinate succeeds from (3,3) to (2,2). Thus only reflexivity holds.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 26,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A binary relation R on [latex]\\mathbb{N}\\times \\mathbb{N}[/latex]  is defined as follows: (a,b)R(c,d) if   [latex]a \\leq c[/latex]\nor [latex]b \\leq d[/latex]. Consider the following propositions:\n\nP: R is reflexive \n\nQ: R is transitive \n\nWhich one of the following statements is TRUE?",
+    "options": [
+      "Both P and Q are true",
+      "P is true and Q is false.",
+      "P is false and Q is true",
+      "Both P and Q are false"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=24",
+    "reference": "https://gateoverflow.in/39603/gate2016-2-26",
+    "answer": "B"
+  },
+  {
+    "id": "dm-2016-CS-2-27",
+    "chapter": 2,
+    "topic": "Splitting a universal",
+    "why": "Take a two-element domain with p true only on the first element and q true only on the second. Their disjunction holds everywhere but neither predicate holds everywhere, refuting D. A rewrites implication, B takes a witness from the true existential and C reuses a common witness separately.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 27,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Which one of the following well-formed formulae in predicate calculus is NOT valid?",
+    "options": [
+      "[latex](\\forall x p(x)\\Rightarrow \\forall xq(x))\\Rightarrow (\\exists x\\neg p(x) \\vee \\forall xq(x))[/latex]",
+      "[latex](\\exists xp(x)\\vee \\exists xq(x))\\Rightarrow \\exists x(p(x)\\vee  q(x))[/latex]",
+      "[latex]\\exists x (p(x)\\wedge q(x)) \\Rightarrow (\\exists xp(x)\\wedge \\exists xq(x))[/latex]",
+      "[latex]\\forall x (p(x)\\vee q(x))\\Rightarrow (\\forall x p(x) \\vee \\forall x q(x)) [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2016-set-2?page_no=6",
+    "reference": "https://gateoverflow.in/39618/gate2016-2-27",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2016-CS-2-28",
+    "chapter": 7,
+    "topic": "Parity of degrees",
+    "why": "Represent a mutual reaction by an undirected edge. The sum of degrees is twice the number of edges, forcing an even number of odd-degree vertices. Nine are already specified. An odd number of the other fourteen must have odd degree. This guarantees at least one and excludes both none and all fourteen.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a set U of 23 different compounds in a Chemistry lab. There is a subset S of U of 9 compounds, each of which reacts with exactly 3 compounds of  U. Consider the following statements: \n\nI. Each compound in U \\ S reacts with an odd number of compounds. \n\nII. At least one compound in U \\ S reacts with an odd number of compounds. \n\nIII. Each compound in U \\ S reacts with an even number of compounds. \n\nWhich one of the above statements is ALWAYS TRUE?",
+    "options": [
+      "Only I",
+      "Only II",
+      "Only III",
+      "None"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=24",
+    "reference": "https://gateoverflow.in/39595/gate2016-2-28",
+    "answer": "B"
+  },
+  {
+    "id": "dm-2017-CS-1-1",
+    "chapter": 1,
+    "topic": "Contraposition",
+    "why": "The contrapositive of ¬p → ¬q is q → p. Replacing this implication by disjunction gives ¬q∨p. Thus II and III agree with the original. I and IV express the converse, which differs when p is true and q false.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 1,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The statement [latex](\\neg p)\\Rightarrow (\\neg q)[/latex] is logically equivalent to which of the statements below? \nI. [latex] p\\Rightarrow q [/latex] \nII. [latex]q \\Rightarrow p [/latex]\nIII. [latex](\\neg q)\\vee p[/latex] \nIV. [latex](\\neg p)\\vee q[/latex]",
+    "options": [
+      "I only",
+      "I and IV only",
+      "II only",
+      "II and III only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=23",
+    "reference": "https://gateoverflow.in/118698/gate2017-1-1",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2017-CS-1-2",
+    "chapter": 2,
+    "topic": "Local versus common witnesses",
+    "why": "Choose an x in the nonempty domain and then its witness to obtain I. Negating the existence of an empty row gives exactly IV. Equality on two points refutes a common y in II. A relation always pointing to one fixed y can leave another column empty, refuting III.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 2,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the first-order logic sentence [latex]F:\\forall x(\\exists yR(x,y))[/latex]. Assuming non-empty logical\ndomains, which of the sentences below are implied by F? \nI. [latex]\\exists y(\\exists xR(x,y))[/latex]\n II. [latex]\\exists y(\\forall xR(x,y)) [/latex]\nIII. [latex]\\forall y(\\exists xR(x,y))[/latex]\n IV. [latex]\\neg \\exists x(\\forall y\\neg R(x,y))[/latex]",
+    "options": [
+      "IV only",
+      "I and IV only",
+      "II only",
+      "II and III only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=23",
+    "reference": "https://gateoverflow.in/118701/gate2017-1-2",
+    "answer": "B"
+  },
+  {
+    "id": "dm-2017-CS-1-20",
+    "chapter": 8,
+    "topic": "Tree degree sum",
+    "why": "A connected acyclic graph on ten vertices has nine edges. Each contributes one degree at each endpoint. The degree sum is therefore 2·9=18 regardless of the shape of the tree.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 20,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let T be a tree with 10 vertices. The sum of the degrees of all the vertices in T is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=23",
+    "reference": "https://gateoverflow.in/118300/gate2017-1-20",
+    "answer": "18",
+    "ranges": [
+      [
+        18,
+        18
+      ]
+    ]
+  },
+  {
+    "id": "dm-2017-CS-1-29",
+    "chapter": 1,
+    "topic": "Conditioning on falsehood",
+    "why": "Read the premise as false under the valuation in question. It forces r false and p → q true. Thus r → p is true and the target has exactly the value of q. With p false either q is allowed. Only the guarantee for q true remains.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 29,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let p, q, and r be propositions and the expression (p[latex]\\rightarrow[/latex]q)[latex]\\rightarrow[/latex]r be a contradiction. Then, the\nexpression (r[latex]\\rightarrow[/latex]p)[latex]\\rightarrow[/latex]q is",
+    "options": [
+      "a tautology",
+      "a contradiction",
+      "always TRUE when p is FALSE",
+      "always TRUE when q is TRUE"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=22",
+    "reference": "https://gateoverflow.in/118310/gate2017-1-29",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2017-CS-1-47",
+    "chapter": 10,
+    "topic": "Inclusion and exclusion",
+    "why": "Count multiples of 3,5,7 as 166+100+71. Subtract pairwise overlaps at multiples of 15,21,35, giving 33+23+14. Restore the four multiples of 105. The result is 337−70+4=271.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 47,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The number of integers between 1 and 500 (both inclusive) that are divisible by 3 or 5 or 7 is\n______________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=22",
+    "reference": "https://gateoverflow.in/118330/gate2017-1-47",
+    "answer": "271",
+    "ranges": [
+      [
+        271,
+        271
+      ]
+    ]
+  },
+  {
+    "id": "dm-2017-CS-2-11",
+    "chapter": 1,
+    "topic": "Only if",
+    "why": "Translate the opening conjunction as ¬p∧r. In A only if B, B is necessary for A, so the second clause is ¬r → (p∧q). Conjoin the two clauses. Reversing the arrow would make rain and cold sufficient to deny pleasant weather.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let p, q, r denote the statements \"It is raining ,\" It is cold\", and \" It is pleasant,\"\nrespectively. Then the statement \"It is not raining and it is pleasant, and it is not pleasant\nonly if it is raining and it is cold\" is represented by",
+    "options": [
+      "[latex](\\neg p\\wedge r)\\wedge (\\neg r\\rightarrow (p\\wedge q))[/latex]",
+      "[latex](\\neg p\\wedge r)\\wedge ((p\\wedge q)\\rightarrow \\neg r)[/latex]",
+      "[latex](\\neg p\\wedge r)\\vee ((p\\wedge q)\\rightarrow \\neg r)[/latex]",
+      "[latex](\\neg p\\wedge r)\\vee (r \\rightarrow (p\\wedge q))[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=22",
+    "reference": "https://gateoverflow.in/118151/gate2017-2-11",
+    "answer": "A"
+  },
+  {
+    "id": "dm-2017-CS-2-15",
+    "chapter": 8,
+    "topic": "Queue order",
+    "why": "Start at P and enqueue O then Q. Processing O discovers N. Processing Q adds M because N is already discovered. N adds nothing new and M finally discovers R. This gives P,O,Q,N,M,R, respecting both distance layers and FIFO order.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The Breadth First Search (BFS) algorithm has been implemented using the queue data\nstructure. Which one of the following is a possible order of visiting the nodes in the graph\nbelow? \n[img:dm92-0.jpg]",
+    "options": [
+      "MNOPQR",
+      "NQMPOR",
+      "QMNROP",
+      "POQNMR"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=22",
+    "reference": "https://gateoverflow.in/118196/gate2017-2-15",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2017-CS-2-21",
+    "chapter": 5,
+    "topic": "Incomparable pairs",
+    "why": "The two chains share bottom a and top e. Comparable pairs already have their smaller and larger elements as meet and join. For d paired with b or c, the only common lower bound is a and the only common upper bound is e. The order already forms a lattice, so add zero pairs.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 21,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the set X={a, b,c,d,e} under the partial ordering\nR={(a,a),(a,b),(a,c),(a,d),(a,e),(b,b),(b,c),(b,e),(c,c),(c,e),(d,d),(d,e),(e,e)}. \n\nThe Hasse diagram of the partial order (X, R) is shown below. \n[img:dm91-0.jpg] \n The minimum number of ordered pairs that need to be added to R to make (X, R) a lattice is\n_____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=22",
+    "reference": "https://gateoverflow.in/118278/gate2017-2-21",
+    "answer": "-0.01–0.01",
+    "ranges": [
+      [
+        -0.01,
+        0.01
+      ]
+    ]
+  },
+  {
+    "id": "dm-2017-CS-2-23",
+    "chapter": 7,
+    "topic": "Degree lower bound",
+    "why": "The degree sum is 50 and at least 3n, giving n≤16. For attainability take a cycle on 16 vertices and join each opposite pair, using 24 edges with degree three everywhere. Add any missing edge to reach 25 while preserving the lower bound.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 23,
+    "marks": 1,
+    "type": "NAT",
+    "text": "G is undirected graph with n vertices and 25 edges such that each vertex of G has degree at\nleast 3. Then the maximum possible value of n is ___________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=21",
+    "reference": "https://gateoverflow.in/118594/gate2017-2-23",
+    "answer": "16",
+    "ranges": [
+      [
+        16,
+        16
+      ]
+    ]
+  },
+  {
+    "id": "dm-2017-CS-2-47",
+    "chapter": 12,
+    "topic": "Coefficient shift",
+    "why": "The coefficient of zⁿ in (1−z)⁻³ is C(n+2,2). Multiplication by 1+z adds a copy shifted by one position. Thus a₃=C(5,2)+C(4,2)=16 and a₀=1. The requested difference is 15.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 47,
+    "marks": 2,
+    "type": "NAT",
+    "text": "If the ordinary generating function of a sequence [latex]\\{a_{n}\\}_{n=0}^{\\infty} \\;  is \\;  \\frac{1+z}{(1-z)^{3}}[/latex] then [latex]a_{3}-a_{0}[/latex] is equal to ______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=21",
+    "reference": "https://gateoverflow.in/118392/gate2017-2-47",
+    "answer": "15",
+    "ranges": [
+      [
+        15,
+        15
+      ]
+    ]
+  },
+  {
+    "id": "dm-2018-CS-1",
+    "chapter": 12,
+    "topic": "Linear sequence series",
+    "why": "Sum 2n and 3 separately starting at n=0. The constant contributes 3/(1−x). Differentiating the geometric series and multiplying by 2x gives 2x/(1−x)². The common numerator is 3(1−x)+2x=3−x.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 1,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following is a closed form expression for the generating function of the sequence [latex]\\left \\{ a_{n} \\right \\}[/latex], where [latex]a_{n}=2n+3[/latex] for all n = 0, 1, 2,...?",
+    "options": [
+      "[latex]\\frac{3}{(1-x)^{2}}[/latex]",
+      "[latex]\\frac{3x}{(1-x)^{2}}[/latex]",
+      "[latex]\\frac{2-x}{(1-x)^{2}}[/latex]",
+      "[latex]\\frac{3-x}{(1-x)^{2}}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2018?page_no=1",
+    "reference": "https://gateoverflow.in/204075/gate2018-1",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2018-CS-18",
+    "chapter": 9,
+    "topic": "A coloring certificate",
+    "why": "Vertices a,b,c form a triangle and require three distinct colors. Assign color one to a,d, color two to b,e and color three to c,f. There is no edge inside any of these three pairs. This supplies the matching upper bound.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 18,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The chromatic number of the following graph is _______.  \n [img:dm85-0.jpg]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=20",
+    "reference": "https://gateoverflow.in/204092/gate2018-18",
+    "answer": "3",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "dm-2018-CS-19",
+    "chapter": 6,
+    "topic": "Index two",
+    "why": "The index of a proper subgroup is an integer at least two. Its order is therefore at most 84/2=42. In the cyclic group modulo 84 the even residues form a subgroup of size 42, proving that the upper bound is attainable.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 19,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let G be a finite group on 84 elements. The size of a largest possible proper subgroup of G is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=19",
+    "reference": "https://gateoverflow.in/204093/gate2018-19",
+    "answer": "42",
+    "ranges": [
+      [
+        42,
+        42
+      ]
+    ]
+  },
+  {
+    "id": "dm-2018-CS-27",
+    "chapter": 3,
+    "topic": "Countability",
+    "why": "List rationals by integer numerator and positive denominator. A function on two inputs is a pair of naturals, also enumerable. A finite subset can be encoded by a natural number with those binary positions set. Functions from naturals to bits encode arbitrary subsets and are uncountable by diagonalization.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 27,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let N be the set of natural numbers. Consider the following sets. \n\nP: Set of Rational numbers (positive and negative) \n\nQ: Set of functions from {0, 1} to N \n\nR: Set of functions from N to {0, 1}\n\nS: Set of finite subsets of N. \n\nWhich of the sets above are countable?",
+    "options": [
+      "Q and S only",
+      "P and S only",
+      "P and R only",
+      "P, Q and S only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=19",
+    "reference": "https://gateoverflow.in/204101/gate2018-27",
+    "answer": "D"
+  },
+  {
+    "id": "dm-2018-CS-28",
+    "chapter": 2,
+    "topic": "Small relational models",
+    "why": "Keep the at most three elements witnessing the initial existential quantifiers. Restrict every predicate to tuples of those elements. With no functions, evaluating the quantifier-free part on retained tuples preserves every atomic truth value. The remaining universal quantifiers now range over fewer tuples, so the witnesses still work.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the first-order logic sentence \n [latex]\\varphi \\equiv \\exists s\\exists t\\exists u\\forall v\\forall w\\forall x\\forall y\\varphi (s,t,u,v,w,x,y)[/latex]\n  where [latex]\\varphi (s,t,u,v,w,x,y)[/latex] is a quantifier-free first-order logic formula using only predicate\nsymbols, and possibly equality, but no function symbols. Suppose [latex]\\varphi [/latex] has a model with a universe containing 7 elements.\nWhich one of the following statements is necessarily true?",
+    "options": [
+      "There exists at least one model of [latex]\\varphi[/latex] with universe of size less than or equal to 3.",
+      "There exists no model of [latex]\\varphi[/latex] with universe of size less than or equal to 3.",
+      "There exists no model of [latex]\\varphi[/latex] with universe of size greater than 7.",
+      "Every model of [latex]\\varphi[/latex] has a universe of size equal to 7."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=19",
+    "reference": "https://gateoverflow.in/204102/gate2018-28",
+    "answer": "A"
+  },
+  {
+    "id": "dm-2018-CS-30",
+    "chapter": 8,
+    "topic": "Nontree edges",
+    "why": "An undirected edge between distinct DFS branches would cause the first branch to discover the second, so no such cross edge exists. BFS guarantees only a depth difference of at most one. In a triangle the two neighbors of the root are adjacent at the same depth.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let G be a simple undirected graph. Let TD be a depth first search tree of G. Let TB be a breadth first search tree of G. Consider the following statements. \n\n(I) No edge of G is a cross edge with respect to TD. (A cross edge in G is between two\nnodes neither of which is an ancestor of the other in TD.) \n\n(II) For every edge (u,v) of G, if u is at depth i and v is at depth j in TB, then |i-j|=1.\n\nWhich of the statements above must necessarily be true?",
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=19",
+    "reference": "https://gateoverflow.in/204104/gate2018-30",
+    "answer": "A"
+  },
+  {
+    "id": "dm-2018-CS-43",
+    "chapter": 8,
+    "topic": "Adjacent transpositions",
+    "why": "There are 99 adjacent positions to swap and all produce distinct neighbors since every label is a permutation. Bubble sorting reaches the identity by adjacent swaps from any permutation. The graph therefore has one component, giving 99+10·1=109.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 43,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let G be a graph with 100! vertices, with each vertex labelled by a distinct permutation of the numbers 1,2,...,100. There is an edge between vertices u and v if and only if the label of u can be obtained by swapping two adjacent numbers in the label of v. Let y denote the degree of a vertex in G, and z denote the number of connected components in G. Then, y+ 10z = _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=19",
+    "reference": "https://gateoverflow.in/204117/gate2018-43",
+    "answer": "109",
+    "ranges": [
+      [
+        109,
+        109
+      ]
+    ]
+  },
+  {
+    "id": "dm-2019-CS-5",
+    "chapter": 3,
+    "topic": "Two counts of incidences",
+    "why": "Choose the distinguished element in n ways and decide independently whether each of the remaining n−1 elements joins X. Alternatively choose a k-element subset then mark one of its k members. Summing k·C(n,k) counts exactly the same incidences, proving both expressions.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 5,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex]U=\\{1,2,...n\\}[/latex]. Let [latex]A=\\{(x,X)|x\\in X,X\\subseteq U\\}[/latex]. Consider the following two statements on |A|. \n\nI. [latex]|A|=n2^{n-1}[/latex]\nII. [latex]|A|=\\sum_{k=1}^{n}k\\binom{n}{k}[/latex]\n\nWhich of the above statements is/are TRUE?",
+    "options": [
+      "Only I",
+      "Only II",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=17",
+    "reference": "https://gateoverflow.in/302843/gate2019-cs-5",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "dm-2019-CS-10",
+    "chapter": 4,
+    "topic": "Conjugacy",
+    "why": "For conjugacy use the identity for reflexivity, the inverse conjugator for symmetry and a product of conjugators for transitivity. The inverse-pair relation would need every element equal to its inverse for reflexivity. In the additive group modulo three, 1 has inverse 2, refuting that requirement.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 10,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let G be an arbitrary group. Consider the following relations on G:\n\nR1: [latex]\\forall a,b \\in G, aR_1b[/latex] if and only if [latex]\\exists g \\in G[/latex] such that [latex]a=g^{-1}bg[/latex]\n\n R2: [latex]\\forall a,b \\in G, aR_2b[/latex] if and only if  [latex]a=b^{-1}[/latex]\n\nWhich of the above is/are equivalence relation/relations?",
+    "options": [
+      "R1 and R2",
+      "R1 only",
+      "R2 only",
+      "Neither R1 nor R2"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=17",
+    "reference": "https://gateoverflow.in/302838/gate2019-cs-10",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "dm-2019-CS-12",
+    "chapter": 7,
+    "topic": "Cyclic orderings",
+    "why": "Fix one vertex as the start to remove rotations. Arrange the other n−1 vertices in any order. Reversing the tour gives the same undirected cycle and n>2 makes each pair distinct as sequences. The general count is (n−1)!/2, option D. The official key also accepts C. Its value 1 occurs for the triangle.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 12,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let G be an undirected complete graph on n vertices, where n[latex]\\gt[/latex]2. Then, the number of different Hamiltonian cycles in G is equal to",
+    "options": [
+      "n!",
+      "(n-1)!",
+      "1",
+      "[latex]\\frac{(n-1)!}{2}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=17",
+    "reference": "https://gateoverflow.in/302836/gate2019-cs-12",
+    "answer": "C or D",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "acceptedSets": [
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "dm-2019-CS-35",
+    "chapter": 2,
+    "topic": "Domain of divisors",
+    "why": "The official key uses the prime-number reading with positive divisors. In the finite domain 97 has no larger qualifying witness. In unbounded domains there is always a larger prime. This yields S2 and S3 under that reading. If negative divisors are included literally, −1 qualifies while no larger integer qualifies in S3. The keyed interpretation matters here.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 35,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the first order predicate formula:\n [latex]\\varphi = \\forall x[(\\forall z\\, (z\\mid x \\Rightarrow (z=x\\lor z=1)))\\Rightarrow\\exists w((w>x)\\land\\forall z\\, (z\\mid w\\Rightarrow(w=z\\lor z=1)))] [/latex] Here 'a|b' denotes that 'a divides b', where a and b are integers. Consider the following sets:\n\n    S1: {1, 2, 3, ..., 100}\n\n    S2: Set of all positive integers\n\n    S3: Set of all integers\n\nWhich of the above sets satisfy [latex]\\varphi[/latex] ?",
+    "options": [
+      "S1 and S2",
+      "S1 and S3",
+      "S2 and S3",
+      "S1,S2 and S3"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=16",
+    "reference": "https://gateoverflow.in/302813/gate2019-cs-35",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "dm-2020-CS-17",
+    "chapter": 4,
+    "topic": "Counting reflexive relations",
+    "why": "A relation chooses any subset of nine ordered pairs. Reflexivity forces the three diagonal pairs and leaves six independent bits. Thus 2⁶ of the 2⁹ possible relations qualify, giving 1/8=0.125.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 17,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let [latex]R[/latex] be the set of all binary relations on the set {1,2,3}. Suppose a relation is chosen from [latex]R[/latex] at random. The probability that the chosen relation is reflexive (round off to 3 decimal places) is ______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=16",
+    "reference": "https://gateoverflow.in/333214/gate2020-cs-17",
+    "answer": "0.125",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        0.125,
+        0.125
+      ]
+    ]
+  },
+  {
+    "id": "dm-2020-CS-18",
+    "chapter": 6,
+    "topic": "Largest proper order",
+    "why": "A subgroup order divides 35. Its proper divisors are 1,5,7. The bound 7 is achievable, for example by multiples of 5 in the additive group modulo 35. Cauchy’s theorem also guarantees an element of order 7 in any such group.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 18,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let G be a group of 35 elements. Then the largest possible size of a subgroup of G other than G itself is _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=16",
+    "reference": "https://gateoverflow.in/333213/gate2020-cs-18",
+    "answer": "7",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        7,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "dm-2020-CS-39",
+    "chapter": 2,
+    "topic": "Moving a quantifier",
+    "why": "Since W is independent of x, the left side of C becomes (∀x ¬p(x))∨W. Its right side becomes (∃x ¬p(x))∨W. With W false and p true at just one of two points the left side is false and the right side true. The existential conditional in D uses precisely that second form.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 39,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Which one of the following predicate formulae is NOT logically valid?\n\nNote that W is a predicate formula without any free occurrence of x.",
+    "options": [
+      "[latex]\\forall x(p(x)\\vee W)\\equiv \\forall xp(x)\\vee W[/latex]",
+      "[latex]\\exists x(p(x)\\wedge W)\\equiv \\exists xp(x)\\wedge W[/latex]",
+      "[latex]\\forall x(p(x)\\rightarrow W)\\equiv \\forall xp(x)\\rightarrow W[/latex]",
+      "[latex]\\exists x(p(x)\\rightarrow W)\\equiv \\forall xp(x)\\rightarrow W[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=15",
+    "reference": "https://gateoverflow.in/333192/gate2020-cs-39",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "dm-2020-CS-42",
+    "chapter": 10,
+    "topic": "Repeated letters",
+    "why": "Neither L may occupy position 1 or 3. Choose two of positions 2,4,5 for the identical L symbols in three ways. Of the remaining slots only one is an original position for I,A or C. Exclude the 2! orders fixing that letter from 3! orders. The total is 3·4=12.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 42,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The number of permutations of the characters in LILAC so that no character appears in its original position, if the two L's are indistinguishable, is ______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=15",
+    "reference": "https://gateoverflow.in/333189/gate2020-cs-42",
+    "answer": "12",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        12,
+        12
+      ]
+    ]
+  },
+  {
+    "id": "dm-2020-CS-45",
+    "chapter": 10,
+    "topic": "Pairing bit strings",
+    "why": "Since a is nonzero, choose an index with coefficient one. Pair each x with the vector obtained by flipping just this bit. The sum changes by exactly one in magnitude, reversing parity. Every pair contributes one odd outcome, so half of all vectors qualify.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 45,
+    "marks": 2,
+    "type": "NAT",
+    "text": "For n[latex]\\gt[/latex]2, let [latex]a \\in \\{0,1\\}^n[/latex] be a non-zero vector. Suppose that x is chosen uniformly at random from [latex]\\{0,1\\}^n[/latex]. Then, the probability that [latex]\\sum_{i=1}^{n}a_ix_i[/latex] is an odd number is______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=15",
+    "reference": "https://gateoverflow.in/333186/gate2020-cs-45",
+    "answer": "0.5",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        0.5,
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "dm-2020-CS-52",
+    "chapter": 9,
+    "topic": "Edge coloring by restriction",
+    "why": "Seven edges meet at s, so seven distinct colors are necessary. Embed the graph in K₈. Label seven vertices modulo 7 and the eighth ∞. In round r pair ∞ with r and pair r+i with r−i for i=1,2,3. The seven rounds partition all edges into matchings. Restrict these colors to the given graph.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 52,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Graph G is obtained by adding vertex s to [latex]K_{3,4}[/latex] and making s adjacent to every vertex of [latex]K_{3,4}[/latex]. The minimum number of colours required to edge-colour G is _______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=15",
+    "reference": "https://gateoverflow.in/333179/gate2020-cs-52",
+    "answer": "7",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        7,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "dm-2021-CS-1-7",
+    "chapter": 1,
+    "topic": "A converse test",
+    "why": "Distribute ¬p across p∨q. The first term contradicts itself, leaving ¬p∧q, which implies q. The reverse would require q alone to force ¬p. Taking both p and q true refutes that implication.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 7,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let p and q be two propositions. Consider the following two formulae in propositional logic.\n\n[latex]S1: (\\neg p\\wedge(p\\vee q))\\rightarrow q[/latex]\n[latex]S2: q\\rightarrow(\\neg p\\wedge(p\\vee q))[/latex]\n\nWhich one of the following choices is correct?",
+    "options": [
+      "Both S1 and S2 are tautologies.",
+      "S1 is a tautology but S2 is not a tautology",
+      "S1 is not a tautology but S2 is a tautology",
+      "Neither S1 nor S2 is a tautology"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=14",
+    "reference": "https://gateoverflow.in/357445/gate-cse-2021-set-1-question-7",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dm-2021-CS-1-16",
+    "chapter": 7,
+    "topic": "Euler’s identity",
+    "why": "Count the exterior region as one of the five faces. For a connected plane graph V−E+F=2. Substituting eight vertices and five faces gives E=8+5−2=11. The connectedness assumption fixes the constant on the right.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 16,
+    "marks": 1,
+    "type": "NAT",
+    "text": "In an undirected connected planar graph G, there are eight vertices and five faces. The number of edges in G is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=14",
+    "reference": "https://gateoverflow.in/357435/gate-cse-2021-set-1-question-16",
+    "answer": "11",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        11,
+        11
+      ]
+    ]
+  },
+  {
+    "id": "dm-2021-CS-1-19",
+    "chapter": 10,
+    "topic": "Assignments with coverage",
+    "why": "Fix the easiest and toughest jobs first. The four remaining jobs each have three possible computers, giving 81 assignments. Only the middle computer might be empty. Exactly 2⁴=16 assignments avoid it, so 81−16=65 remain.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 19,
+    "marks": 1,
+    "type": "NAT",
+    "text": "There are 6 jobs with distinct difficulty levels, and 3 computers with distinct processing speeds. Each job is assigned to a computer such that:\n\nThe fastest computer gets the toughest job and the slowest computer gets the easiest job.\n\nEvery computer gets at least one job.\n\nThe number of ways in which this can be done is ___________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=13",
+    "reference": "https://gateoverflow.in/357432/gate-cse-2021-set-1-question-19",
+    "answer": "65",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        65,
+        65
+      ]
+    ]
+  },
+  {
+    "id": "dm-2021-CS-1-34",
+    "chapter": 6,
+    "topic": "Subgroups of order six",
+    "why": "By Lagrange a proper nontrivial subgroup has order 2 or 3. A nonidentity element of either prime-order group generates it. The ambient group need not be cyclic because the permutations of three objects form a noncommutative group of order six.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 34,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let G be a group of order 6, and H be a subgroup of G such that 1 < |H| < 6. Which one of the following options is correct?",
+    "options": [
+      "Both G and H are always cyclic.",
+      "G may not be cyclic, but H is always cyclic.",
+      "G is always cyclic, but H may not be cyclic.",
+      "Both G and H may not be cyclic."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=13",
+    "reference": "https://gateoverflow.in/357417/gate-cse-2021-set-1-question-34",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dm-2021-CS-1-36",
+    "chapter": 8,
+    "topic": "Squaring a graph",
+    "why": "A positive entry of M² means a walk of length two. Thus the new graph can cover either one or two original edges per step. Group a shortest original path into consecutive pairs and one final edge if needed. A path of length d becomes at most ⌈d/2⌉ steps. Taking the maximum proves A.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]G=(V,E)[/latex] be an undirected unweighted connected graph. The diameter of [latex]G[/latex] is defined as:\n\n[latex]diam(G)=\\displaystyle \\max_{u,v \\in V} \\{ \\text{the length of shortest path between }u \\text{ and }v \\}[/latex]\n\nLet [latex]M[/latex] be the adjacency matrix of [latex]G[/latex].\n\nDefine graph [latex]G_2[/latex] on the same set of vertices with adjacency matrix [latex]N[/latex], where \n\n[latex]N_{ij}=\\left\\{\\begin{array} {lcl} 1 &\\text{if}\\; M_{ij}>0 \\text{ or } P_{ij}>0, \\text{ where }P=M^2\\\\0 &\\text{otherwise} \\end{array}\\right.[/latex]\n\nWhich one of the following statements is true?",
+    "options": [
+      "[latex]diam(G_2)\\leq \\left \\lceil diam(G)/2 \\right \\rceil[/latex]",
+      "[latex]\\left \\lceil diam(G)/2 \\right \\rceil \\lt diam(G_2) \\lt diam(G)[/latex]",
+      "[latex]diam(G_2) =diam(G)[/latex]",
+      "[latex]diam(G) \\lt diam(G_2) \\leq 2 \\; diam(G)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2021-set-1?page_no=8",
+    "reference": "https://gateoverflow.in/357415/gate-cse-2021-set-1-question-36",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dm-2021-CS-1-41",
+    "chapter": 8,
+    "topic": "DFS root criterion",
+    "why": "Distinct DFS child subtrees of the root have no edge between them in an undirected graph. Such an edge would have discovered one through the other. Removing the root therefore separates exactly those subtrees. One child stays connected. A nonroot cut vertex can separate one branch even if another branch has a bypass.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 41,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "An articulation point in a connected graph is a vertex such that removing the vertex and its incident edges disconnects the graph into two or more connected components.\n\nLet T be a DFS tree obtained by doing DFS in a connected undirected graph G.\n\nWhich of the following options is/are correct?",
+    "options": [
+      "Root of T can never be an articulation point in G.",
+      "Root of T is an articulation point in G if and only if it has 2 or more children.",
+      "A leaf of T can be an articulation point in G.",
+      "If u is an articulation point in G such that x is an ancestor of u in T and y is a descendant of u in T, then all paths from x to y in G must pass through u."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=13",
+    "reference": "https://gateoverflow.in/357410/gate-cse-2021-set-1-question-41",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dm-2021-CS-1-43",
+    "chapter": 4,
+    "topic": "Circular relations",
+    "why": "Given aRb and bRb, circularity yields bRa, proving symmetry from reflexivity. Now aRb and bRc give cRa, and symmetry gives aRc. This proves transitivity too. The empty relation on a nonempty set refutes B and D. Reflexive symmetric links along a three-point path need not be transitive.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 43,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "A relation [latex]R[/latex] is said to be circular if [latex]aRb[/latex] and [latex]bRc[/latex] together imply [latex]cRa[/latex].\n\nWhich of the following options is/are correct?",
+    "options": [
+      "If a relation S is reflexive and symmetric, then S is an equivalence relation.",
+      "If a relation S is circular and symmetric, then S is an equivalence relation.",
+      "If a relation S is reflexive and circular, then S is an equivalence relation.",
+      "If a relation S is transitive and circular, then S is an equivalence relation."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=12",
+    "reference": "https://gateoverflow.in/357408/gate-cse-2021-set-1-question-43",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dm-2021-CS-2-11",
+    "chapter": 3,
+    "topic": "Encoding matrices",
+    "why": "List the n² entries in row-major order and encode a,b,c by 0,1,2. The resulting list is a function table on n² inputs. Decoding gives the inverse map, so both sets have 3 raised to n² elements and there is a bijection, hence also a surjection.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 11,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Consider the following sets, where [latex]n\\geq 2[/latex]:\n\nS1: Set of all nxn matrices with entries from the set [latex]\\{a, b, c\\}[/latex]\n\nS2: Set of all functions from the set[latex]\\{0,1,2,...,n^2-1\\}[/latex] to the set [latex]\\{0, 1, 2 \\}[/latex]\n\nWhich of the following choice(s) is/are correct?",
+    "options": [
+      "There does not exist a bijection from S1 to S2",
+      "There exists a surjection from S1 to S2",
+      "There exists a bijection from S1 to S2",
+      "There does not exist an injection from S1 to S2"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=12",
+    "reference": "https://gateoverflow.in/357529/gate-cse-2021-set-2-question-11",
+    "answer": "BC",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dm-2021-CS-2-15",
+    "chapter": 1,
+    "topic": "Repeated antecedent",
+    "why": "The left side simplifies to ¬P∨¬Q∨R. The right side becomes ¬P∨¬Q∨¬Q∨R, which is the same formula by idempotence. The whole assertion has the form X → X, always true. The equivalence and tautology statements both hold.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 15,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Choose the correct choice(s) regarding the following propositional logic assertion S:\n\n[latex]S: (( P \\wedge Q) \\rightarrow R) \\rightarrow (( P \\wedge Q) \\rightarrow (Q \\rightarrow R))[/latex]",
+    "options": [
+      "S  is neither a tautology nor a contradiction",
+      "S  is a tautology",
+      "S  is a contradiction",
+      "The antecedent of S is logically equivalent to the consequent of S"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=12",
+    "reference": "https://gateoverflow.in/357525/gate-cse-2021-set-2-question-15",
+    "answer": "BD",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dm-2021-CS-2-46",
+    "chapter": 8,
+    "topic": "Directed grid cycles",
+    "why": "Follow the arrows around the upper middle, lower left and lower right squares. Each is a directed cycle and its own nontrivial strongly connected component. Contract them and the remaining arrows are acyclic. DFS from S reaches all three and each simple cycle closes once to an active ancestor. Thus three back edges occur, no topological order exists and the graph is not strongly connected.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 46,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider the following directed graph:\n[img:dm52-0.jpg]\n\nWhich of the following is/are correct about the graph?",
+    "options": [
+      "The graph does not have a topological order",
+      "A depth-first traversal starting at vertex S classifies three directed edges as back edges",
+      "The graph does not have a strongly connected component",
+      "For each pair of vertices u and v, there is a directed path from u to v"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=11",
+    "reference": "https://gateoverflow.in/357494/gate-cse-2021-set-2-question-46",
+    "answer": "AB",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dm-2021-CS-2-50",
+    "chapter": 3,
+    "topic": "Nested subsets",
+    "why": "For each element the allowed membership states are outside both sets, in B alone, or in both. The fourth possibility violates A⊆B. The ten independent decisions give 3¹⁰=59049 ordered pairs, including empty subsets.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 50,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let S be a set consisting of 10 elements. The number of tuples of the form (A,B) such that A and B are subsets of S, and [latex]A\\subseteq B[/latex] is _______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=11",
+    "reference": "https://gateoverflow.in/357487/gate-cse-2021-set-2-question-50",
+    "answer": "59049",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        59049,
+        59049
+      ]
+    ]
+  },
+  {
+    "id": "dm-2021-CS-2-55",
+    "chapter": 8,
+    "topic": "Maximum path products",
+    "why": "Process vertices after their predecessors. From s=1 obtain a=9 and c=1. The best scores of b,d,f are all 9. Through d both g and e reach 81. The final edge from e multiplies by 9, giving t=729. Sum 1+1+4·9+2·81+729=929.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 55,
+    "marks": 2,
+    "type": "NAT",
+    "text": "In a directed acyclic graph with a source vertex s, the quality-score of a directed path is defined to be the product of the weights of the edges on the path. Further, for a vertex v other than s, the quality-score of v is defined to be the maximum among the quality-scores of all the paths from s to v. The quality-score of s is assumed to be 1.\n\n[img:dm50-0.jpg]\n\nThe sum of the quality-scores of all vertices on the graph shown above is ______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=11",
+    "reference": "https://gateoverflow.in/357482/gate-cse-2021-set-2-question-55",
+    "answer": "929",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        929,
+        929
+      ]
+    ]
+  },
+  {
+    "id": "dm-2022-CS-27",
+    "chapter": 6,
+    "topic": "Commutativity tests",
+    "why": "Cancel x on the left and y on the right of xyxy=xxyy to obtain yx=xy. If every element equals its inverse, xy=(xy)⁻¹=yx. Order two implies cyclicity. Finally a subgroup inherits the ambient operation, so it cannot lose commutativity.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 27,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following statements is/are TRUE for a group [latex]G[/latex]?",
+    "options": [
+      "If for all [latex]x,y \\in G, (xy)^2=x^2y^2[/latex], then [latex]G[/latex] is commutative.",
+      "If for all [latex]x \\in G, x^2=1[/latex], then [latex]G[/latex] is commutative. Here, 1 is the identity element of [latex]G[/latex].",
+      "If the order of [latex]G[/latex] is 2 , then [latex]G[/latex] is commutative.",
+      "If [latex]G[/latex] is commutative, then a subgroup of [latex]G[/latex] need not be commutative."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=10",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "ABC",
+    "scan": "dm49.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "dm-2022-CS-30",
+    "chapter": 8,
+    "topic": "Dense disconnected graph",
+    "why": "Complete each component internally. Moving a vertex from a smaller nonsingleton component to a larger one increases the sum of within-component edge counts. The densest disconnected split is therefore nine vertices and one isolate. The clique contributes 9·8/2=36 edges.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 30,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a simple undirected graph of 10 vertices. If the graph is disconnected, then the maximum number of edges it can have is .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=10",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "36",
+    "scan": "dm48.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        36,
+        36
+      ]
+    ]
+  },
+  {
+    "id": "dm-2022-CS-32",
+    "chapter": 10,
+    "topic": "Unlabelled bins",
+    "why": "Represent an arrangement by three nonincreasing occupancies including zeros. The possibilities are (6,0,0), (5,1,0), (4,2,0), (4,1,1), (3,3,0), (3,2,1) and (2,2,2). Permuting identical bins creates no new case, so there are seven.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 32,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The number of arrangements of six identical balls in three identical bins is ____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=10",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "7",
+    "scan": "dm47.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        7,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "dm-2022-CS-36",
+    "chapter": 12,
+    "topic": "Odd-index correction",
+    "why": "Start with 1/(1−x) to give one at every index. The extra coefficient at 2j+1 must be 2j+1. Differentiate x/(1−x²), the sum of odd powers, then multiply by x to restore the exponents. The correction is x(1+x²)/(1−x²)².",
+    "year": 2022,
+    "paper": "CS",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Which one of the following is the closed form for the generating function of the sequence [latex] \\{a_n \\}_{n \\geq 0}[/latex] defined below?\n[latex]a_n= \\left \\{ \\begin{matrix}\nn+1, &n  \\text{ is odd}  \\\\ \n 1,&  \\text{otherwise}\n \\end{matrix} \\right.[/latex]",
+    "options": [
+      "[latex]\\frac{x(1+x^2)}{(1-x^2)^2}+\\frac{1}{1-x}[/latex]",
+      "[latex]\\frac{x(3-x^2)}{(1-x^2)^2}+\\frac{1}{1-x}[/latex]",
+      "[latex]\\frac{2x}{(1-x^2)^2}+\\frac{1}{1-x}[/latex]",
+      "[latex]\\frac{x}{(1-x^2)^2}+\\frac{1}{1-x}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=10",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "A",
+    "scan": "dm46.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "dm-2022-CS-37",
+    "chapter": 7,
+    "topic": "Triangles from the trace",
+    "why": "Each diagonal entry of A³ counts length-three closed walks from that vertex. Without loops such a walk visits three distinct vertices. Each triangle contributes three possible starts and two directions. Divide the trace by six.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 37,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a simple undirected unweighted graph with at least three vertices. If [latex]A[/latex] is the adjacency matrix of the graph, then the number of 3-cycles in the graph is given by the trace of",
+    "options": [
+      "[latex]A^3[/latex]",
+      "[latex]A^3[/latex] divided by 2",
+      "[latex]A^3[/latex] divided by 3",
+      "[latex]A^3[/latex] divided by 6"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=10",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "D",
+    "scan": "dm45.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "dm-2022-CS-50",
+    "chapter": 9,
+    "topic": "Petersen graph",
+    "why": "Number the outer vertices 0 to 4 around the pentagon and label inner vertices by their spokes. Color the outer ring 1,2,1,2,3 and the corresponding inner vertices 2,1,3,3,2. The odd pentagon forces three colors. Traverse outer 0,1,2,3,4 then inner 4,1,3,0,2 for a spanning path. The second drawing also has ten vertices, degree three and girth five, which characterizes the Petersen graph here. Outer 0,2 and inner 3,4 form an independent four.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 50,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "The following simple undirected graph is referred to as the Petersen graph.\n[img:dm44-0.jpg]\nWhich of the following statements is/are TRUE?",
+    "options": [
+      "The chromatic number of the graph is 3.",
+      "The graph has a Hamiltonian path.",
+      "The following graph is isomorphic to the Petersen graph.\n[img:dm44-1.jpg]",
+      "The size of the largest independent set of the given graph is 3. (A subset of vertices of a graph form an independent set if no two vertices of the subset are adjacent.)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "ABC",
+    "scan": "dm44.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "dm-2022-CS-51",
+    "chapter": 11,
+    "topic": "Removing the leading bit",
+    "why": "For m=2ᵏ+r with 0≤r<2ᵏ the rules give f(m)=2r+1. Check 1 and then append a binary digit using the even and odd cases. All-ones inputs stay unchanged and powers of two give 1. For 5·2ⁿ the remainder is 2ⁿ. For 2ⁿ+1 the result is just 3 for n≥1, refuting D at n=2.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 51,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider the following recurrence:\n[latex] \\begin{aligned}\nf(1)&=1; \\\\\nf(2n)&=2f(n)-1, & \\text{for }n \\geq 1; \\\\\nf(2n+1)&=2f(n)+1, & \\text{for }n \\geq 1.\n \\end{aligned}[/latex]\nThen, which of the following statements is/are TRUE?",
+    "options": [
+      "[latex]f(2^n-1)=2^n-1[/latex]",
+      "[latex]f(2^n)=1[/latex]",
+      "[latex]f(5 * 2^n)=2^{n+1}+1[/latex]",
+      "[latex]f(2^n+1)=2^n+1[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "ABC",
+    "scan": "dm43.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "dm-2022-CS-52",
+    "chapter": 7,
+    "topic": "Walks in a matrix",
+    "why": "The diagonal of A² sums squared adjacency bits, giving degrees. A three-vertex path has no length-two walk between adjacent vertices. A triangle plus an isolate satisfies the edge bound yet contains a cycle. Two disjoint edges have no zero row but are disconnected.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 52,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Which of the properties hold for the adjacency matrix [latex]A[/latex] of a simple undirected unweighted graph having [latex]n[/latex] vertices?",
+    "options": [
+      "The diagonal entries of [latex]A^2[/latex] are the degrees of the vertices of the graph.",
+      "If the graph is connected, then none of the entries of [latex]A^{n-1}+I_n[/latex] can be zero.",
+      "If the sum of all the elements of [latex]A[/latex] is at most 2(n-1), then the graph must be acyclic.",
+      "If there is at least a 1 in each of A's rows and columns, then the graph must be connected."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "A",
+    "scan": "dm42.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "dm-2022-CS-58",
+    "chapter": 10,
+    "topic": "Parent choices in a DAG",
+    "why": "Edges point from a larger index to a smaller one apart from loops, which cannot enter a tree. Root 5 has no parent. Vertices 1,2,3,4 have respectively 4,3,2,1 choices of larger parent. Parent chains strictly increase to 5, so no cycle or disconnected component can result. Multiply to get 24.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 58,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let [latex]G(V, E)[/latex] be a directed graph, where [latex]V =  \\{1, 2, 3, 4, 5 \\}[/latex] is the set of vertices and\n[latex]E[/latex] is the set of directed edges, as defined by the following adjacency matrix [latex]A[/latex].\n[latex]A[i][j]= \\left \\{ \\begin{matrix}\n1 &1 \\leq j \\leq i \\leq 5  \\\\ \n 0& otherwise\n \\end{matrix} \\right.[/latex]\n [latex]A[i][j]=1 [/latex]indicates a directed edge from node [latex]i [/latex] to node [latex]j [/latex]. A directed spanning tree of [latex]G [/latex], rooted at [latex] r  \\in V[/latex] , is defined as a subgraph [latex]T [/latex] of [latex]G [/latex] such that the undirected\nversion of [latex]T [/latex] is a tree, and [latex]T [/latex] contains a directed path from [latex]r [/latex] to every other vertex in [latex]V [/latex]. The   number   of   such   directed   spanning   trees   rooted   at   vertex  5 is ____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2022?page_no=10",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "24",
+    "scan": "dm205.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        24,
+        24
+      ]
+    ]
+  },
+  {
+    "id": "dm-2023-CS-15",
+    "chapter": 11,
+    "topic": "Lucas roots",
+    "why": "The characteristic equation is r²−r−1=0. Its roots α and β have sum 1 and product −1. The sum of their nth powers satisfies the recurrence and gives 1 at n=1 and 1²−2(−1)=3 at n=2. These initial values determine the sequence uniquely.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The Lucas sequence [latex] L_n [/latex] is defined by the recurrence relation: \n [latex] L_n=L_{n-1}+L_{n-2}, \\; for \\; n\\geq 3, [/latex]\n with [latex] L_1=1 \\; and \\; L_2=3 [/latex] \nWhich one of the options given is TRUE?",
+    "options": [
+      "[latex] L_n=\\left ( \\frac{1+\\sqrt{5}}{2} \\right )^n+\\left ( \\frac{1-\\sqrt{5}}{2} \\right )^n [/latex]",
+      "[latex] L_n=\\left ( \\frac{1+\\sqrt{5}}{2} \\right )^n - \\left ( \\frac{1-\\sqrt{5}}{3} \\right )^n [/latex]",
+      "[latex] L_n=\\left ( \\frac{1+\\sqrt{5}}{2} \\right )^n+\\left ( \\frac{1-\\sqrt{5}}{3} \\right )^n [/latex]",
+      "[latex] L_n=\\left ( \\frac{1+\\sqrt{5}}{2} \\right )^n- \\left ( \\frac{1-\\sqrt{5}}{2} \\right )^n [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "A",
+    "scan": "dm41.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "dm-2023-CS-26",
+    "chapter": 2,
+    "topic": "Stronger premises",
+    "why": "If Q holds for all pairs, any integer witnesses the required existential. A single y working for all qualifying x also supplies a witness for each x. In contrast, the two options starting with an existential x may establish the property for just one integer and miss another satisfying P.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 26,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Geetha has a conjecture about integers, which is of the form\n[latex]\\forall x\\left [P(x)\\Rightarrow \\exists yQ(x,y)  \\right ]  [/latex]\nwhere [latex]P[/latex] is a statement about integers, and [latex]Q[/latex] is a statement about pairs of integers.\nWhich of the following (one or more) option(s) would imply Geetha's conjecture?",
+    "options": [
+      "[latex]\\exists  x\\left [P(x)\\wedge  \\forall yQ(x,y)  \\right ]  [/latex]",
+      "[latex]\\forall x  \\forall y  Q(x,y)    [/latex]",
+      "[latex]\\exists  y \\forall x \\left [P(x) \\Rightarrow   Q(x,y)  \\right ]  [/latex]",
+      "[latex]\\exists   x \\left [P(x) \\wedge  \\exists y  Q(x,y)  \\right ]  [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "BC",
+    "scan": "dm40.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "dm-2023-CS-48",
+    "chapter": 10,
+    "topic": "Separating two blocks",
+    "why": "Choose the 2k positions occupied by the two specified sets. Their relative order must put either A or B first, giving two cases. Permute each set internally in k! ways and fill the remaining positions in (n−2k)! ways. The product is 2·C(n,2k)·(k!)²·(n−2k)!.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 48,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let U = {1, 2,...,n}, where n is a large positive integer greater than 1000. Let\nk be a positive integer less than n. Let A, B be subsets of U with |A| = |B| = k\nand [latex] A\\cap B=\\phi [/latex]. We say that a permutation of U separates A from B if one of the\nfollowing is true. \n\n- All members of A appear in the permutation before any of the members of B.\n\n- All members of B appear in the permutation before any of the members of A.\n\nHow many permutations of U separate A from B?",
+    "options": [
+      "[latex] n![/latex]",
+      "[latex]\\binom{n}{2k} (n-2k)![/latex]",
+      "[latex]\\binom{n}{2k} (n-2k)!  (k!)^2[/latex]",
+      "[latex]2 \\binom{n}{2k} (n-2k)!  (k!)^2[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "D",
+    "scan": "dm39.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "dm-2023-CS-49",
+    "chapter": 4,
+    "topic": "Factoring through fibers",
+    "why": "All representatives of a class have the same image by definition, so F is well defined. Equal outputs force the representatives into the same class, proving injectivity. For any b choose a preimage under f. Its class maps to b, proving surjectivity and thus bijectivity.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 49,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex] f:A\\rightarrow B[/latex] be an onto (or surjective) function, where [latex]A[/latex]  and [latex]B[/latex] are nonempty\nsets. Define an equivalence relation [latex] \\sim [/latex]  on the set [latex]A[/latex] as\n [latex] a_1\\sim a_2 \\text{ if } f(a_1)=f(a_2),[/latex]  \n where [latex] a_1, a_2  \\in A[/latex] . Let [latex] \\varepsilon =\\{[x]:x \\in A\\}[/latex]  be the set of all the equivalence classes\nunder [latex] \\sim [/latex]. Define a new mapping [latex] F: \\varepsilon \\rightarrow B[/latex]  as  \n[latex]F([x]) = f(x),[/latex] for all the equivalence classes [latex][x][/latex] in [latex]  \\varepsilon[/latex]\nWhich of the following statements is/are TRUE?",
+    "options": [
+      "F is NOT well-defined.",
+      "F is an onto (or surjective) function.",
+      "F is a one-to-one (or injective) function.",
+      "F is a bijective function."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "BCD",
+    "scan": "dm38.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "dm-2023-CS-51",
+    "chapter": 6,
+    "topic": "Symmetric difference",
+    "why": "Represent a set by its membership bits. Symmetric difference is coordinatewise XOR, which is associative, closed and commutative. The empty set is the identity and A Δ A is empty, so every set is its own inverse. Its complement instead produces the whole universe.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 51,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex]X[/latex] be a set and [latex]2^X[/latex] denote the powerset of [latex]X[/latex].\n\nDefine a binary operation [latex] \\Delta [/latex] on [latex]2^X[/latex] as follows:\n[latex]A  \\Delta B=(A-B) \\cup (B-A)[/latex] \nLet [latex] H=(2^X,\\Delta ) [/latex]. Which of the following statements about [latex]H[/latex] is/are correct?",
+    "options": [
+      "[latex]H[/latex] is a group.",
+      "Every element in [latex]H[/latex] has an inverse, but [latex]H[/latex] is NOT a group.",
+      "For every [latex]A \\in 2^X[/latex], the inverse of [latex]A[/latex] is the complement of [latex]A[/latex].",
+      "For every [latex]A \\in 2^X[/latex], the inverse of [latex]A[/latex] is [latex]A[/latex]."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "AD",
+    "scan": "dm37.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "dm-2023-CS-55",
+    "chapter": 9,
+    "topic": "Greedy coloring",
+    "why": "When the later endpoint is processed it avoids the earlier endpoint’s color. At most Δ distinct colors are forbidden, so one of the first Δ+1 always works. A clique can require Δ+1. On a four-vertex path, processing the endpoints first and then the inner vertices uses three colors although two suffice.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 55,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex]G[/latex] be a simple, finite, undirected graph with vertex set [latex] \\{v_1,...,v_n\\}[/latex]. Let [latex] \\Delta (G)[/latex]  \ndenote the maximum degree of  [latex]G[/latex] and let [latex] N=\\{1,2,...\\} [/latex]  denote the set of all possible\ncolors. Color the vertices of  [latex]G[/latex] using the following greedy strategy:\nfor [latex]i = 1,...,n[/latex]\n [latex]color(v_i)\\leftarrow min\\{ j \\in N: \\text{  no neighbour of } v_i \\text{ is colored } j\\}[/latex]    \nWhich of the following statements is/are TRUE?",
+    "options": [
+      "This procedure results in a proper vertex coloring of [latex]G[/latex].",
+      "The number of colors used is at most [latex] \\Delta (G)+1[/latex].",
+      "The number of colors used is at most[latex] \\Delta (G)[/latex].",
+      "The number of colors used is equal to the chromatic number of [latex]G[/latex]."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "AB",
+    "scan": "dm35.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "dm-2023-CS-56",
+    "chapter": 5,
+    "topic": "Subset comparability",
+    "why": "The empty set is contained in every subset and is therefore adjacent to all seven other vertices. BFS discovers them all in the first layer. Any ordering of that adjacency list is possible and subsequent processing adds no vertices. There are 7!=5040 orders.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 56,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let [latex]U = \\{1, 2, 3\\}[/latex]. Let [latex]2^U[/latex] denote the powerset of  [latex]U[/latex]. Consider an undirected graph\n [latex]G[/latex] whose vertex set is  [latex]2^U[/latex]. For any  [latex]A,B \\in 2^U, (A,B)[/latex] is an edge in  [latex]G[/latex] if and only\nif (i)  [latex]A \\neq B[/latex], and (ii) either [latex]A \\subseteq B[/latex]   or [latex]B \\subseteq A[/latex]. For any vertex [latex]A[/latex] in [latex]G[/latex], the set of\nall possible orderings in which the vertices of [latex]G[/latex] can be visited in a Breadth First\nSearch (BFS) starting from [latex]A[/latex] is denoted by [latex]B(A)[/latex].\n\nIf [latex]\\phi [/latex]  denotes the empty set, then the cardinality of [latex]B(\\phi ) [/latex]  is ____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2023?page_no=10",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "5040",
+    "scan": "dm204.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "ranges": [
+      [
+        5040,
+        5040
+      ]
+    ]
+  },
+  {
+    "id": "dm-2024-CS-1-32",
+    "chapter": 3,
+    "topic": "Two bijections",
+    "why": "Let both sets have size n by the first bijection. The second requires n²=|A∪B|, between n and 2n. With n positive this leaves 1 or 2. Equal singleton sets realize 1 and disjoint two-element sets realize 2. There are two possible sizes.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 32,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let [latex]A [/latex] and [latex]B [/latex] be non-empty finite sets such that there exist one-to-one and onto functions (i) from [latex]A [/latex] to [latex]B [/latex] and (ii) from [latex]A \\times A [/latex] to [latex]A \\cup B [/latex]. The number of possible values of [latex]|A| [/latex] is ___",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "2",
+    "scan": "dm31.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "dm-2024-CS-1-34",
+    "chapter": 10,
+    "topic": "Labelled trees",
+    "why": "A spanning tree on four labelled vertices is a star or a path. Choose the star center in four ways. Order the vertices in a path in 4! ways and divide by two for reversal. This gives 4+12=16, agreeing with the Prüfer count 4².",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 34,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The number of spanning trees in a complete graph of 4 vertices labelled A, B, C,\nand D is _________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2024-set-1?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "16",
+    "scan": "dm200.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        16,
+        16
+      ]
+    ]
+  },
+  {
+    "id": "dm-2024-CS-1-42",
+    "chapter": 11,
+    "topic": "Shrinking by square roots",
+    "why": "Use the base case at one and apply the recursive rule above the base. Dividing by n gives U(n)=U(√n)+1. Each step halves log n, so reaching a fixed small size requires Θ(log log n) levels under the standard rounding convention. Multiply back by n.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following recurrence relation:\n\n [latex]\nT(n)=\\left\\{\\begin{array}{c}\n\\sqrt{n} T(\\sqrt{n})+n \\text { for } n \\geq 1, \\\\\n1 \\quad \\text { for } n=1 .\n\\end{array}\\right.\n [/latex] \n\nWhich one of the following options is CORRECT?",
+    "options": [
+      "[latex]T(n)=\\Theta(n \\log \\log n) [/latex]",
+      "[latex]T(n)=\\Theta(n \\log n) [/latex]",
+      "[latex]T(n)=\\Theta\\left(n^2 \\log n\\right) [/latex]",
+      "[latex]T(n)=\\Theta\\left(n^2 \\log \\log n\\right) [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2024-set-1?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "A",
+    "scan": "dm201.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dm-2024-CS-1-45",
+    "chapter": 8,
+    "topic": "Shared traversal tree",
+    "why": "BFS depth is shortest directed distance from the root. A nontree forward edge to a proper descendant would skip at least one tree level and shorten that distance. A return edge to an ancestor is harmless. An edge between same-depth siblings can also point to a finished sibling in directed DFS.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 45,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex] G [/latex] be a directed graph and [latex] T [/latex] a depth first search (DFS) spanning tree in [latex] G [/latex] that is rooted at a vertex [latex] v [/latex]. Suppose [latex] T [/latex] is also a breadth first search (BFS) tree in [latex] G [/latex], rooted at [latex] v [/latex]. Which of the following statements is/are TRUE for every such graph [latex] G [/latex] and tree [latex] T [/latex] ?",
+    "options": [
+      "There are no back-edges in [latex] G [/latex] with respect to the tree [latex] T [/latex]",
+      "There are no cross-edges in [latex] G [/latex] with respect to the tree [latex] T [/latex]",
+      "There are no forward-edges in [latex] G [/latex] with respect to the tree [latex] T [/latex]",
+      "The only edges in [latex] G [/latex] are the edges in [latex] T [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "C",
+    "scan": "dm30.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dm-2024-CS-1-51",
+    "chapter": 9,
+    "topic": "Color class bounds",
+    "why": "A largest color class contains at least n/k vertices and is independent. Every pair of classes must have an edge between them or those classes could merge. This requires at least k(k−1)/2 edges. A five-cycle needs three colors but has no triangle and has maximum degree two.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 51,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "The chromatic number of a graph is the minimum number of colours used in a proper colouring of the graph. Let [latex] G [/latex] be any graph with [latex] n [/latex] vertices and chromatic number [latex] k [/latex]. Which of the following statements is/are always TRUE?",
+    "options": [
+      "[latex]G[/latex] contains a complete subgraph with [latex]k[/latex] vertices",
+      "[latex]G[/latex] contains an independent set of size at least [latex]n/k[/latex]",
+      "[latex]G[/latex] contains at least [latex]k(k - 1)/2[/latex] edges",
+      "[latex]G[/latex] contains a vertex of degree at least [latex]k[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "BC",
+    "scan": "dm29.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dm-2024-CS-1-52",
+    "chapter": 6,
+    "topic": "Testing binary laws",
+    "why": "Parenthesizing diamond gives a+2b+2c versus a+2b+4c, so associativity fails. Ordinary multiplication is associative and a(b+2c)=ab+2ac proves its distributive law over diamond. The reverse law fails at a=b=c=1, giving 3 versus 9.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 52,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider the operators [latex] \\diamond [/latex] and [latex] \\square [/latex] defined by [latex] a \\diamond b=a+2 b, a \\square b=a b [/latex], for positive integers. Which of the following statements is/are TRUE?",
+    "options": [
+      "Operator [latex] \\diamond [/latex] obeys the associative law",
+      "Operator [latex] \\square [/latex] obeys the associative law",
+      "Operator [latex] \\diamond [/latex] over the operator [latex] \\square [/latex] obeys the distributive law",
+      "Operator [latex] \\square [/latex] over the operator [latex] \\diamond [/latex] obeys the distributive law"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "BD",
+    "scan": "dm28.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dm-2024-CS-1-60",
+    "chapter": 8,
+    "topic": "Components from a forest",
+    "why": "DFS builds one tree per connected component, including singleton trees for isolated vertices. A tree on s vertices has s−1 edges. Summing gives 40=100−c, where c is the number of roots. Hence c=60.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 60,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The number of edges present in the forest generated by the DFS traversal of an undirected graph [latex] G [/latex] with 100 vertices is 40 . The number of connected components in [latex] G [/latex] is ____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "60",
+    "scan": "dm27.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        60,
+        60
+      ]
+    ]
+  },
+  {
+    "id": "dm-2024-CS-2-12",
+    "chapter": 1,
+    "topic": "Reading a condition",
+    "why": "The word when introduces the triggering condition q. The consequence is that a fail grade cannot be given, namely ¬p. Thus the statement excludes exactly the case q and p both hold. This is q → ¬p.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 12,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex] p [/latex] and [latex] q [/latex] be the following propositions:\n\n[latex] p [/latex] : Fail grade can be given.\n\n[latex] q [/latex] : Student scores more than [latex] 50 \\% [/latex] marks.\n\nConsider the statement: \"Fail grade cannot be given when student scores more than [latex] 50 \\% [/latex] marks.\"\n\nWhich one of the following is the CORRECT representation of the above statement in propositional logic?",
+    "options": [
+      "[latex]  q \\rightarrow \\neg p [/latex]",
+      "[latex]  q \\rightarrow p [/latex]",
+      "[latex]  p \\rightarrow q [/latex]",
+      "[latex] \\neg p \\rightarrow q [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "A",
+    "scan": "dm25.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dm-2024-CS-2-15",
+    "chapter": 11,
+    "topic": "Vanishing dominant term",
+    "why": "The characteristic equation r²−5r+6=0 has roots 2 and 3. Write T(n)=A·2ⁿ+B·3ⁿ. The initial conditions give A+B=1 and 2A+3B=2, hence B=0. Only 2ⁿ remains despite the larger root.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex] T(n) [/latex] be the recurrence relation defined as follows:\n\n [latex]\n\\begin{aligned}\n& T(0)=1, \\\\\n& T(1)=2, \\text { and } \\\\\n& T(n)=5 T(n-1)-6 T(n-2) \\text { for } n \\geq 2\n\\end{aligned}\n [/latex] \n\nWhich one of the following statements is TRUE?",
+    "options": [
+      "[latex] T(n)=\\Theta\\left(2^n\\right)  [/latex]",
+      "[latex] T(n)=\\Theta\\left(n 2^n\\right)  [/latex]",
+      "[latex] T(n)=\\Theta\\left(3^n\\right)  [/latex]",
+      "[latex] T(n)=\\Theta\\left(n 3^n\\right)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2024-set-2?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "A",
+    "scan": "dm202.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dm-2024-CS-2-17",
+    "chapter": 9,
+    "topic": "Involutory adjacency matrix",
+    "why": "A being its own inverse means A²=I. For an undirected simple graph the diagonal entry at v counts two-step walks out and back, one per neighbor. Every vertex therefore has degree one. The graph consists of disjoint edges covering every vertex, a perfect matching.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 17,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex] A  [/latex] be the adjacency matrix of a simple undirected graph [latex]G[/latex]. Suppose [latex]A[/latex] is its own inverse. Which one of the following statements is always TRUE?",
+    "options": [
+      "[latex]G[/latex] is a cycle",
+      "[latex]G[/latex] is a perfect matching",
+      "[latex]G[/latex] is a complete graph",
+      "There is no such graph [latex]G[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "B",
+    "scan": "dm24.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dm-2024-CS-2-34",
+    "chapter": 5,
+    "topic": "Linear extensions",
+    "why": "The strict constraints are 1 before 2 and 3 before both 2 and 4. Starting with 1 forces 3 next and leaves two orders. Starting with 3 leaves only the constraint 1 before 2 among three entries, giving 3!/2=3. Altogether there are five extensions.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 34,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let [latex] P [/latex] be the partial order defined on the set [latex] \\{1,2,3,4\\} [/latex] as follows\n\n [latex]\nP=\\{(x, x) \\mid x \\in\\{1,2,3,4\\}\\} \\cup\\{(1,2),(3,2),(3,4)\\}\n [/latex] \n\nThe number of total orders on [latex] \\{1,2,3,4\\} [/latex] that contain [latex] P [/latex] is ______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "5",
+    "scan": "dm22.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "dm-2024-CS-2-51",
+    "chapter": 8,
+    "topic": "Parity on cycles",
+    "why": "Remove one cycle edge and extend the remaining path to a spanning tree. Reinsert the omitted edge and remove any other edge of that cycle. Both trees have even weight, so the exchanged edges have equal parity. This applies within each cycle. A triangle of odd edges with an even pendant edge shows that globally mixed parity is possible.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 51,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex]G[/latex] be an undirected connected graph in which every edge has a positive integer weight.  Suppose  that  every  spanning  tree  in  [latex]G[/latex]  has  even  weight.  Which  of  the following statements is/are TRUE for every such graph [latex]G[/latex] ?",
+    "options": [
+      "All edges in [latex]G[/latex] have even weight",
+      "All edges in [latex]G[/latex] have even weight OR all edges in [latex]G[/latex] have odd weight",
+      "In each cycle [latex]C[/latex] in [latex]G[/latex], all edges in [latex]G[/latex] have even weight",
+      "In each cycle [latex]C[/latex] in [latex]G[/latex], either all edges in [latex]G[/latex] have even weight OR all edges in [latex]G[/latex] have odd weight"
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2024-set-2?page_no=9",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "D",
+    "scan": "dm203.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dm-2024-CS-2-60",
+    "chapter": 9,
+    "topic": "Two-coloring a drawing",
+    "why": "Follow the eight vertices around the outer boundary and alternate two colors. The closing edge and every internal chord connect opposite colors. Crossings without dots add no vertices. This constructs a two-coloring and a single edge already rules out one color.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 60,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The chromatic number of a graph is the minimum number of colours used in a\nproper colouring of the graph. The chromatic number of the following graph\nis _______\n[img:dm21-0.webp]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "2",
+    "scan": "dm21.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "dm-2024-CS-2-63",
+    "chapter": 6,
+    "topic": "Self-inverse tuples",
+    "why": "Each coordinate must solve 2x=0 in its own modulus. Modulo two either residue works. Modulo three only zero works. Modulo four choose zero or two. Independent choices give 2·1·2=4, including the identity.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 63,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let [latex] Z_n [/latex] be the group of integers [latex] \\{0,1,2, \\ldots, n-1\\} [/latex] with addition modulo [latex] n [/latex] as the group operation. The number of elements in the group [latex] Z_2 \\times Z_3 \\times Z_4 [/latex] that are their own inverses is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "4",
+    "scan": "dm20.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "dm-2025-CS-1-17",
+    "chapter": 3,
+    "topic": "Surjective composition",
+    "why": "Take A and B each of size two and C a singleton. Map all of A to one point of B and both points of B to the unique point in C. Both f and the composition cover C. Yet g merges its inputs and misses a point of B, ruling out every proposed requirement.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 17,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "[latex]g(. )[/latex] is a function from [latex]A[/latex] to [latex]B[/latex], [latex]f(. )[/latex] is a function from [latex]B[/latex] to [latex]C[/latex], and their composition defined as [latex]f(g(. ))[/latex] is a mapping from [latex]A[/latex] to [latex]C[/latex]. \nIf [latex]f(. )[/latex] and [latex]f(g(. ))[/latex] are onto (surjective) functions, which ONE of the following is TRUE about the function [latex]g(. )[/latex]?",
+    "options": [
+      "[latex]g(. )[/latex] must be an onto (surjective) function.",
+      "[latex]g(. )[/latex] must be a one-to-one (injective) function.",
+      "[latex]g(. )[/latex] must be a bijective function, that is, both one-to-one and onto.",
+      "[latex]g(. )[/latex] is not required to be a one-to-one or onto function."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "D",
+    "scan": "dm19.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "dm-2025-CS-1-20",
+    "chapter": 11,
+    "topic": "Dividing out growth",
+    "why": "Set U(n)=T(n)/2ⁿ. Division gives U(n)=U(n−1)+n with U(0)=1. Therefore U(n)=1+n(n+1)/2. Restoring the exponential factor gives Θ(n²·2ⁿ).",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following recurrence relation:\n\n[latex]T(n) = 2T(n-1) + n2^n \\quad \\text{for} \\quad n > 0, \\quad T(0) = 1[/latex]\n\nWhich ONE of the following options is CORRECT?",
+    "options": [
+      "[latex]T(n) = \\Theta(n^2 2^n)[/latex]",
+      "[latex]T(n) = \\Theta(n 2^n)[/latex]",
+      "[latex]T(n) = \\Theta((\\log n)^2 2^n)[/latex]",
+      "[latex]T(n) = \\Theta(4^n)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2025-set-1?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "A",
+    "scan": "dm197.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "dm-2025-CS-1-30",
+    "chapter": 10,
+    "topic": "Adjacent equal symbols",
+    "why": "There are 3⁵=243 unrestricted words. To avoid every adjacent repeat choose any first letter and then one of the two letters different from the preceding one. This gives 3·2⁴=48. The complement has 195 words, with no overcount for multiple repeats.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 30,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let [latex]S[/latex] be the set of all ternary strings defined over the alphabet [latex]\\{a, b, c\\}[/latex]. Consider all strings in [latex]S[/latex] that contain at least one occurrence of two consecutive symbols, that is, \"aa\", \"bb\" or \"cc\". The number of such strings of length 5 that are possible is _______. (Answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "195",
+    "scan": "dm18.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        195,
+        195
+      ]
+    ]
+  },
+  {
+    "id": "dm-2025-CS-1-43",
+    "chapter": 8,
+    "topic": "Diameter and eccentricity",
+    "why": "Let a,b be endpoints at distance 30 and r the root. By the triangle inequality d(a,r)+d(r,b)≥30, so at least one distance is at least 15. BFS height equals the largest root distance. A central root and a peripheral root can give different heights, so only the lower bound is universal.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 43,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]G(V, E)[/latex] be an undirected and unweighted graph with 100 vertices. Let [latex]d(u, v)[/latex] denote the number of edges in a shortest path between vertices [latex]u[/latex] and [latex]v[/latex] in [latex]V[/latex]. Let the maximum value of [latex]d(u, v)[/latex], [latex]u, v \\in V[/latex] such that [latex]u \\neq v[/latex], be 30. Let [latex]T[/latex] be any breadth-first-search tree of [latex]G[/latex]. Which ONE of the given options is CORRECT for every such graph [latex]G[/latex]?",
+    "options": [
+      "The height of [latex]T[/latex] is exactly 15.",
+      "The height of [latex]T[/latex] is exactly 30.",
+      "The height of [latex]T[/latex] is at least 15.",
+      "The height of [latex]T[/latex] is at least 30."
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2025-set-1?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "C",
+    "scan": "dm198.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "dm-2025-CS-1-48",
+    "chapter": 2,
+    "topic": "Exactly one mother",
+    "why": "For each x require an actual witness y, then exclude all distinct mothers. B does this by a universal implication and D denies the existence of a different mother. A permits several mothers as long as a nonmother exists. C can hold vacuously when nobody is a mother.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 48,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Which of the following predicate logic formulae/formula is/are CORRECT representation(s) of the statement: \"Everyone has exactly one mother\"?  \n\nThe meanings of the predicates used are:\n\n[latex]mother(y,x): y[/latex] is the mother of [latex] x [/latex]\n\n[latex]noteq(x,y): x[/latex] and  [latex] y [/latex] are not equal",
+    "options": [
+      "[latex] \\forall x \\exists y \\exists z (mother(y, x) \\land \\neg mother(z, x)) [/latex]",
+      "[latex] \\forall x \\exists y [mother(y, x) \\land \\forall z (noteq(z, y) \\to \\neg mother(z, x))] [/latex]",
+      "[latex] \\forall x \\forall y [mother(y, x) \\to \\exists z (mother(z, x) \\land \\neg noteq(z, y))] [/latex]",
+      "[latex] \\forall x \\exists y [mother(y, x) \\land \\neg \\exists z (noteq(z, y) \\land mother(z, x))] [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "BD",
+    "scan": "dm16.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "dm-2025-CS-1-49",
+    "chapter": 6,
+    "topic": "Pointwise addition",
+    "why": "At each input the operation adds nonnegative integers. Closure, associativity and commutativity hold pointwise. The constant zero function is an identity. An inverse for the constant one function would have to output −1 everywhere, outside the codomain. This leaves an Abelian monoid.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 49,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "[latex] A = \\{ 0,1,2,3,\\dots \\} [/latex] is the set of non-negative integers. Let [latex] {F} [/latex] be the set of functions from [latex] A [/latex] to itself. For any two functions, [latex] f_1, f_2 \\in {F} [/latex], we define  \n\n[latex] (f_1 \\odot f_2)(n) = f_1(n) + f_2(n)[/latex]\n\nfor every number [latex] n [/latex] in [latex] A [/latex]. Which of the following is/are CORRECT about the mathematical structure [latex] ({F}, \\odot ) [/latex]?",
+    "options": [
+      "[latex] ({F}, \\odot ) [/latex] is an Abelian group.",
+      "[latex] ({F}, \\odot ) [/latex] is an Abelian monoid.",
+      "[latex] ({F}, \\odot ) [/latex] is a non-Abelian group.",
+      "[latex] ({F}, \\odot ) [/latex] is a non-Abelian monoid."
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "B",
+    "scan": "dm15.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "dm-2025-CS-2-15",
+    "chapter": 2,
+    "topic": "Induction over naturals",
+    "why": "Start with P(0). The forward implication proves P(1), then P(2), and every finite successor by induction. A downward step cannot reach larger numbers from a fixed starting point. Starting at 1000 and stepping upward leaves the first thousand values unconstrained.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex]P(x) [/latex] be an arbitrary predicate over the domain of natural numbers. Which ONE of the following statements is TRUE?",
+    "options": [
+      "[latex](P(0) \\land (\\forall x [P(x) \\Rightarrow P(x+1)])) \\Rightarrow (\\forall x P(x)) [/latex]",
+      "[latex](P(0) \\land (\\forall x [P(x) \\Rightarrow P(x-1)])) \\Rightarrow (\\forall x P(x)) [/latex]",
+      "[latex](P(1000) \\land (\\forall x [P(x) \\Rightarrow P(x-1)])) \\Rightarrow (\\forall x P(x)) [/latex]",
+      "[latex](P(1000) \\land (\\forall x [P(x) \\Rightarrow P(x+1)])) \\Rightarrow (\\forall x P(x)) [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "A",
+    "scan": "dm12.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "dm-2025-CS-2-42",
+    "chapter": 5,
+    "topic": "Boolean function lattice",
+    "why": "Identify a function with the set where it equals one. Pointwise comparison becomes inclusion, a partial order. Intersection and union supply the meet and join, or equivalently pointwise minimum and maximum. The zero function lies below the one function without the reverse comparison, excluding symmetry and equivalence.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 42,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex]\\mathcal{F} [/latex] be the set of all functions from [latex]\\{1, \\dots, n\\} [/latex] to [latex]\\{0,1\\} [/latex]. Define the binary relation [latex]\\preceq [/latex] on [latex]\\mathcal{F} [/latex] as follows:\n\n[latex]\n\\forall f, g \\in \\mathcal{F}, \\, f \\preceq g \\quad \\text{if and only if} \\quad \\forall x \\in \\{1, \\dots, n\\}, f(x) \\leq g(x), \\text{ where } 0 \\leq 1.\n[/latex]\n\nWhich of the following statement(s) is/are TRUE?",
+    "options": [
+      "[latex]\\preceq [/latex] is a symmetric relation",
+      "[latex](\\mathcal{F}, \\preceq) [/latex] is a partial order",
+      "[latex](\\mathcal{F}, \\preceq) [/latex] is a lattice",
+      "[latex]\\preceq [/latex] is an equivalence relation"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "BC",
+    "scan": "dm11.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "dm-2025-CS-2-59",
+    "chapter": 8,
+    "topic": "Diameter by two searches",
+    "why": "In a tree a farthest vertex from an arbitrary start is an endpoint of a diameter. The second search therefore returns its length. From the central junction the deepest left and right branches each extend three edges, and no branch goes farther. Their leaf-to-leaf path has six edges.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 59,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following algorithm someAlgo that takes an undirected graph [latex]G[/latex] as input.\n\n[latex]\\texttt{someAlgo(G)}:[/latex]\n\n1. Let [latex]v[/latex] be any vertex in [latex]G[/latex]. Run BFS on [latex]G[/latex] starting at [latex]v[/latex]. Let [latex]u[/latex] be a vertex in [latex]G[/latex] at maximum distance from [latex]v[/latex] as given by the BFS.\n\n2. Run BFS on [latex]G[/latex] again with [latex]u[/latex] as the starting vertex. Let [latex]z[/latex] be the vertex at maximum distance from [latex]u[/latex] as given by the BFS.\n\n3. Output the distance between [latex]u[/latex] and [latex]z[/latex] in [latex]G[/latex].\n\nThe output of [latex]\\texttt{someAlgo(T)}[/latex] for the tree shown in the given figure is __________. (Answer in integer) \n[img:dm199-0.webp]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2025-set-2?page_no=10",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "6",
+    "scan": "dm199.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "dm-2026-CS-1-12",
+    "chapter": 10,
+    "topic": "Even matrix margins",
+    "why": "Choose the upper-left 3×3 block freely. The final entry in each of its three rows and columns is fixed by even parity. The two requirements on the bottom-right corner agree because both compute the parity of the original nine bits. Thus there are 2⁹=512 matrices.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 12,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider [latex]4 \\times 4[/latex] matrices with their elements from [latex]\\{\\mathbf{0}, \\mathbf{1}\\}[/latex]. The number of such matrices with even number of [latex]\\mathbf{1}[/latex] s in every row and every column is",
+    "options": [
+      "512",
+      "1025",
+      "1023",
+      "255"
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2026-set-1?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "A",
+    "scan": "dm193.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "dm-2026-CS-1-17",
+    "chapter": 11,
+    "topic": "Nested recurrences",
+    "why": "Solve the independent second recurrence first. The five subcalls of size n/4 dominate logarithmic work, giving Θ(n raised to log₄5). This exponent is below two. In the first recurrence the four half-size subcalls have critical exponent two, so the smaller polynomial toll leaves Θ(n²).",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 17,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following recurrence relations: \nFor all [latex]n>1[/latex], \n\n[latex] \\begin{array}{l} T_{1}(n)=4 T_{1}\\left(\\frac{n}{2}\\right)+T_{2}(n) \\\\ T_{2}(n)=5 T_{2}\\left(\\frac{n}{4}\\right)+\\Theta\\left(\\log _{2} n\\right) \\end{array} [/latex] \n\nAssume that for all [latex]n \\leq 1, T_{1}(n)=1[/latex] and [latex]T_{2}(n)=1[/latex]. \nWhich one of the following options is correct?",
+    "options": [
+      "[latex]T_{1}(n)=\\Theta\\left(n^{2}\\right)[/latex]",
+      "[latex]T_{1}(n)=\\Theta\\left(n^{2} \\log _{2} n\\right)[/latex]",
+      "[latex]T_{1}(n)=\\Theta\\left(n^{\\log _{4} 5}\\right)[/latex]",
+      "[latex]T_{1}(n)=\\Theta\\left(n^{\\log _{4} 5} \\log _{2} n\\right)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2026-set-1?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "A",
+    "scan": "dm194.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "dm-2026-CS-1-47",
+    "chapter": 9,
+    "topic": "Forced cover vertices",
+    "why": "Omitting v forces all its neighbors into the cover to hit its incident edges. Degree at least k+1 would exceed the budget. The other conditions fail even for a four-cycle with k=2. Opposite vertices cover it while an omitted vertex lies on a length-three path and in a size-two clique. For the cycle condition use a triangle with k=2.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 47,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex]G(V, E)[/latex] be a simple, undirected graph. A vertex cover of [latex]G[/latex] is a subset [latex]V^{\\prime} \\subseteq V[/latex] such that for every [latex](u, v) \\in E, u \\in V^{\\prime}[/latex] or [latex]v \\in V^{\\prime}[/latex]. Let the size of the smallest vertex cover in [latex]G[/latex] be [latex]k[/latex]. Let [latex]S[/latex] be any vertex cover of size [latex]k[/latex]. \n\nFor a vertex [latex]v \\in V[/latex], which of the following constraints will always ensure that [latex]v \\in S[/latex] ?",
+    "options": [
+      "The degree of [latex]v[/latex] is at least [latex]k+1[/latex]",
+      "The vertex [latex]v[/latex] is on a path of length [latex]k+1[/latex]",
+      "The vertex [latex]v[/latex] is on a cycle of length [latex]k+1[/latex]",
+      "The vertex [latex]v[/latex] is a part of a clique of size [latex]k[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "A",
+    "scan": "dm7.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "dm-2026-CS-1-55",
+    "chapter": 9,
+    "topic": "Bipartite test",
+    "why": "Color each new component by alternating colors along BFS tree edges. An edge joining equal colors exposes an odd cycle. Even cycles close consistently. Scanning every vertex and adjacency list takes Θ(V+E) in the worst case. No sorting or priority queue is needed.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 55,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "An undirected, unweighted, simple graph [latex]G(V, E)[/latex] is said to be [latex]2[/latex]-colorable if there exists a function [latex]c: V \\rightarrow\\{0,1\\}[/latex] such that for every [latex](u, v) \\in E, c(u) \\neq c(v)[/latex].\n\n Which of the following statements about [latex]2[/latex]-colorable graphs is/are true?",
+    "options": [
+      "If [latex]G[/latex] is [latex]2[/latex]-colorable, then [latex]G[/latex] may contain cycles of odd length",
+      "If [latex]G[/latex] is [latex]2[/latex]-colorable, then [latex]G[/latex] may contain cycles of even length",
+      "An optimal algorithm for testing whether [latex]G[/latex] is [latex]2[/latex]-colorable runs in time [latex]\\Theta(|V|+|E|)[/latex], if [latex]G[/latex] is represented as an adjacency list",
+      "An optimal algorithm for testing whether [latex]G[/latex] is [latex]2[/latex]-colorable runs in time [latex]\\Theta(|E| \\log |V|)[/latex], if [latex]G[/latex] is represented as an adjacency list"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "BC",
+    "scan": "dm6.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "dm-2026-CS-1-57",
+    "chapter": 9,
+    "topic": "Matchings of a path",
+    "why": "Partition by the last vertex. Leaving it unmatched gives M(n−1) choices. Matching it to its only remaining neighbor removes two vertices and gives M(n−2). Include the empty matching, so M(0)=M(1)=1. The totals through eight vertices are 1,1,2,3,5,8,13,21,34.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 57,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let [latex]G[/latex] be an undirected graph, which is a path on [latex]8[/latex] vertices. The number of matchings in [latex]G[/latex] is ________. (answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "34",
+    "scan": "dm5.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf",
+    "ranges": [
+      [
+        34,
+        34
+      ]
+    ]
+  },
+  {
+    "id": "dm-2026-CS-2-11",
+    "chapter": 2,
+    "topic": "A single witness",
+    "why": "Choose one person y before quantifying over everyone else x. Restrict the condition to x≠y by implication. Being known gives M(x,y), while knowing nobody else gives ¬M(y,x). Both conditions must hold for every such x with the same y.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "For two different persons [latex]x[/latex] and [latex]y[/latex], the predicate [latex]M(x, y)[/latex] denotes that [latex]x[/latex] knows [latex]y[/latex]. \nConsider the following statement.\n\nThere is a person who does not know anyone else, but that person is known by everyone else. \n\nWhich one of the following expressions represents the above statement?",
+    "options": [
+      "[latex](\\exists y)(\\forall x)((x \\neq y) \\rightarrow(M(x, y) \\wedge \\neg M(y, x)))[/latex]",
+      "[latex](\\forall y)(\\exists x)((x \\neq y) \\rightarrow(M(x, y) \\wedge \\neg M(y, x)))[/latex]",
+      "[latex](\\exists y)(\\exists x)((x \\neq y) \\rightarrow(M(x, y) \\wedge \\neg M(y, x)))[/latex]",
+      "[latex](\\forall y)(\\forall x)((x \\neq y) \\rightarrow(M(x, y) \\wedge \\neg M(y, x)))[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "A",
+    "scan": "dm3.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "dm-2026-CS-2-25",
+    "chapter": 11,
+    "topic": "Linear recurrence costs",
+    "why": "A adds one unit for each decrement, giving n. B has a binary recursion tree with n leaves and n−1 internal nodes for powers of two. Both are linear. C pays n on each of logarithmically many levels. D adds the integers through n, giving quadratic growth.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 25,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following can be recurrence relation(s) corresponding to an algorithm with time complexity [latex]\\Theta(n)[/latex]?",
+    "options": [
+      "[latex]T(n)=T(n-1)+1, \\quad T(1)=1[/latex]",
+      "[latex]T(n)=2 T\\left(\\frac{n}{2}\\right)+1, \\quad T(1)=1[/latex]",
+      "[latex]T(n)=2 T\\left(\\frac{n}{2}\\right)+n, \\quad T(1)=1[/latex]",
+      "[latex]T(n)=T(n-1)+n, \\quad T(1)=1[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2026-set-2?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "AB",
+    "scan": "dm195.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "dm-2026-CS-2-26",
+    "chapter": 4,
+    "topic": "Square products",
+    "why": "Write each integer as a square times a square-free part. A product is a square exactly when these parts agree. Equality of parts is reflexive, symmetric and transitive. Distinct 1 and 4 have the same part and are related in both directions, defeating antisymmetry.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 26,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Let [latex]R[/latex] be a binary relation on the set [latex]\\{1,2, \\ldots, 10\\}[/latex], where [latex](x, y) \\in R[/latex] if the product of [latex]x[/latex] and [latex]y[/latex] is square of an integer. Which of the following properties is/are satisfied by [latex]R[/latex]?",
+    "options": [
+      "Reflexive",
+      "Symmetric",
+      "Transitive",
+      "Antisymmetric"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "ABC",
+    "scan": "dm1.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "dm-2026-CS-2-36",
+    "chapter": 8,
+    "topic": "Disjoint spanning trees",
+    "why": "On vertices 1 through 4 take paths 1–2–3–4 and 3–1–4–2. They share no edge. Attach each additional vertex to 1 in the first tree and to 2 in the second. Both remain spanning trees with empty edge intersection. The ratio is zero, the smallest possible value.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a complete graph [latex]K_{n}[/latex] with [latex]n[/latex] vertices ( [latex]n>4[/latex] ). Note that multiple spanning trees can be constructed over [latex]K_{n}[/latex]. Each of these spanning trees is represented as a set of edges. The Jaccard coefficient between any two sets is defined as the ratio of the size of the intersection of the two sets to the size of the union of the two sets.\n\n Which one of the following options gives the lowest possible value for the Jaccard coefficient between any two spanning trees of [latex]K_{n}[/latex] ?",
+    "options": [
+      "[latex]\\frac{1}{n}[/latex]",
+      "[latex]\\frac{1}{2 n-3}[/latex]",
+      "[latex]0[/latex]",
+      "[latex]\\frac{1}{n-1}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2026-set-2?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "C",
+    "scan": "dm196.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  }
+]

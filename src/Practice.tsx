@@ -1,0 +1,488 @@
+import { useState } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  CheckCircle2,
+  XCircle,
+  BookOpen,
+  ArrowRight,
+} from "lucide-react";
+import {
+  bank,
+  chapters,
+  subset,
+  Rich,
+  Title,
+  fmt,
+  label,
+  go,
+  years,
+  type Props,
+  Metrics,
+} from "./common";
+import { correct, valid, score, type Question, type Progress } from "./model";
+export const failures = (q: Question, p: Progress) =>
+  p.history.filter((a) => a.id === q.id && !correct(q, a.response));
+export const missed = (p: Progress) =>
+  bank.filter((q) => failures(q, p).length);
+function Statement({ q }: { q: Question }) {
+  return (
+    <>
+      <div className="statement">
+        {q.text.split(/(\[code\][\s\S]*?\[\/code\])/g).map((text, i) =>
+          text.startsWith("[code]") ? (
+            <pre className="snippet" key={i}>
+              <code>
+                <Rich s={text.slice(6, -7)} />
+              </code>
+            </pre>
+          ) : (
+            <Rich key={i} s={text} />
+          ),
+        )}
+      </div>
+      {q.scan && (
+        <a
+          className="link"
+          target="_blank"
+          rel="noreferrer"
+          href={"/questions/" + q.scan}
+        >
+          View original exam question ↗
+        </a>
+      )}
+    </>
+  );
+}
+// Compare with the accepted set closest to this submission, including optional choices.
+function matchSet(q: Question, response: string) {
+  const distance = (set: string) =>
+    Array.from("ABCD").filter((x) => set.includes(x) !== response.includes(x))
+      .length;
+  return (
+    q.acceptedSets?.reduce((a, b) => (distance(a) <= distance(b) ? a : b)) ??
+    q.answer
+  );
+}
+function Review({ q, response }: { q: Question; response: string }) {
+  const pass = correct(q, response);
+  const expected = matchSet(q, response);
+  const diff = (a: string, b: string) =>
+    Array.from(a)
+      .filter((x) => !b.includes(x))
+      .join(", ");
+  return (
+    <div className={"review " + (pass ? "pass" : "fail")} role="status">
+      <h3 className="inline">
+        {pass ? <CheckCircle2 /> : <XCircle />}
+        {pass ? "Correct" : "Incorrect"} · {pass ? "+" : ""}
+        {fmt(score(q, response))} marks
+      </h3>
+      <p>
+        Your answer <b>{response}</b>　 {q.key ? "Official" : "Verified"} answer{" "}
+        <b>{q.answer}</b>
+      </p>
+      {!pass && (
+        <p>
+          {q.type === "NAT" ? (
+            "Your value falls outside the accepted answer."
+          ) : (
+            <>
+              {diff(response, expected) &&
+                "Incorrect selection: " + diff(response, expected) + ". "}
+              {q.type === "MSQ" &&
+                diff(expected, response) &&
+                "Missing: " +
+                  diff(expected, response) +
+                  ". All and only valid options are required."}
+            </>
+          )}
+        </p>
+      )}
+      <h4>{q.topic}</h4>
+      <p>{q.why}</p>
+      <a className="link" href={"#notes/" + q.chapter}>
+        <BookOpen size={16} /> Revise {chapters[q.chapter - 1].name}
+      </a>
+      <div className="sources">
+        <a target="_blank" rel="noreferrer" href={q.reference}>
+          {q.scan ? "Exam paper" : "GATE Overflow"}
+        </a>
+        <a target="_blank" rel="noreferrer" href={q.source}>
+          PracticePaper
+        </a>
+        {q.key && (
+          <a href={q.key} rel="noreferrer" target="_blank">
+            Official key
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+export function Practice({ p, save, mode }: { mode: string } & Props) {
+  const retry = mode.startsWith("retry");
+  const list = retry
+    ? mode === "retry"
+      ? missed(p)
+      : bank.filter((q) => q.id === mode.slice(6))
+    : subset(Number(mode) || 0);
+  const [index, setIndex] = useState(() =>
+    retry
+      ? 0
+      : Math.max(
+          0,
+          list.findIndex((q) => q.id === p.positions[mode]),
+        ),
+  );
+  function position(id: string) {
+    return {
+      positions: { ...p.positions, [mode]: id },
+      lastMode: retry ? p.lastMode : mode,
+    };
+  }
+  const [fresh, setFresh] = useState<string[]>(() =>
+    retry ? list.map((q) => q.id) : [],
+  );
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const [finished, finish] = useState(false);
+  const [start] = useState(p.history.length);
+  const q = list[index];
+  if (!q) return <Title title="No questions to retry" />;
+  const latest = p.history.findLast((a) => a.id === q.id);
+  const result = fresh.includes(q.id) ? undefined : latest;
+  const response = result?.response ?? draft[q.id] ?? "";
+  const change = (s: string) => setDraft({ ...draft, [q.id]: s });
+  function move(i: number) {
+    setIndex(i);
+    save({ ...p, ...position(list[i].id) });
+    window.scrollTo(0, 0);
+  }
+  function submit() {
+    if (result || !valid(q, response)) return;
+    save({
+      ...p,
+      history: [...p.history, { id: q.id, time: Date.now(), response }],
+      mastered: p.mastered.filter((id) => id !== q.id || correct(q, response)),
+      ...position(q.id),
+    });
+    setFresh(fresh.filter((id) => id !== q.id));
+  }
+  const name = retry
+    ? "Retry mistakes"
+    : Number(mode)
+      ? chapters[q.chapter - 1].name
+      : "Mixed practice";
+  if (finished)
+    return (
+      <>
+        <Title
+          title="Practice results"
+          sub={
+            retry
+              ? "This retry session. Skips are unscored."
+              : "Latest answers for this question set. Skipped questions have no penalty."
+          }
+        />
+        <Metrics
+          p={retry ? { ...p, history: p.history.slice(start) } : p}
+          list={list}
+          details
+        />
+        <div className="actions">
+          <button className="secondary" onClick={() => finish(false)}>
+            Review questions
+          </button>
+          <a className="primary" href="#wrong">
+            Wrong answers <ArrowRight />
+          </a>
+        </div>
+      </>
+    );
+  return (
+    <div className="practice">
+      <Title
+        title={name}
+        sub={
+          chapters[q.chapter - 1].name +
+          " · Question " +
+          (index + 1) +
+          " of " +
+          list.length
+        }
+      >
+        <select
+          aria-label="Jump to question"
+          value={index}
+          onChange={(e) => move(+e.target.value)}
+        >
+          {list.map((x, i) => (
+            <option key={x.id} value={i}>
+              {i + 1} of {list.length} · {label(x)}{" "}
+              {p.history.some((a) => a.id === x.id) && !fresh.includes(x.id)
+                ? "✓"
+                : ""}
+            </option>
+          ))}
+        </select>
+      </Title>
+      <div className="panel exam" key={q.id}>
+        <div className="track">
+          <i style={{ width: (100 * (index + 1)) / list.length + "%" }} />
+        </div>
+        <div className="examBody">
+          <div className="split">
+            <b>{label(q)}</b>
+            <span className="inline">
+              <b className="badge">{q.type}</b>
+              {q.marks} mark{q.marks > 1 ? "s" : ""}
+            </span>
+          </div>
+          <Statement q={q} />
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              submit();
+            }}
+          >
+            <fieldset disabled={!!result}>
+              <legend>
+                {q.type === "NAT"
+                  ? "Enter a numerical answer"
+                  : q.type === "MSQ"
+                    ? "Select all correct options"
+                    : "Select one option"}
+              </legend>
+              {q.type === "NAT" ? (
+                <input
+                  aria-label="Numerical answer"
+                  className="number"
+                  inputMode="decimal"
+                  value={response}
+                  onChange={(e) => change(e.target.value)}
+                  placeholder="Your answer"
+                />
+              ) : (
+                <div>
+                  {Array.from("ABCD").map((x, i) => (
+                    <label
+                      key={x}
+                      className={
+                        "option " +
+                        (result && matchSet(q, response).includes(x)
+                          ? "right"
+                          : response.includes(x)
+                            ? result
+                              ? "bad"
+                              : "chosen"
+                            : "")
+                      }
+                    >
+                      <input
+                        type={q.type === "MCQ" ? "radio" : "checkbox"}
+                        name="answer"
+                        checked={response.includes(x)}
+                        onChange={() =>
+                          change(
+                            q.type === "MCQ"
+                              ? x
+                              : response.includes(x)
+                                ? response.replace(x, "")
+                                : [...response, x].sort().join(""),
+                          )
+                        }
+                      />
+                      <b>{x}</b>
+                      {q.options[i] !== x && (
+                        <span>
+                          <Rich s={q.options[i]} />
+                        </span>
+                      )}
+                    </label>
+                  ))}
+                </div>
+              )}
+            </fieldset>
+            {result ? (
+              <Review q={q} response={response} />
+            ) : (
+              <button className="primary" disabled={!valid(q, response)}>
+                Submit answer <ArrowRight />
+              </button>
+            )}
+          </form>
+        </div>
+      </div>
+      <div className="split bottom">
+        <button
+          className="secondary"
+          disabled={!index}
+          onClick={() => move(index - 1)}
+        >
+          <ChevronLeft /> Previous
+        </button>
+        {result && (
+          <button
+            className="link"
+            onClick={() => {
+              setFresh([...fresh, q.id]);
+              change("");
+            }}
+          >
+            <RotateCcw size={16} /> Retry
+          </button>
+        )}
+        <button
+          className={result ? "primary" : "secondary"}
+          onClick={() =>
+            index === list.length - 1 ? finish(true) : move(index + 1)
+          }
+        >
+          {index === list.length - 1 ? "Finish" : "Next"} <ChevronRight />
+        </button>
+      </div>
+    </div>
+  );
+}
+export function Wrong({ p, save }: Props) {
+  const all = missed(p);
+  const [filters, setFilters] = useState(["", "", "", ""]);
+  const list = all.filter((q) =>
+    [
+      q.chapter,
+      q.year,
+      q.type,
+      p.mastered.includes(q.id)
+        ? "Mastered"
+        : correct(q, p.history.findLast((a) => a.id === q.id)!.response)
+          ? "Corrected"
+          : "Incorrect",
+    ].every((x, i) => !filters[i] || String(x) === filters[i]),
+  );
+  return (
+    <>
+      <Title
+        title="Wrong answers"
+        sub={
+          all.length +
+          " questions with past mistakes · " +
+          all.filter((q) => failures(q, p).length > 1).length +
+          " repeated"
+        }
+      >
+        {!!all.length && (
+          <a href="#practice/retry" className="primary">
+            <RotateCcw /> Retry all ({all.length})
+          </a>
+        )}
+      </Title>
+      <div className="actions filters">
+        {[
+          chapters.map((c) => c.name),
+          years,
+          ["MCQ", "MSQ", "NAT"],
+          ["Incorrect", "Corrected", "Mastered"],
+        ].map((opts, i) => {
+          const title = [
+            "All chapters",
+            "All years",
+            "All types",
+            "All statuses",
+          ][i];
+          return (
+            <select
+              key={i}
+              aria-label={title}
+              value={filters[i]}
+              onChange={(e) =>
+                setFilters(
+                  filters.map((v, j) => (i === j ? e.target.value : v)),
+                )
+              }
+            >
+              <option value="">{title}</option>
+              {opts.map((v, j) => (
+                <option key={v} value={i ? v : j + 1}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          );
+        })}
+      </div>
+      {!list.length && (
+        <div className="panel pad">
+          {all.length
+            ? "No mistakes match these filters."
+            : "Incorrect submissions will appear here. Your history stays available after a successful retry."}
+        </div>
+      )}
+      {list.map((q) => {
+        const errors = failures(q, p),
+          last = p.history.findLast((a) => a.id === q.id)!,
+          master = p.mastered.includes(q.id);
+        return (
+          <div className="panel pad mistake" key={q.id}>
+            <div className="split">
+              <b>
+                {label(q)} · {q.type} · {q.marks} mark{q.marks > 1 ? "s" : ""}
+              </b>
+              <span className="badge">
+                {master ? "Mastered · " : ""}
+                {correct(q, last.response)
+                  ? "Latest correct"
+                  : "Latest incorrect"}
+              </span>
+            </div>
+            <h3>
+              {chapters[q.chapter - 1].name} · {q.topic}
+            </h3>
+            <p>
+              {errors.length > 1 ? "Repeated mistake · " : ""}
+              {errors.length} failed · Last attempted{" "}
+              {new Date(last.time).toLocaleString()} · Latest answer{" "}
+              {last.response}
+            </p>
+            <details>
+              <summary>Review question and attempts</summary>
+              <Statement q={q} />
+              {q.options.map((v, i) => (
+                <p key={v}>
+                  {"ABCD"[i]}. <Rich s={v} />
+                </p>
+              ))}
+              {p.history
+                .filter((a) => a.id === q.id)
+                .map((a, i) => (
+                  <p key={i}>
+                    {new Date(a.time).toLocaleString()} · {a.response} ·{" "}
+                    {correct(q, a.response) ? "Correct" : "Incorrect"}
+                  </p>
+                ))}
+              <Review q={q} response={errors.at(-1)!.response} />
+            </details>
+            <div className="actions">
+              <a className="primary" href={"#practice/retry-" + q.id}>
+                Retry
+              </a>
+              <button
+                className="secondary"
+                onClick={() =>
+                  save({
+                    ...p,
+                    mastered: master
+                      ? p.mastered.filter((id) => id !== q.id)
+                      : [...p.mastered, q.id],
+                  })
+                }
+              >
+                {master ? "Undo mastery" : "Mark as mastered"}
+              </button>
+            </div>
+          </div>
+        );
+      })}
+    </>
+  );
+}

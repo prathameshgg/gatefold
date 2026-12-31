@@ -1,0 +1,1298 @@
+[
+  {
+    "id": "ps-2010-CS-26",
+    "chapter": 4,
+    "topic": "Positive test probability",
+    "why": "A faulty computer is correctly flagged with joint probability pq. A sound computer is incorrectly flagged with joint probability (1 − p)(1 − q). These cases are disjoint and exhaust all faulty declarations. Their sum is the required marginal probability.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 26,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a company that assembles computers. The probability of a faulty assembly of any computer is p. The company therefore subjects each computer to a testing process. This testing process gives the correct result for any computer with a probability of q. What is the probability of a computer being declared faulty?",
+    "options": [
+      "pq + (1 - p) (1 - q)",
+      "(1 - q)p",
+      "(1 - p) q",
+      "pq"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=11",
+    "reference": "https://gateoverflow.in/1152/gate2010-26",
+    "answer": "A"
+  },
+  {
+    "id": "ps-2010-CS-27",
+    "chapter": 1,
+    "topic": "Counting divisors",
+    "why": "Each positive divisor is 2ᵃ5ᵇ with exponents from 0 to 99, giving 100² choices. A multiple of 10⁹⁶ needs both exponents at least 96. Four choices remain for each. Under uniform selection the probability is 16/10000 = 1/625.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 27,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "What is the probability that a divisor of [latex]10^{99}[/latex] is a multiple of [latex]10^{96}[/latex]?",
+    "options": [
+      "[latex]1/625[/latex]",
+      "[latex]4/625[/latex]",
+      "[latex]12/625[/latex]",
+      "[latex]16/625[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=11",
+    "reference": "https://gateoverflow.in/1153/gate2010-27",
+    "answer": "A"
+  },
+  {
+    "id": "ps-2011-CS-3",
+    "chapter": 3,
+    "topic": "At least one head",
+    "why": "The condition rules out TT and leaves HH, HT and TH equally likely. Only HH contains two heads. Thus the conditional chance is (1/4)/(3/4) = 1/3. Being told that a particular coin showed heads would change the sample space.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 3,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "If two fair coins are flipped and at least one of the outcomes is known to be a\nhead, what is the probability that both outcomes are heads?",
+    "options": [
+      "[latex]1/3[/latex]",
+      "[latex]1/4[/latex]",
+      "[latex]1/2[/latex]",
+      "[latex]2/3[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=11",
+    "reference": "https://gateoverflow.in/2105/gate2011-3",
+    "answer": "A"
+  },
+  {
+    "id": "ps-2011-CS-18",
+    "chapter": 6,
+    "topic": "Nonnegative variance",
+    "why": "Expand E[(X − E[X])²] to obtain E[X²] − (E[X])². A squared deviation is always nonnegative and so is its expectation. A constant variable attains zero, while a fair ±1 variable has variance one. The valid universal claim is R ≥ 0.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 18,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "If the difference between the expectation of the square of a random variable, [latex]E[X^2][/latex], and the square of its expectation, [latex](E[X])^2[/latex], is denoted by R, then",
+    "options": [
+      "R = 0",
+      "R < 0",
+      "R ≥ 0",
+      "R > 0"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=10",
+    "reference": "https://gateoverflow.in/2120/gate2011-18",
+    "answer": "C"
+  },
+  {
+    "id": "ps-2011-CS-33",
+    "chapter": 6,
+    "topic": "Shifting and scaling a sample",
+    "why": "A positive affine transformation preserves order and ties, so the median positions and the indices attaining the mode are preserved. The mean becomes aμₓ + b. After centering, yᵢ − μᵧ = a(xᵢ − μₓ), so the standard deviation becomes aσₓ. Adding b to the spread makes D incorrect.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 33,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a finite sequence of random values [latex]X=[x_{1},x_{2},...,x_{n}][/latex]. Let [latex]\\mu _{x}[/latex]\n be the mean\nand  [latex]\\sigma _{x}[/latex]\n be the standard deviation of X. Let another finite sequence Y of equal\nlength be derived from this as [latex]y_{i}=a*x_{i}+b[/latex], where a and b are positive\nconstants. Let [latex]\\mu _{y}[/latex]  be the mean and [latex]\\sigma _{y}[/latex] be the standard deviation of this\nsequence. Which one of the following statements is INCORRECT?",
+    "options": [
+      "Index position of mode of X in X is the same as the index position of mode of Y\nin Y.",
+      "Index position of median of X in X is the same as the index position of median\nof Y in Y.",
+      "[latex]\\mu _{y}=a\\mu _{x}+b[/latex]",
+      "[latex]\\sigma _{y }=a\\sigma _{x}+b[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=10",
+    "reference": "https://gateoverflow.in/2135/gate2011-33",
+    "answer": "D"
+  },
+  {
+    "id": "ps-2011-CS-34",
+    "chapter": 1,
+    "topic": "Ordered sampling without replacement",
+    "why": "There are five choices for the first card and four for the second. The favorable ordered pairs are (2,1), (3,2), (4,3) and (5,4). They occupy four of the twenty equally likely outcomes, giving 1/5.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 34,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A deck of 5 cards (each carrying a distinct number from 1 to 5) is shuffled\nthoroughly. Two cards are then removed one at a time from the deck. What is\nthe probability that the two cards are selected with the number on the first card\nbeing one higher than the number on the second card?",
+    "options": [
+      "[latex]1/5[/latex]",
+      "[latex]4/25[/latex]",
+      "[latex]1/4[/latex]",
+      "[latex]2/5[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=10",
+    "reference": "https://gateoverflow.in/2136/gate2011-34",
+    "answer": "A"
+  },
+  {
+    "id": "ps-2012-CS-21",
+    "chapter": 5,
+    "topic": "Cumulative mass at a jump",
+    "why": "The cumulative distribution counts equality, F(x) = P(X ≤ x). At −1 it includes only the mass 1/2 at −1. At +1 it includes both possible values, giving 1. The CDF is right-continuous at both jumps.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 21,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a random variable X that takes values +1 and -1 with probability 0.5 each. The values of\nthe cumulative distribution function F(x) at x = -1 and +1 are",
+    "options": [
+      "0 and 0.5",
+      "0 and 1",
+      "0.5 and 1",
+      "0.25 and 0.75"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=10",
+    "reference": "https://gateoverflow.in/1577/gate2012-21",
+    "answer": "C"
+  },
+  {
+    "id": "ps-2012-CS-33",
+    "chapter": 3,
+    "topic": "A conditional second roll",
+    "why": "A first roll of 6 succeeds outright, contributing 1/6. First rolls of 4 or 5 end unsuccessfully. After 1, 2 or 3 the second die needs at least 5, 4 or 3 respectively. Those cases contribute (2 + 3 + 4)/36. Total probability is 6/36 + 9/36 = 5/12.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 33,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Suppose a fair six-sided die is rolled once. If the value on the die is 1, 2, or 3, the die is rolled a\nsecond time. What is the probability that the sum total of values that turn up is at least 6?",
+    "options": [
+      "[latex]10/21[/latex]",
+      "[latex]5/12[/latex]",
+      "[latex]2/3[/latex]",
+      "[latex]1/6[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=9",
+    "reference": "https://gateoverflow.in/1751/gate2012-33",
+    "answer": "B"
+  },
+  {
+    "id": "ps-2013-CS-2",
+    "chapter": 7,
+    "topic": "Poisson lower tail",
+    "why": "The mean over the requested one-minute interval is 3. Fewer than three arrivals means 0, 1 or 2. Sum the Poisson masses to obtain e⁻³(1 + 3 + 3²/2) = 17/(2e³). The hour identifies the observation window and does not multiply the one-minute mean.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 2,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Suppose p is the number of cars per minute passing through a certain road junction between 5 PM\nand 6 PM, and p has a Poisson distribution with mean 3. What is the probability of observing fewer\nthan 3 cars during any given minute in this interval?",
+    "options": [
+      "[latex]8/(2e^{3})[/latex]",
+      "[latex]9/(2e^{3})[/latex]",
+      "[latex]17/(2e^{3})[/latex]",
+      "[latex]26/(2e^{3})[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=9",
+    "reference": "https://gateoverflow.in/62/gate2013-2",
+    "answer": "C"
+  },
+  {
+    "id": "ps-2013-CS-24",
+    "chapter": 5,
+    "topic": "Counting random triangles",
+    "why": "There are C(8,3)=56 unordered vertex triples. Under the usual independent-edge random graph model each requires three specific edges, giving probability (1/2)³. Sum their indicator expectations to obtain 56/8=7. The triangle indicators themselves need not be independent.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 24,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider an undirected random graph of eight vertices. The probability that there is an edge\nbetween a pair of vertices is 1/2. What is the expected number of unordered cycles of length three?",
+    "options": [
+      "[latex]1/8[/latex]",
+      "1",
+      "7",
+      "8"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=40",
+    "reference": "https://gateoverflow.in/1535/gate2013-24",
+    "answer": "C"
+  },
+  {
+    "id": "ps-2014-CS-1-2",
+    "chapter": 8,
+    "topic": "Expected shorter piece",
+    "why": "Let U be the uniform cut. The shorter length is U below 1/2 and 1 − U above 1/2. The two integrals match by symmetry. Twice the integral of u from 0 to 1/2 equals 2 × (1/8) = 1/4.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 2,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Suppose you break a stick of unit length at a point chosen uniformly at random. Then the expected length of the shorter stick is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=9",
+    "reference": "https://gateoverflow.in/1717/gate2014-1-2",
+    "answer": "0.24–0.27",
+    "ranges": [
+      [
+        0.24,
+        0.27
+      ]
+    ]
+  },
+  {
+    "id": "ps-2014-CS-1-48",
+    "chapter": 1,
+    "topic": "Counting deficits from six",
+    "why": "The maximum sum is 24. A sum of 22 has total deficit two. Either one die falls short by two, giving four choices, or two dice each fall short by one, giving C(4,2) = 6 choices. Of 6⁴ outcomes, 10 qualify. The requested numerator is 10.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 48,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Four fair six-sided dice are rolled. The probability that the sum of the results being 22 is [latex]\\frac{X}{1296}[/latex]. The value of X is _________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=9",
+    "reference": "https://gateoverflow.in/1927/gate2014-1-48",
+    "answer": "10",
+    "ranges": [
+      [
+        10,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "ps-2014-CS-2-1",
+    "chapter": 1,
+    "topic": "Sampling a working subset",
+    "why": "There are C(10,4) = 210 equally likely samples. Exactly three working machines can be chosen in C(4,3)C(6,1) = 24 ways. All four working gives one more sample. Thus p = 25/210. The question asks for 100p, approximately 11.9048.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 1,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The security system at an IT office is composed of 10 computers of which exactly four are\nworking. To check whether the system is functional, the officials inspect four of the\ncomputers picked at random (without replacement). The system is deemed functional if at\nleast three of the four computers inspected are working. Let the probability that the system is deemed functional be denoted by p.  Then 100p= _____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=8",
+    "reference": "https://gateoverflow.in/1953/gate2014-2-1",
+    "answer": "11.85–11.95",
+    "ranges": [
+      [
+        11.85,
+        11.95
+      ]
+    ]
+  },
+  {
+    "id": "ps-2014-CS-2-2",
+    "chapter": 6,
+    "topic": "Mean word length",
+    "why": "Each slip has probability 1/9, including both occurrences of the word “the” regardless of case. The lengths are 3, 5, 5, 3, 5, 4, 3, 4 and 3. They sum to 35, so the mean is 35/9 ≈ 3.9 to one decimal place.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 2,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Each of the nine words in the sentence \"The quick brown fox jumps over the lazy dog\" is\nwritten on a separate piece of paper. These nine pieces of paper are kept in a box. One of the pieces is drawn at random from the box. The expected length of the word drawn is\n_____________. (The answer should be rounded to one decimal place)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=8",
+    "reference": "https://gateoverflow.in/1954/gate2014-2-2",
+    "answer": "3.8–3.9",
+    "ranges": [
+      [
+        3.8,
+        3.9
+      ]
+    ]
+  },
+  {
+    "id": "ps-2014-CS-2-48",
+    "chapter": 1,
+    "topic": "Inclusion and exclusion",
+    "why": "Among 1 through 100 there are 50, 33 and 20 multiples of 2, 3 and 5. Subtract the 16, 10 and 6 multiples of 6, 10 and 15, then add back the 3 multiples of 30. This gives 74 excluded integers, leaving 26/100 = 0.26.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 48,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The probability that a given positive integer lying between 1 and 100 (both inclusive) is NOT\ndivisible by 2, 3 or 5 is ______ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=8",
+    "reference": "https://gateoverflow.in/2014/gate2014-2-48",
+    "answer": "0.259–0.261",
+    "ranges": [
+      [
+        0.259,
+        0.261
+      ]
+    ]
+  },
+  {
+    "id": "ps-2014-CS-3-40",
+    "chapter": 2,
+    "topic": "Empty buckets",
+    "why": "On every insertion 97 of the 100 buckets avoid the three specified positions. Because chaining allows repeated hits, the eligible count stays 97. Under independent uniform placement the probability of three successes is (97/100)³.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 40,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a hash table with 100 slots. Collisions are resolved using chaining. Assuming\nsimple uniform hashing, what is the probability that the first 3 slots are unfilled after the first 3 insertions?",
+    "options": [
+      "(97 x 97 x 97)/[latex]100^{3}[/latex]",
+      "(99 x 98 x 97)/[latex]100^{3}[/latex]",
+      "(97 x 96 x 95)/[latex]100^{3}[/latex]",
+      "(97 x 96 x 95)/(3! x [latex]100^{3}[/latex])"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=26",
+    "reference": "https://gateoverflow.in/2074/gate2014-3-40",
+    "answer": "A"
+  },
+  {
+    "id": "ps-2014-CS-3-48",
+    "chapter": 2,
+    "topic": "Complementary event bound",
+    "why": "Exclusivity and exhaustive coverage give P(B) = 1 − P(A). Set p = P(A). Then p(1 − p) = 1/4 − (p − 1/2)². Its maximum is 0.25, attained when the events have equal probability.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 48,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let S be a sample space and two mutually exclusive events A and B be such that A[latex]\\cup[/latex]B = S. If P(.) denotes the probability of the event, the maximum value of P(A)P(B) is ______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=8",
+    "reference": "https://gateoverflow.in/2082/gate2014-3-48",
+    "answer": "0.25",
+    "ranges": [
+      [
+        0.25,
+        0.25
+      ]
+    ]
+  },
+  {
+    "id": "ps-2015-CS-1-29",
+    "chapter": 2,
+    "topic": "Slotted access",
+    "why": "Assume independent frame generation across nodes. Exactly one node must transmit. For each possible sender multiply its probability by the three silence probabilities. The four mutually exclusive terms are 0.0336, 0.0756, 0.1296 and 0.2016. Their sum is 0.4404.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 29,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a LAN with four nodes [latex]S_{1},S_{2},S_{3} \\; and \\; S_{4}[/latex] . Time is divided into fixed-size slots, and a node can begin its transmission only at the beginning of a slot. A collision is said to have occurred if more than one node transmit in the same slot. The probabilities of generation of a frame in a time slot by [latex]S_{1},S_{2},S_{3} \\; and \\;  S_{4}[/latex] are 0.1, 0.2, 0.3 and 0.4, respectively. The probability of sending a frame in the first slot without any collision by any of these four stations is _____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=30",
+    "reference": "https://gateoverflow.in/8253/gate2015-1-29",
+    "answer": "0.4–0.46",
+    "ranges": [
+      [
+        0.4,
+        0.46
+      ]
+    ]
+  },
+  {
+    "id": "ps-2015-CS-1-34",
+    "chapter": 1,
+    "topic": "A distributive identity",
+    "why": "If x is bottom or top the identity holds regardless of y,z, already giving 2/5 of all triples. Choose x,y,z as the three distinct middle elements. Then y meet z is bottom, making the left side x, while both joins on the right are top. Thus the probability exceeds 1/5 but is below one.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 34,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Suppose L={p,q,r,s,t} is a lattice represented by the following Hasse diagram:\n[img:dm130-0.jpg]\n For any [latex]x,y\\in L[/latex] not necessarily distinct, [latex]x\\vee y[/latex] and [latex]x\\wedge y[/latex] are join and meet of x,y respectively. Let [latex]L^{3}=\\{(x,y,z):x,y,z\\in L\\}[/latex] be the set of all ordered triplets of the elements of L. Let [latex]P_{r} [/latex] be the probability that an element [latex](x,y,z)\\in L^{3}[/latex] chosen equiprobably satisfies [latex]x\\vee (y \\wedge z)=(x\\vee y)\\wedge (x\\vee z)[/latex] . Then",
+    "options": [
+      "[latex]P_{r} [/latex]=0",
+      "[latex]P_{r} [/latex]=1",
+      "[latex]0 \\lt P_{r} \\leq \\frac{1}{5}[/latex]",
+      "[latex]\\frac{1}{5} \\lt P_{r} \\lt 1[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=30",
+    "reference": "https://gateoverflow.in/8281/gate2015-1-32",
+    "answer": "D"
+  },
+  {
+    "id": "ps-2015-CS-2-54",
+    "chapter": 1,
+    "topic": "Counting injections",
+    "why": "A function chooses two ordered outputs from twenty possibilities, giving 20² choices. For an injection the second output must avoid the first, leaving 20·19 choices. Uniform selection gives 380/400=0.95.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 54,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let X and Y denote the sets containing 2 and 20 distinct objects respectively and F denote the set of all possible functions defined from X to Y. Let f be randomly chosen from F. The probability of f being one-to-one is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=28",
+    "reference": "https://gateoverflow.in/8257/gate2015-2-49",
+    "answer": "0.95",
+    "ranges": [
+      [
+        0.95,
+        0.95
+      ]
+    ]
+  },
+  {
+    "id": "ps-2015-CS-3-37",
+    "chapter": 3,
+    "topic": "Conditional XOR",
+    "why": "Given X₃ = 0, XOR leaves the product X₁X₂ unchanged. Independence means the first two bits remain fair. Only the outcome (1,1) produces one, with probability 1/4. Its complement gives P(Y = 0 given X₃ = 0) = 3/4.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 37,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Suppose [latex]X_{i}[/latex] for i =1,2,3 are independent and identically distributed random variables whose probability mass functions are [latex]Pr[X_{i}=0]=Pr[X_{i}=1]=1/2[/latex] for i=1,2,3. Define another random variable [latex]Y=X_{1}X_{2}\\oplus X_{3}, \\; where \\; \\oplus[/latex] denotes XOR. Then\n\n[latex]Pr[Y=0|X_{3}=0]=[/latex]_______________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=7",
+    "reference": "https://gateoverflow.in/8496/gate2015-3-51",
+    "answer": "0.75",
+    "ranges": [
+      [
+        0.75,
+        0.75
+      ]
+    ]
+  },
+  {
+    "id": "ps-2016-CS-1-4",
+    "chapter": 8,
+    "topic": "Recovering the support",
+    "why": "The interval must lie to the right of zero because the integral of 1/x² diverges at zero. Normalization requires [−1/x] from a to 1 to equal 1. Thus 1/a − 1 = 1 and a = 0.5.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 4,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A probability density function on the interval [a,1] is given by 1/[latex]x^{2}[/latex]\n and outside this interval the value of the function is zero. The value of a is __________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=7",
+    "reference": "https://gateoverflow.in/39661/gate2016-1-4",
+    "answer": "0.5",
+    "ranges": [
+      [
+        0.5,
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "ps-2016-CS-1-29",
+    "chapter": 3,
+    "topic": "Conditioning on the first round",
+    "why": "Let p be the eventual chance of Y. TH succeeds immediately with probability 1/4. TT restarts the experiment with probability 1/4. The other two cases fail. Hence p = 1/4 + p/4, giving p = 1/3 ≈ 0.33.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 29,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following experiment. \n\nStep 1. Flip a fair coin twice. \n\nStep 2. If the outcomes are (TAILS, HEADS) then output Y and stop. \n\nStep 3. If the outcomes are either (HEADS, HEADS) or(HEADS, TAILS), then output N and stop. \n\nStep 4. If the outcomes are (TAILS, TAILS), then go to Step 1. \n\nThe probability that the output of the experiment is Y is (up to two decimal places)_____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=7",
+    "reference": "https://gateoverflow.in/39709/gate2016-1-29",
+    "answer": "0.33–0.34",
+    "ranges": [
+      [
+        0.33,
+        0.34
+      ]
+    ]
+  },
+  {
+    "id": "ps-2016-CS-2-5",
+    "chapter": 4,
+    "topic": "Mixing bulb types",
+    "why": "The two types partition the stock and each has prior probability 1/2. A long-lasting type 1 bulb contributes 0.5 × 0.7 = 0.35. Type 2 contributes 0.5 × 0.4 = 0.20. Add these disjoint cases to get 0.55.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 5,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Suppose that a shop has an equal number of LED bulbs of two different types. The probability of an LED bulb lasting more than 100 hours given that it is of Type 1 is 0.7, and given that it is of Type 2 is 0.4. The probability that an LED bulb chosen uniformly at random lasts more than 100 hours is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=7",
+    "reference": "https://gateoverflow.in/39541/gate2016-2-5",
+    "answer": "0.55",
+    "ranges": [
+      [
+        0.55,
+        0.55
+      ]
+    ]
+  },
+  {
+    "id": "ps-2017-CS-1-19",
+    "chapter": 9,
+    "topic": "Median after clipping",
+    "why": "A centered nondegenerate Gaussian places half its mass at or below zero. Clipping maps that entire half to the single value 0. Thus P(Y ≤ 0) = 1/2 and P(Y ≥ 0) = 1. Negative candidates have no mass below them, and positive candidates have less than half above. The median is zero.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 19,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let X be a Gaussian random variable mean 0 and variance [latex]\\sigma ^{2}[/latex]\n. Let Y=max(X, 0) where max\n(a,b) is the maximum of a and b. The median of Y is ____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=7",
+    "reference": "https://gateoverflow.in/118299/gate2017-1-19",
+    "answer": "0",
+    "ranges": [
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "ps-2017-CS-2-26",
+    "chapter": 3,
+    "topic": "Conditioning on non-application",
+    "why": "Write P and Q for the application events. Their intersection has probability (1/4)(1/3) = 1/12. Since P(P given Q) = 1/2, P(Q) = 1/6. The probability of neither is 1 − 1/4 − 1/6 + 1/12 = 2/3. Divide by P(no Q) = 5/6 to get 4/5.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 26,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "P and Q are considering to apply for a job. The probability that P applies for the job is 1/4.\nThe probability that P applies for the job given that Q applies for the job is 1/2\n, and the probability that Q applies for the job given that P applies for the job 1/3.\nThen the probability that P does not apply for the job given that Q does not apply for the job is",
+    "options": [
+      "[latex]\\frac{4}{5}[/latex]",
+      "[latex]\\frac{5}{6}[/latex]",
+      "[latex]\\frac{7}{8}[/latex]",
+      "[latex]\\frac{11}{12}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=6",
+    "reference": "https://gateoverflow.in/118368/gate2017-2-26",
+    "answer": "A"
+  },
+  {
+    "id": "ps-2017-CS-2-31",
+    "chapter": 7,
+    "topic": "Mean from a generating function",
+    "why": "Differentiate the defining sum and set z = 1. Each term becomes j pⱼ, so g′(1) = E[Y]. The given power differentiates to Nβ(1 − β + βz)^(N−1). At 1 the bracket is one, giving Nβ, the binomial mean.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 31,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "For any discrete random variable X, with probability mass function \n[latex]P(X=j)=p_{j}, p_{j}\\geq 0, j \\in \\{0,....N\\}[/latex] and [latex] \\sum_{j=0}^{N}p_{j}=1[/latex], define the polynomial function [latex]g_{x}(z)=\\sum_{j=0}^{N}p_{j}z^{j}[/latex]. For a certain discrete random variable Y, there exists a scalar [latex]\\beta \\in [/latex][0,1] such that [latex]g_{Y}(z)=(1-\\beta +\\beta  z)^{N}[/latex]. The expectation of Y is",
+    "options": [
+      "[latex]N\\beta (1-\\beta )[/latex]",
+      "[latex]N\\beta[/latex]",
+      "[latex]N(1-\\beta )[/latex]",
+      "Not expressible in terms of N and [latex]\\beta[/latex] alone"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=6",
+    "reference": "https://gateoverflow.in/118373/gate2017-2-31",
+    "answer": "B"
+  },
+  {
+    "id": "ps-2017-CS-2-48",
+    "chapter": 7,
+    "topic": "Second moment of a shifted count",
+    "why": "For a Poisson variable, mean and variance both equal 5. Hence E[X²] = Var(X) + E[X]² = 5 + 25 = 30. Expanding the square gives E[(X + 2)²] = 30 + 4(5) + 4 = 54.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 48,
+    "marks": 2,
+    "type": "NAT",
+    "text": "If a random variable X has a Poisson distribution with mean 5, then the expectation [latex]E[(X+2)^{2}][/latex] equals ______________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/engineering-mathematics?page_no=10",
+    "reference": "https://gateoverflow.in/118513/gate2017-2-48",
+    "answer": "54",
+    "ranges": [
+      [
+        54,
+        54
+      ]
+    ]
+  },
+  {
+    "id": "ps-2018-CS-15",
+    "chapter": 2,
+    "topic": "First decision on trial three",
+    "why": "A tie has six outcomes out of 36, so each trial ties with probability 1/6. To finish on the third trial we need two ties followed by any non-tie. Independence gives (1/6)²(5/6) = 5/216 ≈ 0.023. Either winner is already included.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 15,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Two people, P and Q, decide to independently roll two identical dice, each with 6 faces, numbered 1 to 6. The person with the lower number wins. In case of a tie, they roll the dice repeatedly until there is no tie. Define a trial as a throw of the dice by P and Q. Assume that all 6 numbers on each dice are equi-probable and that all trials are independent. The probability (rounded to 3 decimal places) that one of them wins on the third trial is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=6",
+    "reference": "https://gateoverflow.in/204089/gate2018-15",
+    "answer": "0.021–0.024",
+    "ranges": [
+      [
+        0.021,
+        0.024
+      ]
+    ]
+  },
+  {
+    "id": "ps-2018-CS-44",
+    "chapter": 4,
+    "topic": "Reversing a conditional table",
+    "why": "Weight the high-Delhi column by the three Guwahati probabilities. The total is 0.2(0.40) + 0.5(0.10) + 0.3(0.01) = 0.133. The high-high joint probability is 0.08. Dividing by 0.133 gives approximately 0.60150, which rounds to 0.60.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 44,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider Guwahati (G) and Delhi (D) whose temperatures can be classified as high (H), medium (M) and low (L). Let P([latex]H_{G}[/latex]) denote the probability that Guwahati has high temperature. Similarly, P([latex]M_{G}[/latex]) and P([latex]L_{G}[/latex]\n) denotes the probability of Guwahati having medium and low temperatures respectively. Similarly, we use P([latex]H_{D}[/latex]),P([latex]M_{D}[/latex]) and P([latex]L_{D}[/latex]) for Delhi. \n\nThe following table gives the conditional probabilities for Delhi's temperature given Guwahati's temperature. \n[img:ps23-0.jpg] \n   Consider the first row in the table above. The first entry denotes that if Guwahati has high\ntemperature ([latex]H_{G}[/latex]) then the probability of Delhi also having a high temperature ([latex]H_{D}[/latex]) is 0.40;\ni.e., P([latex]H_{D}[/latex]|[latex]H_{G}[/latex]) = 0.40. Similarly, the next two entries are P([latex]M_{D}[/latex]| [latex]H_{G}[/latex])= 0.48 and\nP([latex]L_{D}[/latex]|[latex]H_{G}[/latex]) = 0.12. Similarly for the other rows.\nIf it is known that P([latex]H_{G}[/latex])= 0.2, P([latex]M_{G}[/latex])= 0.5, and P([latex]L_{G}[/latex])= 0.3, then the probability\n(correct to two decimal places) that Guwahati has high temperature given that Delhi has high\ntemperature is _______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=6",
+    "reference": "https://gateoverflow.in/204119/gate2018-44",
+    "answer": "0.6–0.62",
+    "ranges": [
+      [
+        0.6,
+        0.62
+      ]
+    ]
+  },
+  {
+    "id": "ps-2019-CS-20",
+    "chapter": 1,
+    "topic": "Extreme pivot probability",
+    "why": "A partition is most unbalanced when the pivot is the smallest or largest element, leaving one side empty. Exactly two of 25 distinct keys do that. Uniform selection gives probability 2/25 = 0.08.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 20,
+    "marks": 1,
+    "type": "NAT",
+    "text": "An array of 25 distinct elements is to be sorted using quicksort. Assume that the pivot element is chosen uniformly at random. The probability that the pivot element gets placed in the worst possible location in the first round of partitioning (rounded off to 2 decimal places) is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/algorithm?page_no=11",
+    "reference": "https://gateoverflow.in/302828/gate2019-cs-20",
+    "answer": "0.08",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        0.08,
+        0.08
+      ]
+    ]
+  },
+  {
+    "id": "ps-2019-CS-22",
+    "chapter": 1,
+    "topic": "Equal leading bits",
+    "why": "In four bits, numbers 1 through 7 start with zero and 8 through 13 start with one. Independent sampling allows repeats, giving 13² ordered pairs. Matching first bits occur in 7² + 6² = 85 pairs. The probability is 85/169 ≈ 0.503.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 22,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Two numbers are chosen independently and uniformly at random from the set {1, 2, ..., 13}. The probability (rounded off to 3 decimal places) that their 4-bit (unsigned) binary representations have the same most significant bit is ___________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=5",
+    "reference": "https://gateoverflow.in/302826/gate2019-cs-22",
+    "answer": "0.502–0.504",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        0.502,
+        0.504
+      ]
+    ]
+  },
+  {
+    "id": "ps-2019-CS-47",
+    "chapter": 8,
+    "topic": "Uniform parameter and real roots",
+    "why": "The discriminant is 36Y² − 12(3Y + 6) = 36(Y − 2)(Y + 1). Real roots require it to be nonnegative. Within (1,6) the favorable range is [2,6), of length 4. Divide by the total length 5 to get 0.8.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 47,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Suppose Y is distributed uniformly in the open interval (1,6). The probability that the polynomial [latex]3x^2+6xY+3Y+6[/latex] has only real roots is (rounded off to 1 decimal place) _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=5",
+    "reference": "https://gateoverflow.in/302801/gate2019-cs-47",
+    "answer": "0.8",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        0.8,
+        0.8
+      ]
+    ]
+  },
+  {
+    "id": "ps-2020-CS-17",
+    "chapter": 1,
+    "topic": "Counting reflexive relations",
+    "why": "A relation chooses any subset of nine ordered pairs. Reflexivity forces the three diagonal pairs and leaves six independent bits. Thus 2⁶ of the 2⁹ possible relations qualify, giving 1/8=0.125.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 17,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let [latex]R[/latex] be the set of all binary relations on the set {1,2,3}. Suppose a relation is chosen from [latex]R[/latex] at random. The probability that the chosen relation is reflexive (round off to 3 decimal places) is ______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/discrete-mathematics?page_no=16",
+    "reference": "https://gateoverflow.in/333214/gate2020-cs-17",
+    "answer": "0.125",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        0.125,
+        0.125
+      ]
+    ]
+  },
+  {
+    "id": "ps-2020-CS-45",
+    "chapter": 1,
+    "topic": "Pairing opposite parities",
+    "why": "Choose a coordinate j where aⱼ = 1, possible because a is nonzero. Pair each bit string with the one obtained by toggling xⱼ. The sum changes by exactly one in magnitude, reversing parity. Each equiprobable pair contains one odd result, so the probability is 1/2.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 45,
+    "marks": 2,
+    "type": "NAT",
+    "text": "For n[latex]\\gt[/latex]2, let [latex]a \\in \\{0,1\\}^n[/latex] be a non-zero vector. Suppose that x is chosen uniformly at random from [latex]\\{0,1\\}^n[/latex]. Then, the probability that [latex]\\sum_{i=1}^{n}a_ix_i[/latex] is an odd number is______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=5",
+    "reference": "https://gateoverflow.in/333186/gate2020-cs-45",
+    "answer": "0.5",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        0.5,
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "ps-2021-CS-1-18",
+    "chapter": 9,
+    "topic": "Survival beyond the mean",
+    "why": "With rate 2 the exponential lifetime has mean 1/2 and survival probability P(X > t) = e^(−2t). Substituting t = 1/2 gives e⁻¹ ≈ 0.367879, hence 0.37. The same cancellation works for every positive rate.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 18,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The lifetime of a component of a certain type is a random variable whose probability density function is exponentially distributed with parameter 2. For a randomly picked component of this type, the probability that its lifetime exceeds the expected lifetime (rounded to 2 decimal places) is _________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=4",
+    "reference": "https://gateoverflow.in/357433/gate-cse-2021-set-1-question-18",
+    "answer": "0.35–0.39",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        0.35,
+        0.39
+      ]
+    ]
+  },
+  {
+    "id": "ps-2021-CS-1-35",
+    "chapter": 6,
+    "topic": "Covariance and absolute deviations",
+    "why": "Apply Cauchy–Schwarz to the centered variables. Their squared covariance cannot exceed the product of their variances, ruling out S1. For S2 choose nonconstant X with finite variance and Y = −X. The covariance is −Var(X) but the absolute product averages to Var(X). Both claims fail.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 35,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the two statements.\n\nS1: There exist random variables [latex]X[/latex] and [latex]Y[/latex] such that [latex]\\left(\\mathbb E[(X-\\mathbb E(X))(Y-\\mathbb E(Y))]\\right)^2 > \\textsf{Var}[X]\\textsf{Var}[Y][/latex]\n\nS2: For all random variables [latex]X[/latex] and [latex]Y[/latex], [latex]\\textsf{Cov}[X,Y]=\\mathbb E \\left[|X-\\mathbb E[X]||Y-\\mathbb E[Y]|\\right ][/latex]\n\nWhich one of the following choices is correct?",
+    "options": [
+      "Both S1 and S2 are true.",
+      "S1 is true, but S2 is false.",
+      "S1 is false, but S2 is true.",
+      "Both S1 and S2 are false."
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=4",
+    "reference": "https://gateoverflow.in/357416/gate-cse-2021-set-1-question-35",
+    "answer": "D",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "ps-2021-CS-1-54",
+    "chapter": 4,
+    "topic": "Decoding a noisy signal",
+    "why": "Read the incoming edges to H. A true H contributes 0.1 × 0.3 = 0.03 and a transmitted L contributes 0.9 × 0.8 = 0.72. Divide the first contribution by 0.75, the total probability of receiving H. The posterior is 0.04.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 54,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A sender (S) transmits a signal, which can be one of the two kinds: H and L with probabilities 0.1 and 0.9 respectively, to a receiver (R)\n\nIn the graph below, the weight of edge [latex](u,v)[/latex] is the probability of receiving [latex]v[/latex] when [latex]u[/latex] is transmitted, where [latex]u,v\\in\\{H,L\\}[/latex]. For example, the probability that the received signal is [latex]L[/latex] given the transmitted signal was [latex]H[/latex], is 0.7.\n\n[img:ps17-0.jpg]\n\nIf the received signal is [latex]H[/latex], the probability that the transmitted signal was [latex]H[/latex] (rounded to 2 decimal places) is __________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=4",
+    "reference": "https://gateoverflow.in/357396/gate-cse-2021-set-1-question-54",
+    "answer": "0.04",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        0.04,
+        0.04
+      ]
+    ]
+  },
+  {
+    "id": "ps-2021-CS-2-22",
+    "chapter": 7,
+    "topic": "Standard deviation of a count",
+    "why": "For 1000 independent tosses the number of heads is binomial with p = 0.4. Its variance is np(1 − p) = 1000 × 0.4 × 0.6 = 240. Take the square root to get a standard deviation of 15.49 heads.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 22,
+    "marks": 1,
+    "type": "NAT",
+    "text": "For a given biased coin, the probability that the outcome of a toss is a head is 0.4. This coin is tossed 1,000 times. Let X denote the random variable whose value is the number of times that head appeared in these 1,000 tosses. The standard deviation of X (rounded to 2 decimal place) is ________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=4",
+    "reference": "https://gateoverflow.in/357518/gate-cse-2021-set-2-question-22",
+    "answer": "15–16",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        15,
+        16
+      ]
+    ]
+  },
+  {
+    "id": "ps-2021-CS-2-29",
+    "chapter": 5,
+    "topic": "Maximizing an expected score",
+    "why": "The first reward is earned whenever the first answer is correct. The second requires both answers correct, with probability 0.8 × 0.5 = 0.4. A first yields 10(0.8) + 20(0.4) = 16. B first yields 20(0.5) + 10(0.4) = 14. Choose A first.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 29,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "In an examination, a student can choose the order in which two questions (QuesA and QuesB) must be attempted.\n\nIf the first question is answered wrong, the student gets zero marks.\n\nIf the first question is answered correctly and the second question is not answered correctly, the student gets the marks only for the first question.\n\nIf both the questions are answered correctly, the student gets the sum of the marks of the two questions.\n\nThe following table shows the probability of correctly answering a question and the marks of the question respectively.\n\n[latex]\\begin{array}{c|c|c} \\text{question} & \\text{P(correct)} & \\text{marks} \\\\ \\hline \\textsf{QuesA} & 0.8 & 10 \\\\ \\textsf{QuesB} & 0.5 & 20 \\end{array}[/latex]\n\nAssuming that the student always wants to maximize her expected marks in the examination, in which order should she attempt  the questions and what is the expected marks for that order (assume that the questions are independent)?",
+    "options": [
+      "First QuesA and then QuesB. Expected marks 14.",
+      "First QuesB and then QuesA. Expected marks 14.",
+      "First QuesB and then QuesA. Expected marks 22.",
+      "First QuesA and then QuesB. Expected marks 16."
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=4",
+    "reference": "https://gateoverflow.in/357511/gate-cse-2021-set-2-question-29",
+    "answer": "D",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "ps-2021-CS-2-33",
+    "chapter": 4,
+    "topic": "Marginal probability under reinforcement",
+    "why": "Suppose the current urn has R red out of T. The next red count is R plus an indicator whose conditional mean is R/T. The expected new red fraction is (R + R/T)/(T + 1) = R/T. Repeating this averaging through three draws leaves the expected fraction r/(r + b), the probability of red on draw four.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 33,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A bag has [latex]r[/latex] red balls and [latex]b[/latex] black balls. All balls are identical except for their colours. In a trial, a ball is randomly drawn from the bag, its colour is noted and the ball is placed back into the bag along with another ball of the same colour. Note that the number of balls in the bag will increase by one, after the trial. A sequence of four such trials is conducted. Which one of the following choices gives the probability of drawing a red ball in the fourth trial?",
+    "options": [
+      "[latex]\\dfrac{r}{r+b}[/latex]",
+      "[latex]\\dfrac{r}{r+b+3}[/latex]",
+      "[latex]\\dfrac{r+3}{r+b+3}[/latex]",
+      "[latex]\\left( \\dfrac{r}{r+b} \\right) \\left ( \\dfrac{r+1}{r+b+1} \\right) \\left( \\dfrac{r+2}{r+b+2} \\right) \\left( \\dfrac{r+3}{r+b+3} \\right)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=3",
+    "reference": "https://gateoverflow.in/357507/gate-cse-2021-set-2-question-33",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "ps-2022-CS-16",
+    "chapter": 5,
+    "topic": "Expected occupancy",
+    "why": "For each key define an indicator of whether it reaches a particular slot. Regardless of parity, the selected uniform function gives probability 1/m. Add the n expectations to obtain n/m. Using two functions does not double the number of insertions.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Suppose we are given [latex]n[/latex] keys, [latex]m[/latex] hash table slots, and two simple uniform hash functions [latex]h_1[/latex] and [latex]h_2[/latex]. Further suppose our hashing scheme uses [latex]h_1[/latex] for the odd keys\nand [latex]h_2[/latex] for the even keys. What is the expected number of keys in a slot?",
+    "options": [
+      "[latex]\\frac{m}{n}[/latex]",
+      "[latex]\\frac{n}{m}[/latex]",
+      "[latex]\\frac{2n}{m}[/latex]",
+      "[latex]\\frac{n}{2m}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/data-structure?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "B",
+    "scan": "daa123.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "ps-2022-CS-57",
+    "chapter": 2,
+    "topic": "Stale distance vectors",
+    "why": "If P advertises its old path through Q first, Q can mistake it for an alternate path to R and point back at P. If Q first announces loss of reachability, P discards its stale route. Symmetry gives each first update probability 1/2. The keyed result assumes exchangeable update times without ties. Equal mean rates alone would not guarantee this.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 57,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a network with three routers P, Q, R shown in the figure below. All the links have cost of unity.\n[img:cn39-0.jpg]\nThe routers exchange distance vector routing information and have converged on the routing tables, after which the link Q-R fails. Assume that P and Q send out routing updates at random times, each at the same average rate. The probability of a routing loop formation (rounded off to one decimal place) between P and Q, leading to count-to-infinity problem, is ____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/computer-network?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "0.5",
+    "scan": "cn39.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        0.5,
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "ps-2023-CS-53",
+    "chapter": 2,
+    "topic": "Testing pairwise independence",
+    "why": "List HH, HT, TH and TT. Events B and C each have probability 1/2 and their intersection A has probability 1/4. Thus B and C are independent and P(B given C) = 1/2. A implies each of B and C, so its intersection with either has mass 1/4 rather than the product 1/8.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 53,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a random experiment where two fair coins are tossed. Let A be the event\nthat denotes HEAD on both the throws, B be the event that denotes HEAD on\nthe first throw, and C be the event that denotes HEAD on the second throw.\nWhich of the following statements is/are TRUE?",
+    "options": [
+      "A and B are independent.",
+      "A and C are independent.",
+      "B and C are independent.",
+      "Prob(B|C) = Prob(B)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "CD",
+    "scan": "ps13.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "ps-2024-CS-1-14",
+    "chapter": 2,
+    "topic": "Relative order in a permutation",
+    "why": "Interchanging labels 1 and 2 reverses X without changing Y. Independently swapping 3 and 4 reverses Y alone. This partitions permutations into groups of four with all four truth patterns equally common. Thus P(X) = P(Y) = 1/2 and P(X ∩ Y) = 1/4, proving independence.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a permutation sampled uniformly at random from the set of all permutations of [latex]\\{1,2,3, \\cdots, n\\} [/latex] for some [latex]n \\geq 4 [/latex]. Let [latex]X [/latex] be the event that 1 occurs before 2 in the permutation, and [latex]Y [/latex] the event that 3 occurs before 4 . Which one of the following statements is TRUE?",
+    "options": [
+      "The events [latex]X [/latex] and [latex]Y [/latex] are mutually exclusive",
+      "The events [latex]X [/latex] and [latex]Y [/latex] are independent",
+      "Either event [latex]X [/latex] or [latex]Y [/latex] must occur",
+      "Event [latex]X [/latex] is more likely than event [latex]Y [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "B",
+    "scan": "ps12.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "ps-2024-CS-1-27",
+    "chapter": 2,
+    "topic": "Reconstructing an event table",
+    "why": "The overlap is 0.1, while independence would require 0.3 × 0.5 = 0.15. The A-only and B-only regions have masses 0.2 and 0.4. The union therefore has mass 0.7 and the outside region has mass 0.3. Only B and C match.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 27,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Let [latex]A [/latex] and [latex]B [/latex] be two events in a probability space with [latex]P(A)=0.3, P(B)=0.5 [/latex], and [latex]P(A \\cap B)=0.1 [/latex]. Which of the following statements is/are TRUE?",
+    "options": [
+      "The two events [latex]A [/latex] and [latex]B [/latex] are independent",
+      "[latex]P(A \\cup B)=0.7[/latex]",
+      "[latex]P\\left(A \\cap B^c\\right)=0.2 [/latex], where [latex]B^c [/latex] is the complement of the event [latex]B [/latex]",
+      "[latex]P\\left(A^c \\cap B^c\\right)=0.4 [/latex], where [latex]A^c [/latex] and [latex]B^c [/latex] are the complements of the events [latex]A [/latex] and [latex]B [/latex], respectively"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "BC",
+    "scan": "ps11.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "ps-2024-CS-1-63",
+    "chapter": 3,
+    "topic": "Updating counts without replacement",
+    "why": "The first red draw is given. Remove that ball from both the red count and the total. Nine of the remaining 24 balls are red, so the required conditional probability is 9/24 = 0.375. Multiplying by 10/25 would instead compute the joint probability.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 63,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A bag contains 10 red balls and 15 blue balls. Two balls are drawn randomly without replacement. Given that the first ball drawn is red, the probability (rounded off to 3 decimal places) that both balls drawn are red is ____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "0.370 to 0.380",
+    "scan": "ps10.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        0.37,
+        0.38
+      ]
+    ]
+  },
+  {
+    "id": "ps-2024-CS-2-18",
+    "chapter": 1,
+    "topic": "Distinct faces on six dice",
+    "why": "Distinguish the dice by position. There are 6⁶ equally likely ordered results. In a successful result the six faces appear in some order, giving 6! possibilities. Thus the chance is 720/46656 = 5/324.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 18,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "When six unbiased dice are rolled simultaneously, the probability of getting all\ndistinct numbers (i.e., 1, 2, 3, 4, 5, and 6) is",
+    "options": [
+      "[latex]\\frac{1}{324}[/latex]",
+      "[latex]\\frac{5}{324}[/latex]",
+      "[latex]\\frac{7}{324}[/latex]",
+      "[latex]\\frac{11}{324}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "B",
+    "scan": "ps9.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "ps-2024-CS-2-44",
+    "chapter": 5,
+    "topic": "Bounding a product without independence",
+    "why": "Since 0 ≤ y ≤ 1 and x ≥ 0, we have xy ≤ x pointwise. Taking expectations proves D. To test the other claims, let x be a fair bit. Setting y = x makes E[xy] = 1/2, above the product 1/4. Setting y = 1 − x gives zero, below that same product.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 44,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex] x [/latex] and [latex] y [/latex] be random variables, not necessarily independent, that take real values in the interval [latex] [0,1] [/latex]. Let [latex] z=x y [/latex] and let the mean values of [latex] x, y, z [/latex] be [latex] \\bar{x}, \\bar{y}, \\bar{z} [/latex], respectively. Which one of the following statements is TRUE?",
+    "options": [
+      "[latex] \\bar{z}=\\bar{x} \\bar{y} [/latex]",
+      "[latex]  \\bar{z} \\leq \\bar{x} \\bar{y} [/latex]",
+      "[latex] \\bar{z} \\geq \\bar{x} \\bar{y} [/latex]",
+      "[latex] \\bar{z} \\leq \\bar{x} [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/engineering-mathematics?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "D",
+    "scan": "ps47.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "ps-2025-CS-1-32",
+    "chapter": 4,
+    "topic": "Identifying a fake coin",
+    "why": "The fake coin has prior probability 1/5 and produces two heads with certainty. The four regular coins together contribute (4/5)(1/2)² = 1/5 to the probability of two heads. Normalize the fake contribution by the total to obtain (1/5)/(2/5) = 0.50.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 32,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A box contains 5 coins: 4 regular coins and 1 fake coin. When a regular coin is tossed, the probability [latex]P(\\text{head}) = 0.5[/latex] and for a fake coin, [latex]P(\\text{head}) = 1[/latex]. You pick a coin at random and toss it twice, and get two heads. The probability that the coin you have chosen is the fake coin is _______. (rounded off to two decimal places)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "0.49–0.51",
+    "scan": "ps8.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        0.49,
+        0.51
+      ]
+    ]
+  },
+  {
+    "id": "ps-2025-CS-1-56",
+    "chapter": 7,
+    "topic": "No flips in five trials",
+    "why": "Let X count flipped bits. Independent trials with a common flip probability give X a binomial distribution with n = 5 and p = 0.01. An intact message requires X = 0. Its probability is 0.99⁵ = 0.9509900499, or 0.951 to three places.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 56,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Suppose a 5-bit message is transmitted from a source to a destination through a noisy channel. The probability that a bit of the message gets flipped during transmission is 0.01. Flipping of each bit is independent of one another. The probability that the message is delivered error-free to the destination is _________. (rounded off to three decimal places)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "0.949–0.952",
+    "scan": "ps7.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        0.949,
+        0.952
+      ]
+    ]
+  },
+  {
+    "id": "ps-2025-CS-1-58",
+    "chapter": 8,
+    "topic": "Normalizing a quadratic density",
+    "why": "The total probability is C(4³ − 1³)/3 = 21C, so C = 1/21. Integrating between 2 and 3 gives C(27 − 8)/3 = 19/63 ≈ 0.301587. Round once to three decimals to obtain 0.302.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 58,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a probability distribution given by the density function [latex] P(x) [/latex].  \n\n[latex] P(x) = \n\\begin{cases} \nCx^2, &\\text{for   } 1 \\leq x \\leq 4 \\\\\n0, &   \\text{for   }x < 1 \\text{ or } x > 4\n\\end{cases}[/latex]\n\nThe probability that [latex] x [/latex] lies between 2 and 3, i.e., [latex] P(2 \\leq x \\leq 3) [/latex] is _________. (rounded off to three decimal places)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "0.300 to 0.302",
+    "scan": "ps6.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        0.3,
+        0.302
+      ]
+    ]
+  },
+  {
+    "id": "ps-2025-CS-2-64",
+    "chapter": 1,
+    "topic": "Counting invariant root pairs",
+    "why": "Squaring must preserve the unordered pair of roots, including multiplicity. If each root stays fixed it satisfies t² = t, giving {0,0}, {0,1} and {1,1}. If two distinct roots swap, t⁴ = t. Excluding the fixed points leaves the two nonreal cube roots of unity, which form one pair. Two of four equally likely polynomials have repeated roots, giving 0.5.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 64,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A quadratic polynomial [latex](x - \\alpha)(x - \\beta)[/latex] over complex numbers is said to be square invariant if [latex](x - \\alpha)(x - \\beta) = (x - \\alpha^2)(x - \\beta^2)[/latex]. Suppose from the set of all square invariant quadratic polynomials we choose one at random. \n\nThe probability that the roots of the chosen polynomial are equal is ______. (rounded off to one decimal place)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "0.5",
+    "scan": "ps5.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "ranges": [
+      [
+        0.5,
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "ps-2025-CS-2-65",
+    "chapter": 8,
+    "topic": "Length containing a fixed point",
+    "why": "Let U be the cut. For U < 0.4 the desired piece has length 1 − U. For U > 0.4 its length is U. Integrate 1 − u from 0 to 0.4 to get 0.32, then u from 0.4 to 1 to get 0.42. The cut at 0.4 has probability zero. The total is 0.74.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 65,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The unit interval [latex](0, 1)[/latex] is divided at a point chosen uniformly distributed over [latex](0,1)[/latex] in [latex]\\mathbb{R}[/latex] into two disjoint subintervals. \n\nThe expected length of the subinterval that contains 0.4 is ___________. (rounded off to two decimal places)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "0.7–0.8",
+    "scan": "ps4.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "ranges": [
+      [
+        0.7,
+        0.8
+      ]
+    ]
+  },
+  {
+    "id": "ps-2026-CS-1-11",
+    "chapter": 3,
+    "topic": "Reinforced urn",
+    "why": "Equal counts require adding one ball of each color. After either first draw the urn contains two of that color and one of the opposite color. The conditional chance of switching is 1/3. The two orders give (1/2)(1/3) + (1/2)(1/3) = 1/3.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "An urn contains one red ball and one blue ball. At each step, a ball is picked uniformly at random from the urn, and this ball together with another ball of the same color is put back in the urn. The probability that there are equal number of red and blue balls after two steps is",
+    "options": [
+      "1/4",
+      "1/3",
+      "1/2",
+      "2/3"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "B",
+    "scan": "ps3.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "ps-2026-CS-1-58",
+    "chapter": 5,
+    "topic": "Weighted mean of a finite variable",
+    "why": "Group outcomes with equal weights. The four values of mass 1/6 sum to 15 and the other four sum to 21. Total mass is 4/6 + 4/12 = 1. Therefore E[X] = 15/6 + 21/12 = 51/12 = 4.25.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 58,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Let [latex]X[/latex] be a random variable which takes values in the set [latex]\\{1,2,3,4,5,6,7,8\\}[/latex]. Further, [latex]\\operatorname{Pr}(X=1)=\\operatorname{Pr}(X=2)=\\operatorname{Pr}(X=5)=\\operatorname{Pr}(X=7)=\\frac{1}{6}[/latex] and [latex]\\operatorname{Pr}(X=3)=\\operatorname{Pr}(X=4)=\\operatorname{Pr}(X=6)=\\operatorname{Pr}(X=8)=\\frac{1}{12}[/latex]. \n\nThe expected value of [latex]X[/latex], denoted by [latex]E[X][/latex], is equal to ________. (rounded off to two decimal places)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "4.24–4.26",
+    "scan": "ps2.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf",
+    "ranges": [
+      [
+        4.24,
+        4.26
+      ]
+    ]
+  },
+  {
+    "id": "ps-2026-CS-2-14",
+    "chapter": 9,
+    "topic": "Recognizing a Gaussian density",
+    "why": "Match the exponent −x²/18 with −(x − μ)²/(2σ²). The center is μ = 0 and σ² = 9. The coefficient 1/(3√(2π)) confirms σ = 3. The density is smooth on the whole real line, unlike a one-sided exponential, discrete Poisson or constant uniform density.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The probability density function [latex]f(x)[/latex] of a random variable [latex]X[/latex] which takes real values is \n\n[latex] f(x)=\\frac{1}{3 \\sqrt{2 \\pi}} \\exp \\left(-\\frac{x^{2}}{18}\\right), \\quad x \\in(-\\infty,+\\infty) [/latex]\n\n Which one of the following statements is correct about the random variable [latex]X[/latex] ?",
+    "options": [
+      "[latex]X[/latex] is an exponential random variable",
+      "[latex]X[/latex] is a normal random variable",
+      "[latex]X[/latex] is a Poisson random variable",
+      "[latex]X[/latex] is a uniform random variable"
+    ],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "B",
+    "scan": "ps1.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "ps-2026-CS-2-63",
+    "chapter": 3,
+    "topic": "Overlapping sets of tosses",
+    "why": "Conditioning on two heads in positions 1, 2, 3 and 5 leaves six equally likely arrangements. Three have a head at position 2. Tosses 4 and 6 remain independent and fair. If toss 2 is heads we need at least one more head, with probability 3/4. Otherwise we need both, with probability 1/4. Averaging gives 0.5.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 63,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Suppose an unbiased coin is tossed [latex]6[/latex] times. Each coin toss is independent of all previous coin tosses. Let [latex]E_{1}[/latex] be the event that among the second, fourth, and sixth coin tosses, there are at least two heads. Let [latex]E_{2}[/latex] be the event that among the first, second, third, and fifth coin tosses, there are equal number of heads and tails. \nThe conditional probability [latex]{P}\\left(E_{1} \\mid E_{2}\\right)[/latex] is equal to ________ (rounded off to one decimal place)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/probability-theory?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "0.5",
+    "scan": "ps0.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        0.5,
+        0.5
+      ]
+    ]
+  }
+]

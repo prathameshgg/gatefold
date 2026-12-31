@@ -1,0 +1,2427 @@
+[
+  {
+    "id": "dl-2010-CS-6",
+    "chapter": 1,
+    "topic": "Expanding minterms",
+    "why": "PQ covers 6 and 7. QR′ covers 2 and 6. PR′ covers 4 and 6. Take the union, listing repeated index 6 only once, to get 2,4,6,7.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 6,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The minterm expansion of f(P,Q,R)=PQ+QR'+PR' is",
+    "options": [
+      "[latex]m_{2}+m_{4}+m_{6}+m_{7}[/latex]",
+      "[latex]m_{0}+m_{1}+m_{3}+m_{5}[/latex]",
+      "[latex]m_{0}+m_{1}+m_{6}+m_{7}[/latex]",
+      "[latex]m_{2}+m_{3}+m_{4}+m_{5}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=34",
+    "reference": "https://gateoverflow.in/2177/gate2010-6",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2010-CS-8",
+    "chapter": 8,
+    "topic": "Signed shift",
+    "why": "Multiplication by eight shifts the fixed-width pattern left by three positions. F87B shifted left gives 7C3D8 in hexadecimal. Retain the low sixteen bits C3D8. The signed input is −1925 and the result −15400 fits.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 8,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "P is a 16-bit signed integer. The 2's complement representation of P is [latex](F87B)_{16}[/latex]. \nThe 2's complement representation of 8*P is",
+    "options": [
+      "[latex](C3D8)_{16}[/latex]",
+      "[latex](187B)_{16}[/latex]",
+      "[latex](F878)_{16}[/latex]",
+      "[latex](987B)_{16}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=34",
+    "reference": "https://gateoverflow.in/2179/gate2010-8",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2010-CS-9",
+    "chapter": 4,
+    "topic": "Mux parity",
+    "why": "For selector pairs 00 and 11 the mux passes R. For 01 and 10 it passes R′. Thus R is inverted exactly when P XOR Q is one, giving P XOR Q XOR R.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 9,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The Boolean expression for the output f of the multiplexer shown below is \n[img:dl107-0.jpg]",
+    "options": [
+      "[latex]\\overline{P\\bigoplus Q\\bigoplus R}[/latex]",
+      "[latex]P\\bigoplus Q\\bigoplus R[/latex]",
+      "P+Q+R",
+      "[latex]\\overline{P+Q+R}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=34",
+    "reference": "https://gateoverflow.in/2182/gate2010-9",
+    "answer": "B"
+  },
+  {
+    "id": "dl-2010-CS-31",
+    "chapter": 3,
+    "topic": "NOR network",
+    "why": "By De Morgan, the upper intermediate result is (P+Q)(Q+R) = Q+PR. The lower result is (P+R)(Q+R) = R+PQ. The final NOR complements their union. Absorption removes PR and PQ, leaving (Q+R)′.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 31,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "What is the Boolean expression for the output f of the combinational logic circuit\nof NOR gates given below? \n[img:dl106-0.jpg]",
+    "options": [
+      "[latex]\\overline{Q+R}[/latex]",
+      "[latex]\\overline{P+Q}[/latex]",
+      "[latex]\\overline{P+R}[/latex]",
+      "[latex]\\overline{P+Q+R}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=34",
+    "reference": "https://gateoverflow.in/2205/gate2010-31",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2010-CS-32",
+    "chapter": 6,
+    "topic": "Ripple transitions",
+    "why": "Q0 toggles on each rising external edge. Its positive transitions clock the second T flip-flop, which also has T = 1. Starting at 00, Q1 toggles on pulses one and three. Reading Q1Q0 after each pulse gives 11,10,01,00.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 32,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "In the sequential circuit shown below, if the initial value of the output [latex]Q_{1}Q_{0}[/latex] is 00,\nwhat are the next four values of  [latex]Q_{1}Q_{0}[/latex] ? \n[img:dl105-0.jpg]",
+    "options": [
+      "11,10,01,00",
+      "10,11,01,00",
+      "10,00,01,11",
+      "11,10,00,01"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=34",
+    "reference": "https://gateoverflow.in/2206/gate2010-32",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2011-CS-13",
+    "chapter": 3,
+    "topic": "Gate equivalence",
+    "why": "A inverts XOR. B also inverts XOR after complementing both inputs, which preserves XOR. C complements just one XOR input and therefore tests equality. D yields [(AB′)′(A+B′)]′ = AB′+A′B, which tests inequality.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 13,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following circuits is NOT equivalent to a 2-input XNOR \n(exclusive NOR) gate? \n[img:dl104-0.jpg]",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=33",
+    "reference": "https://gateoverflow.in/2115/gate2011-13",
+    "answer": "D"
+  },
+  {
+    "id": "dl-2011-CS-14",
+    "chapter": 2,
+    "topic": "Product simplification",
+    "why": "The first two factors differ only in the polarity of R, so their product is P+Q′. Multiply by P+Q+R′ to obtain P+Q′(Q+R′). Since Q′Q vanishes, the simplified form is P+Q′R′.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The simplified SOP (Sum of Product) form of the Boolean expression [latex](P+\\bar{Q}+\\bar{R})\\cdot (P+\\bar{Q}+R)\\cdot (P+Q+\\bar{R})[/latex] is",
+    "options": [
+      "[latex](\\bar{P}Q+\\bar{R})[/latex]",
+      "[latex](P+\\bar{Q}\\bar{R})[/latex]",
+      "[latex](\\bar{P}Q+R)[/latex]",
+      "(PQ+R)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=33",
+    "reference": "https://gateoverflow.in/2116/gate2011-14",
+    "answer": "B"
+  },
+  {
+    "id": "dl-2011-CS-15",
+    "chapter": 6,
+    "topic": "Modulus and storage",
+    "why": "A mod-258 counter needs 258 distinct internal codes. Eight bits provide only 256. Nine provide 512, so nine D flip-flops suffice if the next-state logic returns to zero after count 257.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 15,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The minimum number of D flip-flops needed to design a mod-258 counter is",
+    "options": [
+      "9",
+      "8",
+      "512",
+      "258"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=33",
+    "reference": "https://gateoverflow.in/2117/gate2011-15",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2011-CS-50",
+    "chapter": 5,
+    "topic": "D inputs at an edge",
+    "why": "The new outputs equal the three pre-edge D inputs. For old PQR = 010 the feedback R gives zero, NOR(P,R) gives one, and Q AND R′ gives one. Latching these together produces 011.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 50,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following circuit involving three D-type flip-flops used in a certain type of counter configuration. \n[img:dl101-0.jpg] \nIf at some instance prior to the occurrence of the clock edge, P. Q and R have a\nvalue 0, 1 and 0 respectively, what shall be the value of PQR after the clock\nedge?",
+    "options": [
+      "[latex]000[/latex]",
+      "[latex]001[/latex]",
+      "[latex]010[/latex]",
+      "[latex]011[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=33",
+    "reference": "https://gateoverflow.in/2157/gate2011-50",
+    "answer": "D"
+  },
+  {
+    "id": "dl-2011-CS-51",
+    "chapter": 6,
+    "topic": "Counter period",
+    "why": "Read the three D inputs as R, (P+R)′ and QR′. Evaluate them simultaneously from the old PQR bits. From reset the path is 000 → 010 → 011 → 100 → 000. The last tuple repeats the start, so four distinct states occur.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 51,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following circuit involving three D-type flip-flops used in a certain type of counter configuration. \n[img:dl100-0.jpg] \n If all the flip-flops were reset to 0 at power on, what is the total number of\ndistinct outputs (states) represented by PQR generated by the counter?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=33",
+    "reference": "https://gateoverflow.in/43318/gate2011-51",
+    "answer": "B"
+  },
+  {
+    "id": "dl-2012-CS-6",
+    "chapter": 1,
+    "topic": "Reading a truth table",
+    "why": "For both rows with X = 0 the output is zero, and for both rows with X = 1 it is one. Changing Y alone has no effect. Equivalently XY′ + XY factors to X.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 6,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The truth table \n[img:dl99-0.jpg] represents the Boolean function",
+    "options": [
+      "X",
+      "X + Y",
+      "X [latex]\\bigoplus[/latex] Y",
+      "Y"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=31",
+    "reference": "https://gateoverflow.in/38/gate2012-6",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2012-CS-7",
+    "chapter": 9,
+    "topic": "Stored versus actual exponent",
+    "why": "Normalize 0.5 as 1.0 × 2⁻¹. The leading one is implicit, so all fraction bits are zero. The actual exponent is −1, corresponding to the stored field 126 after adding the binary32 bias.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 7,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The decimal value 0.5 in IEEE single precision floating point representation has",
+    "options": [
+      "fraction bits of 000...000 and exponent value of 0",
+      "fraction bits of 000...000 and exponent value of -1",
+      "fraction bits of 100...000 and exponent value of 0",
+      "no exact representation"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=31",
+    "reference": "https://gateoverflow.in/39/gate2012-7",
+    "answer": "B"
+  },
+  {
+    "id": "dl-2012-CS-30",
+    "chapter": 2,
+    "topic": "K-map with don’t-cares",
+    "why": "Join the four corners, using the optional bottom-right cell, to obtain b′d′. The remaining one in row 01 can join the first and last columns of rows 00 and 01 using the optional cell at 01,00. This gives b′c′. Together the two groups cover all required ones.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "What is the minimal form of the Karnaugh map shown below? Assume that X denotes a don't care\nterm.  \n[img:dl97-0.jpg]",
+    "options": [
+      "[latex]\\bar{b}\\bar{d}[/latex]",
+      "[latex]\\bar{b}\\bar{d}+\\bar{b}\\bar{c}[/latex]",
+      "[latex]\\bar{b}\\bar{d}+a\\bar{b}\\bar{c}d[/latex]",
+      "[latex]\\bar{b}\\bar{d}+\\bar{b}\\bar{c}+\\bar{c}\\bar{d}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=31",
+    "reference": "https://gateoverflow.in/1615/gate2012-30",
+    "answer": "B"
+  },
+  {
+    "id": "dl-2013-CS-4",
+    "chapter": 7,
+    "topic": "Two’s complement minimum",
+    "why": "The most significant bit has weight −2⁷ and every lower bit has positive weight. Set only the high bit to get 10000000, which equals −128.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 4,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The smallest integer that can be represented by an 8-bit number in 2's complement form is",
+    "options": [
+      "-256",
+      "-128",
+      "-127",
+      "0"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=31",
+    "reference": "https://gateoverflow.in/1413/gate2013-4",
+    "answer": "B"
+  },
+  {
+    "id": "dl-2013-CS-5",
+    "chapter": 4,
+    "topic": "Priority encoder",
+    "why": "V is zero when no line is asserted. D3 forces output 11 regardless of the lower inputs, while D2 wins only when D3 is zero. The other rows follow the same priority order. Encoding the highest active input with a valid flag identifies a priority encoder.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 5,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In the following truth table, V = 1 if and only if the input is valid. \n[img:dl95-0.jpg] \n What function does the truth table represent?",
+    "options": [
+      "Priority encoder",
+      "Decoder",
+      "Multiplexer",
+      "Demultiplexer"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=30",
+    "reference": "https://gateoverflow.in/1414/gate2013-5",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2013-CS-21",
+    "chapter": 1,
+    "topic": "XNOR equivalences",
+    "why": "Equality is xy + x′y′. Inverting exactly one input to XOR also turns inequality into equality. Inverting both inputs preserves inequality, so x′ XOR y′ is the exception.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 21,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following expressions does NOT represent exclusive NOR of x and y?",
+    "options": [
+      "xy + x' y'",
+      "x [latex]\\bigoplus[/latex] y'",
+      "x' [latex]\\bigoplus[/latex] y",
+      "x' [latex]\\bigoplus[/latex] y'"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=30",
+    "reference": "https://gateoverflow.in/1532/gate2013-21",
+    "answer": "D"
+  },
+  {
+    "id": "dl-2014-CS-1-7",
+    "chapter": 2,
+    "topic": "Absorption",
+    "why": "Factor out Q to obtain Q(P + P′R + P′R′S). Use R+R′S = R+S and then P+P′(R+S) = P+R+S. Distributing Q yields PQ+QR+QS.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 7,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following Boolean expression for F: \n[latex]F(P,Q,R,S)=PQ+\\bar{P}QR+\\bar{P}Q\\bar{R}S[/latex] \n The minimal sum-of products form of F is",
+    "options": [
+      "PQ+QR+QS",
+      "P+Q+R+S",
+      "[latex]\\bar{P}+\\bar{Q}+\\bar{R}+\\bar{S}[/latex]",
+      "[latex]\\bar{P}R+\\bar{PRS}+P[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=28",
+    "reference": "https://gateoverflow.in/1764/gate2014-1-7",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2014-CS-1-8",
+    "chapter": 7,
+    "topic": "Fractional radix",
+    "why": "Let b be the base. Expand the equation to (3b²+b+2)/(2b) = b+3+1/b. Multiplying through gives b²−5b = 0. Only 5 is a valid base containing all the displayed digits.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 8,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The base (or radix) of the number system such that the following equation holds is_______. \n [latex]\\frac{312}{20}=13.1[/latex]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=28",
+    "reference": "https://gateoverflow.in/1766/gate2014-1-8",
+    "answer": "5",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "dl-2014-CS-1-45",
+    "chapter": 4,
+    "topic": "Minimizing a mux output",
+    "why": "In PQ order the data inputs are 0,1,R,R′. Expansion gives P′Q + PQ′R + PQR′. Combine the first and last terms as Q(P′+PR′) = Q(P′+R′). The result is P′Q + QR′ + PQ′R.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 45,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the 4-to-1 multiplexer with two lines S1 and S0 given below. \n[img:dl91-0.jpg]  \n  The minimal sum of-products form of the Boolean expression for the output F of the multiplexer is",
+    "options": [
+      "[latex]\\bar{P}Q+Q\\bar{R}+P\\bar{Q}R[/latex]",
+      "[latex]\\bar{P}Q+\\bar{P}Q\\bar{R}+PQ\\bar{R}+P\\bar{Q}R[/latex]",
+      "[latex]\\bar{P}QR+\\bar{P}Q\\bar{R}+Q\\bar{R}+P\\bar{Q}R[/latex]",
+      "[latex]PQ\\bar{R}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=28",
+    "reference": "https://gateoverflow.in/1923/gate2014-1-45",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2014-CS-2-6",
+    "chapter": 1,
+    "topic": "Self-dual functions",
+    "why": "Duality gives Fᴰ(x) = NOT F(NOT x) when every input is complemented together. Self-duality therefore pairs every truth-table row with its complement and forces opposite outputs. There are 2^(n−1) pairs and two choices per pair, giving 2^(2^(n−1)) functions.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 6,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The dual of a Boolean function [latex]F(x_{1},x_{2},...,x_{n}, +, \\cdot , ' ) [/latex] , written as [latex]F^{D}[/latex], is the same expression as that of F with + and  [latex]\\cdot[/latex]  swapped. F is said to be self-dual if [latex]F=F^{D}[/latex].  The number of self-dual functions with n Boolean variables is",
+    "options": [
+      "[latex]2^{n}[/latex]",
+      "[latex]2^{n-1}[/latex]",
+      "[latex]2^{2^{n}}[/latex]",
+      "[latex]2^{2^{n-1}}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=28",
+    "reference": "https://gateoverflow.in/1958/gate2014-2-6",
+    "answer": "D"
+  },
+  {
+    "id": "dl-2014-CS-2-7",
+    "chapter": 4,
+    "topic": "Decoder-driven sequence",
+    "why": "The binary counter visits every one of its 2ⁿ codes. A decoder activates exactly one corresponding output for each code. The active position moves across k outputs and wraps, matching a one-hot ring counter.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 7,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let  [latex]k = 2^{n}[/latex] . A circuit is built by giving the output of an n-bit binary counter as input to an n-to-[latex]2^{n}[/latex] bit decoder. This circuit is equivalent to a",
+    "options": [
+      "k-bit binary up counter",
+      "k-bit binary down counter.",
+      "k-bit ring counter.",
+      "k-bit Johnson counter"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=27",
+    "reference": "https://gateoverflow.in/1959/gate2014-2-7",
+    "answer": "C"
+  },
+  {
+    "id": "dl-2014-CS-2-8",
+    "chapter": 7,
+    "topic": "Radix constraints",
+    "why": "The left side is 25 + 10 + 3 = 38. Thus xy + 8 = 38, or xy = 30. A base containing digit 8 must exceed eight. The divisors 10, 15 and 30 give legal leading digits 3, 2 and 1 respectively. There are three solutions.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 8,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the equation [latex](123)_{5}=(x8)_{y}[/latex]  with x and y as unknown. The number of possible\nsolutions is _____ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=27",
+    "reference": "https://gateoverflow.in/1961/gate2014-2-8",
+    "answer": "3",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "dl-2014-CS-2-45",
+    "chapter": 9,
+    "topic": "Decimal to binary32",
+    "why": "The magnitude 14.25 is 1110.01₂ = 1.11001₂ × 2³. Store sign one, exponent 130 = 10000010₂ and fraction 11001 followed by zeros. Group the resulting bits in fours to read C1640000.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 45,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The value of a float type variable is represented using the single-precision 32-bit floating\npoint format of IEEE-754 standard that uses 1 bit for sign, 8 bits for biased exponent and 23\nbits for mantissa. A float type variable x is assigned the decimal value of -14.25. The\nrepresentation of x in hexadecimal notation is",
+    "options": [
+      "C1640000H",
+      "416C0000H",
+      "41640000H",
+      "C16C0000H"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=27",
+    "reference": "https://gateoverflow.in/2011/gate2014-2-45",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2014-CS-3-7",
+    "chapter": 2,
+    "topic": "Optional cells",
+    "why": "Use the don’t-care cells to complete groups (0,2,8,10) and (5,7,13,15). In the first, Q and S stay zero. In the second they stay one. P and R disappear from both groups, leaving Q′S′ + QS.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 7,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following minterm expression for F. \n\nF(P,Q,R,S) = [latex]\\Sigma[/latex] 0, 2, 5, 7, 8, 10, 13, 15 \n\nThe minterms 2, 7, 8 and 13 are don't-care terms. The minimal sum of-products form for F is",
+    "options": [
+      "[latex]Q\\bar{S}+\\bar{Q}S[/latex]",
+      "[latex]\\bar{Q}\\bar{S}+QS[/latex]",
+      "[latex]\\bar{Q}\\bar{R}\\bar{S}+\\bar{Q}R\\bar{S}+Q\\bar{R}S+QRS[/latex]",
+      "[latex]\\bar{P}\\bar{Q}\\bar{S}+\\bar{P}QS+PQS+P\\bar{Q}\\bar{S}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=27",
+    "reference": "https://gateoverflow.in/2041/gate2014-3-7",
+    "answer": "B"
+  },
+  {
+    "id": "dl-2014-CS-3-8",
+    "chapter": 4,
+    "topic": "Conditional selection",
+    "why": "The two branches give y = xa + x′b. Connect b to data input zero and a to data input one. A two-input multiplexer controlled by x realizes that expression directly without storage.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 8,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following combinational function block involving four Boolean variables x, y, a, b where x, a, b are inputs and y is the output.\n\n [code]f (x, y, a, b)\n{\n    if (x is 1) y = a; \n    else y = b;\n}[/code] \n\nWhich one of the following digital logic blocks is the most suitable for implementing this function?",
+    "options": [
+      "Full adder",
+      "Priority encoder",
+      "Multiplexor",
+      "Flip-flop"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=27",
+    "reference": "https://gateoverflow.in/2042/gate2014-3-8",
+    "answer": "C"
+  },
+  {
+    "id": "dl-2014-CS-3-45",
+    "chapter": 6,
+    "topic": "JK state sequence",
+    "why": "Evaluate each JK pair using the old outputs. At 000, Q2 sets while the others stay clear. At 100, Q2 stays set and Q1 copies Q2, producing 110. At 110, Q2 holds, Q1 stays set and the low JK pair is 11, toggling Q0 to one. The sequence is 100,110,111.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 45,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "[img:dl84-0.jpg]\n The above synchronous sequential circuit built using JK flip-flops is initialized with\n[latex]Q_{2}Q_{1}Q_{0}[/latex] = 000. The state sequence for this circuit for the next 3 clock cycles is",
+    "options": [
+      "001, 010, 011",
+      "111, 110, 101",
+      "100, 110, 111",
+      "100, 011, 001"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=26",
+    "reference": "https://gateoverflow.in/2079/gate2014-3-45",
+    "answer": "C"
+  },
+  {
+    "id": "dl-2014-CS-3-55",
+    "chapter": 1,
+    "topic": "XOR cancellation",
+    "why": "Reassociate the XOR chain. Each variable occurs three times, so two copies cancel and one remains. The zero changes nothing and the one complements the result. Hence F = 1 XOR P XOR Q = P′ XOR Q.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 55,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]\\oplus[/latex] denote the Exclusive OR (XOR) operation. Let '1' and '0' denote the binary constants. Consider the following Boolean expression for F over two variables P and Q. \n [latex]F(P,Q)=((1\\oplus P)\\oplus (P\\oplus Q)) \\oplus ((P\\oplus Q) \\oplus (Q\\oplus 0))[/latex] \n The equivalent expression for F is",
+    "options": [
+      "[latex]P+Q[/latex]",
+      "[latex]\\overline{P+Q}[/latex]",
+      "[latex]P\\oplus Q[/latex]",
+      "[latex]\\overline{P\\oplus Q}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=26",
+    "reference": "https://gateoverflow.in/2090/gate2014-3-55",
+    "answer": "D"
+  },
+  {
+    "id": "dl-2015-CS-1-20",
+    "chapter": 6,
+    "topic": "Johnson shift direction",
+    "why": "Using the right-shift convention of the listed key, feed the inverted low bit into the high position. Starting at 0000 gives 1000, 1100, 1110, 1111, 0111, 0011, 0001 and 0000, option D. Reversing the shift direction gives A. The question does not explicitly specify direction.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a 4-bit Johnson counter with an initial value of 0000. The counting sequence of this counter is",
+    "options": [
+      "0, 1, 3, 7, 15, 14, 12, 8, 0",
+      "0, 1, 3, 5, 7, 9, 11, 13, 15, 0",
+      "0, 2, 4, 6, 8, 10, 12, 14, 0",
+      "0, 8, 12, 14, 15, 7, 3, 1, 0"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=25",
+    "reference": "https://gateoverflow.in/8219/gate2015-1-11",
+    "answer": "D"
+  },
+  {
+    "id": "dl-2015-CS-1-37",
+    "chapter": 5,
+    "topic": "Simultaneous edge updates",
+    "why": "Let the pair denote D output first and JK output second. D copies the old JK output. JK toggles exactly when the old D output is one. Trace 10 → 01 → 11 → 10. Reading the second bit starting at reset gives 0110110…",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 37,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A positive edge-triggered D flip-flop is connected to a positive edge-triggered JK flip-flop as follows. The Q output of the D flip-flop is connected to both the J and K inputs of the JK flip-flop, while the Q output of the JK flip-flop is connected to the input of the D flip-flop. Initially, the output of the D flip-flop is set to logic one and the output of the JK flip-flop is cleared. Which one of the following is the bit sequence (including the initial state) generated at the Q output of the JK flip-flop when the flip-flops are connected to a free-running common clock? Assume that J=K=1 is the toggle mode and J=K=0 is the state-holding mode of the JK flip-flop. Both the flip-flops have non-zero propagation delays.",
+    "options": [
+      "0110110...",
+      "0100100...",
+      "011101110...",
+      "011001100..."
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=24",
+    "reference": "https://gateoverflow.in/8287/gate2015-1-43",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2015-CS-1-39",
+    "chapter": 3,
+    "topic": "Functional completeness",
+    "why": "Tie the last two inputs of f together. Then f(X,Y,Y) = X′Y + XY′ + Y′ = X′ + Y′, a NAND gate. NAND alone can express every Boolean function. In contrast g reduces to X′Y + XY = Y. Reusing a projection can only select an input.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 39,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the operations \n [latex]f(X,Y,Z)=X'YZ+XY'+Y'Z'[/latex] and [latex] g(X,Y,Z)=X'YZ+X'YZ'+XY[/latex]. \n Which one of the following is correct?",
+    "options": [
+      "Both f and g are functionally complete",
+      "Only f is functionally complete",
+      "Only g is functionally complete",
+      "Neither f nor g is functionally complete"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=24",
+    "reference": "https://gateoverflow.in/8294/gate2015-1-33",
+    "answer": "B"
+  },
+  {
+    "id": "dl-2015-CS-2-7",
+    "chapter": 6,
+    "topic": "Repeated output states",
+    "why": "Two copies of each count need distinct phases because one holds and the other advances. The shortest repeating output period is eight. A three-bit internal counter cycles through eight phases, with its upper two bits producing 0,0,1,1,2,2,3,3.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 7,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The minimum number of JK flip-flops required to construct a synchronous counter with the count sequence (0,0,1,1,2,2,3,3,0,0,...) is __________ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=24",
+    "reference": "https://gateoverflow.in/8054/gate2015-2-7",
+    "answer": "3",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "dl-2015-CS-2-37",
+    "chapter": 2,
+    "topic": "Algebraic reduction",
+    "why": "For the outer complement to be one, every term inside must vanish. D′ forces D = 1. The last two terms then combine to C′, forcing C = 1. Now A′C forces A = 1 and AB′ forces B = 1. Only ABCD remains, one minterm.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 37,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The number of min-terms after minimizing the following Boolean expression is _________. \n[latex]{[{D}'+A{B}'+{A}'C+A{C}'D+{A}'{C}'{D}]}'[/latex]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=24",
+    "reference": "https://gateoverflow.in/8162/gate2015-2-45",
+    "answer": "1",
+    "ranges": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "dl-2015-CS-2-48",
+    "chapter": 3,
+    "topic": "Ripple carry delay",
+    "why": "The tabulated answer charges the full worst-case delay of each stage. The first XOR takes 2.4 microseconds, then AND and OR add 1.2 each. Four such stages cost 4 × 4.8 = 19.2 microseconds. This is a conservative stage model. If each bit computes its propagate signal concurrently, tracing only the remaining carry path gives 4.8 + 3 × 2.4 = 12 microseconds instead.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 48,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A half adder is implemented with XOR and AND gates. A full adder is implemented with two half adders and one OR gate. The propagation delay of an XOR gate is twice that of an AND/OR gate. The propagation delay of an AND/OR gate is 1.2 microseconds. A 4-bit ripple-carry binary adder is implemented by using four full adders. The total propagation time of this 4-bit binary adder in microseconds is____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=24",
+    "reference": "https://gateoverflow.in/8250/gate2015-2-55",
+    "answer": "19.2",
+    "ranges": [
+      [
+        19.2,
+        19.2
+      ]
+    ]
+  },
+  {
+    "id": "dl-2015-CS-3-2",
+    "chapter": 3,
+    "topic": "NAND properties",
+    "why": "De Morgan turns X′+Y′ into (XY)′. Interchanging the inputs preserves the result. Associativity fails at P,Q,R = 0,1,1. The left grouping gives 1 NAND 1 = 0, while the right gives 0 NAND 0 = 1. Only S2 holds.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 2,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let # be a binary operator defined as \n\nX#Y=X'+Y' where X and Y are Boolean variables.\n Consider the following two statements.\n\n(S1) (P # Q) # R  =  P # (Q # R) \n\n(S2) Q # R  =  R # Q\n\nWhich of the following is/are true for the Boolean variables P,  Q and R?",
+    "options": [
+      "Only S1 is true",
+      "Only S2 is true",
+      "Both S1 and S2 are true",
+      "Neither S1 nor S2 are true"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=23",
+    "reference": "https://gateoverflow.in/8393/gate2015-3-6",
+    "answer": "B"
+  },
+  {
+    "id": "dl-2015-CS-3-35",
+    "chapter": 7,
+    "topic": "Unknown base",
+    "why": "Expanding both sides gives 4x+3 = 8y+3, so x = 2y. The digit 4 requires x ≥ 5 and an octal digit satisfies y ≤ 7. The possibilities for y are 3,4,5,6,7, giving five valid bases.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 35,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the equation [latex](43)_{x}=(y3)_{8}[/latex] where x and y are unknown. The number of possible solutions is ______________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=23",
+    "reference": "https://gateoverflow.in/8494/gate2015-3-49",
+    "answer": "5",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "dl-2015-CS-3-43",
+    "chapter": 2,
+    "topic": "Enumerating prime implicants",
+    "why": "The maximal groups are the quartet (0,2,4,6) and the pairs (4,5) and (2,10). Other adjacent pairs are contained in the quartet, so they are not prime. Counting the three maximal groups gives the answer.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 43,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The total number of prime implicants of the function f(w,x,y,z)=[latex]\\Sigma[/latex](0,2,4,5,6,10) is _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=23",
+    "reference": "https://gateoverflow.in/8503/gate2015-3-52",
+    "answer": "3",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "dl-2015-CS-3-44",
+    "chapter": 1,
+    "topic": "Canonical forms",
+    "why": "When P is zero, P′ makes all of 0 through 3 true. When P is one, QR adds only 7. List those five indices for the sum of minterms and the remaining 4,5,6 for the product of maxterms. S2 and S3 hold.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 44,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Given the function F=P'+QR , where F is a function in three Boolean variables P,Q and R and P'=!P, consider the following statements.\n\n(S1)  F=[latex]\\Sigma[/latex](4,5,6) \n\n(S2)  F=[latex]\\Sigma[/latex](0,1,2,3,7) \n\n(S3)  F=[latex]\\Pi[/latex](4,5,6) \n\n(S4)  F=[latex]\\Pi[/latex](0,1,2,3,7) \n Which of the following is true?",
+    "options": [
+      "(S1)- False, (S2)- True, (S3)- True, (S4)- False",
+      "(S1)- True, (S2)- False, (S3)- False, (S4)- True",
+      "(S1)- False, (S2)- False, (S3)- True, (S4)- True",
+      "(S1)- True, (S2)- True, (S3)- False, (S4)- False"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=23",
+    "reference": "https://gateoverflow.in/8504/gate2015-3-30",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2016-CS-1-6",
+    "chapter": 1,
+    "topic": "Identifying a binary operator",
+    "why": "When y is zero the output copies x. When y is one it copies x′. The two cases yield xy′ + x′y, the XOR function. This also gives zero on equal inputs and one on complements.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 6,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the Boolean operator with the following properties:\n\n[latex]x \\# 0=x, x \\# 1=\\bar{x}[/latex], [latex]x \\# x=0[/latex] and [latex]x \\# \\bar{x}=1[/latex]. Then [latex]x \\# y[/latex] is equivalent to",
+    "options": [
+      "[latex]x\\bar{y}+\\bar{x}y[/latex]",
+      "[latex]x\\bar{y}+\\bar{x}\\bar{y}[/latex]",
+      "[latex]\\bar{x}y+xy[/latex]",
+      "[latex]xy+\\bar{x}\\bar{y}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=21",
+    "reference": "https://gateoverflow.in/39629/gate2016-1-6",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2016-CS-1-7",
+    "chapter": 7,
+    "topic": "Two’s complement decoding",
+    "why": "The pattern ends in F5 and has all higher bits set. Complement all sixteen bits to obtain 000A in hexadecimal, then add one to get 000B = 11. The original sign bit is one, so its value is −11.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 7,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The 16 bit 2's complement representation of an integer is 1111 1111 1111 0101;   its decimal representation is__________ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=20",
+    "reference": "https://gateoverflow.in/39649/gate2016-1-7",
+    "answer": "-11",
+    "ranges": [
+      [
+        -11,
+        -11
+      ]
+    ]
+  },
+  {
+    "id": "dl-2016-CS-1-8",
+    "chapter": 6,
+    "topic": "State encoding",
+    "why": "The three occurrences of zero have different successors, so the cycle requires six internal states. Three flip-flops provide eight codes and suffice if the outputs are decoded. If two flip-flops must directly display the count, the three zero phases need two extra state bits. The recorded range covers both conventions.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 8,
+    "marks": 1,
+    "type": "NAT",
+    "text": "We want to design a synchronous counter that counts the sequence 0-1-0-2-0-3 and then repeats. The minimum number of J-K flip-flops required to implement this counter is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=20",
+    "reference": "https://gateoverflow.in/39670/gate2016-1-8",
+    "answer": "3–4",
+    "ranges": [
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "dl-2016-CS-1-30",
+    "chapter": 4,
+    "topic": "Cascaded mux algebra",
+    "why": "The first selector P chooses between 0 and R, so its output is PR. The second selector Q passes R′ when zero and PR when one. Combining the cases gives Q′R′ + PQR.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the two cascaded 2-to-1 multiplexers as shown in the figure. \n[img:dl69-0.jpg]  \n The minimal sum of products form of the output X is",
+    "options": [
+      "[latex]\\bar{P}\\bar{Q}+PQR[/latex]",
+      "[latex]\\bar{P}Q+QR[/latex]",
+      "[latex]PQ+\\bar{P}\\bar{Q}R[/latex]",
+      "[latex]\\bar{Q}\\bar{R}+PQR[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=20",
+    "reference": "https://gateoverflow.in/39722/gate2016-1-30",
+    "answer": "D"
+  },
+  {
+    "id": "dl-2016-CS-2-7",
+    "chapter": 8,
+    "topic": "Carry propagation",
+    "why": "To make adding one propagate through every position, choose a one in the low bit to generate a carry, then ones in all higher positions to pass it onward. The eight-bit pattern 11111111 represents −1 in two’s complement.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 7,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider an eight-bit ripple-carry adder for computing the sum of A and B, where A and B are integers represented in 2's complement form. If the decimal value of  A is one, the decimal value of B that leads to the longest latency for the sum to stabilize is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=20",
+    "reference": "https://gateoverflow.in/39575/gate2016-2-7",
+    "answer": "-1",
+    "ranges": [
+      [
+        -1,
+        -1
+      ]
+    ]
+  },
+  {
+    "id": "dl-2016-CS-2-8",
+    "chapter": 1,
+    "topic": "Even parity",
+    "why": "XOR both sides with x2 XOR x4 to get x1 XOR x3 = x2 XOR x4. Complementing both inputs on either side preserves that side’s XOR. This proves C. The all-ones assignment satisfies even parity and refutes the other three claims.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 8,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let, [latex]x_{1} \\oplus x_{2} \\oplus\nx_{3} \\oplus x_{4}=0[/latex] where [latex]x_{1},  x_{2} ,\nx_{3} , x_{4}[/latex]  are Boolean variables, and  [latex]\\oplus[/latex] is the XOR operator.\nWhich one of the following must always be TRUE?",
+    "options": [
+      "[latex]x_{1} x_{2} x_{3} x_{4}=0[/latex]",
+      "[latex]x_{1} x_{3}+ x_{2}=0[/latex]",
+      "[latex]\\bar{x}_{1}\\oplus \\bar{x}_{3}=\\bar{x}_{2}\\oplus \\bar{x}_{4}[/latex]",
+      "[latex]x_{1} +x_{2}+ x_{3}+ x_{4}=0[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=20",
+    "reference": "https://gateoverflow.in/39540/gate2016-2-8",
+    "answer": "C"
+  },
+  {
+    "id": "dl-2016-CS-2-9",
+    "chapter": 7,
+    "topic": "Duplicate zero",
+    "why": "Every one of the 65,536 two’s complement patterns denotes a distinct integer. Sign-magnitude has separate positive and negative zero patterns representing the same value. It therefore represents 65,535 distinct integers, a difference of one.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 9,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let X be the number of distinct 16-bit integers in 2's complement representation. Let Y be the number of distinct 16 bit integers in sign magnitude representation. Then X-Y is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=19",
+    "reference": "https://gateoverflow.in/39546/gate2016-2-9",
+    "answer": "1",
+    "ranges": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "dl-2017-CS-1-7",
+    "chapter": 7,
+    "topic": "Fixed-point limits",
+    "why": "Scale the unsigned n-bit code by 2⁻ᶠ. The smallest code 0 remains zero. The largest, 2ⁿ−1, becomes 2^(n−f)−2⁻ᶠ = 2ⁱ−2⁻ᶠ. This is one step below 2ⁱ.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 7,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The n-bit fixed-point representation of an unsigned real number real X uses f bits for the\nfraction part. Let i=n-f. The range of decimal values for X in this representation is",
+    "options": [
+      "[latex]2^{-f} \\; to \\;  2^{i}[/latex]",
+      "[latex]2^{-f} \\; to \\; (2^{i}-2^{-f})[/latex]",
+      "[latex]0 \\; to \\;  2^{i}[/latex]",
+      "[latex]0 \\; to \\;  (2^{i}-2^{-f})[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=17",
+    "reference": "https://gateoverflow.in/118287/gate2017-1-7",
+    "answer": "D"
+  },
+  {
+    "id": "dl-2017-CS-1-9",
+    "chapter": 8,
+    "topic": "Signed addition",
+    "why": "Signed overflow occurs if the inputs have equal signs and the result changes sign. Two negatives producing a positive give A7 B7 S7′. Two positives producing a negative give A7′ B7′ S7. OR the cases to obtain C. Carry out alone tests unsigned overflow.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 9,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "When two 8-bit numbers [latex]A_{7}....A_{0}[/latex] and [latex]B_{7}....B_{0}[/latex] in 2's complement representation (with [latex]A_{0}[/latex]\nand [latex]B_{0}[/latex] as the least significant bits ) are added using a ripple-carry adder, the sum bits\nobtained are  [latex]S_{7}....S_{0}[/latex] and the carry bits are  [latex]C_{7}....C_{0}[/latex]. An overflow is said to have occurred if",
+    "options": [
+      "the carry bit [latex]C_{7}[/latex] is 1",
+      "all the carry bits ([latex]C_{7}....C_{0}[/latex]) are 1",
+      "[latex](A_{7}B_{7}\\bar{S_{7}}+\\bar{A_{7}}\\bar{B_{7}}S_{7})[/latex]  is 1",
+      "[latex](A_{0}B_{0}\\bar{S_{0}}+\\bar{A_{0}}\\bar{B_{0}}S_{0})[/latex]\n is 1"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=17",
+    "reference": "https://gateoverflow.in/118289/gate2017-1-9",
+    "answer": "C"
+  },
+  {
+    "id": "dl-2017-CS-1-21",
+    "chapter": 2,
+    "topic": "Grouping optional cells",
+    "why": "Join the first and last columns across rows 01 and 11, using the optional corner of that rectangle. In the map’s ba and dc order, a stays zero and c stays one. The function a′c is NOR(a,c′). Since complements are supplied, one gate is sufficient.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 21,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the Karnaugh map given below, where x represents \"don't care\" and blank\nrepresents 0.\n[img:dl63-0.jpg]\n Assume for all inputs (a, b, c, d) the respective complements [latex](\\bar{a},\\bar{b},\\bar{c},\\bar{d})[/latex] are also available. The\nabove logic is implemented using 2-input NOR gates only. The minimum number of gates required\nis ____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=17",
+    "reference": "https://gateoverflow.in/118301/gate2017-1-21",
+    "answer": "1",
+    "ranges": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "dl-2017-CS-1-33",
+    "chapter": 5,
+    "topic": "Mixed flip-flops",
+    "why": "The next values are Q1⁺ = Q1 XOR Q0 and Q0⁺ = Q1. Evaluate both from the previous pair on each edge. Starting at 11 the sequence is 01, 10, 11, 01. The requested third and fourth values are 11 and 01.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 33,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a combination of T and D flip-flops connected as shown below. The output of the D flip-flop is connected to the input of the T flip-flop and the output of the T flip-flop is connected to the input of the D flip-flop \n[img:dl62-0.jpg]\n Initially, both [latex]Q_{0}[/latex] and [latex]Q_{1}[/latex]  are set to 1 (before the 1st clock cycle). The outputs",
+    "options": [
+      "[latex]Q_{1}Q_{0}[/latex]  after 3rd cycle are 11 and after the 4th cycle are 00 respectively",
+      "[latex]Q_{1}Q_{0}[/latex]  after 3rd cycle are 11 and after the 4th cycle are 01 respectively",
+      "[latex]Q_{1}Q_{0}[/latex]  after 3rd cycle are 00 and after the 4th cycle are 11 respectively",
+      "[latex]Q_{1}Q_{0}[/latex]  after 3rd cycle are 01 and after the 4th cycle are 01 respectively"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=16",
+    "reference": "https://gateoverflow.in/118315/gate2017-1-33",
+    "answer": "B"
+  },
+  {
+    "id": "dl-2017-CS-2-1",
+    "chapter": 7,
+    "topic": "Hexadecimal to octal",
+    "why": "Expand BCA9 to 1011 1100 1010 1001. Pad on the left and group from the right in threes to get 001 011 110 010 101 001. Reading each triple gives 136251 in octal.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 1,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The representation of the value of a 16-bit unsigned integer X in hexadecimal number system\nis BCA9. The representation of the value of X in octal number system is",
+    "options": [
+      "571244",
+      "736251",
+      "571247",
+      "136251"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=16",
+    "reference": "https://gateoverflow.in/118337/gate2017-2-1",
+    "answer": "D"
+  },
+  {
+    "id": "dl-2017-CS-2-12",
+    "chapter": 9,
+    "topic": "Estimating binary32",
+    "why": "Split the word into sign 0, exponent 01111100 and fraction 1101101 followed by zeros. The unbiased exponent is −3. The value is 1.8515625/8 ≈ 0.23145. Of the listed choices, 0.227 is closest.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 12,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Given the following binary number in 32-bit (single precision) IEEE-754 format:\n\n00111110011011010000000000000000\n\nThe decimal value closest to this floating-point number is",
+    "options": [
+      "1.45 * [latex]10^{1}[/latex]",
+      "1.45 * [latex]10^{-1}[/latex]",
+      "2.27 * [latex]10^{-1}[/latex]",
+      "2.27 * [latex]10^{1}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=16",
+    "reference": "https://gateoverflow.in/118434/gate2017-2-12",
+    "answer": "C"
+  },
+  {
+    "id": "dl-2017-CS-2-27",
+    "chapter": 1,
+    "topic": "Counterexample by absorption",
+    "why": "In C the outer y removes the need for the inner y and x′ eliminates the xz′ path. The left simplifies to x′y(w+w′) = x′y. At x = 0 and y = 1 this is one while the stated right side xy′ is zero.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 27,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "If w, x, y, z are Boolean variables, then which one of the following is INCORRECT ?",
+    "options": [
+      "wx +w(x + y) + x(x + y)=x + wy",
+      "[latex]\\overline{w\\bar{x}(y+\\bar{z})}+\\bar{w}x=\\bar{w}+x+\\bar{y}z[/latex]",
+      "[latex](w\\bar{x}(y+x\\bar{z})+\\bar{w}\\bar{x})y=x\\bar{y}[/latex]",
+      "(w+y)(wxy + wyz) = wxy + wyz"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=16",
+    "reference": "https://gateoverflow.in/118494/gate2017-2-27",
+    "answer": "C"
+  },
+  {
+    "id": "dl-2017-CS-2-28",
+    "chapter": 2,
+    "topic": "Minimum POS",
+    "why": "For a product of sums, group zeros with helpful don’t-cares. Cells 9,11,13,15 have w = z = 1 and give (w′+z′). Cells 4,6,12,14 have x = 1 and z = 0 and give (x′+z). Their product excludes every required zero and preserves all ones.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Given f(w,x,y,z) = [latex]\\sum_{m}[/latex]\n  (0,1,2,3,7,8,10) + [latex]\\sum_{d}[/latex]\n  (5,6,11,15), where d represents the don't care\ncondition in Karnaugh maps. Which of the following is a minimum product-of-sums (POS)\nform of f(w,x,y,z) ?",
+    "options": [
+      "f=[latex](\\bar{w}+\\bar{z})(\\bar{x}+z)[/latex]",
+      "f=[latex](\\bar{w}+z)(x+z)[/latex]",
+      "f=[latex](w+z)(\\bar{x}+z)[/latex]",
+      "f=[latex](w+\\bar{z})(\\bar{x}+z)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=16",
+    "reference": "https://gateoverflow.in/118370/gate2017-2-28",
+    "answer": "A"
+  },
+  {
+    "id": "dl-2017-CS-2-42",
+    "chapter": 6,
+    "topic": "Counter excitation",
+    "why": "A T input is one exactly where the corresponding state bit changes. The high bit changes only on 01 → 10, giving T1 = Q1′Q0. The low bit toggles in all states except 11, giving T0 = Q1′ + Q0′.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The next state table of a 2-bit saturating up-counter is given below. \n  [latex]\\begin{matrix} Q_{1} & Q_{0} & Q_{1}^{+} &Q_{0}^{+} \\\\ 0 & 0 & 0 & 1 \\\\ 0 & 1 & 1 & 0\\\\ 1 & 0 & 1 & 1\\\\ 1 & 1 & 1 & 1 \\end{matrix}[/latex] \n\n The counter is built as a synchronous sequential circuit using T flip-flops. The expression for [latex]T_1 \\; and \\; T_0[/latex] are",
+    "options": [
+      "[latex]T_{1}=Q_{1} Q_{0} , \\; \\; T_{0}=\\bar{Q_{1}}\\bar{Q_{0}}[/latex]",
+      "[latex]T_{1}=\\bar{Q_{1}} Q_{0} , \\; \\; T_{0}=\\bar{Q_{1}}+\\bar{Q_{0}}[/latex]",
+      "[latex]T_{1}=Q_{1} + Q_{0} , \\; \\; T_{0}=\\bar{Q_{1}}+\\bar{Q_{0}}[/latex]",
+      "[latex]T_{1}=Q_{1} Q_{0} , \\; \\; T_{0}=\\bar{Q_{1}}+\\bar{Q_{0}}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=15",
+    "reference": "https://gateoverflow.in/118557/gate2017-2-42",
+    "answer": "B"
+  },
+  {
+    "id": "dl-2018-CS-4",
+    "chapter": 1,
+    "topic": "XOR and XNOR",
+    "why": "In D, P XOR P′ is one, so the left side is Q′. P XNOR P′ is zero, and zero XNOR Q′ equals Q. The sides are opposite. The other options follow because complementing one XOR input flips the output and complementing both preserves it.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 4,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex]\\bigoplus[/latex] and [latex]\\bigodot[/latex] denote the Exclusive OR and Exclusive NOR operations, respectively. Which one of the following is NOT CORRECT?",
+    "options": [
+      "[latex]\\overline{P \\bigoplus Q}=P\\bigodot Q[/latex]",
+      "[latex]\\overline{P} \\bigoplus Q=P\\bigodot Q[/latex]",
+      "[latex]\\overline{P} \\bigoplus \\overline{Q}=P\\bigoplus Q[/latex]",
+      "[latex](P \\bigoplus \\overline{P})\\bigoplus  Q=(P\\bigodot\\overline{P})\\bigodot  \\overline{Q}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=14",
+    "reference": "https://gateoverflow.in/204078/gate2018-4",
+    "answer": "D"
+  },
+  {
+    "id": "dl-2018-CS-22",
+    "chapter": 6,
+    "topic": "Self-loops",
+    "why": "If the two old outputs are a,b, the next tuple is (in,a). A self-loop requires in = a and a = b. State 00 can hold with input zero and 11 with input one. Mixed states necessarily change, leaving two possibilities.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 22,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the sequential circuit shown in the figure, where both flip-flops used are positive edge-triggered D flip-flops.  \n [img:dl55-0.jpg] \n  The number of states in the state transition diagram of this circuit that have a transition back to the same state on some value of \"in\" is _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=14",
+    "reference": "https://gateoverflow.in/204096/gate2018-22",
+    "answer": "2",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "dl-2018-CS-33",
+    "chapter": 7,
+    "topic": "Fixed-point precision",
+    "why": "Three fractional bits give spacing 1/8 and a maximum of 31.875. Multiply each candidate by eight. The first two give integers 252 and 7, but the others give 96.8 and 24.008. Only the latter two lack an exact encoding.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 33,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the unsigned 8-bit fixed point binary Number System below, \n\n[latex]b_7  b_6  b_5  b_4  b_3 .  b_2  b_1  b_0[/latex] \n\nwhere the position of the binary point is between [latex]b_3 \\; and \\; b_2[/latex]. Assume [latex]b_7[/latex] is the most significant bit. Some of the decimal numbers listed below cannot be represented exactly in the above representation: \n\n(i) 31.500 (ii) 0.875 (iii) 12.100 (iv) 3.001 \n\nWhich one of the following statements is true?",
+    "options": [
+      "None of (i), (ii), (iii), (iv) can be exactly represented",
+      "Only (ii) cannot be exactly represented",
+      "Only (iii) and (iv) cannot be exactly represented",
+      "Only (i) and (ii) cannot be exactly represented"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=14",
+    "reference": "https://gateoverflow.in/204107/gate2018-33",
+    "answer": "C"
+  },
+  {
+    "id": "dl-2018-CS-49",
+    "chapter": 2,
+    "topic": "Essential prime implicants",
+    "why": "With the optional cells, 0 belongs uniquely to the maximal group (0,2,8,10), 5 to (5,7), and 9 to (8,9,10,11). Each therefore forces a prime implicant. Together they already cover all required ones, so there are exactly three essential primes.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 49,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the minterm list form of a Boolean function F given below. \n[latex]F(P,Q,R,S)=\\sum m(0,2,5,7,9,11)+d(3,8,10,12,14)[/latex] \n Here, m denotes a minterm and d denotes a don't care term. The number of essential prime\nimplicants of the function F  is ______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=14",
+    "reference": "https://gateoverflow.in/204124/gate2018-49",
+    "answer": "3",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "dl-2019-CS-4",
+    "chapter": 7,
+    "topic": "Encoding a negative integer",
+    "why": "Write 28 as 001C hexadecimal in sixteen bits. Complement all bits to get FFE3 and add one to get FFE4. In binary this is 1111 1111 1110 0100.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 4,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In 16-bit 2's complement representation, the decimal number -28 is:",
+    "options": [
+      "1111 1111 0001 1100",
+      "0000 0000 1110 0100",
+      "1111 1111 1110 0100",
+      "1000 0000 1110 0100"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=12",
+    "reference": "https://gateoverflow.in/302844/gate2019-cs-4",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "dl-2019-CS-6",
+    "chapter": 1,
+    "topic": "Testing identities",
+    "why": "Try x = 1, y = 1, z = 0. In B the left side is 1 XOR 0 = 1 and the right is 1 XOR 1 = 0. XOR itself is associative, equals OR on disjoint inputs and is the complement of equality. The remaining identities hold.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 6,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following is NOT a valid identity?",
+    "options": [
+      "[latex](x\\oplus y)\\oplus z=x\\oplus (y\\oplus z)[/latex]",
+      "[latex](x+ y)\\oplus z=x\\oplus (y+z)[/latex]",
+      "[latex]x\\oplus y=x+y, \\; if \\; xy=0[/latex]",
+      "[latex]x\\oplus y=(xy+x'y')'[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=12",
+    "reference": "https://gateoverflow.in/302842/gate2019-cs-6",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "dl-2019-CS-8",
+    "chapter": 8,
+    "topic": "Difference width",
+    "why": "The largest input magnitude is M = 2^(n−1)−1. Subtracting −M from M gives 2M = 2ⁿ−2. That needs n magnitude bits in the worst case. Keep one more bit for the sign, giving n+1 bits in total.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 8,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider Z = X - Y where X, Y and Z are all in sign-magnitude form. X and Y are each represented in n bits. To avoid overflow, the representation of Z would require a minimum of:",
+    "options": [
+      "n bits",
+      "n-1 bits",
+      "n+1 bits",
+      "n+2 bits"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=12",
+    "reference": "https://gateoverflow.in/302840/gate2019-cs-8",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "dl-2019-CS-30",
+    "chapter": 3,
+    "topic": "XOR of on-sets",
+    "why": "The first gate keeps minterms common to f1 and f2, namely 2,8,14. XOR with f3 toggles 2,7,11,14. The common 2 and 14 cancel, 8 remains, and 7 and 11 are added.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider three 4-variable functions [latex]f_1,f_2 \\; and \\; f_3[/latex], which are expressed in sum-of-minterms\n\n[latex]f_1=\\Sigma (0,2,5,8,14)[/latex]\n\n[latex]f_2=\\Sigma (2,3,6,8,14,15)[/latex]\n\n[latex]f_3=\\Sigma (2,7,11,14)[/latex] \n\nFor the following circuit with one AND gate and one XOR gate, the output function f can be expressed as: \n[img:dl49-0.jpg]",
+    "options": [
+      "[latex]\\Sigma (7,8,11)[/latex]",
+      "[latex]\\Sigma (2,7,8,11,14)[/latex]",
+      "[latex]\\Sigma (2,14)[/latex]",
+      "[latex]\\Sigma (0,2,3,5,6,7,8,11,14,15)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=12",
+    "reference": "https://gateoverflow.in/302818/gate2019-cs-30",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "dl-2019-CS-50",
+    "chapter": 3,
+    "topic": "NOR implementation",
+    "why": "The listed cells satisfy B = D for variables ABCD. Form the two mismatch terms B′D and BD′ with NOR(B,D′) and NOR(B′,D). A third NOR complements their union to give equality. One intermediate gate and a literal cannot cover both separated mismatch cases.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 50,
+    "marks": 2,
+    "type": "NAT",
+    "text": "What is the minimum number of 2-input NOR gates required to implement 4-variable function expressed in sum-of-minterms form as [latex]f = \\Sigma (0, 2, 5, 7, 8, 10, 13, 15)[/latex]? Assume that all the inputs and their complements are available. Answer ________ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=12",
+    "reference": "https://gateoverflow.in/302798/gate2019-cs-50",
+    "answer": "3",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "dl-2020-CS-19",
+    "chapter": 4,
+    "topic": "Select lines",
+    "why": "Each select pattern chooses one source register. Four bits distinguish only sixteen sources. Five bits give exactly 32 choices. The register width affects the number of parallel data paths, while all paths share the same five selectors.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 19,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A multiplexer is placed between a group of 32 registers and an accumulator to regulate data movement such that at any given point in time the content of only one register will move to the accumulator. The number of select lines needed for the multiplexer is ______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=11",
+    "reference": "https://gateoverflow.in/333212/gate2020-cs-19",
+    "answer": "5",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "dl-2020-CS-20",
+    "chapter": 4,
+    "topic": "One-hot decoder",
+    "why": "Byte addressing gives 1024 separate locations. A one-hot decoder needs one output for each location and log₂1024 = 10 binary inputs. Adding these line counts gives 1034.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 20,
+    "marks": 1,
+    "type": "NAT",
+    "text": "If there are m input lines and n output lines for a decoder that is used to uniquely address a byte addressable 1 KB RAM, then the minimum value of m+n is ________ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=11",
+    "reference": "https://gateoverflow.in/333211/gate2020-cs-20",
+    "answer": "1034",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        1034,
+        1034
+      ]
+    ]
+  },
+  {
+    "id": "dl-2020-CS-28",
+    "chapter": 3,
+    "topic": "Reading a circuit",
+    "why": "The inverter and AND produce b′c. The final OR gives a + b′c. Setting a to one supplies minterms 4 through 7. For a = 0 only b = 0 and c = 1 works, adding minterm 1.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the Boolean function [latex]z(a,b,c)[/latex]. \n[img:dl45-0.jpg]\nWhich one of the following minterm lists represents the circuit given above?",
+    "options": [
+      "[latex]z=\\Sigma (0,1,3,7)[/latex]",
+      "[latex]z=\\Sigma (1,4,5,6,7)[/latex]",
+      "[latex]z=\\Sigma (2,4,5,6,7)[/latex]",
+      "[latex]z=\\Sigma (2,3,5)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=11",
+    "reference": "https://gateoverflow.in/333203/gate2020-cs-28",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "dl-2020-CS-29",
+    "chapter": 9,
+    "topic": "Floating division",
+    "why": "The first register is 1.25 × 2⁵ = 40. The second is −1.25 × 2³ = −10. Their quotient is −4 = −1.0 × 2². A sign bit of one, biased exponent 129 and zero fraction encode C0800000.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 29,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider three registers R1, R2, and R3 that store numbers in IEEE-754 single precision floating point format. Assume that R1 and R2 contain the values (in hexadecimal notation) 0x42200000 and 0xC1200000, respectively. \n\nIf [latex]R3=\\frac{R1}{R2}[/latex], what is the value stored in R3?",
+    "options": [
+      "0x40800000",
+      "0xC0800000",
+      "0x83400000",
+      "0xC8500000"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=11",
+    "reference": "https://gateoverflow.in/333202/gate2020-cs-29",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "dl-2021-CS-1-6",
+    "chapter": 7,
+    "topic": "Radix conversion",
+    "why": "The ternary value is 2 × 3² + 1 × 3 + 0 = 21 in decimal. Divide by 16 to get quotient 1 and remainder 5. The hexadecimal digits are therefore 15.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 6,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let the representation of a number in base 3 be 210. What is the hexadecimal representation of the number?",
+    "options": [
+      "15",
+      "21",
+      "D2",
+      "528"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=9",
+    "reference": "https://gateoverflow.in/357446/gate-cse-2021-set-1-question-6",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dl-2021-CS-1-24",
+    "chapter": 9,
+    "topic": "Signed significand",
+    "why": "The sign bit is one and the exponent field is 129, giving power 2. Restore the implicit leading one to get 1.1111₂. Moving the point two positions yields 111.11₂ = 7.75. Apply the sign to obtain −7.75.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 24,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the following representation of a number in IEEE 754 single-precision floating point format with a bias of 127.\n\nS:1\nE:10000001\nF:11110000000000000000000\n\nHere, S,E and F denote the sign, exponent, and fraction components of the floating point representation.\n\nThe decimal value corresponding to the above representation (rounded to 2 decimal places) is ____________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=9",
+    "reference": "https://gateoverflow.in/357427/gate-cse-2021-set-1-question-24",
+    "answer": "-7.75",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        -7.75,
+        -7.75
+      ]
+    ]
+  },
+  {
+    "id": "dl-2021-CS-1-28",
+    "chapter": 6,
+    "topic": "T counter trace",
+    "why": "The toggle inputs in P,Q,R order are R, P′ and Q′. At each edge XOR these with the old state. From 000 the toggle mask 011 produces 011. The next mask 110 produces 101. The mask 101 then returns the counter to 000.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a 3-bit counter, designed using T flip-flops, as shown below:\n[img:dl41-0.jpg]\n\nAssuming the initial state of the counter given by PQR as 000, what are the next three states?",
+    "options": [
+      "011, 101, 000",
+      "001, 010, 111",
+      "011, 101, 111",
+      "001, 010, 000"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=9",
+    "reference": "https://gateoverflow.in/357423/gate-cse-2021-set-1-question-28",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dl-2021-CS-1-42",
+    "chapter": 1,
+    "topic": "Complementing a product",
+    "why": "De Morgan gives X′Y′Z′ + XY′ + YZ′, exactly D. When Z is zero these terms cover every XY pair. When Z is one only XY′ survives. Thus F′ = Z′+XY′, option B. Distributing gives (X+Z′)(Y′+Z′), option C. A fails at X,Y,Z = 0,1,0.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 42,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider the following Boolean expression.\n\n[latex]F=(X+Y+Z)(\\overline X +Y)(\\overline Y +Z)[/latex]\n\nWhich of the following Boolean expressions is/are equivalent to [latex]\\overline F[/latex] (complement of [latex]F[/latex])?",
+    "options": [
+      "[latex](\\overline X +\\overline Y +\\overline Z)(X+\\overline Y)(Y+\\overline Z)[/latex]",
+      "[latex]X\\overline Y + \\overline Z[/latex]",
+      "[latex](X+\\overline Z)(\\overline Y +\\overline Z)[/latex]",
+      "[latex]X\\overline Y +Y\\overline Z + \\bar  X \\bar Y \\bar Z[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=9",
+    "reference": "https://gateoverflow.in/357409/gate-cse-2021-set-1-question-42",
+    "answer": "BCD",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dl-2021-CS-2-4",
+    "chapter": 9,
+    "topic": "Smallest normal",
+    "why": "Exponent field zero is reserved for zero and subnormal values. The first normal exponent field is 00000001, representing 1−127 = −126. Clear every fraction bit for the smallest significand 1.0. The resulting value is 2⁻¹²⁶.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 4,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The format of the single-precision floating point representation of a real number as per the IEEE 754 standard is as follows:\n\n[latex]\\begin{array}{|c|c|c|} \\hline \\text{sign} & \\text{exponent} & \\text{mantissa} \\\\ \\hline \\end{array}[/latex]\n\nWhich one of the following choices is correct with respect to the smallest normalized positive number represented using the standard?",
+    "options": [
+      "exponent = 00000000 and mantissa = 0000000000000000000000000",
+      "exponent = 00000000 and mantissa = 0000000000000000000000001",
+      "exponent = 00000001 and mantissa = 0000000000000000000000000",
+      "exponent = 00000001 and mantissa = 0000000000000000000000001"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=8",
+    "reference": "https://gateoverflow.in/357536/gate-cse-2021-set-2-question-4",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dl-2021-CS-2-5",
+    "chapter": 4,
+    "topic": "Mux implementation",
+    "why": "For each selector yz compare the outputs at x = 0 and 1. Minterm pairs (0,4) and (1,5) both give constant one. Pair (2,6) gives x and (3,7) gives x′. The required data inputs are 1,1,x,x′, as in A.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 5,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following circuits implements the Boolean function given below?\n\n[latex]f(x,y,z) = m_0+m_1+m_3+m_4+m_5+m_6[/latex]\n\nwhere [latex]m_i[/latex] is the [latex]i^{th}[/latex] minterm.\n[img:dl38-0.jpg]",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=8",
+    "reference": "https://gateoverflow.in/357535/gate-cse-2021-set-2-question-5",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dl-2021-CS-2-18",
+    "chapter": 7,
+    "topic": "Binary fractions",
+    "why": "Use negative powers of two after the point. The set bits give 1/2 + 1/4 + 1/16 = 0.8125. Matching the decimal positions gives x = 1 and y = 2, so enter 3.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 18,
+    "marks": 1,
+    "type": "NAT",
+    "text": "If [latex]x[/latex] and [latex]y[/latex] are two decimal digits and [latex](0.1101)_2 = (0.8xy5)_{10}[/latex], the decimal value of [latex]x+y[/latex] is ___________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=8",
+    "reference": "https://gateoverflow.in/357522/gate-cse-2021-set-2-question-18",
+    "answer": "3",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "dl-2021-CS-2-44",
+    "chapter": 7,
+    "topic": "Byte ordering",
+    "why": "Let the little-endian numerical value have high byte H and low byte L. Reading those same bytes in reverse order changes 256H+L to 256L+H. Their difference is 255(H−L), so H must exceed L by one. This holds for 66 versus 65 and 01 versus 00.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 44,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "If the numerical value of a 2-byte unsigned integer on a little endian computer is 255 more than that on a big endian computer, which of the following choices represent(s) the unsigned integer on a little endian computer?",
+    "options": [
+      "0x6665",
+      "0x0001",
+      "0x4243",
+      "0x0100"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=8",
+    "reference": "https://gateoverflow.in/357496/gate-cse-2021-set-2-question-44",
+    "answer": "AD",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "dl-2021-CS-2-52",
+    "chapter": 2,
+    "topic": "Literal count",
+    "why": "For x = 0 and y = 0 use x′y′. For x = 1 the term xy supplies y, while wz supplies the other way to get one. Test w = y = 1 to obtain x+z as required. Thus x′y′ + xy + wz works. Minterms 0, 6 and 13 cannot share a legal group pairwise, and no single literal suffices for any of them. Three two-literal terms are minimal.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 52,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a Boolean function [latex]f(w,x,y,z) [/latex] such that  \n\n[latex]\\begin{array}{lll} f(w,0,0,z) & = & 1 \\\\ f(1,x,1,z) & =& x+z \\\\ f(w,1,y,z) & = & wz +y \\end{array}[/latex]\n\nThe number of literals in the minimal sum-of-products expression of  [latex]f [/latex] is ________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=8",
+    "reference": "https://gateoverflow.in/357485/gate-cse-2021-set-2-question-52",
+    "answer": "6",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "dl-2022-CS-18",
+    "chapter": 8,
+    "topic": "Two’s complement addition",
+    "why": "Four bits cover −8 through 7. Decode the pairs and add before truncating. The results are −5−2 = −7, −4−6 = −10, 3+4 = 7 and −7−1 = −8. Only the second result is out of range.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 18,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let R1 and R2 be two 4-bit registers that store numbers in 2's complement form. For the operation R1+R2, which one of the following values of R1 and R2 gives an arithmetic overflow?",
+    "options": [
+      "R1 = 1011 and R2 = 1110",
+      "R1 = 1100 and R2 = 1010",
+      "R1 = 0011 and R2 = 0100",
+      "R1 = 1001 and R2 = 1111"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "B",
+    "scan": "dl34.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "dl-2022-CS-41",
+    "chapter": 9,
+    "topic": "Binary32 comparisons",
+    "why": "The three words decode to A = −12, B = 36 and C = 12. Thus A+C = 0, B = 3C and B−C = 24. A+B is 24, which differs from C. The false equality is B.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 41,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider three floating point numbers A, B and C stored in registers  [latex]R_A[/latex],  [latex]R_B[/latex] and  [latex]R_C[/latex], respectively as per IEEE-754 single precision floating point format. The 32-bit content stored in these registers (in hexadecimal form) are as follows.\n\n [latex]R_A=0xC1400000[/latex]\n[latex]R_B=0x42100000[/latex]\n[latex]R_C=0x41400000[/latex]\n\n Which one of the following is FALSE?",
+    "options": [
+      "[latex]A+C=0[/latex]",
+      "[latex]C=A+B[/latex]",
+      "[latex]B=3C[/latex]",
+      "[latex](B-C) \\gt 0[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "B",
+    "scan": "dl33.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "dl-2023-CS-21",
+    "chapter": 5,
+    "topic": "Feedback latch",
+    "why": "When S is zero, the selected input is the existing output, so the stored bit holds. When S is one the other input passes through continuously. This level-sensitive behavior implements a D latch.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 21,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The output of a 2-input multiplexer is connected back to one of its inputs as shown\nin the figure.\n[img:dl32-0.jpg]\nMatch the functional equivalence of this circuit to one of the following options.",
+    "options": [
+      "D Flip-flop",
+      "D Latch",
+      "Half-adder",
+      "Demultiplexer"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "B",
+    "scan": "dl32.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "dl-2023-CS-32",
+    "chapter": 7,
+    "topic": "Changing base",
+    "why": "First evaluate 132 in base four as 16 + 3 × 4 + 2 = 30. In base five, 30 = 1 × 25 + 1 × 5 + 0. Enter the digits 110, since the requested representation is in base five.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 32,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A particular number is written as 132 in radix-4 representation. The same number\nin radix-5 representation is _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "110",
+    "scan": "dl31.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "ranges": [
+      [
+        110,
+        110
+      ]
+    ]
+  },
+  {
+    "id": "dl-2023-CS-43",
+    "chapter": 6,
+    "topic": "Reachable states",
+    "why": "Update all three bits together using Q1⁺ = Q1 XOR Q3′, Q2⁺ = Q1 and Q3⁺ = Q3 XOR Q2. The cycle is 011 → 000 → 100 → 010 → 101 → 111 → 110 → 011. Only 001 is absent, and the repeated start precludes any later new state.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 43,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a sequential digital circuit consisting of T flip-flops and D flip-flops as\nshown in the figure. CLKIN is the clock input to the circuit. At the beginning,\nQ1, Q2 and Q3 have values 0, 1 and 1, respectively.\n[img:dl30-0.jpg]\nWhich one of the given values of (Q1, Q2, Q3) can NEVER be obtained with this\ndigital circuit?",
+    "options": [
+      "(0, 0, 1)",
+      "(1, 0, 0)",
+      "(1, 0, 1)",
+      "(1, 1, 1)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "A",
+    "scan": "dl30.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "dl-2023-CS-44",
+    "chapter": 4,
+    "topic": "Truth table programming",
+    "why": "Absorb A′C′ into A′ to obtain A′ + AB′C. B selects the bank and AC selects within each bank. For B = 0 the outputs in AC order 00,01,10,11 are 1,1,0,1. For B = 1 they are 1,1,0,0. Concatenate the two groups to obtain C.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 44,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A Boolean digital circuit is composed using two 4-input multiplexers (M1 and M2)\nand one 2-input multiplexer (M3) as shown in the figure. X0-X7 are the inputs of\nthe multiplexers M1 and M2 and could be connected to either 0 or 1. The select\nlines of the multiplexers are connected to Boolean variables A, B and C as shown.\n[img:dl29-0.jpg]\nWhich one of the following set of values of (X0, X1, X2, X3, X4, X5, X6, X7) will\nrealise the Boolean function [latex] \\bar{A}+\\bar{A}\\cdot \\bar{C}+A\\cdot \\bar{B}\\cdot C[/latex] ?",
+    "options": [
+      "(1, 1, 0, 0, 1, 1, 1, 0)",
+      "(1, 1, 0, 0, 1, 1, 0, 1)",
+      "(1, 1, 0, 1, 1, 1, 0, 0)",
+      "(0, 0, 1, 1, 0, 1, 1, 1)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "C",
+    "scan": "dl29.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "dl-2023-CS-45",
+    "chapter": 9,
+    "topic": "Scaling by powers of two",
+    "why": "C1800000 represents −16. Multiplication by −2⁴ flips Q’s sign and increases its biased exponent from 126 to 130. No significand change is needed. Reattach the original fraction to get C15C2EF4.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 45,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the IEEE-754 single precision floating point numbers\nP=0xC1800000 and Q=0x3F5C2EF4.\n\nWhich one of the following corresponds to the product of these numbers\n(i.e., P x Q), represented in the IEEE-754 single precision format?",
+    "options": [
+      "0x404C2EF4",
+      "0x405C2EF4",
+      "0xC15C2EF4",
+      "0xC14C2EF4"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "C",
+    "scan": "dl28.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "dl-2024-CS-1-13",
+    "chapter": 8,
+    "topic": "Range checking",
+    "why": "Five signed bits give −16 through 15. A is 10 and B is 26−32 = −6. The four mathematical results are 4, 16, −16 and −12. Only 16 is outside the range, so choose A−B.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 13,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a system that uses 5 bits for representing signed integers in 2's complement format. In this system, two integers [latex]A [/latex] and [latex]B [/latex] are represented as [latex]A=01010 [/latex] and [latex]B=11010 [/latex]. Which one of the following operations will result in either an arithmetic overflow or an arithmetic underflow?",
+    "options": [
+      "[latex]A+B [/latex]",
+      "[latex]A-B [/latex]",
+      "[latex]B-A [/latex]",
+      "[latex]2 * B [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "B",
+    "scan": "dl27.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dl-2024-CS-1-28",
+    "chapter": 3,
+    "topic": "Propagation glitch",
+    "why": "At steady state the AND sees X and X′, so Y is zero. On a rising edge the direct input can reach one while the inverter still outputs one. That overlap creates a brief high pulse. On a falling edge the direct input goes low first, so no comparable pulse occurs.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 28,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Consider the circuit shown below where the gates may have propagation delays.\nAssume that all signal transitions occur instantaneously and that wires have no\ndelays. Which of the following statements about the circuit is/are CORRECT?\n[img:dl26-0.webp]",
+    "options": [
+      "With no propagation delays, the output Y is always logic Zero",
+      "With no propagation delays, the output Y is always logic One",
+      "With propagation delays, the output Y can have a transient logic One after X\ntransitions from logic Zero to logic One",
+      "With propagation delays, the output Y can have a transient logic Zero after X\ntransitions from logic One to logic Zero"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "AC",
+    "scan": "dl26.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dl-2024-CS-1-47",
+    "chapter": 2,
+    "topic": "Majority cover",
+    "why": "The missing minterms 0,1,2,4 give the maxterm list in A. Pair 3,5 and 6 individually with 7 to get YZ, XZ and XY. This is the three-input majority function. Holding any two inputs at opposite values makes the output follow the third, so all inputs matter.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 47,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a Boolean expression given by [latex] F(X, Y, Z)=\\Sigma(3,5,6,7) [/latex].\n\nWhich of the following statements is/are CORRECT?",
+    "options": [
+      "[latex]F(X, Y, Z)=\\Pi(0,1,2,4)[/latex]",
+      "[latex]F(X, Y, Z)=X Y+Y Z+X Z[/latex]",
+      "[latex] F(X, Y, Z) [/latex] is independent of input [latex] Y [/latex]",
+      "[latex] F(X, Y, Z) [/latex] is independent of input [latex] X [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "AB",
+    "scan": "dl25.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dl-2024-CS-1-64",
+    "chapter": 4,
+    "topic": "Cascaded selectors",
+    "why": "Both data inputs of M1 are one, so A cannot change its output. Both M2 inputs are zero, so B is equally free. Set C = 0 to select M1. The two free selectors yield 2 × 2 = 4 combinations.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 64,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a digital logic circuit consisting of three 2-to-1 multiplexers M1, M2, and M3 as shown below. [latex] X_1 [/latex] and [latex] X_2 [/latex] are inputs of [latex] M_1 [/latex]. [latex] X_3 [/latex] and [latex] X_4 [/latex] are inputs of [latex] M_2 [/latex]. [latex] A, B [/latex], and [latex] C [/latex] are select lines of [latex] M_1, M_2 [/latex], and [latex] M_3 [/latex], respectively.\n[img:dl24-0.webp]\n\nFor an instance of inputs X1 = 1, X2 = 1, X3 = 0, and X4 = 0, the number of combinations of A, B, C that give the output Y = 1 is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "4",
+    "scan": "dl24.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "dl-2024-CS-2-14",
+    "chapter": 9,
+    "topic": "Largest finite value",
+    "why": "All signs are positive. An exponent of 255 with a nonzero fraction encodes NaN in C. The largest finite exponent is 254. B combines that exponent with all fraction bits set, giving (2−2⁻²³) × 2¹²⁷. A and D use exponent 127 and are much smaller.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The format of a single-precision floating-point number as per the\nIEEE 754 standard is:    \n[img:dl23-0.webp]\nChoose the largest floating-point number among the following options.",
+    "options": [
+      "0  |  01111111  |  11111111111111111111111",
+      "0  |  11111110  |  11111111111111111111111",
+      "0  |  11111111  |  11111111111111111111111",
+      "0  |  01111111  |  00000000000000000000000"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "B",
+    "scan": "dl23.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dl-2024-CS-2-30",
+    "chapter": 1,
+    "topic": "Boolean laws",
+    "why": "AND with one preserves x and OR with its complement produces one. OR with one always produces one, so B fails at zero. Idempotence gives x AND x = x, so C fails at one. The question asks for the two false statements.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 30,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "For a Boolean variable [latex]x[/latex], which of the following statements is/are FALSE?",
+    "options": [
+      "[latex]x.1 = x[/latex]",
+      "[latex]x+1 = x[/latex]",
+      "[latex]x.x= 0[/latex]",
+      "[latex]x+\\bar{x}= 1[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "BC",
+    "scan": "dl22.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dl-2024-CS-2-49",
+    "chapter": 7,
+    "topic": "Radix conversion",
+    "why": "Evaluate 224 in base five as 2 × 25 + 2 × 5 + 4 = 64. Octal 100 equals 8² and base-seven 121 equals 49+14+1, both 64. Hexadecimal 50 is 5 × 16 = 80, so C is the exception.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 49,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Which of the following is/are EQUAL to 224 in radix-5 (i.e., base-5) notation?",
+    "options": [
+      "64 in radix-10",
+      "100 in radix-8",
+      "50 in radix-16",
+      "121 in radix-7"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "ABD",
+    "scan": "dl21.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dl-2024-CS-2-50",
+    "chapter": 3,
+    "topic": "Combining truth sets",
+    "why": "AND intersects the first two on-sets, giving {3,5,7,11,13}. OR unites the other two to give {0,1,2,4,6,11,13}. XOR removes the shared 11 and 13. The result is one at 0 through 7 and zero at 8 through 15. These give C in minterms and D in maxterms.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 50,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider 4-variable functions [latex] f_1, f_2, f_3, f_4 [/latex] expressed in sum-of-minterms form as given below.\n\n [latex]\n\\begin{aligned}\n& f_1=\\sum(0,2,3,5,7,8,11,13) \\\\\n& f_2=\\sum(1,3,5,7,11,13,15) \\\\\n& f_3=\\sum(0,1,4,11) \\\\\n& f_4=\\sum(0,2,6,13)\n\\end{aligned}\n [/latex] \n\n[img:dl20-0.webp]\n\nWith respect to the circuit given above, which of the following options is/are CORRECT?",
+    "options": [
+      "[latex]\\boldsymbol{Y}=\\sum(0,1,2,11,13)[/latex]",
+      "[latex]\\boldsymbol{Y}=\\Pi(3,4,5,6,7,8,9,10,12,14,15)[/latex]",
+      "[latex]\\boldsymbol{Y}=\\sum(0,1,2,3,4,5,6,7)[/latex]",
+      "[latex]\\boldsymbol{Y}=\\Pi(8,9,10,11,12,13,14,15)[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "CD",
+    "scan": "dl20.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "dl-2025-CS-1-24",
+    "chapter": 1,
+    "topic": "Majority function",
+    "why": "When a = b, their majority with any third input is a. When they differ, it is the third input. This proves B. In D, X(a,c,c) = c and the original majority agrees with at least one of a and c, so it survives. A fails for (0,0,0,1,1) and C for (1,1,0,0).",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 24,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Let [latex]X[/latex] be a 3-variable Boolean function that produces output as '1' when at least two of the input variables are '1'. Which of the following statement(s) is/are CORRECT, where [latex]a, b, c, d, e[/latex] are Boolean variables?",
+    "options": [
+      "[latex]X(a, b, X(c, d, e)) = X(X(a, b, c), d, e)[/latex]",
+      "[latex]X(a, b, X(a, b, c)) = X(a, b, c)[/latex]",
+      "[latex]X(a, b, X(a, c, d)) = (X(a, b, a) \\text{ AND } X(c, d, c))[/latex]",
+      "[latex]X(a, b, c) = X(a, X(a, b, c), X(a, c, c))[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "BD",
+    "scan": "dl19.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "dl-2025-CS-1-25",
+    "chapter": 7,
+    "topic": "Sign extension",
+    "why": "The four-bit pattern 1010 means −8+2 = −6. To increase the width without changing its value, replicate the leading sign bit in every new position. This gives FA in eight bits and FFFA in sixteen bits, matching B and D.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 25,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "The number [latex]-6[/latex] can be represented as 1010 in 4-bit 2's complement representation. Which of the following is/are CORRECT 2's complement representation(s) of [latex]-6[/latex]?",
+    "options": [
+      "1000 1010 in 8-bits",
+      "1111 1010 in 8-bits",
+      "1000 0000 0000 1010 in 16-bits",
+      "1111 1111 1111 1010 in 16-bits"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "BD",
+    "scan": "dl18.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "dl-2025-CS-1-42",
+    "chapter": 2,
+    "topic": "Essential groups",
+    "why": "Group 0,4,8,12 for b1′b0′ and 0,2,8,10 for b2′b0′. Minterm 11 can only pair with 10, giving b3 b2′ b1. These three groups cover exactly the seven required cells. Omitting the pair loses 11.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following four-variable Boolean function in sum-of-product form\n\n [latex]F(b_3, b_2, b_1, b_0) = \\sum(0, 2, 4, 8, 10, 11, 12)[/latex].\n\nWhere the value of the function is computed by considering [latex]b_3b_2b_1b_0[/latex] as a 4-bit binary number, where [latex]b_3[/latex] denotes the most significant bit and [latex]b_0[/latex] denotes the least significant bit. Note that there are no don't care terms. Which ONE of the following options is the CORRECT minimized Boolean expression for [latex]F[/latex]?",
+    "options": [
+      "[latex] \\bar{b_1} \\bar{b_0} + \\bar{b_2} \\bar{b_0} + b_1 \\bar{b_2} b_3 [/latex]",
+      "[latex] \\bar{b_1} \\bar{b_0} + \\bar{b_2} \\bar{b_0} [/latex]",
+      "[latex] \\bar{b_2} \\bar{b_0} + b_1 b_2 b_3 [/latex]",
+      "[latex] \\bar{b_0} \\bar{b_2} + \\bar{b_3} [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "A",
+    "scan": "dl17.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "dl-2025-CS-1-60",
+    "chapter": 6,
+    "topic": "Johnson counter",
+    "why": "The next tuple in Q0 to Q3 order is (Q3′,Q0,Q1,Q2). Starting at zero gives 0000 → 1000 → 1100 → 1110 → 1111 → 0111 → 0011 → 0001 → 0000. Four shifts complement every bit and eight restore it. There are seven other states, or eight including the start. The official key accepts both counts.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 60,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the given sequential circuit designed using D-Flip-flops. The circuit is initialized with some value (initial state). The number of distinct states the circuit will go through before returning back to the initial state is _________. (Answer in integer)\n[img:dl16-0.webp]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "7–8",
+    "scan": "dl16.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        7,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "dl-2025-CS-2-31",
+    "chapter": 3,
+    "topic": "Logic gate reduction",
+    "why": "The three paths entering the OR give (XY)′, X′ and XY′. By De Morgan the first already includes X′ and Y′. Both additional terms are absorbed. A, B and C all describe X′+Y′. At X = Y = 1, D would incorrectly give one.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 31,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Consider the following logic circuit diagram.\n\n[img:dl15-0.webp]\n\nWhich is/are the CORRECT option(s) for the output function [latex]F [/latex]?",
+    "options": [
+      "[latex]\\overline{XY} [/latex]",
+      "[latex]\\overline{X} + \\overline{Y} + X \\overline{Y} [/latex]",
+      "[latex]\\overline{XY} + \\overline{X} + X \\overline{Y} [/latex]",
+      "[latex]X + \\overline{Y} [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "ABC",
+    "scan": "dl15.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "dl-2025-CS-2-32",
+    "chapter": 8,
+    "topic": "Booth recoding",
+    "why": "Append an initial zero on the right of Q. Booth’s rule adds on 01 and subtracts on 10. Equal pairs cost no arithmetic operation. Scanning the multiplier 1010 0100 1010 1010 from the right, the four nibbles contribute 3, 4, 3 and 3 changes, including their right boundaries. The sum is 13.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 32,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The following two signed 2's complement numbers (multiplicand [latex]M [/latex] and multiplier [latex]Q [/latex]) are being multiplied using Booth's algorithm: \n\n[latex]\nM: 1100 \\, 1101 \\, 1110 \\, 1101 \\quad \\text{and} \\quad Q: 1010 \\, 0100 \\, 1010 \\, 1010\n[/latex]\n\nThe total number of addition and subtraction operations to be performed is ________. (Answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "13",
+    "scan": "dl14.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "ranges": [
+      [
+        13,
+        13
+      ]
+    ]
+  },
+  {
+    "id": "dl-2025-CS-2-34",
+    "chapter": 6,
+    "topic": "Frequency division",
+    "why": "Each ripple stage divides frequency by two, so the fourth output period is sixteen input periods. Divide 64 microseconds by 16 to get 4 microseconds per input cycle. Its reciprocal is 250,000 Hz = 250 kHz.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 34,
+    "marks": 1,
+    "type": "NAT",
+    "text": "In a 4-bit ripple counter, if the period of the waveform at the last flip-flop is 64 microseconds, then the frequency of the ripple counter in kHz is ________. (Answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "250",
+    "scan": "dl13.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "ranges": [
+      [
+        250,
+        250
+      ]
+    ]
+  },
+  {
+    "id": "dl-2025-CS-2-43",
+    "chapter": 2,
+    "topic": "Wraparound adjacency",
+    "why": "The four corners form a single wraparound group with x = z = 0. The four central ones have x = z = 1. Together they give x′z′ + xz, independent of w and y. A expands the corner group into its four minterms and D keeps the compact form.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 43,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Given the following Karnaugh Map for a Boolean function [latex]F(w, x, y, z) [/latex]:   \n[img:dl12-0.webp]\n\nWhich one or more of the following Boolean expression(s) represent(s) [latex]F [/latex]?",
+    "options": [
+      "[latex]\\bar{w} \\bar{x} \\bar{y} \\bar{z} + w \\bar{x} \\bar{y} \\bar{z} + \\bar{w} \\bar{x} y\\bar{z} + w \\bar{x} y \\bar{z}  + xz [/latex]",
+      "[latex]\\bar{w} \\bar{x} \\bar{y} \\bar{z} + \\bar{w} \\bar{x} y \\bar{z} + w \\bar{x} yz + xz [/latex]",
+      "[latex]\\bar{w} \\bar{x} \\bar{y} \\bar{z} + w \\bar{x}\\bar{y} \\bar{z} + w \\bar{x} \\bar{y}z +xz [/latex]",
+      "[latex]\\bar{x}\\bar{z} + xz [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "AD",
+    "scan": "dl12.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "dl-2025-CS-2-49",
+    "chapter": 9,
+    "topic": "Register values",
+    "why": "Decode the signed significands and unbiased exponents to get X = −1.125 × 8 = −9, Y = 1.5 × 4 = 6 and Z = 1.5 × 8 = 12. Then 4(X+Y) = −12, 2Y = 12 and 4X = −36 = −3Z. The sum X+Y+Z is 9, eliminating D.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 49,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Three floating point numbers [latex]X, Y, Z [/latex] are stored in three registers [latex]RX, RY, RZ [/latex], respectively in IEEE 754 single precision format as given below in hexadecimal:  \n\nRX = 0xC1100000, RY = 0x40C00000, RZ = 0x41400000\n\nWhich of the following option(s) is/are CORRECT?",
+    "options": [
+      "[latex]4(X + Y) + Z = 0 [/latex]",
+      "[latex]2Y - Z = 0 [/latex]",
+      "[latex]4X + 3Z = 0 [/latex]",
+      "[latex]X + Y + Z = 0 [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "ABC",
+    "scan": "dl11.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "dl-2025-CS-2-50",
+    "chapter": 1,
+    "topic": "Consensus and duality",
+    "why": "A fails at ABC = 001, where the left is zero and the right is one. In B, BC is covered by AB when A is one and A′C otherwise. Expanding C gives that same redundant term. In D the first and last factors reduce to A+D′ and the middle pair to C+D. Complementing the product gives A′D+C′D′.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 50,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Which of the following Boolean algebraic equation(s) is/are CORRECT?",
+    "options": [
+      "[latex]\\bar{A} B C + A \\bar{B} \\bar{C} + \\bar{A} \\bar{B} \\bar{C} + A \\bar{B} C + ABC = B C + \\bar{B} \\bar{C} + \\bar{A} \\bar{B} [/latex]",
+      "[latex]A B + \\bar{A} C + B C = A B + \\bar{A} C [/latex]",
+      "[latex](A + C)(\\bar{A} + B) = A B + \\bar{A} C [/latex]",
+      "[latex] \\overline{(A + \\bar{B} + \\bar{D})(C + D)(\\bar{A} + C + D)(A + B + \\bar{D})} = \\bar{A} D + \\bar{C} \\bar{D} [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "BCD",
+    "scan": "dl10.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "dl-2026-CS-1-21",
+    "chapter": 1,
+    "topic": "XOR identities",
+    "why": "For bits u and v, (u OR v) XOR (u AND v) is one exactly when the inputs differ. Substitute u = P′ and v = Q to get P′ XOR Q. Complementing one XOR input complements its result, giving the equivalent XNOR in A. Complementing both leaves the original XOR.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 21,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Consider the following Boolean expression of a function [latex]F[/latex] :\n\n [latex] F(P, Q)=(\\bar{P}+Q) \\oplus(\\bar{P} Q) [/latex] \n\nWhich of the following expressions is/are equivalent to [latex]F[/latex] ?",
+    "options": [
+      "[latex]\\overline{P \\oplus Q}[/latex]",
+      "[latex]P \\oplus Q[/latex]",
+      "[latex]\\bar{P} \\oplus Q[/latex]",
+      "[latex]\\bar{P} \\oplus \\bar{Q}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "AC",
+    "scan": "dl9.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "dl-2026-CS-1-22",
+    "chapter": 8,
+    "topic": "Sign-magnitude overflow",
+    "why": "The high bit gives the sign and the other seven encode magnitude. Thus X = −52 and Y = 76. A through D yield 24, −128, 128 and −24. Seven magnitude bits can hold at most 127, excluding both results of magnitude 128.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 22,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Consider the [latex]8[/latex] -bit signed integers [latex]X, Y[/latex] and [latex]Z[/latex] represented using the sign-magnitude form. The binary representations of [latex]X[/latex] and [latex]Y[/latex] are as follows: \n\n[latex] X: 10110100 \\quad Y: 01001100 [/latex] \n\nWhich of the following operations to compute [latex]Z[/latex] result(s) in an arithmetic overflow?",
+    "options": [
+      "[latex]Z=X+Y[/latex]",
+      "[latex]Z=X-Y[/latex]",
+      "[latex]Z=-X+Y[/latex]",
+      "[latex]Z=-X-Y[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "BC",
+    "scan": "dl8.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "dl-2026-CS-1-36",
+    "chapter": 9,
+    "topic": "Exponent alignment",
+    "why": "X is 1.1₂ × 2⁻²⁰ and Y is 1.01₂ × 2⁻²². Align Y by shifting its significand right twice. The sum is (1.1₂ + 0.0101₂) × 2⁻²⁰ = 1.1101₂ × 2⁻²⁰. Keep biased exponent 107 and store fraction 1101 followed by zeros to obtain 35E80000.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 36,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the real valued variables [latex]X, Y[/latex] and [latex]Z[/latex] represented using the IEEE [latex]754[/latex] single-precision floating-point format. The binary representations of [latex]X[/latex] and [latex]Y[/latex] in hexadecimal notation are as follows:\n\n [latex] X: 35 {C} 00000 \\quad Y: 34 {A} 00000 [/latex] \n\nLet [latex]Z=X+Y[/latex]. \n\nWhich one of the following is the binary representation of [latex]Z[/latex], in hexadecimal notation?",
+    "options": [
+      "[latex]35\\text{C}80000[/latex]",
+      "[latex]35\\text{CC}0000[/latex]",
+      "[latex]35\\text{E}80000[/latex]",
+      "[latex]35\\text{EC}0000[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "C",
+    "scan": "dl7.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "dl-2026-CS-1-37",
+    "chapter": 6,
+    "topic": "Saturating counter",
+    "why": "A D input equals the corresponding next-state bit. In P,Q1,Q0 order, D1 is high at 1,2,3,7 and D0 at 0,2,3,6. Pairing adjacent cells gives D1 = P′Q1 + P′Q0 + Q1Q0 and D0 = P′Q0′ + P′Q1 + Q1Q0′. These are the equations in B.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 37,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a [latex]2[/latex]-bit saturating up/down counter that performs the saturating up count when the input [latex]P[/latex] is [latex]0[/latex], and the saturating down count when [latex]P[/latex] is [latex]1[/latex]. The Next State table of the counter is as shown. The counter is built as a synchronous sequential circuit using D flip-flops. \n\n [latex]\\begin{array}{c|cc|cc}\n\\text{Input} & \\text{Current} & \\text{State} & \\text{Next} & \\text{State} \\\\\nP & Q_1 & Q_0 & Q_1^+ & Q_0^+ \\\\\n\\hline\n0 & 0 & 0 & 0 & 1 \\\\\n0 & 0 & 1 & 1 & 0 \\\\\n0 & 1 & 0 & 1 & 1 \\\\\n0 & 1 & 1 & 1 & 1 \\\\\n1 & 0 & 0 & 0 & 0 \\\\\n1 & 0 & 1 & 0 & 0 \\\\\n1 & 1 & 0 & 0 & 1 \\\\\n1 & 1 & 1 & 1 & 0 \\\\\n\\end{array}[/latex]  \n\nWhich one of the following options corresponds to the expressions for the inputs of the D flip-flops,  [latex]D_1[/latex] and  [latex]D_0[/latex]?",
+    "options": [
+      "[latex]D_{1}=P Q_{1}+\\bar{P} Q_{0}+Q_{1} Q_{0} [/latex]\n[latex] D_{0}=P Q_{0}+\\bar{P} Q_{1}+Q_{1} \\overline{Q_{0}}[/latex]",
+      "[latex]D_{1}=\\bar{P} Q_{1}+\\bar{P} Q_{0}+Q_{1} Q_{0} [/latex]\n[latex] D_{0}=\\bar{P} \\overline{Q_{0}}+\\bar{P} Q_{1}+Q_{1} \\overline{Q_{0}}[/latex]",
+      "[latex]D_{1}=\\bar{P} \\overline{Q_{1}}+\\bar{P} Q_{0}+Q_{1} Q_{0} [/latex]\n[latex] D_{0}=\\bar{P} Q_{0}+\\bar{P} Q_{1}+Q_{1} \\overline{Q_{0}}[/latex]",
+      "[latex]D_{1}=P \\overline{Q_{1}}+\\bar{P} Q_{0}+Q_{1} Q_{0} [/latex]\n[latex] D_{0}=P \\overline{Q_{0}}+\\bar{P} Q_{1}+Q_{1} \\overline{Q_{0}}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "B",
+    "scan": "dl6.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "dl-2026-CS-1-48",
+    "chapter": 2,
+    "topic": "Alternative minimum covers",
+    "why": "P′S covers 1,3,5,7 and QR′ covers 4,5,12,13. The uncovered cells 2,10,14 require two more groups since 2 and 14 cannot share an implicant. B uses pairs (2,3) and (10,14). D uses (12,14) and (2,10). A misses 14 and C misses 2. The two four-cell groups are the only groups larger than pairs, so three terms cannot suffice.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 48,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a Boolean function [latex]F[/latex] with the following minterm expression:\n\n [latex] F(P, Q, R, S)=\\sum m(1,2,3,4,5,7,10,12,13,14) [/latex] \n\nWhich of the following options is/are the minimal sum-of-products expression(s) of [latex]F[/latex] ?",
+    "options": [
+      "[latex]\\bar{P} S+Q \\bar{R}+\\bar{P} \\bar{Q} R+\\bar{Q} R \\bar{S}[/latex]",
+      "[latex]\\bar{P} S+Q \\bar{R}+\\bar{P} \\bar{Q} R+P R \\bar{S}[/latex]",
+      "[latex]\\bar{P} S+Q \\bar{R}+P Q \\bar{S}+P R \\bar{S}[/latex]",
+      "[latex]\\bar{P} S+Q \\bar{R}+P Q \\bar{S}+\\bar{Q} R \\bar{S}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "BD",
+    "scan": "dl5.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "dl-2026-CS-2-16",
+    "chapter": 1,
+    "topic": "Complement law",
+    "why": "When a is zero its complement is one, and vice versa. Their AND is always zero, contradicting B. Their OR is always one. The remaining equations express commutativity of AND and OR.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following options is not a property of Boolean Algebra? \n\nNote: [latex]{+}[/latex] is OR operation, [latex]\\cdot[/latex] is AND operation, and [latex]{\\prime}[/latex] is NOT operation",
+    "options": [
+      "[latex]a+b=b+a[/latex]",
+      "[latex]a \\cdot a^{\\prime}=1[/latex]",
+      "[latex]a+a^{\\prime}=1[/latex]",
+      "[latex]a \\cdot b=b \\cdot a[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "B",
+    "scan": "dl4.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "dl-2026-CS-2-28",
+    "chapter": 8,
+    "topic": "Signed overflow",
+    "why": "Four-bit two’s complement covers −8 through 7. The four inputs decode to −5, −3, −6 and −7. The mathematical results in order are −8, −9, 1 and −12. Only B and D fall outside the range. The endpoint −8 is representable.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 28,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "In a system, numbers are represented using [latex]4[/latex]-bit two's complement form. Consider four numbers [latex]N 1=1011, N 2=1101, N 3=1010[/latex] and [latex]N 4=1001[/latex] in the system. Which of the following operations will result in arithmetic overflow?",
+    "options": [
+      "[latex]N 1+N 2[/latex]",
+      "[latex]N 2+N 3[/latex]",
+      "[latex]N 3-N 4[/latex]",
+      "[latex]N 1+N 4[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "BD",
+    "scan": "dl3.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "dl-2026-CS-2-34",
+    "chapter": 9,
+    "topic": "Decoding binary32",
+    "why": "Split the leading bits into sign 1, exponent 10000100 and fraction 1110001 followed by zeros. The exponent is 132−127 = 5. Moving the point in 1.1110001 by five places gives 111100.01 in binary, or 60.25. Apply the negative sign.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 34,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The [latex]32[/latex]-bit [latex]\\text{IEEE}[/latex] [latex]754[/latex] single precision representation of a number is [latex]0\\text{xC}2710000[/latex]. The number in decimal representation is ________. (rounded off to two decimal places)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "-60.25",
+    "scan": "dl2.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        -60.25,
+        -60.25
+      ]
+    ]
+  },
+  {
+    "id": "dl-2026-CS-2-40",
+    "chapter": 2,
+    "topic": "Eight-cell group",
+    "why": "Write the minterms as four-bit ABCD words. Both 0000–0011 and 1000–1011 have B = 0, while A, C and D vary freely. These eight cells make a single group with only B′ remaining.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 40,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following [latex]4[/latex]-variable Boolean function \n\n[latex] F(A, B, C, D)=\\Sigma m(0,1,2,3,8,9,10,11) [/latex] \n\nConsider [latex]A[/latex] as MSB, [latex]D[/latex] as LSB. Which one of the following options represents the minimal sum of products form for the above function?\n Note: [latex]{+}[/latex] is OR operation, [latex]{\\cdot}[/latex] is AND operation, [latex]{\\prime}[/latex] is NOT operation",
+    "options": [
+      "[latex]A^{\\prime}+B^{\\prime}+C^{\\prime}+D^{\\prime}[/latex]",
+      "[latex]B^{\\prime}[/latex]",
+      "[latex]A^{\\prime} \\cdot B^{\\prime}+A \\cdot B[/latex]",
+      "[latex]A^{\\prime}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "B",
+    "scan": "dl1.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "dl-2026-CS-2-59",
+    "chapter": 4,
+    "topic": "Decoder into multiplexer",
+    "why": "Count by select value. At 00 the mux passes D0, high for just one AB pair. At 01 the fixed zero contributes nothing. At 10 the fixed one works for all four pairs. At 11 the decoder’s D3 is high for one pair. The total is 1+0+4+1 = 6.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 59,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the digital circuit shown below with two input lines [latex]\\text{A}[/latex] and [latex]\\text{B}[/latex], two select lines [latex]\\text{S0}[/latex] and [latex]\\text{S1}[/latex], and an output line [latex]\\text{Y}[/latex]. The blocks [latex]\\text{Q}[/latex] and [latex]\\text{M}[/latex] represent active high [latex]2:4[/latex] decoder and [latex]4[/latex]-to-[latex]1[/latex] multiplexer, respectively. Out of [latex]16[/latex] possible input combinations, the number of combinations that produce [latex]{Y}=1[/latex] is ________ (answer in integer) \nNote: One input combination is an instance of [[latex]\\text{A B S1 S0}[/latex]].\n[img:dl0-0.webp]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/digital-logic?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "6",
+    "scan": "dl0.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  }
+]

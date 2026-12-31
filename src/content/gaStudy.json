@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ga-2010-CS-8",
+    "topic": "Conflicting answers",
+    "why": "The word “regretfully” shows the author disapproves of chemical warfare. C captures that stance. One transcription selects D, which reports a military preference and omits the author’s judgment. Without a confirmed key this remains a reading exercise.",
+    "reference": "https://gate.nlplug.com/q/CS-2010-Q8/",
+    "scan": "ga-CS-2010-Q8.webp",
+    "year": 2010,
+    "paper": "CS",
+    "no": 8
+  },
+  {
+    "id": "ga-2012-CS-5",
+    "topic": "Marks to all",
+    "why": "The missing pronoun is the subject of was hurt. Both that and which can introduce this relative clause about an animal. The archived Code A key awards everyone the mark.",
+    "reference": "https://gate.nlplug.com/q/CS-2012-Q5/",
+    "scan": "ga-CS-2012-Q5.webp",
+    "year": 2012,
+    "paper": "CS",
+    "no": 5
+  },
+  {
+    "id": "ga-2015-CS-1-9",
+    "topic": "Disputed key",
+    "why": "Exactly three passes have probability 0.50 − 0.40 = 0.10. The expected count is 0.75 + 0.50 + 0.10 = 1.35, proving I. The product of the three marginal probabilities is at most (1.35/3)³ = 0.091125. Thus III is impossible and only A follows, although the archived key gives D.",
+    "reference": "https://gate.nlplug.com/q/CS-2015-S1-Q9/",
+    "scan": "ga-CS-2015-S1-Q9.webp",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 9
+  },
+  {
+    "id": "ga-2023-CS-2",
+    "topic": "Marks to all",
+    "why": "Kind can mean a type or category. That sense makes kind and type synonyms, matching often and frequently. The official key awards marks to everyone, so no choice is graded.",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "scan": "ga-CS-2023-Q2.webp",
+    "year": 2023,
+    "paper": "CS",
+    "no": 2
+  }
+]

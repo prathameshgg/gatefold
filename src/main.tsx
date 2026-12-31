@@ -1,0 +1,334 @@
+import { createRoot } from "react-dom/client";
+import { useState, useEffect } from "react";
+import {
+  LayoutDashboard,
+  BookOpen,
+  PlayCircle,
+  CircleX,
+  NotebookText,
+  ChartNoAxesCombined,
+  Database,
+  Cpu,
+  Binary,
+  CodeXml,
+  TreePine,
+  Route,
+  Orbit,
+  Braces,
+  BrainCircuit,
+  Dices,
+  ChartSpline,
+  Grid3X3,
+  Sigma,
+  CircuitBoard,
+  Network,
+  Moon,
+  Sun,
+  ChevronRight,
+  PanelLeft,
+  Menu,
+  X,
+  CloudCheck,
+  ArrowUpDown,
+  Layers,
+  ChevronDown,
+  Check,
+} from "lucide-react";
+import { Home, Notes, Analytics, Audit, Backup } from "./Pages";
+import { Practice, Wrong } from "./Practice";
+import { bank, subject } from "./common";
+import { subjects } from "./content";
+import { restore, stats, type Progress } from "./model";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/outfit";
+import "katex/dist/katex.min.css";
+import "./style.css";
+
+const key = "gatefold:" + subject.id;
+const empty: Progress = {
+  version: 1,
+  subject: subject.id,
+  history: [],
+  mastered: [],
+  positions: {},
+};
+let initial = empty,
+  warning = "";
+try {
+  const raw = localStorage.getItem(key);
+  if (raw) initial = restore(raw, bank, subject.id);
+} catch {
+  warning =
+    "Local progress could not be read. Import a valid backup to restore saving.";
+}
+const links = [
+  ["overview", "Overview", LayoutDashboard],
+  ["chapters", "Chapters", BookOpen],
+  ["practice", "Practice", PlayCircle],
+  ["wrong", "Wrong answers", CircleX],
+  ["notes", "Revision notes", NotebookText],
+  ["analytics", "Analytics", ChartNoAxesCombined],
+  ["audit", "Question bank", Layers],
+  ["backup", "Backup & restore", ArrowUpDown],
+] as const;
+function App() {
+  const [dark, setDark] = useState(
+    document.documentElement.dataset.theme === "dark",
+  );
+  function theme(value: boolean) {
+    document.documentElement.dataset.theme = value ? "dark" : "light";
+    setDark(value);
+  }
+  function toggleTheme() {
+    theme(!dark);
+    try {
+      localStorage.setItem("gatefold:theme", dark ? "light" : "dark");
+    } catch {
+      /* Theme remains active in this tab. */
+    }
+  }
+  const [p, set] = useState(initial),
+    [error, warn] = useState(warning),
+    [hash, navigate] = useState(location.hash),
+    [open, toggle] = useState(false),
+    [chooser, choose] = useState(false);
+  const [compact, setCompact] = useState(
+    () => matchMedia("(max-width: 980px)").matches,
+  );
+  function closeMenu() {
+    toggle(false);
+    choose(false);
+  }
+  useEffect(() => {
+    const media = matchMedia("(max-width: 980px)");
+    function resize() {
+      closeMenu();
+      setCompact(media.matches);
+    }
+    media.addEventListener("change", resize);
+    return () => media.removeEventListener("change", resize);
+  }, []);
+  useEffect(() => {
+    if (compact && open) {
+      document.getElementById("close-menu")?.focus({ preventScroll: true });
+    }
+  }, [compact, open]);
+  const [page, arg] = hash.slice(1).split("/");
+  useEffect(() => {
+    function change() {
+      navigate(location.hash);
+      toggle(false);
+      choose(false);
+      window.scrollTo(0, 0);
+    }
+    function sync(e: StorageEvent) {
+      if (e.key === "gatefold:theme") theme(e.newValue === "dark");
+      if (e.key === key && e.newValue) {
+        try {
+          set(restore(e.newValue, bank, subject.id));
+        } catch {
+          warn("A change from another tab could not be loaded.");
+        }
+      }
+    }
+    window.addEventListener("storage", sync);
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        toggle(false);
+        choose(false);
+      }
+    }
+    window.addEventListener("hashchange", change);
+    window.addEventListener("keydown", escape);
+    return () => {
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("hashchange", change);
+      window.removeEventListener("keydown", escape);
+    };
+  }, []);
+  function save(next: Progress) {
+    set(next);
+    if (warning && page !== "backup") return;
+    try {
+      localStorage.setItem(key, JSON.stringify(next));
+      warning = "";
+      warn("");
+    } catch {
+      warn("Changes are in memory only. Export a backup before leaving.");
+    }
+  }
+  const props = { p, save };
+  const current = page === "quick" ? "notes" : page || "overview";
+  const wrong = stats(bank, p.history).wrong;
+  const item = ([id, title, Icon]: (typeof links)[number]) => (
+    <a
+      key={id}
+      className={current === id ? "active" : ""}
+      aria-current={current === id ? "page" : undefined}
+      href={"#" + id}
+      onClick={closeMenu}
+    >
+      <Icon />
+      {title}
+      {id === "wrong" && wrong > 0 && <span className="count">{wrong}</span>}
+    </a>
+  );
+  return (
+    <div className={"shell " + (open ? "toggled" : "")}>
+      {open && (
+        <button
+          className="shade"
+          aria-label="Close navigation"
+          onClick={closeMenu}
+        />
+      )}
+      <aside id="navigation">
+        {compact && (
+          <button id="close-menu" aria-label="Close menu" onClick={closeMenu}>
+            <X size={20} />
+          </button>
+        )}
+        <a href="#overview" className="brand" onClick={closeMenu}>
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor">
+            <path d="M17 2 2 10v16l15 8v-6L7 23V13l10-5zM19 2l15 8v6l-15-8zM19 12l15 8v6l-10 5.5v-6l4-2.3-9-5zM10 15l7-3v6l-7 3zM19 21l3 1.5v10L19 34z" />
+          </svg>
+          Gatefold
+        </a>
+        <button
+          className="subject"
+          onClick={() => choose(!chooser)}
+          aria-expanded={chooser}
+        >
+          <span className="db">
+            {subject.id === "ga" ? (
+              <BrainCircuit />
+            ) : subject.id === "ps" ? (
+              <Dices />
+            ) : subject.id === "calc" ? (
+              <ChartSpline />
+            ) : subject.id === "la" ? (
+              <Grid3X3 />
+            ) : subject.id === "dm" ? (
+              <Sigma />
+            ) : subject.id === "cd" ? (
+              <Braces />
+            ) : subject.id === "toc" ? (
+              <Orbit />
+            ) : subject.id === "daa" ? (
+              <Route />
+            ) : subject.id === "ds" ? (
+              <TreePine />
+            ) : subject.id === "c" ? (
+              <CodeXml />
+            ) : subject.id === "dl" ? (
+              <Binary />
+            ) : subject.id === "coa" ? (
+              <CircuitBoard />
+            ) : subject.id === "cn" ? (
+              <Network />
+            ) : subject.id === "os" ? (
+              <Cpu />
+            ) : (
+              <Database />
+            )}
+          </span>
+          <span>
+            <b>{subject.name}</b>
+            <small>GATE CSE 2027</small>
+          </span>
+          <ChevronDown size={17} />
+        </button>
+        {chooser && (
+          <div className="choose panel">
+            {subjects.map((s) => (
+              <a key={s.id} href={"?subject=" + s.id} className="split">
+                {s.name}
+                {s === subject && <Check size={16} />}
+              </a>
+            ))}
+            <small>Available subjects</small>
+          </div>
+        )}
+        <nav>{links.slice(0, 6).map(item)}</nav>
+        <nav className="lower">{links.slice(6).map(item)}</nav>
+      </aside>
+      <div className="workspace" inert={compact && open}>
+        <header>
+          <div className="inline">
+            <button
+              className="icon"
+              aria-label="Toggle navigation"
+              aria-controls="navigation"
+              aria-expanded={compact ? open : !open}
+              onClick={() => toggle(!open)}
+            >
+              {compact ? <Menu size={22} /> : <PanelLeft size={19} />}
+            </button>
+            <div className="crumb">
+              <span>GATE CSE 2027</span>
+              <ChevronRight />
+              {subject.name}
+              <ChevronRight />
+              <b>
+                {page === "quick"
+                  ? "Quick revision"
+                  : (links.find((t) => t[0] === current)?.[1] ?? "Overview")}
+              </b>
+            </div>
+          </div>
+          <div className="headerTools">
+            <a
+              href="#backup"
+              className="saved"
+              aria-label={error ? "Save issue" : "Saved locally"}
+            >
+              <CloudCheck size={18} />
+              <span>{error ? "Save issue" : "Saved locally"}</span>
+            </a>
+            <button
+              className="themeButton"
+              aria-label="Dark mode"
+              aria-pressed={dark}
+              title={dark ? "Switch to light mode" : "Switch to dark mode"}
+              onClick={toggleTheme}
+            >
+              {dark ? <Sun size={19} /> : <Moon size={18} />}
+            </button>
+          </div>
+        </header>
+        <main>
+          {error && <p role="alert">{error}</p>}
+          {page === "practice" ? (
+            <Practice {...props} mode={arg || "mixed"} key={hash} />
+          ) : page === "wrong" ? (
+            <Wrong {...props} />
+          ) : page === "analytics" ? (
+            <Analytics p={p} />
+          ) : page === "audit" ? (
+            <Audit />
+          ) : page === "backup" ? (
+            <Backup {...props} />
+          ) : ["notes", "quick", "chapters"].includes(page) ? (
+            <Notes
+              key={hash}
+              p={p}
+              c={Number(arg)}
+              chapter={page === "chapters"}
+              quick={page === "quick"}
+            />
+          ) : (
+            <Home p={p} />
+          )}
+        </main>
+      </div>
+    </div>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .register("/sw.js")
+    .catch(() =>
+      console.warn("Offline cache unavailable. Keep the local server running."),
+    );
+}

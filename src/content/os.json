@@ -1,0 +1,2828 @@
+[
+  {
+    "id": "os-2010-CS-23",
+    "chapter": 3,
+    "topic": "Critical-section progress",
+    "why": "The entry tests are complementary and the exiting process flips eligibility. This enforces exclusion but also forces alternation. If the eligible process does not request entry, its peer can wait forever despite an empty section.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 23,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the methods used by processes P1 and P2 for accessing their critical\nsections whenever needed, as given below. The initial values of shared boolean\nvariables S1 and S2 are randomly assigned. \n[img:os129-0.jpg] \n Which one of the following statements describes the properties achieved?",
+    "options": [
+      "Mutual exclusion but not progress",
+      "Progress but not mutual exclusion",
+      "Neither mutual exclusion nor progress",
+      "Both mutual exclusion and progress"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=41",
+    "reference": "https://gateoverflow.in/2202/gate2010-23",
+    "answer": "A"
+  },
+  {
+    "id": "os-2010-CS-24",
+    "chapter": 7,
+    "topic": "FIFO reverse scan",
+    "why": "All 100 first-pass pages fault. The last four remain resident and are exactly the first four requested in reverse. The remaining 96 are absent and appear only once more. Total 196 faults.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 24,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A system uses FIFO policy for page replacement. It has 4 page frames with no pages loaded to begin with. The system first accesses 100 distinct pages in some order and then accesses the same 100 pages but now in the reverse order. How many page faults will occur?",
+    "options": [
+      "196",
+      "192",
+      "197",
+      "195"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=41",
+    "reference": "https://gateoverflow.in/2203/gate2010-24",
+    "answer": "A"
+  },
+  {
+    "id": "os-2010-CS-25",
+    "chapter": 5,
+    "topic": "Starvation and response",
+    "why": "An endless supply of short jobs can postpone a long one. Higher-priority arrivals can similarly starve lower priorities. Round robin gives ready tasks early turns, improving initial response. All three observations hold.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 25,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which of the following statements are true? \n\nI. Shortest remaining time first scheduling may cause starvation \n\nII. Preemptive scheduling may cause starvation \n\nIII. Round robin is better than FCFS in terms of response time",
+    "options": [
+      "I only",
+      "I and III only",
+      "II and III only",
+      "I, II and III"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=41",
+    "reference": "https://gateoverflow.in/2204/gate2010-25",
+    "answer": "D"
+  },
+  {
+    "id": "os-2010-CS-45",
+    "chapter": 3,
+    "topic": "Binary semaphore signals",
+    "why": "P0 prints once, then enables both helpers. If both signal S0 before P0 waits again, the binary permit saturates and only one further print occurs. Consuming the first signal before the second allows a third print.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 45,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The following program consists of 3 concurrent processes and 3 binary\nsemaphores. The semaphores are initialized as S0=1, S1=0, S2=0.\n[img:os126-0.png]\n How many times will process P0 print '0'?",
+    "options": [
+      "At least twice",
+      "Exactly twice",
+      "Exactly thrice",
+      "Exactly once"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=41",
+    "reference": "https://gateoverflow.in/2347/gate2010-45",
+    "answer": "A"
+  },
+  {
+    "id": "os-2010-CS-46",
+    "chapter": 4,
+    "topic": "Resource cycles",
+    "why": "For even i and odd j to wait on each other, j must equal n − i − 2. With n = 21 and k = 12 choose i = 8 and j = 11. They acquire resources 8 and 10 in opposite orders. Even n fails parity and the last choice needs indices too large.",
+    "year": 2010,
+    "paper": "CS",
+    "no": 46,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A system has n resources [latex]R_{0},...R_{n-1}[/latex], and k processes [latex]P_{0},...P_{k-1}[/latex]. The\nimplementation of the resource request logic of each process [latex]P_{i}[/latex] is as follows:\n[code]if (i % 2 == 0) {\n        if (i[latex]\\lt[/latex]n) request [latex]R_{i}[/latex] ;\n        if (i+2[latex]\\lt[/latex]n)request [latex]R_{i+2}[/latex];\n}\nelse {\n         if (i[latex]\\lt[/latex]n) request [latex]R_{n-i}[/latex];\n         if (i+2[latex]\\lt[/latex]n)request [latex]R_{n-i-2}[/latex] ;\n}[/code]\nIn which one of the following situations is a deadlock possible?",
+    "options": [
+      "n = 40,k = 26",
+      "n = 21,k = 12",
+      "n = 20,k = 10",
+      "n = 41,k = 19"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=41",
+    "reference": "https://gateoverflow.in/2348/gate2010-46",
+    "answer": "B"
+  },
+  {
+    "id": "os-2011-CS-6",
+    "chapter": 1,
+    "topic": "Mode versus process switch",
+    "why": "A privilege change can return to the same task. Switching processes additionally saves execution state and installs another task’s registers and memory context. The mode switch alone is cheaper, giving t₁ < t₂.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 6,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let the time taken to switch between user and kernel modes of execution be t1\nwhile the time taken to switch between two processes be t2. Which of the\nfollowing is TRUE?",
+    "options": [
+      "[latex]t_{1}\\gt t_{2}[/latex]",
+      "[latex]t_{1}=t_{2}[/latex]",
+      "[latex]t_{1}\\lt t_{2}[/latex]",
+      "Nothing can be said about the relation between t1 and t2"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=40",
+    "reference": "https://gateoverflow.in/2108/gate2011-6",
+    "answer": "C"
+  },
+  {
+    "id": "os-2011-CS-16",
+    "chapter": 2,
+    "topic": "Thread control blocks",
+    "why": "Virtual memory mappings belong to the process. All its threads use those mappings, so they need no independent virtual memory description. Registers, stack and scheduling state remain thread-specific.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A thread is usually defined as a 'light weight process' because an operating\nsystem (OS) maintains smaller data structures for a thread than for a process. In\nrelation to this, which of the followings is TRUE?",
+    "options": [
+      "On per-thread basis, the OS maintains only CPU register state",
+      "The OS does not maintain a separate stack for each thread",
+      "On per-thread basis, the OS does not maintain virtual memory state",
+      "On per thread basis, the OS maintains only scheduling and accounting information"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=40",
+    "reference": "https://gateoverflow.in/2118/gate2011-16",
+    "answer": "C"
+  },
+  {
+    "id": "os-2011-CS-20",
+    "chapter": 7,
+    "topic": "Fault overhead",
+    "why": "Convert 10 ms to 10⁷ ns before weighting. One fault per million references contributes 10 ns on average. The other accesses contribute almost 20 ns, so the mean rounds to 30 ns.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let the page fault service time be 10ms in a computer with average memory\naccess time being 20ns. If one page fault is generated for every [latex]10^{6}[/latex] memory\naccesses, what is the effective access time for the memory?",
+    "options": [
+      "21ns",
+      "30ns",
+      "23ns",
+      "35ns"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=40",
+    "reference": "https://gateoverflow.in/2122/gate2011-20",
+    "answer": "B"
+  },
+  {
+    "id": "os-2011-CS-35",
+    "chapter": 5,
+    "topic": "Preemptive scheduling",
+    "why": "P0 runs until 1. P1 preempts it and finishes at 5. P0 has eight units left, shorter than P2’s nine, so it finishes at 13. P2 finishes at 22. The waits 4, 0 and 11 average 5 ms.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 35,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following table of arrival time and burst time for three processes P0,\nP1 and P2. \n[img:os121-0.jpg] \n\nThe pre-emptive shortest job first scheduling algorithm is used. Scheduling is\ncarried out only at arrival or completion of processes. What is the average\nwaiting time for the three processes?",
+    "options": [
+      "5ms",
+      "4.33ms",
+      "6.33ms",
+      "7.33ms"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=40",
+    "reference": "https://gateoverflow.in/2137/gate2011-35",
+    "answer": "A"
+  },
+  {
+    "id": "os-2012-CS-8",
+    "chapter": 1,
+    "topic": "Fork tree",
+    "why": "All live processes execute each of three unconditional forks. The population grows from one to two, four and eight. Exclude the original to get seven child processes.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 8,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A process executes the code \n\nfork(); \n\nfork(); \n\nfork(); \n\nThe total number of child processes created is",
+    "options": [
+      "3",
+      "4",
+      "7",
+      "8"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=38",
+    "reference": "https://gateoverflow.in/40/gate2012-8",
+    "answer": "C"
+  },
+  {
+    "id": "os-2012-CS-31",
+    "chapter": 5,
+    "topic": "Completion order",
+    "why": "FCFS runs each job to completion in arrival order. With two-unit slices, the execution order begins P1, P2, P1, P3, P2. P1 finishes at 11, P3 at 13 and P2 at 16. The last two completions swap.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 31,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the 3 processes, P1, P2 and P3 shown in the table. \n[img:os119-0.jpg]\n The completion order of the 3 processes under the policies FCFS and RR2 (round robin scheduling with CPU quantum of 2 time units) are",
+    "options": [
+      "FCFS: P1, P2, P3    RR2: P1, P2, P3",
+      "FCFS: P1, P3, P2    RR2: P1, P3, P2",
+      "FCFS: P1, P2, P3   RR2: P1, P3, P2",
+      "FCFS: P1, P3, P2   RR2: P1, P2, P3"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=38",
+    "reference": "https://gateoverflow.in/1749/gate2012-31",
+    "answer": "C"
+  },
+  {
+    "id": "os-2012-CS-32",
+    "chapter": 3,
+    "topic": "Atomic operations",
+    "why": "Let a contender increment the busy lock from 1 to 2. Before it resets the lock to 1, let the owner release it to 0. The contender now writes 1 with nobody inside. Everyone spins forever. Atomic addition alone cannot protect the separate assignment.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 32,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Fetch_And_Add(X,i) is an atomic Read-Modify-Write instruction that reads the value of\nmemory location X, increments it by the value i, and returns the old value of X. It is used in the\npseudocode shown below to implement a busy-wait lock. L is an unsigned integer shared variable\ninitialized to 0. The value of 0 corresponds to lock being available, while any non-zero value\ncorresponds to the lock being not available.\n[code]AcquireLock(L){\n   while (Fetch_And_Add(L,1))\n        L = 1;\n}\nReleaseLock(L){\n     L = 0;\n}[/code]\nThis implementation",
+    "options": [
+      "fails as L can overflow",
+      "fails as L can take on a non-zero value when the lock is actually available",
+      "works correctly but may starve some processes",
+      "works correctly without starvation"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=37",
+    "reference": "https://gateoverflow.in/1750/gate2012-32",
+    "answer": "B"
+  },
+  {
+    "id": "os-2012-CS-41",
+    "chapter": 9,
+    "topic": "Indexed allocation",
+    "why": "A 128-byte block holds 16 eight-byte addresses. Add eight direct blocks, 16 through single indirection and 256 through double indirection. Multiply 280 by 128 and divide by 1,024 for 35 KiB.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 41,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A file system with 300 GByte disk uses a file descriptor with 8 direct block addresses, 1 indirect\nblock address and 1 doubly indirect block address. The size of each disk block is 128 Bytes and the\nsize of each disk block address is 8 Bytes. The maximum possible file size in this file system is",
+    "options": [
+      "3 KBytes",
+      "35 KBytes",
+      "280 KBytes",
+      "dependent on the size of the disk"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=37",
+    "reference": "https://gateoverflow.in/2149/gate2012-41",
+    "answer": "B"
+  },
+  {
+    "id": "os-2012-CS-42",
+    "chapter": 7,
+    "topic": "Replacement comparison",
+    "why": "Start with the three compulsory loads. Optimal replaces 2 for 4, then 3 for 2, giving five faults. FIFO faults on 4, 1 and 2 after the initial loads. LRU hits only the first repeated 2, giving nine faults.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the virtual page reference string \n\n1, 2, 3, 2, 4, 1, 3, 2, 4, 1 \n\non a demand paged virtual memory system running on a computer system that has main memory\nsize of 3 page frames which are initially empty. Let LRU, FIFO and OPTIMAL denote the number\nof page faults under the corresponding page replacement policy. Then",
+    "options": [
+      "[latex]OPTIMAL \\lt LRU \\lt FIFO[/latex]",
+      "[latex]OPTIMAL \\lt FIFO \\lt LRU[/latex]",
+      "OPTIMAL = LRU",
+      "OPTIMAL = FIFO"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=37",
+    "reference": "https://gateoverflow.in/2150/gate2012-42",
+    "answer": "B"
+  },
+  {
+    "id": "os-2013-CS-10",
+    "chapter": 5,
+    "topic": "Priority ageing",
+    "why": "Waiting increases priority and running for a time slice resets it. The longest waiting ready process runs next while the previous one moves behind its peers. With equal slices this implements round robin.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 10,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A scheduling algorithm assigns priority proportional to the waiting time of a process. Every process\nstarts with priority zero (the lowest priority). The scheduler re-evaluates the process priorities every\nT time units and decides the next process to schedule. Which one of the following is TRUE if the\nprocesses have no I/O operations and all arrive at time zero?",
+    "options": [
+      "This algorithm is equivalent to the first-come-first-serve algorithm.",
+      "This algorithm is equivalent to the round-robin algorithm.",
+      "This algorithm is equivalent to the shortest-job-first algorithm.",
+      "This algorithm is equivalent to the shortest-remaining-time-first algorithm."
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=37",
+    "reference": "https://gateoverflow.in/1419/gate2013-10",
+    "answer": "B"
+  },
+  {
+    "id": "os-2013-CS-16",
+    "chapter": 4,
+    "topic": "Global lock ordering",
+    "why": "Choose b before a before c before d. In option B each process requests its subset in this order. Every wait therefore points forward in rank. The other choices admit conflicting acquisition orders.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Three concurrent processes X, Y, and Z execute three different code segments that access and\nupdate certain shared variables. Process X executes the P operation (i.e., wait) on semaphores\na, b and c; process Y executes the P operation on semaphores b, c and d; process Z executes the\nP operation on semaphores c, d, and a before entering the respective code segments. After\ncompleting the execution of its code segment, each process invokes the V operation (i.e., signal) on\nits three semaphores. All semaphores are binary semaphores initialized to one. Which one of the\nfollowing represents a deadlock-free order of invoking the P operations by the processes?",
+    "options": [
+      "X: P(a)P(b)P(c) Y: P(b)P(c)P(d) Z: P(c)P(d)P(a)",
+      "X: P(b)P(a)P(c) Y: P(b)P(c)P(d) Z: P(a)P(c)P(d)",
+      "X: P(b)P(a)P(c) Y: P(c)P(b)P(d) Z: P(a)P(c)P(d)",
+      "X: P(a)P(b)P(c) Y: P(c)P(b)P(d) Z: P(c)P(d)P(a)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=37",
+    "reference": "https://gateoverflow.in/1438/gate2013-16",
+    "answer": "B"
+  },
+  {
+    "id": "os-2013-CS-34",
+    "chapter": 3,
+    "topic": "Maximum shared value",
+    "why": "Two permits allow overlapping read-modify-write operations. Pause a +1 operation after reading zero. Run both decrements using the other permit, then store the delayed 1. The last increment produces 2, the largest possible with just two additions.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 34,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A shared variable x, initialized to zero, is operated on by four concurrent processes W, X, Y, Z as\nfollows. Each of the processes W and X reads x from memory, increments by one, stores it to\nmemory, and then terminates. Each of the processes Y and Z reads x from memory, decrements by\ntwo, stores it to memory, and then terminates. Each process before reading x invokes the P\noperation (i.e., wait) on a counting semaphore S and invokes the V operation (i.e., signal) on the\nsemaphore S after storing x to memory. Semaphore S is initialized to two. What is the maximum\npossible value of x after all processes complete execution?",
+    "options": [
+      "-2",
+      "-1",
+      "1",
+      "2"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=36",
+    "reference": "https://gateoverflow.in/1545/gate2013-34",
+    "answer": "D"
+  },
+  {
+    "id": "os-2013-CS-39",
+    "chapter": 3,
+    "topic": "Producer handshake",
+    "why": "Y first signals readiness on S and waits for the value on R. X waits for S after computing a[i] and signals R. This pairs each production with one consumption and prevents repeated signals from being lost on a binary semaphore.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 39,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A certain computation generates two arrays a and b such that a[i]=f(i)for [latex]0\\leq i \\lt n[/latex]  and b[i] = g (a[i] )for [latex]0\\leq i \\lt n[/latex]. Suppose this computation is decomposed into two concurrent processes\nX and Y such that X computes the array a and Y computes the array b. The processes employ two\nbinary semaphores R and S, both initialized to zero. The array a is shared by the two processes. The\nstructures of the processes are shown below.\n\n[img:os112-0.jpg]  \n\nWhich one of the following represents the CORRECT implementations of ExitX and EntryY?",
+    "options": [
+      "ExitX(R, S) {\nP(R);\nV(S);\n}\nEntryY(R, S) {\nP(S);\nV(R);\n}",
+      "ExitX(R, S) {\nV(R);\nV(S);\n}\nEntryY(R, S) {\nP(R);\nP(S);\n}",
+      "ExitX(R, S) {\nP(S);\nV(R);\n}\nEntryY(R, S) {\nV(S);\nP(R);\n}",
+      "ExitX(R, S) {\nV(R);\nP(S);\n}\nEntryY(R, S) {\nV(S);\nP(R);\n}"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=36",
+    "reference": "https://gateoverflow.in/1550/gate2013-39",
+    "answer": "C"
+  },
+  {
+    "id": "os-2013-CS-52",
+    "chapter": 7,
+    "topic": "Hierarchical paging",
+    "why": "Let p be the offset width. A page holds 2ᵖ bytes and entries take four bytes, so each level resolves p − 2 bits. Solve p + 3(p − 2) = 46 to get p = 13, hence 8 KiB.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 52,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A computer uses 46-bit virtual address, 32-bit physical address, and a three-level paged page\ntable organization. The page table base register stores the base address of the first-level table\n(T1), which occupies exactly one page. Each entry of T1 stores the base address of a page of the\nsecond-level table (T2). Each entry of T2 stores the base address of a page of the third-level table\n(T3). Each entry of T3 stores a page table entry (PTE). The PTE is 32 bits in size. The processor\nused in the computer has a 1 MB 16 way set associative virtually indexed physically tagged cache.\nThe cache block size is 64 bytes. \n\nWhat is the size of a page in KB in this computer?",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "16"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=36",
+    "reference": "https://gateoverflow.in/379/gate2013-52",
+    "answer": "C"
+  },
+  {
+    "id": "os-2014-CS-1-19",
+    "chapter": 8,
+    "topic": "Nearest track",
+    "why": "Serve the request at the current track 100 first, then 105 and 110. From 110 the distance to 90 is 20, less than the 25 to 135. Three requests precede 90.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 19,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Suppose a disk has 201 cylinders, numbered from 0 to 200. At some time the disk arm is at\ncylinder 100, and there is a queue of disk access requests for cylinders 30, 85, 90, 100, 105,\n110, 135 and 145. If Shortest-Seek Time First (SSTF) is being used for scheduling the disk\naccess, the request for cylinder 90 is serviced after servicing ____________ number of\nrequests.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=33",
+    "reference": "https://gateoverflow.in/1786/gate2014-1-19",
+    "answer": "3",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "os-2014-CS-1-20",
+    "chapter": 2,
+    "topic": "Kernel threads",
+    "why": "Kernel scheduling treats threads as separate execution contexts. Threads belonging to one process still map the same code segment. The claim that kernel threads cannot share code is therefore false.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following is FALSE?",
+    "options": [
+      "User level threads are not scheduled by the kernel",
+      "When a user level thread is blocked, all other threads of its process are blocked.",
+      "Context switching between user level threads is faster than context switching between\nkernel level threads.",
+      "Kernel level threads cannot share the code segment"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=33",
+    "reference": "https://gateoverflow.in/1787/gate2014-1-20",
+    "answer": "D"
+  },
+  {
+    "id": "os-2014-CS-1-31",
+    "chapter": 4,
+    "topic": "Independent requests",
+    "why": "For REQ1 the free vector becomes (3,2,0). P1 can finish, but neither remaining process can then finish. For REQ2 start at (1,2,2). P1 can return enough for P2 and finally P0. Grant only REQ2.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 31,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "An operating system uses the Banker's algorithm for deadlock avoidance when managing the\nallocation of three resource types X, Y, and Z to three processes P0, P1, and P2. The table\ngiven below presents the current system state. Here, the Allocation matrix shows the current\nnumber of resources of each type allocated to each process and the Max matrix shows the\nmaximum number of resources of each type required by each process during its execution. \n[img:os107-0.jpg]\n  There are 3 units of type X, 2 units of type Y and 2 units of type Z still available. The system\nis currently in a safe state. Consider the following independent requests for additional\nresources in the current state: \n\nREQ1: P0 requests 0 units of X, 0 units of Y and 2 units of Z \n\nREQ2: P1 requests 2 units of x, 0 units of Y and 0 units of Z  \n Which one of the following is TRUE?",
+    "options": [
+      "Only REQ1 can be permitted.",
+      "Only REQ2 can be permitted",
+      "Both REQ1 and REQ2 can be permitted",
+      "Neither REQ1 nor REQ2 can be permitted"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=33",
+    "reference": "https://gateoverflow.in/1800/gate2014-1-31",
+    "answer": "B"
+  },
+  {
+    "id": "os-2014-CS-1-32",
+    "chapter": 5,
+    "topic": "Turnaround time",
+    "why": "The shortest remaining jobs run A, B, A, C, E, D starting at 0, 3, 5, 8, 12, 15. The completion times less arrivals are 8, 2, 7, 14, 5 in job order. Their mean is 7.2 ms.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 32,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following set of processes that need to be scheduled on a single CPU. All the\ntimes are given in milliseconds \n[img:os106-0.jpg] \n Using the shortest remaining time first scheduling algorithm, the average process turnaround time (in msec) is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=32",
+    "reference": "https://gateoverflow.in/1803/gate2014-1-32",
+    "answer": "7.2",
+    "ranges": [
+      [
+        7.2,
+        7.2
+      ]
+    ]
+  },
+  {
+    "id": "os-2014-CS-1-33",
+    "chapter": 7,
+    "topic": "Optimal replacement",
+    "why": "Load 1, 2 and 3, then evict 3 for 4 because its next use is latest. On 5 evict 1, then bring back 3 by removing 5. Both 2 and 4 hit before the last fault on 6. Total seven.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 33,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Assume that there are 3 page frames which are initially empty. If the page reference string 1,\n2, 3, 4, 2, 1, 5, 3, 2, 4, 6, the number of page faults using the optimal replacement policy is\n______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=32",
+    "reference": "https://gateoverflow.in/1805/gate2014-1-33",
+    "answer": "7",
+    "ranges": [
+      [
+        7,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "os-2014-CS-2-20",
+    "chapter": 9,
+    "topic": "FAT overhead",
+    "why": "The disk contains 100,000 blocks. Reserve four bytes for each FAT entry, or 400,000 bytes total. Subtract from 100 million and express the remainder in millions of bytes to obtain 99.6.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 20,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A FAT (file allocation table) based file system is being used and the total overhead of each\nentry in the FAT is 4 bytes in size. Given a 100x[latex]10^{6}[/latex] bytes disk on which the file system is\nstored and data block size is [latex]10^{3}[/latex] bytes, the maximum size of a file that can be stored on this\ndisk in units of [latex]10^{6}[/latex] bytes is _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=32",
+    "reference": "https://gateoverflow.in/1977/gate2014-2-20",
+    "answer": "99.55–99.65",
+    "ranges": [
+      [
+        99.55,
+        99.65
+      ]
+    ]
+  },
+  {
+    "id": "os-2014-CS-2-31",
+    "chapter": 3,
+    "topic": "Producer–consumer deadlock",
+    "why": "With an empty buffer, let the consumer acquire the mutex before waiting for an item. It blocks while holding the mutex the producer needs. Wait for an available item before acquiring the mutex to avoid this cycle.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 31,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the procedure below for the Producer-Consumer problem which uses semaphores:\n\n[img:os103-0.jpg]\n\nWhich one of the following is TRUE?",
+    "options": [
+      "The producer will be able to add an item to the buffer, but the consumer can never consume it.",
+      "The consumer will remove no more than one item from the buffer.",
+      "Deadlock occurs if the consumer succeeds in acquiring semaphore s when the buffer is empty",
+      "The starting value for the semaphore n must be 1 and not 0 for deadlock-free operation."
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=32",
+    "reference": "https://gateoverflow.in/1990/gate2014-2-31",
+    "answer": "C"
+  },
+  {
+    "id": "os-2014-CS-2-32",
+    "chapter": 5,
+    "topic": "CPU and I/O overlap",
+    "why": "With 50 ms slices, A finishes its second turn at 200. C completes its four turns at 150, 300, 400 and 500. Its first I/O then takes 500 ms, completing at time 1,000.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 32,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Three processes A, B and C each execute a loop of 100 iterations. In each iteration of the\nloop, a process performs a single computation that requires [latex]t_{c}[/latex] CPU milliseconds and then\ninitiates a single I/O operation that lasts for [latex]t_{io}[/latex] milliseconds. It is assumed that the computer\nwhere the processes execute has sufficient number of I/O devices and the OS of the computer assigns different I/O devices to each process. Also, the scheduling overhead of the OS is negligible. The processes have the following characteristics: \n[img:os102-0.jpg] \n The processes A, B, and C are started at times 0, 5 and 10 milliseconds respectively, in a pure\ntime sharing system (round robin scheduling) that uses a time slice of 50 milliseconds. The\ntime in milliseconds at which process C would complete its first I/O operation is\n___________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=32",
+    "reference": "https://gateoverflow.in/1991/gate2014-2-32",
+    "answer": "1000",
+    "ranges": [
+      [
+        1000,
+        1000
+      ]
+    ]
+  },
+  {
+    "id": "os-2014-CS-2-33",
+    "chapter": 7,
+    "topic": "Cyclic references",
+    "why": "In an increasing cyclic scan the most recently accessed page has just missed its chance for reuse. At a replacement it will be needed later than the other resident pages. MRU therefore makes an optimal victim choice on this trace.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 33,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A computer has twenty physical page frames which contain pages numbered 101 through\n120. Now a program accesses the pages numbered 1, 2, ..., 100 in that order, and repeats the\naccess sequence THRICE. Which one of the following page replacement policies experiences\nthe same number of page faults as the optimal page replacement policy for this program?",
+    "options": [
+      "Least-recently-used",
+      "First-in-first-out",
+      "Last-in-first-out",
+      "Most-recently-used"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=31",
+    "reference": "https://gateoverflow.in/1992/gate2014-2-33",
+    "answer": "D"
+  },
+  {
+    "id": "os-2014-CS-3-20",
+    "chapter": 7,
+    "topic": "LRU trace",
+    "why": "Load 4, 7, 6. The first 1 replaces 4. Hits on 7, 6, 1 refresh that order, so 2 replaces 7. The next 7 replaces 6 and the final 2 hits. Six requests fault.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 20,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A system uses 3 page frames for storing process pages in main memory. It uses the Least Recently Used (LRU) page replacement policy. Assume that all the page frames are initially empty. What is the total number of page faults that will occur while processing the page reference string given below?\n4, 7, 6, 1, 7, 6, 1, 2, 7, 2",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=31",
+    "reference": "https://gateoverflow.in/2054/gate2014-3-20",
+    "answer": "6",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "os-2014-CS-3-31",
+    "chapter": 4,
+    "topic": "Tape allocation",
+    "why": "Each of three jobs can hold two drives and wait for a third. Six drives can therefore all be held with nobody able to finish. A seventh lets one job complete and release its drives.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 31,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A system contains three programs and each requires three tape units for its operation. The minimum number of tape units which the system must have such that deadlocks never arise is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=31",
+    "reference": "https://gateoverflow.in/2065/gate2014-3-31",
+    "answer": "7",
+    "ranges": [
+      [
+        7,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "os-2014-CS-3-32",
+    "chapter": 5,
+    "topic": "SRTF waiting time",
+    "why": "P1 runs 0–2, P2 runs 2–6, P3 runs 6–12, P4 runs 12–17, then P1 finishes at 27. Completion minus arrival minus burst gives 15, 0, 3 and 4. Divide 22 by four for 5.5 ms.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 32,
+    "marks": 2,
+    "type": "NAT",
+    "text": "An operating system uses shortest remaining time first scheduling algorithm for pre-emptive\nscheduling of processes. Consider the following set of processes with their arrival times and\nCPU burst times (in milliseconds): \n[img:os98-0.jpg]\n  The average waiting time (in milliseconds) of the processes is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=31",
+    "reference": "https://gateoverflow.in/2066/gate2014-3-32",
+    "answer": "5.5",
+    "ranges": [
+      [
+        5.5,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "os-2014-CS-3-33",
+    "chapter": 7,
+    "topic": "Translation latency",
+    "why": "A hit costs the 10 ns lookup plus one 80 ns memory access. A miss adds another 80 ns for the table. The mean is 0.6 × 90 + 0.4 × 170 = 122 ns.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 33,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a paging hardware with a TLB. Assume that the entire page table and all the pages are in the physical memory. It takes 10 milliseconds to search the TLB and 80 milliseconds to access the physical memory. If the TLB hit ratio is 0.6, the effective memory access time (in milliseconds) is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=31",
+    "reference": "https://gateoverflow.in/2067/gate2014-3-33",
+    "answer": "122",
+    "ranges": [
+      [
+        122,
+        122
+      ]
+    ]
+  },
+  {
+    "id": "os-2015-CS-1-9",
+    "chapter": 3,
+    "topic": "Shared updates",
+    "why": "Executing the two functions serially in opposite orders produces 3 or 4. When both read the initial 2, the first function can write 2 last. The second could instead write 3. The distinct final values are 2, 3 and 4.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 9,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The following two functions P1 and P2 that share a variable B with an initial value of 2 execute concurrently. \n[img:os95-0.jpg] \n The number of distinct values that B can possibly take after the execution is______________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=29",
+    "reference": "https://gateoverflow.in/8121/gate2015-1-20",
+    "answer": "3",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "os-2015-CS-1-12",
+    "chapter": 7,
+    "topic": "Flat page table",
+    "why": "A 4 KiB page uses 12 of the 32 address bits. The table has 2²⁰ entries. At four bytes each the size is 2²² bytes, or 4 MiB.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 12,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a system with byte-addressable memory, 32-bit logical addresses, 4 kilobyte page size and page table entries of 4 bytes each. The size of the page table in the system in megabytes is ________ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=29",
+    "reference": "https://gateoverflow.in/8186/gate2015-1-19",
+    "answer": "4",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "os-2015-CS-1-46",
+    "chapter": 5,
+    "topic": "Periodic priorities",
+    "why": "The shortest period gives T1 top priority, then T2 and T3. T1 runs at 0–1, 3–4, 6–7 and 9–10. T2 uses 1–3 and 7–9. T3 receives 4–6 and 10–12, finishing at 12.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 46,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a uniprocessor system executing three tasks T1, T2 and T3, each of which is composed of an infinite sequence of jobs (or instances) which arrive periodically at intervals of 3, 7 and 20 milliseconds, respectively. The priority of each task is the inverse of its period, and the available tasks are scheduled in order of priority, with the highest priority task scheduled first. Each instance of T1, T2 and T3 requires an execution time of 1, 2 and 4 milliseconds, respectively. Given that all tasks initially arrive at the beginning of the 1st millisecond and task preemptions are allowed, the first instance of T3 completes its execution at the end of _____________ milliseconds.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=28",
+    "reference": "https://gateoverflow.in/8330/gate2015-1-42",
+    "answer": "12",
+    "ranges": [
+      [
+        12,
+        12
+      ]
+    ]
+  },
+  {
+    "id": "os-2015-CS-1-47",
+    "chapter": 7,
+    "topic": "FIFO versus LRU",
+    "why": "Both policies load five distinct pages initially. FIFO next faults on 6, 3, 8 and 2. LRU refreshes on hits and faults on 6, 8, 2 and 1. Different victims still yield nine faults each.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 47,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a main memory with five page frames and the following sequence of page references: 3, 8, 2, 3, 9, 1, 6, 3, 8, 9, 3, 6, 2, 1, 3. Which one of the following is true with respect to page replacement policies First In First Out (FIFO) and Least Recently Used (LRU)?",
+    "options": [
+      "Both incur the same number of page faults",
+      "FIFO incurs 2 more page faults than LRU",
+      "LRU incurs 2 more page faults than FIFO",
+      "FIFO incurs 1 more page faults than LRU"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=28",
+    "reference": "https://gateoverflow.in/8353/gate2015-1-47",
+    "answer": "A"
+  },
+  {
+    "id": "os-2015-CS-2-25",
+    "chapter": 7,
+    "topic": "TLB tag width",
+    "why": "The 8 KiB page removes 13 offset bits, leaving a 27-bit virtual page number. The 32 sets consume five index bits. The remaining 22 identify the tag. Ways are compared within the indexed set.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 25,
+    "marks": 1,
+    "type": "NAT",
+    "text": "A computer system implements a 40-bit virtual address, page size of 8 kilobytes, and a 128-entry translation look-aside buffer (TLB) organized into 32 sets each having four ways. Assume that the TLB tag does not store any process id. The minimum length of the TLB tag in bits is _________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=28",
+    "reference": "https://gateoverflow.in/8120/gate2015-2-9",
+    "answer": "22",
+    "ranges": [
+      [
+        22,
+        22
+      ]
+    ]
+  },
+  {
+    "id": "os-2015-CS-2-30",
+    "chapter": 6,
+    "topic": "Best-fit placement",
+    "why": "Take the smallest adequate free partition for each request in order. The matches are 357 → 400, 210 → 250, 468 → 500 and 491 → 600. The original 200 and 300 KiB partitions remain unused.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 30,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider six memory partitions of sizes 200 KB, 400 KB, 600 KB, 500 KB, 300 KB and 250 KB, where KB refers to kilobyte. These partitions need to be allotted to four processes of sizes 357 KB, 210 KB, 468 KB and 491 KB in that order. If the best fit algorithm is used, which partitions are NOT allotted to any process?",
+    "options": [
+      "200 KB and 300 KB",
+      "200 KB and 250 KB",
+      "250 KB and 300 KB",
+      "300 KB and 400 KB"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=27",
+    "reference": "https://gateoverflow.in/8145/gate2015-2-31",
+    "answer": "A"
+  },
+  {
+    "id": "os-2015-CS-2-47",
+    "chapter": 7,
+    "topic": "Page-table entries",
+    "why": "An 8 KiB page has 13 offset bits, leaving 19 frame bits in 32 physical bits. Five status bits make each entry 24 bits. A 24 MiB table holds 2²³ three-byte entries, giving 23 + 13 = 36 virtual bits.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 47,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A computer system implements 8 kilobyte pages and a 32-bit physical address space. Each page table entry contains a valid bit, a dirty bit, three permission bits, and the translation. If the maximum size of the page table of a process is 24 megabytes, the length of the virtual address supported by the system is _____ bits.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=27",
+    "reference": "https://gateoverflow.in/8247/gate2015-2-33",
+    "answer": "36",
+    "ranges": [
+      [
+        36,
+        36
+      ]
+    ]
+  },
+  {
+    "id": "os-2015-CS-3-1",
+    "chapter": 1,
+    "topic": "Ready queue",
+    "why": "Only running processes occupy processors. Ready processes wait for dispatch and consume no CPU slot. Their count depends on admitted work and storage, with no bound determined solely by n.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 1,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The maximum number of processes that can be in Ready state for a computer system with n CPUs is",
+    "options": [
+      "n",
+      "[latex]n^{2}[/latex]",
+      "[latex]2^{n}[/latex]",
+      "Independent of  n"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=27",
+    "reference": "https://gateoverflow.in/8390/gate2015-3-4",
+    "answer": "D"
+  },
+  {
+    "id": "os-2015-CS-3-10",
+    "chapter": 3,
+    "topic": "Flag protocol",
+    "why": "Let both processes raise their flags before either tests the other. Both tests permit entry, so the critical sections can overlap. Neither process is stuck waiting for the other in this execution. The protocol fails mutual exclusion.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 10,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Two processes X and Y need to access a critical section. Consider the following synchronization construct used by both the processes \n[img:os85-0.jpg] \n Here, varP and varQ are shared variables and both are initialized to false. Which one of the following statements is true?",
+    "options": [
+      "The proposed solution prevents deadlock but fails to guarantee mutual exclusion",
+      "The proposed solution guarantees mutual exclusion but fails to prevent deadlock",
+      "The proposed solution guarantees mutual exclusion and prevents deadlock",
+      "The proposed solution fails to prevent deadlock and fails to guarantee mutual exclusion"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=27",
+    "reference": "https://gateoverflow.in/8405/gate2015-3-21",
+    "answer": "A"
+  },
+  {
+    "id": "os-2015-CS-3-34",
+    "chapter": 5,
+    "topic": "Comparing policies",
+    "why": "Shortest remaining time runs A 0–3, B 3–4, C 4–8, D 8–10 and B 10–15. Its mean turnaround is (3 + 14 + 4 + 4)/4 = 6.25. FCFS gives 7.25 and non-preemptive SJF gives 6.75. Time slicing further delays the short completions.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 34,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "For the processes listed in the following table, which of the following scheduling schemes will give the lowest average turnaround time? \n[img:os83-0.jpg]",
+    "options": [
+      "First Come First Serve",
+      "Non-preemptive Shortest Job First",
+      "Shortest Remaining Time",
+      "Round Robin with Quantum value two"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=26",
+    "reference": "https://gateoverflow.in/8492/gate2015-3-47",
+    "answer": "C"
+  },
+  {
+    "id": "os-2015-CS-3-52",
+    "chapter": 4,
+    "topic": "Prevention strategies",
+    "why": "Requiring all resources up front prevents hold-and-wait. Each of the other policies enforces one common acquisition order. A cycle would require the ordering to return to a previous rank. Every listed policy removes a necessary condition.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 52,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following policies for preventing deadlock in a system with mutually exclusive resources. \n\nI. Processes should acquire all their resources at the beginning of execution. If any resource is not available, all resources acquired so far are released \n\nII. The resources are numbered uniquely, and processes are allowed to request for resources only in increasing resource numbers \n\nIII. The resources are numbered uniquely, and processes are allowed to request for resources only in decreasing resource numbers \n\nIV. The resources are numbered uniquely. A process is allowed to request only for a resource with resource number larger than its currently held resources \n\nWhich of the above policies can be used for preventing deadlock?",
+    "options": [
+      "Any one of I and III but not II or IV",
+      "Any one of I, III, and IV but not II",
+      "Any one of II and III but not I or IV",
+      "Any one of I, II, III, and IV"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=26",
+    "reference": "https://gateoverflow.in/8561/gate2015-3-35",
+    "answer": "D"
+  },
+  {
+    "id": "os-2016-CS-1-20",
+    "chapter": 5,
+    "topic": "Optimal waiting time",
+    "why": "All jobs are ready together, so no shorter job arrives to preempt the running one. SRTF therefore executes shortest first. Exchanging any longer-before-shorter pair reduces the sum of waiting times.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider an arbitrary set of CPU-bound processes with unequal CPU burst lengths\nsubmitted at the same time to a computer system.Which one of the following process scheduling algorithms would minimize the average waiting time in the ready queue?",
+    "options": [
+      "Shortest remaining time first",
+      "Round-robin with time quantum less than the shortest CPU burst",
+      "Uniform random",
+      "Highest priority first with priority proportional to CPU burst length"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=24",
+    "reference": "https://gateoverflow.in/39655/gate2016-1-20",
+    "answer": "A"
+  },
+  {
+    "id": "os-2016-CS-1-47",
+    "chapter": 7,
+    "topic": "Page-table storage",
+    "why": "Subtract 14 offset bits from 40 address bits. A flat table needs 2²⁶ entries. At 48 bits or six bytes each, it consumes 6 × 64 MiB = 384 MiB.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 47,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a computer system with 40-bit virtual addressing and page size of sixteen\nkilobytes. If the computer system has a one level page table per process and each page table entry requires 48 bits, then the size of the per-process page table is _________ mega bytes.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=24",
+    "reference": "https://gateoverflow.in/39690/gate2016-1-47",
+    "answer": "384",
+    "ranges": [
+      [
+        384,
+        384
+      ]
+    ]
+  },
+  {
+    "id": "os-2016-CS-1-48",
+    "chapter": 8,
+    "topic": "C-LOOK",
+    "why": "Move upward from 63 to 191 through 87, 92 and 121. Wrap directly to 10, then continue through 11 and 38 to 47. Count the wrap as movement. The total is 128 + 181 + 37 = 346.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 48,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a disk queue with requests for I/O to blocks on cylinders 47,38,121,191,87,11, 92, 10. The C-LOOK scheduling algorithm is used. The head is initially at cylinder number 63, moving to wards larger cylinder numbers on its servicing pass. The cylinders are numbered from 0to 199. The total head movement (in number of cylinders) incurred while servicing these requests is____ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=24",
+    "reference": "https://gateoverflow.in/39716/gate2016-1-48",
+    "answer": "346",
+    "ranges": [
+      [
+        346,
+        346
+      ]
+    ]
+  },
+  {
+    "id": "os-2016-CS-1-49",
+    "chapter": 7,
+    "topic": "LIFO versus optimal",
+    "why": "The first scan costs 20 faults either way. LIFO keeps the first nine pages and replaces slot ten repeatedly, costing 11 further faults. Optimal preserves ten pages useful on the next pass and faults ten more times. Difference one.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 49,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a computer system with ten physical page frames. The system is provided with an access sequence [latex](a_{1},a_{2},...,a_{20},a_{1},a_{2},...,a_{20})[/latex], where each [latex]a_{i}[/latex] is a distinct virtual page number. The difference in the number of page faults between the last-in-first-out page replacement policy and the optimal page replacement policy is ______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=23",
+    "reference": "https://gateoverflow.in/39711/gate2016-1-49",
+    "answer": "1",
+    "ranges": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "os-2016-CS-1-50",
+    "chapter": 3,
+    "topic": "Ticket protocol",
+    "why": "An entrant waits while another nonzero ticket is smaller or equal. Two processes cannot both pass that test with active tickets. Equal tickets, however, make both wait indefinitely. Exclusion survives but progress and bounded waiting fail.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 50,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following proposed solution for the critical section problem. There are n processes: [latex]P_{0}...P_{n-1}[/latex] . In the code,function [latex]pmax[/latex] returns an integer not smaller than any of its arguments. For all i, t[i] is initialized to zero.  \n[img:os77-0.jpg] \n\nWhich one of the following is TRUE about the above solution?",
+    "options": [
+      "At most one process can be in the critical section at any time",
+      "The bounded wait condition is satisfied",
+      "The progress condition is satisfied",
+      "It cannot cause a deadlock"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=23",
+    "reference": "https://gateoverflow.in/39719/gate2016-1-50",
+    "answer": "A"
+  },
+  {
+    "id": "os-2016-CS-2-20",
+    "chapter": 7,
+    "topic": "Belady’s anomaly",
+    "why": "FIFO evicts by load order, so adding a frame can change the victim sequence and increase faults. Stack policies such as LRU and optimal maintain inclusion and cannot show this behaviour.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 20,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In which one of the following page replacement algorithms it is possible for the page fault rate to increase even when the number of allocated frames increases?",
+    "options": [
+      "LRU(Least Recently Used)",
+      "OPT (Optimal Page Replacement)",
+      "MRU(Most Recently Used)",
+      "FIFO(First In First Out)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=23",
+    "reference": "https://gateoverflow.in/39559/gate2016-2-20",
+    "answer": "D"
+  },
+  {
+    "id": "os-2016-CS-2-47",
+    "chapter": 5,
+    "topic": "SRTF turnaround",
+    "why": "Dispatch P1, P2, P3, P2, P4 and P1 at 0, 3, 7, 8, 10 and 13. Completion times by process are 20, 10, 8 and 13. Subtract arrivals to get 20, 7, 1 and 5. Average 33/4 = 8.25 ms.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 47,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following processes, with the arrival time and the length of the CPU burst given in milliseconds. The scheduling algorithm used is preemptive shortest remaining-time first.\n[img:os75-0.jpg]\n The average turn around time of these processes is milliseconds.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=23",
+    "reference": "https://gateoverflow.in/39625/gate2016-2-47",
+    "answer": "8.2–8.3",
+    "ranges": [
+      [
+        8.2,
+        8.3
+      ]
+    ]
+  },
+  {
+    "id": "os-2016-CS-2-48",
+    "chapter": 3,
+    "topic": "Strict alternation",
+    "why": "Only the process named by turn may enter, ensuring exclusion. After leaving it hands the turn away. If its peer stays outside forever, it cannot enter again even with the section free. Progress fails.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 48,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following two-process synchronization solution. \n\n[img:os74-0.jpg]\n\nThe shared variable turn is initialized to zero.Which one of the following is TRUE?",
+    "options": [
+      "This is a correct two-process synchronization solution.",
+      "This solution violates mutual exclusion requirement",
+      "This solution violates progress requirement",
+      "This solution violates bounded wait requirement"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=23",
+    "reference": "https://gateoverflow.in/39600/gate2016-2-48",
+    "answer": "C"
+  },
+  {
+    "id": "os-2016-CS-2-49",
+    "chapter": 3,
+    "topic": "Semaphore balance",
+    "why": "An initial x permits plus 12 signals can satisfy x + 12 waits. To leave at least one of 20 waits unsatisfied, x + 12 must be at most 19. The greatest feasible x is 7.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 49,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a non-negative counting semaphore S. The operation P(S) decrements S, and V(S) increments S. During an execution, 20 P(S) operations and 12V(S) operations are issued in some order. The largest initial value of S for which at least one P(S) operation will remain blocked is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=22",
+    "reference": "https://gateoverflow.in/39576/gate2016-2-49",
+    "answer": "7",
+    "ranges": [
+      [
+        7,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "os-2017-CS-1-18",
+    "chapter": 2,
+    "topic": "Memory sharing",
+    "why": "The heap and global variables both live in the process address space. Every thread can access them. Separate stacks and register contexts do not duplicate those shared regions.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 18,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Threads of a process share",
+    "options": [
+      "global variable but not heap.",
+      "heap but not global variables.",
+      "neither global variables nor heap.",
+      "Both heap and global variables."
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=20",
+    "reference": "https://gateoverflow.in/118298/gate2017-1-18",
+    "answer": "D"
+  },
+  {
+    "id": "os-2017-CS-1-24",
+    "chapter": 5,
+    "topic": "Shortest remaining time",
+    "why": "P1 runs until 3, P2 finishes at 6 and P4 finishes at 8. P1 completes at 12 and P3 at 17. Subtract each arrival and burst to obtain waits 5, 0, 7, 0. Their mean is 3.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 24,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the following CPU processes with arrival times (in milliseconds) and length of CPU\nburst (in milliseconds) as given below:  \n[img:os71-0.jpg]\n If the pre-emptive shortest remaining time first scheduling algorithm is used to schedule the processes, then the average waiting time across all processes is ________ milliseconds.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=20",
+    "reference": "https://gateoverflow.in/118304/gate2017-1-24",
+    "answer": "3",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "os-2017-CS-1-27",
+    "chapter": 4,
+    "topic": "Self-deadlock",
+    "why": "A non-reentrant lock blocks even its current owner on a second acquisition. A single thread acquiring the same lock twice cannot reach its release. The minimum is one thread and one lock.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 27,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A multithreaded program P executes with x number of threads and uses y number of locks for\nensuring mutual exclusion while operating on shared memory locations. All locks in the\nprogram are non-reentrant, i.e., if a thread holds a lock l, then it cannot re-acquire lock l\nwithout releasing it. If a thread is unable to acquire a lock, it blocks until the lock becomes\navailable. The minimum value of x and the minimum value of y together for which execution\nof P can result in a deadlock are:",
+    "options": [
+      "x = 1, y = 2",
+      "x =2, y=1",
+      "x = 2,y=2",
+      "x = 1, y = 1"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=20",
+    "reference": "https://gateoverflow.in/118307/gate2017-1-27",
+    "answer": "D"
+  },
+  {
+    "id": "os-2017-CS-1-40",
+    "chapter": 7,
+    "topic": "Stack property",
+    "why": "Random replacement may choose worse victims with more frames. LRU always keeps the most recent distinct pages, so its smaller resident set is contained in its larger one. Only the random policy can exhibit the anomaly.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 40,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Recall that Belady's anomaly is that the pages-fault rate may increase as the number of\nallocated frames increases. Now consider the following statements: \n\nS1: Random page replacement algorithm (where a page chosen at random is replaced)\nsuffers from Belady's anomaly \n\nS2: LRU page replacement algorithm suffers from Belady's anomaly \n\nWhich of the following is CORRECT ?",
+    "options": [
+      "S1 is true, S2 is true",
+      "S1 is true, S2 is false",
+      "S1 is false , S2 is true",
+      "S1 is false, S2 is false"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=20",
+    "reference": "https://gateoverflow.in/118323/gate-cse-2017-set-1-question-40",
+    "answer": "B"
+  },
+  {
+    "id": "os-2017-CS-2-7",
+    "chapter": 2,
+    "topic": "Shared address space",
+    "why": "A thread must resume its own instruction stream, so it needs its own program counter, registers and stack. Threads of the same process use the same virtual address space. Only III is shared.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 7,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which of the following is/are shared by all the threads in a process ?\n\nI. Program counter \nII. Stack \n\nIII. Address space\n IV. Registers",
+    "options": [
+      "I and II only",
+      "III only",
+      "IV only",
+      "III and IV only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=20",
+    "reference": "https://gateoverflow.in/118240/gate2017-2-7",
+    "answer": "B"
+  },
+  {
+    "id": "os-2017-CS-2-8",
+    "chapter": 9,
+    "topic": "External fragmentation",
+    "why": "Contiguous files require a single run of free blocks and can fail despite adequate total free space. Linked and indexed schemes can collect scattered blocks. Both avoid external fragmentation, though last-block waste remains.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 8,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In a file allocation system, which of the following allocation scheme(s) can be used if no external fragmentation is allowed?\n\nI. Contiguous \nII. Linked \nIII. Indexed",
+    "options": [
+      "I and III only",
+      "II only",
+      "III only",
+      "II and III only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=19",
+    "reference": "https://gateoverflow.in/118437/gate2017-2-8",
+    "answer": "D"
+  },
+  {
+    "id": "os-2017-CS-2-33",
+    "chapter": 4,
+    "topic": "Safe sequence",
+    "why": "Seven of nine drives are allocated. Remaining needs are 4, 5 and 2. Give P3 the two free drives. After it finishes five are free, enough for P1 and then P2. The state is safe and there is no deadlock.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 33,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A system shares 9 tape drives. The current allocation and maximum requirement of tape\ndrives for three processes are shown below: \n[img:os66-0.jpg]\n Which of the following best describes current state of the system ?",
+    "options": [
+      "Safe, Deadlocked",
+      "Safe, Not Deadlocked",
+      "Not Safe, Deadlocked",
+      "Not Safe, Not deadlocked"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=19",
+    "reference": "https://gateoverflow.in/118375/gate2017-2-33",
+    "answer": "B"
+  },
+  {
+    "id": "os-2017-CS-2-51",
+    "chapter": 5,
+    "topic": "Priority scheduling",
+    "why": "Smaller priority numbers win. Dispatch P1, P4, P2, P4, P1, P3 and P5 at times 0, 2, 5, 33, 40, 49, 51. Subtract arrivals and bursts from completions. Waits of 38, 0, 37, 28 and 42 average 29.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 51,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the set of processes with arrival time (in milliseconds). CPU burst time (in\nmilliseconds), and priority (0 is the highest priority) shown below. None of the processes have\nI/O burst time.  \n[img:os65-0.jpg] \n The average waiting time (in milliseconds) of all the processes using preemptive priority scheduling algorithm is __________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=19",
+    "reference": "https://gateoverflow.in/118558/gate2017-2-51",
+    "answer": "29",
+    "ranges": [
+      [
+        29,
+        29
+      ]
+    ]
+  },
+  {
+    "id": "os-2018-CS-10",
+    "chapter": 7,
+    "topic": "Page fault probability",
+    "why": "Separate a normal access of cost M from a fault path of cost D. The weighted mean is X = M + p(D − M). Subtract M and divide by D − M to isolate p.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 10,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a process executing on an operating system that uses demand paging. The average time for a memory access in the system is M units if the corresponding memory page is available in memory, and D units if the memory access causes a page fault. It has been experimentally measured that the average time taken for a memory access in the process is X units. \n Which one of the following is the correct expression for the page fault rate experienced by the process?",
+    "options": [
+      "(D - M) / (X - M)",
+      "(X - M) / (D - M)",
+      "(D - X) / (D - M)",
+      "(X - M) / (D - X)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=17",
+    "reference": "https://gateoverflow.in/204084/gate2018-10",
+    "answer": "B"
+  },
+  {
+    "id": "os-2018-CS-24",
+    "chapter": 4,
+    "topic": "Maximum demand",
+    "why": "With three processes each holding one fewer than its maximum K, at least one unit must remain. Solve 3(K − 1) + 1 ≤ 4 for K ≤ 2. A larger demand permits circular waiting.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 24,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a system with 3 processes that share 4 instances of the same resource type. Each process can request a maximum of K instances. Resource instances can be requested and released only one at a time. The largest value of K that will always avoid deadlock is ____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=17",
+    "reference": "https://gateoverflow.in/204098/gate2018-24",
+    "answer": "2",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "os-2018-CS-39",
+    "chapter": 4,
+    "topic": "Banker’s safety test",
+    "why": "Subtract allocation from maximum demand. With (3,3,0) available, P0 can finish and return (1,0,1). P2 then raises available to (5,3,4). P1 and P3 can finish in turn. This explicit sequence proves safety.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 39,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "In a system, there are three types of resources: E, F and G. Four processes [latex]P_0,P_1,P_2 \\; and \\; P_3[/latex] execute concurrently. At the outset, the processes have declared their maximum resource requirements using a matrix named Max as given below. For example, Max[[latex]P_2[/latex],F] is the maximum number of instances of F that [latex]P_2[/latex] would require. The number of instances of the resources allocated to the various processes at any given state is given by a matrix named Allocation. \n\nConsider a state of the system with the Allocation matrix as shown below, and in which 3 instances of E and 3 instances of F are the only resources available. \n [img:os62-0.jpg] \n From the perspective of deadlock avoidance, which one of the following is true?",
+    "options": [
+      "The system is in safe state.",
+      "The system is not in safe state, but would be safe if one more instance of E were available",
+      "The system is not in safe state, but would be safe if one more instance of F were available",
+      "The system is not in safe state, but would be safe if one more instance of G were available"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=17",
+    "reference": "https://gateoverflow.in/204113/gate2018-39",
+    "answer": "A"
+  },
+  {
+    "id": "os-2018-CS-40",
+    "chapter": 3,
+    "topic": "Bounded buffer",
+    "why": "Use initial counts to identify the roles. The semaphore named full starts at N and counts free slots. The producer takes full and signals empty. The consumer takes empty and restores full.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 40,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following solution to the producer-consumer synchronization problem. The shared buffer size is N. Three semaphores empty, full and mutex are defined with respective initial values of 0, N and 1. Semaphore empty  denotes the number of available slots in the buffer, for the consumer to read from. Semaphore full denotes the number of available slots in the buffer, for the producer to write to. The placeholder variables, denoted by P, Q, R, and S, in the code below can be assigned either empty or full. The valid semaphore operations are: wait() and signal(). \n [img:os61-0.jpg] \n  Which one of the following assignments to P, Q, R and S will yield the correct solution?",
+    "options": [
+      "P: full, Q: full, R: empty, S: empty",
+      "P: empty, Q: empty, R: full, S: full",
+      "P: full, Q: empty, R: empty, S: full",
+      "P: empty, Q: full, R: full, S: empty"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=16",
+    "reference": "https://gateoverflow.in/204114/gate2018-40",
+    "answer": "C"
+  },
+  {
+    "id": "os-2018-CS-53",
+    "chapter": 8,
+    "topic": "Head movement",
+    "why": "SSTF visits cylinders 86, 72, 116, 134, 20, 16 from 80. Sum absolute moves to get 200 cylinders. Direction changes three times. The stated costs give 2 × 20 + 3 × 15 = 85 mW.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 53,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a storage disk with 4 platters (numbered as 0, 1, 2 and 3), 200 cylinders (numbered as 0, 1, ... , 199), and 256 sectors per track (numbered as 0, 1, ... , 255). The following 6 disk requests of the form [sector number, cylinder number, platter number] are received by the disk controller at the same time:\n\n[120, 72, 2] , [180, 134, 1] , [60, 20, 0] , [212, 86, 3] , [56, 116, 2] , [118, 16, 1]\n\nCurrently the head is positioned at sector number 100 of cylinder 80, and is moving towards higher cylinder numbers. The average power dissipation in moving the head over 100 cylinders is 20 milliwatts and for reversing the direction of the head movement once is 15 milliwatts. Power dissipation associated with rotational latency and switching of head between different platters is negligible. \n\nThe total power consumption in milliwatts to satisfy all of the above disk requests using the Shortest Seek Time First disk scheduling algorithm is _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=16",
+    "reference": "https://gateoverflow.in/204128/gate2018-53",
+    "answer": "85",
+    "ranges": [
+      [
+        85,
+        85
+      ]
+    ]
+  },
+  {
+    "id": "os-2019-CS-17",
+    "chapter": 1,
+    "topic": "Process creation",
+    "why": "Only the five even indices 0 through 8 call fork. Each call site doubles all surviving processes. Subtract the original process from 2⁵ to count 31 children.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 17,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The following C program is executed on a Unix / Linux system:\n[code]#include <unistd.h>\n  int main() {\n    int i;\n    for (i = 0; i < 10; i++)\n      if (i % 2 == 0) fork();\n    return 0;\n  }[/code]\nThe total number of child processes created is __________ .",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=14",
+    "reference": "https://gateoverflow.in/302831/gate2019-cs-17",
+    "answer": "31",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        31,
+        31
+      ]
+    ]
+  },
+  {
+    "id": "os-2019-CS-23",
+    "chapter": 3,
+    "topic": "Races and extrema",
+    "why": "To reach 130, delay the +20 store until after the subtraction and then add 10. To reach 50, let the subtraction read 100 and write last after both additions. The two extremes differ by 80.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 23,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider three concurrent processes P1, P2 and P3 as shown below, which access a shared variable D that has been initialized to 100. \n[img:os58-0.jpg]\n\nThe process are executed on a uniprocessor system running a time-shared operating system. If the minimum and maximum possible values of D after the three processes have completed execution are X and Y respectively, then the value of Y-X is __________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=14",
+    "reference": "https://gateoverflow.in/302825/gate2019-cs-23",
+    "answer": "80",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        80,
+        80
+      ]
+    ]
+  },
+  {
+    "id": "os-2019-CS-33",
+    "chapter": 7,
+    "topic": "Word-addressed TLB",
+    "why": "Each page contains 8192/4 = 2,048 addressable words. The 128 translations cover 128 × 2,048 = 262,144 distinct word addresses. Counting bytes would overstate the reach fourfold.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 33,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Assume that in a certain computer, the virtual addresses are 64 bits long and the physical addresses are 48 bits long. The memory is word addressable. The page size is 8kB and the word size is 4 bytes. The Translation Look-aside Buffer (TLB) in the address translation path has 128 valid entries. At most how many distinct virtual addresses can be translated without any TLB miss?",
+    "options": [
+      "[latex]16 \\times 2^{10}[/latex]",
+      "[latex]256 \\times 2^{10}[/latex]",
+      "[latex]4 \\times 2^{20}[/latex]",
+      "[latex]8 \\times 2^{20}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=14",
+    "reference": "https://gateoverflow.in/302815/gate2019-cs-33",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "os-2019-CS-39",
+    "chapter": 4,
+    "topic": "Resource sufficiency",
+    "why": "Only p and q need no further resources. Their completion releases Xp + Xq units. If this is below even the smallest remaining demand, no other process can finish and release more units.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 39,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following snapshot of a system running n concurrent processes. Process [latex]i[/latex] is holding [latex]X_i[/latex] instances of a resource R, [latex] 1\\leq i\\leq n[/latex]. Assume that all instances of R are currently in use. Further, for all [latex]i[/latex], process [latex]i[/latex] can place a request for at most [latex]Y_i[/latex] additional instances of R while holding the [latex]X_i[/latex] instances it already has. Of the n processes, there are exactly two processes p and q such that [latex]Y_p=Y_q=0[/latex]. Which one of the following conditions guarantees that no other process apart from p and q can complete execution?",
+    "options": [
+      "[latex]X_p+X_q \\lt Min \\{Y_k|1\\leq k\\leq n,k\\neq p,k\\neq q\\}[/latex]",
+      "[latex]X_p+X_q \\lt Max \\{Y_k|1\\leq k\\leq n,k\\neq p,k\\neq q\\}[/latex]",
+      "[latex]Min(X_p,X_q)\\geq Min \\{Y_k|1\\leq k\\leq n,k\\neq p,k\\neq q\\}[/latex]",
+      "[latex]Min(X_p,X_q)\\leq Max \\{Y_k|1\\leq k\\leq n,k\\neq p,k\\neq q\\}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=14",
+    "reference": "https://gateoverflow.in/302809/gate2019-cs-39",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "os-2019-CS-41",
+    "chapter": 5,
+    "topic": "Reverse SRTF",
+    "why": "Four jobs averaging one unit of waiting require four units total. P1 runs 0–1 and 2–4 around P2, using one wait unit. P3 arrived at 3. Running P4 for two units from 4 lets P3 start at 6, accounting for the remaining three.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 41,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following four processes with arrival times (in milliseconds) and their length of CPU burst (in milliseconds) as shown below:\n\n[img:os55-0.jpg]\nThese processes are run on a single processor using preemptive Shortest Remaining Time First scheduling algorithm. If the average waiting time of the processes is 1 millisecond, then the value of Z is __________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=13",
+    "reference": "https://gateoverflow.in/302807/gate2019-cs-41",
+    "answer": "2",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "os-2019-CS-42",
+    "chapter": 9,
+    "topic": "Inode capacity",
+    "why": "A 4 KiB pointer block holds 1,024 addresses. Count 12 + 1,024 + 1,024² data blocks and multiply by 4,096 bytes. The binary-unit result rounds to 4.0 GiB. Use the two separate official intervals shown above.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 42,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The index node (inode) of a Unix-like file system has 12 direct, one single-indirect and one double-indirect pointer The disk block size is 4 kB and the disk block addresses 32-bits long. The maximum possible file size is (rounded off to 1 decimal place) __________ GB.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=13",
+    "reference": "https://gateoverflow.in/302806/gate2019-cs-42",
+    "answer": "3.7–3.8 or 4–4.1",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf",
+    "ranges": [
+      [
+        3.7,
+        3.8
+      ],
+      [
+        4,
+        4.1
+      ]
+    ]
+  },
+  {
+    "id": "os-2020-CS-11",
+    "chapter": 6,
+    "topic": "Placement policies",
+    "why": "For a fixed request the residual size equals the chosen hole minus the same constant. Best fit minimizes that hole among all feasible choices. First fit can tie or leave more space, never less.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider allocation of memory to a new process. Assume that none of the existing holes in the memory will exactly fit the process's memory requirement. Hence, a new hole of smaller size will be created if allocation is made in any of the existing holes. Which one of the following statement is TRUE?",
+    "options": [
+      "The hole created by first fit is always larger than the hole created by next fit.",
+      "The hole created by worst fit is always larger than the hole created by first fit.",
+      "The hole created by best fit is never larger than the hole created by first fit.",
+      "The hole created by next fit is never larger than the hole created by best fit."
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=13",
+    "reference": "https://gateoverflow.in/333220/gate2020-cs-11",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "os-2020-CS-12",
+    "chapter": 1,
+    "topic": "Process states",
+    "why": "Dispatch moves ready to running. Preemption does the reverse. I/O completion moves blocked to ready, where the scheduler must select the process before it runs. Thus III alone is impossible.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 12,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following statements about process state transitions for a system using preemptive scheduling. \n\nI. A running process can move to ready state.\n\nII. A ready process can move to running state.\n\nIII. A blocked process can move to running state.\n\nIV. A blocked process can move to ready state.\n\nWhich of the above statements are TRUE?",
+    "options": [
+      "I, II and III only",
+      "II and III only",
+      "I, II and IV only",
+      "I, II, III and IV only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=13",
+    "reference": "https://gateoverflow.in/333219/gate2020-cs-12",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "os-2020-CS-34",
+    "chapter": 3,
+    "topic": "Barrier synchronization",
+    "why": "Semaphore a serializes the arrival counter after P. The last arrival opens b. Each departing process passes that permit onward. Before the final arrival everyone at b must wait, so Q cannot start early.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 34,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Each of a set of n processes executes the following code using two semaphores a and b initialized to 1 and 0, respectively. Assume that count is a shared variable initialized to 0 and not used in CODE SECTION P.\n[img:os51-0.jpg]\n What does the code achieve?",
+    "options": [
+      "It ensures that no process executes CODE SECTION Q before every process has finished CODE SECTION P.",
+      "It ensures that two processes are in CODE SECTION Q at any time.",
+      "It ensures that all processes execute CODE SECTION P mutually exclusively.",
+      "It ensures that at most n-1 processes are in CODE SECTION P at any time."
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=13",
+    "reference": "https://gateoverflow.in/333197/gate2020-cs-34",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "os-2020-CS-35",
+    "chapter": 8,
+    "topic": "SSTF ordering",
+    "why": "Recompute the nearest request after each move. From 100 visit R at 110, T at 115, Q at 85, S at 30 and P at 155. Q follows T and precedes S, contradicting B.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 35,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following five disk access requests of the form (request id, cylinder number) that are present in the disk scheduler queue at a given time.\n\n(P,155),(Q,85),(R,110),(S,30),(T,115)\n\nAssume the head is positioned at cylinder 100. The scheduler follows Shortest Seek Time First scheduling to service the requests.\n\nWhich one of the following statements is FALSE?",
+    "options": [
+      "T is serviced before P.",
+      "Q is serviced after S, but before T.",
+      "The head reverses its direction of movement between servicing of Q and P.",
+      "R is serviced before P."
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=12",
+    "reference": "https://gateoverflow.in/333196/gate2020-cs-35",
+    "answer": "B",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "os-2020-CS-50",
+    "chapter": 5,
+    "topic": "Turnaround comparison",
+    "why": "SJF completes jobs at 2, 6, 13 and 21. With quantum four, round robin finishes P3, P4, P1 and P2 at 10, 14, 18 and 21. All arrive at zero, so subtract the mean completion times: (63 − 42)/4 = 5.25.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 50,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following set of processes, assumed to have arrived at time 0. Consider the CPU scheduling algorithms Shortest Job First (SJF) and Round Robin (RR). For RR, assume that the processes are scheduled in the order [latex]P_1,P_2,P_3,P_4[/latex]. \n[img:os49-0.jpg]\nIf the time quantum for RR is 4 ms, then the absolute value of the difference between the average turnaround times (in ms) of SJF and RR  (round off to 2 decimal places is_______",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=12",
+    "reference": "https://gateoverflow.in/333181/gate2020-cs-50",
+    "answer": "5.25",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        5.25,
+        5.25
+      ]
+    ]
+  },
+  {
+    "id": "os-2020-CS-53",
+    "chapter": 7,
+    "topic": "Effective access time",
+    "why": "Pay 20 ns for the TLB and 100 ns for data. A miss adds 100 ns for the table, weighted by 0.05. Fault probability is 0.05 × 0.1 and expected disk cost per fault is 5000 × 1.2 ns. Total 120 + 5 + 30 = 155 ns.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 53,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a paging system that uses 1-level page table residing in main memory and a TLB for address translation. Each main memory access takes 100 ns and TLB lookup takes 20 ns. Each page transfer to/from the disk takes 5000 ns. Assume that the TLB hit ratio is 95%, page fault rate is 10%. Assume that for 20% of the total page faults, a dirty page has to be written back to disk before the required page is read from disk. TLB update time is negligible. The average memory access time in ns (round off to 1 decimal places) is ___________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=12",
+    "reference": "https://gateoverflow.in/333178/gate2020-cs-53",
+    "answer": "154.5–155.5",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf",
+    "ranges": [
+      [
+        154.5,
+        155.5
+      ]
+    ]
+  },
+  {
+    "id": "os-2021-CS-1-11",
+    "chapter": 6,
+    "topic": "Paging tradeoffs",
+    "why": "Equal-sized frames let unrelated free slots hold one process, eliminating external fragmentation. Large pages can increase unused tail space. Translation tables cost memory and multiple levels primarily allow sparse allocation.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 11,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "In the context of operating systems, which of the following statements is/are correct with respect to paging?",
+    "options": [
+      "Paging helps solve the issue of external fragmentation",
+      "Page size has no impact on internal fragmentation",
+      "Paging incurs memory overheads",
+      "Multi-level paging is necessary to support pages of different sizes"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=10",
+    "reference": "https://gateoverflow.in/357441/gate-cse-2021-set-1-question-11",
+    "answer": "AC",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "os-2021-CS-1-14",
+    "chapter": 1,
+    "topic": "Library functions",
+    "why": "Terminating a process and suspending it for sleep require kernel services. malloc may reuse existing heap space and strlen just examines memory. Only exit and sleep require the system interface in this model.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 14,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following standard C library functions will always invoke a system call when executed from a single-threaded process in a UNIX/Linux operating system?",
+    "options": [
+      "exit",
+      "malloc",
+      "sleep",
+      "strlen"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=10",
+    "reference": "https://gateoverflow.in/357438/gate-cse-2021-set-1-question-14",
+    "answer": "AC",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "os-2021-CS-1-15",
+    "chapter": 9,
+    "topic": "Directory lookup",
+    "why": "Creating or renaming must establish that the proposed name is absent, requiring the entire unsorted list. Opening and deleting an existing file may stop as soon as its node is found. Only creation and renaming require the full negative search.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 15,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Consider a linear list based directory implementation in a file system. Each directory is a list of nodes, where each node contains the file name along with the file metadata, such as the list of pointers to the data blocks. Consider a given directory foo.\n\nWhich of the following operations will necessarily require a full scan of foo for successful completion?",
+    "options": [
+      "Creation of a new file in foo",
+      "Deletion of an existing file from foo",
+      "Renaming of an existing file in foo",
+      "Opening of an existing file in foo"
+    ],
+    "source": "https://practicepaper.in/gate-cse/database-management-system?page_no=9",
+    "reference": "https://gateoverflow.in/357437/gate-cse-2021-set-1-question-15",
+    "answer": "AC",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "os-2021-CS-1-25",
+    "chapter": 5,
+    "topic": "Minimum average wait",
+    "why": "With all jobs available, order bursts from shortest to longest. Running 10, 16 and 20 gives waits of 0, 10 and 26. The mean is 12 ms. Swapping a longer job ahead delays its shorter neighbour.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 25,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Three processes arrive at time zero with CPU bursts of 16, 20 and 10 milliseconds. If the scheduler has prior knowledge about the length of the CPU bursts, the minimum achievable average waiting time for these three processes in a non-preemptive scheduler (rounded to nearest integer) is _____________ milliseconds.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=10",
+    "reference": "https://gateoverflow.in/357426/gate-cse-2021-set-1-question-25",
+    "answer": "12",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        12,
+        12
+      ]
+    ]
+  },
+  {
+    "id": "os-2021-CS-1-46",
+    "chapter": 3,
+    "topic": "Counting semaphores",
+    "why": "Serial execution yields 5. A stale write based on zero can overwrite four increments and leave 1. Every completed write stores at least 1. If all five workers take one permit before their second wait, they deadlock.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 46,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider the following pseudocode, where S is a semaphore initialized to 5 in line #2 and counter is a shared variable initialized to 0 in line #1. Assume that the increment operation in line #7 is not atomic.[code]1.  int counter =0;\n2.  Semaphore S= init(5);\n3.  void parop(void)\n4.  {\n5.         wait(S);\n6.         wait(S);\n7.         counter++;\n8.         signal(S);\n9.          signal(S);\n10.  }[/code] If five threads execute the function [latex]parop[/latex] concurrently, which of the following program behavior(s) is/are possible?",
+    "options": [
+      "The value of counter is 5 after all the threads successfully complete the execution of parop.",
+      "The value of counter is 1 after all the threads successfully complete the execution of parop.",
+      "The value of counter is 0 after all the threads successfully complete the execution of parop.",
+      "There is a deadlock involving all the threads."
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=9",
+    "reference": "https://gateoverflow.in/357405/gate-cse-2021-set-1-question-46",
+    "answer": "ABD",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "os-2021-CS-2-14",
+    "chapter": 5,
+    "topic": "Scheduling criteria",
+    "why": "Turnaround includes time spent waiting. Throughput is maximized, making B false. Round robin needs a time slice rather than burst predictions, and timer interrupts let the OS preempt CPU-bound work.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 14,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following statement(s) is/are correct in the context of CPU scheduling?",
+    "options": [
+      "Turnaround time includes waiting time",
+      "The goal is to only maximize CPU utilization and minimize throughput",
+      "Round-robin policy can be used even when the CPU time required by each of the processes is not known a priori",
+      "Implementing preemptive scheduling needs hardware support"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=9",
+    "reference": "https://gateoverflow.in/357526/gate-cse-2021-set-2-question-14",
+    "answer": "ACD",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "os-2021-CS-2-42",
+    "chapter": 2,
+    "topic": "Process versus thread scope",
+    "why": "Each process owns its own global x. The lock protects two increments, so both processes print 2. Each invocation of foo has a private y starting at zero, so all four threads print 1.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 42,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider the following multi-threaded code segment (in a mix of C and pseudo-code), invoked by two processes P1 and P2, and each of the processes spawns two threads T1 and T2:[code]int x = 0;  // global\nLock L1;    // global\nmain () { \n    create a thread to execute foo( ); // Thread T1\n    create a thread to execute foo( ); // Thread T2\n    wait for the two threads to finish execution;\n    print(x);}\n\nfoo() {\n    int y = 0;\n    Acquire L1;\n    x = x + 1;\n    y = y + 1;\n    Release L1;\n    print (y);}[/code]Which of the following statement(s) is/are correct?",
+    "options": [
+      "Both P1 and P2 will print the value of x as 2.",
+      "At least of P1 and P2 will print the value of x as 4.",
+      "At least one of the threads will print the value of y as 2.",
+      "Both T1 and T2, in both the processes, will print the value of y as 1."
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=9",
+    "reference": "https://gateoverflow.in/357498/gate-cse-2021-set-2-question-42",
+    "answer": "AD",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "os-2021-CS-2-43",
+    "chapter": 4,
+    "topic": "Resource preemption",
+    "why": "The global lock serializes ownership changes. Killing a holder instead of waiting prevents circular waits and preserves exclusive ownership. Repeated restarts can still prevent one process or even all contenders from completing.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 43,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a computer system with multiple shared resource types, with one instance per resource type. Each instance can be owned by only one process at a time. Owning and freeing of resources are done by holding a global lock (L). The following scheme is used to own a resource instance:[code]function OWNRESOURCE(Resource R) \n    Acquire lock L // a global lock \n    if R is available then \n        Acquire R        \n        Release lock L \n    else\n        if R is owned by another process P then        \n        Terminate P, after releasing all resources owned by P        \n        Acquire R        \n        Restart P        \n        Release lock L        \n        end if\n    end if    \nend function[/code]Which of the following choice(s) about the above scheme is/are correct?",
+    "options": [
+      "The scheme ensures that deadlocks will not occur",
+      "The scheme may lead to live-lock",
+      "The scheme may lead to starvation",
+      "The scheme violates the mutual exclusion property"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=9",
+    "reference": "https://gateoverflow.in/357497/gate-cse-2021-set-2-question-43",
+    "answer": "ABC",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf"
+  },
+  {
+    "id": "os-2021-CS-2-48",
+    "chapter": 7,
+    "topic": "Table storage",
+    "why": "Two GiB contains 2¹⁹ pages of 4 KiB each. A table page fits 512 entries. Packing the mappings requires 1,024 leaf pages, two middle pages and one root. Multiply 1,027 by 4 KiB to get 4,108 KiB.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 48,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a three-level page table to translate a 39-bit virtual address to a physical address as shown below:\n[img:os40-0.jpg]\n\nThe page size is 4 KB = (1KB =[latex]2^{10}[/latex] bytes) and page table entry size at every level is 8 bytes. A process P is currently using 2 GB (1 GB =[latex]2^{30}[/latex] bytes) virtual memory which os mapped to 2 GB of physical memory. The minimum amount of memory required for the page table of P across all levels is _________ KB",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=9",
+    "reference": "https://gateoverflow.in/357489/gate-cse-2021-set-2-question-48",
+    "answer": "4108",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        4108,
+        4108
+      ]
+    ]
+  },
+  {
+    "id": "os-2022-CS-19",
+    "chapter": 3,
+    "topic": "Semaphore handoff",
+    "why": "Only the B printer should be enabled initially, so give S1 one permit and the others zero. B signals S3 for C, C signals S2 for A and A restores S1. Any extra initial permit can violate the first cycle.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 19,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the following threads, [latex]T_1, T_2,  \\text{ and }T_3[/latex] executing on a single processor, synchronized using three binary semaphore variables, [latex]S_1, S_2,  \\text{ and }S_3[/latex], operated upon using standard [latex]wait()[/latex] and [latex]signal()[/latex]. The threads can be context switched in any order and at any time.\n[img:os39-0.jpg]\nWhich initialization of the semaphores would print the sequence BCABCABCA ...?",
+    "options": [
+      "[latex]S_1 = 1; S_2 = 1; S_3 = 1[/latex]",
+      "[latex]S_1 = 1; S_2 = 1; S_3 = 0[/latex]",
+      "[latex]S_1 = 1; S_2 = 0; S_3 = 0[/latex]",
+      "[latex]S_1 = 0; S_2 = 1; S_3 = 1[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "C",
+    "scan": "os39.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "os-2022-CS-26",
+    "chapter": 4,
+    "topic": "Necessary conditions",
+    "why": "Deadlock requires a circular wait. Assignment edges alone contain no pending request. With several instances a cycle can be broken by another holder releasing a unit, and an unsafe state does not imply inevitable deadlock.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 26,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following statements is/are TRUE with respect to deadlocks?",
+    "options": [
+      "Circular wait is a necessary condition for the formation of deadlock.",
+      "In a system where each resource has more than one instance, a cycle in its wait-for graph indicates the presence of a deadlock.",
+      "If the current allocation of resources to processes leads the system to unsafe state, then deadlock will necessarily occur.",
+      "In the resource-allocation graph of a system, if every edge is an assignment edge, then the system is not in deadlock state."
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "AD",
+    "scan": "os38.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "os-2022-CS-38",
+    "chapter": 7,
+    "topic": "Inverted page tables",
+    "why": "An inverted table has one entry per frame. Finding a virtual page may require a search or several collision-chain probes. Thus equal lookup latency for every address is not guaranteed, making C false.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 38,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Which one of the following statements is FALSE?",
+    "options": [
+      "The TLB performs an associative search in parallel on all its valid entries using page number of incoming virtual address.",
+      "If the virtual address of a word given by CPU has a TLB hit, but the subsequent search for the word results in a cache miss, then the word will always be present in the main memory.",
+      "The memory access time using a given inverted page table is always same for all incoming virtual addresses.",
+      "In a system that uses hashed page tables, if two distinct virtual addresses V1 and V2 map to the same value while hashing, then the memory access time of these addresses will not be the same."
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "C",
+    "scan": "os37.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "os-2022-CS-42",
+    "chapter": 5,
+    "topic": "Round robin",
+    "why": "For D the dispatch order is P, Q, R, S, Q, R. Both seven-unit jobs finish on their second turns, so there is no R → Q switch. The other choices leave Q needing a third turn after R finishes.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 42,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider four processes P, Q, R, and S scheduled on a CPU as per round robin algorithm with a time quantum of 4 units. The processes arrive in the order P, Q, R, S, all at time t = 0. There is exactly one context switch from S to Q, exactly one context switch from R to Q, and exactly two context switches from Q to R. There is no context switch from S to P. Switching to a ready process after the termination of another process is also considered a context switch. Which one of the following is NOT possible as CPU burst time (in time units) of these processes?",
+    "options": [
+      "P = 4, Q = 10, R = 6, S = 2",
+      "P = 2, Q = 9, R = 5, S = 1",
+      "P = 4, Q = 12, R = 5, S = 4",
+      "P = 3, Q = 7, R = 7, S = 3"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "D",
+    "scan": "os36.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf"
+  },
+  {
+    "id": "os-2022-CS-63",
+    "chapter": 9,
+    "topic": "Block insertion",
+    "why": "Contiguous allocation moves 50 blocks with one read and one write each, then writes the insertion, costing 101. Linked allocation reads to block 50, writes the new block and updates its predecessor, costing 52. Total 153.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 63,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider two file systems A and B , that use contiguous allocation and linked allocation, respectively. A file of size 100 blocks is already stored in A and also in\nB. Now, consider inserting a new block in the middle of the file (between [latex]50^{th}  \\text{ and }51^{st}[/latex] block), whose data is already available in the memory. Assume that there are enough free blocks at the end of the file and that the file control blocks are already in memory. Let the number of disk accesses required to insert a block in the middle of the file in   A   and     B   are [latex]n_A[/latex] and [latex]n_B[/latex],   respectively, then the value of  [latex]n_A+n_B[/latex]  is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=8",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "153",
+    "scan": "os35.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        153,
+        153
+      ]
+    ]
+  },
+  {
+    "id": "os-2022-CS-64",
+    "chapter": 7,
+    "topic": "LRU fault rate",
+    "why": "The first loads are 7, 2, 3 and 5. Refresh recency on hits too. References 4, 6, 7, 1 and 5 evict 7, 2, 5, 3 and 4 respectively. Nine faults in 15 accesses give 0.6.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 64,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a demand paging system with four page frames (initially empty) and LRU page replacement policy. For the following page reference string\n\n7, 2, 7, 3, 2, 5, 3, 4, 6, 7, 7,1, 5, 6,1\n\nthe page fault rate, defined as the ratio of number of page faults to the number of memory accesses (rounded off to one decimal place) is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "0.6",
+    "scan": "os34.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        0.6,
+        0.6
+      ]
+    ]
+  },
+  {
+    "id": "os-2023-CS-22",
+    "chapter": 2,
+    "topic": "Thread context",
+    "why": "Threads in one process use the same page tables. Save the stack pointer, next instruction address and general registers to resume each thread’s execution independently. The page-table base stays unchanged.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 22,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which one or more of the following need to be saved on a context switch from one\nthread (T1) of a process to another thread (T2) of the same process?",
+    "options": [
+      "Page table base register",
+      "Stack pointer",
+      "Program counter",
+      "General purpose registers"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "BCD",
+    "scan": "os33.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "os-2023-CS-23",
+    "chapter": 1,
+    "topic": "Kernel entry",
+    "why": "Page faults invoke a kernel handler and system calls explicitly enter the kernel. An ordinary call runs in user space. An allocator can satisfy malloc from an existing arena without a system call.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 23,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which one or more of the following options guarantee that a computer system will\ntransition from user mode to kernel mode?",
+    "options": [
+      "Function Call",
+      "malloc Call",
+      "Page Fault",
+      "System Call"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "CD",
+    "scan": "os32.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "os-2023-CS-27",
+    "chapter": 5,
+    "topic": "Starvation",
+    "why": "An endless stream of higher-priority or shorter jobs can postpone a waiting job indefinitely. Round robin revisits each ready job. Ordinary FIFO progresses with finite bursts, but an indefinitely running head can block its queue. The official key accepts CD and ACD.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 27,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which one or more of the following CPU scheduling algorithms can potentially\ncause starvation?",
+    "options": [
+      "First-in First-Out",
+      "Round Robin",
+      "Priority Scheduling",
+      "Shortest Job First"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "ACD or CD",
+    "scan": "os31.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "acceptedSets": [
+      "ACD",
+      "CD"
+    ]
+  },
+  {
+    "id": "os-2023-CS-38",
+    "chapter": 3,
+    "topic": "Lost updates",
+    "why": "With one permit the final value is 10 + 5 − 3 = 12. With two, pause a decrement after reading 10. Let all increments finish in the other slot, then store 9 and run both remaining decrements. Three decrements cannot reduce 10 below 7.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 38,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the two functions incr and decr shown below. \n[code]incr(){\n  wait(s);\n  X = X+1;\n  signal(s);\n}\n\ndecr(){\n  wait(s);\n  X = X-1;\n  signal(s);\n}[/code]There are 5 threads each invoking incr once, and 3 threads each invoking decr\nonce, on the same shared variable X. The initial value of X is 10.\n\nSuppose there are two implementations of the semaphore [latex]s[/latex], as follows:\n\nI-1: s is a binary semaphore initialized to 1.\n\nI-2: s is a counting semaphore initialized to 2.\n\nLet V1, V2 be the values of X at the end of execution of all the threads with\nimplementations I-1, I-2, respectively.\n\nWhich one of the following choices corresponds to the minimum possible values of\nV1, V2, respectively?",
+    "options": [
+      "15, 7",
+      "7, 7",
+      "12, 7",
+      "12, 8"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=7",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "C",
+    "scan": "os30.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "os-2023-CS-57",
+    "chapter": 7,
+    "topic": "Array locality",
+    "why": "Each page holds four rows. The inner loop scans a column and touches all 32 pages. Only 30 fit, so by the time a page is revisited in the next column LRU has evicted it. There are 32 faults in each of 128 columns.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 57,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following two-dimensional array D in the C programming language,\nwhich is stored in row-major order:\n\nint D[128][128];\n\nDemand paging is used for allocating memory and each physical page frame holds\n512 elements of the array D. The Least Recently Used (LRU) page-replacement\npolicy is used by the operating system. A total of 30 physical page frames are\nallocated to a process which executes the following code snippet:\n\n[code]for (int i = 0; i < 128; i++)\n       for (int j = 0; j < 128; j++) \n                   D[j][i] *= 10;[/code]\n\nThe number of page faults generated during the execution of this code snippet is _____.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "4096",
+    "scan": "os29.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "ranges": [
+      [
+        4096,
+        4096
+      ]
+    ]
+  },
+  {
+    "id": "os-2023-CS-58",
+    "chapter": 7,
+    "topic": "Page-table depth",
+    "why": "Subtract the 12-bit offset from 57 to obtain a 45-bit virtual page number. A table page holds 4096/8 = 512 entries. Nine bits per level require 45/9 = 5 levels.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 58,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a computer system with 57-bit virtual addressing using multi-level\ntree-structured page tables with L levels for virtual to physical address translation.\nThe page size is 4 KB (1 KB = 1024 B) and a page table entry at any of the levels\noccupies 8 bytes.\n\nThe value of L is ______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "5",
+    "scan": "os28.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "ranges": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "os-2024-CS-1-24",
+    "chapter": 2,
+    "topic": "Thread isolation",
+    "why": "User libraries can implement threads. Threads share the process file descriptor table and address space, but have separate stacks. The shared address space means one thread can overwrite another’s memory, so only D holds.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 24,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following statements about threads is/are TRUE?",
+    "options": [
+      "Threads can only be implemented in kernel space",
+      "Each thread has its own file descriptor table for open files",
+      "All the threads belonging to a process share a common stack",
+      "Threads belonging to a process are by default not protected from each other"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "D",
+    "scan": "os27.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "os-2024-CS-1-25",
+    "chapter": 1,
+    "topic": "State transitions",
+    "why": "Waiting must go through ready before dispatch. Ready must go through running before it can request I/O. These two direct transitions are impossible. A running process can be preempted or exit.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 25,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following process state transitions is/are NOT possible?",
+    "options": [
+      "Running to Ready",
+      "Waiting to Running",
+      "Ready to Waiting",
+      "Running to Terminated"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "BC",
+    "scan": "os26.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "os-2024-CS-1-40",
+    "chapter": 3,
+    "topic": "Atomic interleavings",
+    "why": "Serial executions yield (4,4) and (3,3). Start with the increment of a, run both multiplications, then increment b for (4,3). Getting (3,4) would require each thread’s second instruction to precede the other’s first, which is impossible.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 40,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider the following two threads [latex]\\mathrm{T} 1 [/latex] and [latex]\\mathrm{T} 2 [/latex] that update two shared variables [latex]\\mathrm{a} [/latex] and [latex]\\mathrm{b} [/latex]. Assume that initially [latex]\\mathrm{a}=\\mathrm{b}=1 [/latex]. Though context switching between threads can happen at any time, each statement of [latex]\\mathrm{T} 1 [/latex] or [latex]\\mathrm{T} 2 [/latex] is executed atomically without interruption.\n\n[latex]\n\\begin{array}{cc}\n\\mathrm{T} 1 & \\mathrm{~T} 2 \\\\\n\\mathrm{a}=\\mathrm{a}+1 ; & \\mathrm{b}=2*\\mathrm{b} ; \\\\\n\\mathrm{b}=\\mathrm{b}+1 ; & \\mathrm{a}=2*\\mathrm{a} ;\n\\end{array}\n [/latex]\n\nWhich one of the following options lists all the possible combinations of values of [latex]\\mathrm{a} [/latex] and [latex]\\mathrm{b} [/latex] after both [latex]\\mathrm{T} 1 [/latex] and [latex]\\mathrm{T} 2 [/latex] finish execution?",
+    "options": [
+      "(a=4, b=4) ;(a=3, b=3) ;(a=4, b=3)",
+      "(a=3, b=4) ;(a=4, b=3) ;(a=3, b=3)",
+      "(a=4, b=4) ;(a=4, b=3) ;(a=3, b=4)",
+      "(a=2, b=2) ;(a=2, b=3) ;(a=3, b=4)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=6",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "A",
+    "scan": "os25.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "os-2024-CS-1-57",
+    "chapter": 1,
+    "topic": "Fork and wait",
+    "why": "Each loop iteration doubles the processes that reach its print. For x equal to 3, 2 and 1 the print counts are 2, 4 and 8. Waiting constrains the order but does not remove executions. Add them to get 14.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 57,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following code snippet using the fork() and wait() system calls.\nAssume that the code compiles and runs correctly, and that the system calls run\nsuccessfully without any errors.[code]int x = 3;\nwhile(x > 0) {\nfork();\nprintf(\"hello\");\nwait(NULL);\nx--;\n}[/code]\nThe total number of times the printf statement is executed is ___",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "14",
+    "scan": "os24.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        14,
+        14
+      ]
+    ]
+  },
+  {
+    "id": "os-2024-CS-1-62",
+    "chapter": 6,
+    "topic": "Address translation",
+    "why": "Divide 2500 by 2048. The virtual page is 1 and the offset is 452. Page 1 maps to frame 3. Keep the offset unchanged to get 3 × 2048 + 452 = 6596.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 62,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a memory management system that uses a page size of [latex] 2 \\mathrm{~KB} [/latex]. Assume that both the physical and virtual addresses start from 0. Assume that the pages [latex] 0,1,2 [/latex], and [latex]3[/latex] are stored in the page frames [latex] 1,3,2 [/latex], and [latex]0[/latex], respectively. The physical address (in decimal format) corresponding to the virtual address [latex]2500[/latex] (in decimal format) is ____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "6596",
+    "scan": "os23.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        6596,
+        6596
+      ]
+    ]
+  },
+  {
+    "id": "os-2024-CS-2-24",
+    "chapter": 6,
+    "topic": "MMU responsibilities",
+    "why": "The OS allocates page tables. Hardware uses them to translate addresses, checks presence and permissions, and raises exceptions for invalid or prohibited accesses. This selects B, C and D.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 24,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which of the following tasks is/are the responsibility/responsibilities of the memory\nmanagement unit (MMU) in a system with paging-based memory management?",
+    "options": [
+      "Allocate a new page table for a newly created process",
+      "Translate a virtual address to a physical address using the page table",
+      "Raise a trap when a virtual address is not found in the page table",
+      "Raise a trap when a process tries to write to a page marked with read-only permission in the page table"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "BCD",
+    "scan": "os22.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "os-2024-CS-2-25",
+    "chapter": 1,
+    "topic": "Context switches",
+    "why": "A blocking disk read and a fault requiring swap input both stop P until data arrives. Another process’s completion interrupt or a timer interrupt can return directly to P. Entering the kernel does not guarantee a change of process.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 25,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Consider a process P running on a CPU. Which one or more of the following events will always trigger a context switch by the OS that results in process P moving to a non-running state (e.g., ready, blocked)?",
+    "options": [
+      "P makes a blocking system call to read a block of data from the disk",
+      "P tries to access a page that is in the swap space, triggering a page fault",
+      "An interrupt is raised by the disk to deliver data requested by some other process",
+      "A timer interrupt is raised by the hardware"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "AB",
+    "scan": "os21.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "os-2024-CS-2-37",
+    "chapter": 5,
+    "topic": "Preemptive versus non-preemptive",
+    "why": "SRTF dispatches A, B, C, B, D, A at 0, 2, 4, 7, 11, 18. Completion minus arrival minus burst gives waits 16, 3, 0, 5. Non-preemptive SJF runs A, C, B, D with waits 0, 6, 11, 13. The means are 6 and 7.5.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 37,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Consider a single processor system with four processes A, B, C, and D, represented\nas given below, where for each process the first value is its arrival time, and the\nsecond value is its CPU burst time.\n\nA (0, 10), B (2, 6), C (4, 3), and D (6, 7).\n\nWhich one of the following options gives the average waiting times when\npreemptive Shortest Remaining Time First (SRTF) and Non-Preemptive Shortest\nJob First (NP-SJF) CPU scheduling algorithms are applied to the processes?",
+    "options": [
+      "SRTF = 6, NP-SJF = 7",
+      "SRTF = 6, NP-SJF = 7.5",
+      "SRTF = 7, NP-SJF = 7.5",
+      "SRTF = 7, NP-SJF = 8.5"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=5",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "B",
+    "scan": "os20.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "os-2024-CS-2-46",
+    "chapter": 3,
+    "topic": "Semaphore deadlock",
+    "why": "If T1 wins s1 it prints 1 and waits for s2 while holding the permit T2 needs. If T2 wins, it prints 1 and signals both semaphores. T1 then prints 2 and finishes. These are C and B.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 46,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a multi-threaded program with two threads T1 and T2. The threads share\ntwo semaphores: s1 (initialized to 1) and s2 (initialized to 0). The threads also\nshare a global variable x (initialized to 0). The threads execute the code shown\nbelow.[code]// code of T1\nwait(s1);\nx = x+1;\nprint(x);\nwait(s2);\nsignal(s1);\n\n// code of T2\nwait(s1);\nx = x+1;\nprint(x);\nsignal(s2);\nsignal(s1);[/code]\nWhich of the following outcomes is/are possible when threads T1 and T2 execute\nconcurrently?",
+    "options": [
+      "T1 runs first and prints 1, T2 runs next and prints 2",
+      "T2 runs first and prints 1, T1 runs next and prints 2",
+      "T1 runs first and prints 1, T2 does not print anything (deadlock)",
+      "T2 runs first and prints 1, T1 does not print anything (deadlock)"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "BC",
+    "scan": "os19.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "os-2024-CS-2-64",
+    "chapter": 7,
+    "topic": "Sparse tables",
+    "why": "Each inner table maps 1,024 pages. Pack 2,000 pages into two such tables for X = 3 including the directory. Scatter them over all 1,024 directory entries for Y = 1,025. Their sum is 1,028.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 64,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a 32-bit system with [latex]4 \\mathrm{~KB} [/latex] page size and page table entries of size 4 bytes each. Assume [latex] 1 \\mathrm{~KB}=2^{10} [/latex] bytes. The OS uses a 2-level page table for memory management, with the page table containing an outer page directory and an inner page table. The OS allocates a page for the outer page directory upon process creation. The OS uses demand paging when allocating memory for the inner page table, i.e., a page of the inner page table is allocated only if it contains at least one valid page table entry.\n\nAn active process in this system accesses 2000 unique pages during its execution, and none of the pages are swapped out to disk. After it completes the page accesses, let [latex] X [/latex] denote the minimum and [latex] Y [/latex] denote the maximum number of pages across the two levels of the page table of the process.\n\nThe value of [latex] X+Y [/latex] is _____",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "1028",
+    "scan": "os18.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "ranges": [
+      [
+        1028,
+        1028
+      ]
+    ]
+  },
+  {
+    "id": "os-2025-CS-1-14",
+    "chapter": 7,
+    "topic": "Page count",
+    "why": "A 2,048-byte page needs 11 offset bits. Indexing pages in the 32-bit logical address space uses 21 bits, so there are 2²¹ possible entries. Physical width determines frame capacity instead.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 14,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider a demand paging memory management system with 32-bit logical address, 20-bit physical address, and page size of 2048 bytes. Assuming that the memory is byte addressable, what is the maximum number of entries in the page table?",
+    "options": [
+      "[latex]2^{21}[/latex]",
+      "[latex]2^{20}[/latex]",
+      "[latex]2^{22}[/latex]",
+      "[latex]2^{24}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "A",
+    "scan": "os17.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "os-2025-CS-1-29",
+    "chapter": 1,
+    "topic": "I/O blocking",
+    "why": "Count completed I/O requests, because each completion returns the blocked process to ready. There is one input and one output for each of 20 iterations. The initial admission is excluded, giving 21.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 29,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Suppose in a multiprogramming environment, the following C program segment is executed. A process goes into I/O queue whenever an I/O related operation is performed. Assume that there will always be a context switch whenever a process requests for an I/O, and also whenever the process returns from an I/O. The number of times the process will enter the ready queue during its lifetime (not counting the time the process enters the ready queue when it is run initially) is _______. (Answer in integer)\n[code]int main()\n{\n\tint x=0,i=0;\n\tscanf(\"%d\",&x);\n\tfor(i=0; i<20; i++)\n\t{\n\t\t x = x + 20;\n\t\t printf(\"%d\\n\",x);\n\t}\n\treturn 0;\n}[/code]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "21",
+    "scan": "os16.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        21,
+        21
+      ]
+    ]
+  },
+  {
+    "id": "os-2025-CS-1-38",
+    "chapter": 5,
+    "topic": "Parallel scheduling",
+    "why": "M1 starts P1 and M2 starts P2 at zero. At 16 M2 chooses P3. At 20 M1 takes the remaining P4. With simultaneous arrivals the mean wait is (0 + 0 + 16 + 20)/4 = 9 ms.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 38,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A computer has two processors, [latex]M_1[/latex] and [latex]M_2[/latex]. Four processes [latex]P_1, P_2, P_3, P_4[/latex] with CPU bursts of 20, 16, 25, and 10 milliseconds, respectively, arrive at the same time and these are the only processes in the system. The scheduler uses non-preemptive priority scheduling, with priorities decided as follows:\n\n     [latex]M_1[/latex] uses priority of execution for the processes as, [latex]P_1 > P_3 > P_2 > P_4[/latex], i.e., [latex]P_1[/latex] and [latex]P_4[/latex] have highest and lowest priorities, respectively.\n\n[latex]M_2[/latex] uses priority of execution for the processes as, [latex]P_2 > P_3 > P_4 > P_1[/latex], i.e., [latex]P_2[/latex] and [latex]P_1[/latex] have highest and lowest priorities, respectively.\n\nA process [latex]P_i[/latex] is scheduled to a processor [latex]M_k[/latex], if the processor is free and no other process [latex]P_j[/latex] is waiting with higher priority. At any given point of time, a process can be allocated to any one of the free processors without violating the execution priority rules. Ignore the context switch time. What will be the average waiting time of the processes in milliseconds?",
+    "options": [
+      "9",
+      "8.75",
+      "6.5",
+      "7.5"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=4",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "A",
+    "scan": "os15.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf"
+  },
+  {
+    "id": "os-2025-CS-1-51",
+    "chapter": 9,
+    "topic": "Linked allocation",
+    "why": "Each block carries 65,536 − 4 = 65,532 data bytes. Sixteen blocks fall short by 64 bytes, so the last block stores 64 data bytes and a four-byte null pointer. Its unused space is 65,468 bytes.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 51,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A disk of size [latex] 512M [/latex] bytes is divided into blocks of [latex] 64K [/latex] bytes. A file is stored in the disk using linked allocation. Each data block reserves 4 bytes to store the pointer to the next data block. The link part of the last data block contains a NULL pointer (also of 4 bytes). Suppose a file of [latex] 1M [/latex] bytes needs to be stored in the disk. Assume, [latex] 1K=2^{10}, 1M=2^{20} [/latex]. The amount of space in bytes that will be wasted due to internal fragmentation is _________. (Answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "65468",
+    "scan": "os14.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        65468,
+        65468
+      ]
+    ]
+  },
+  {
+    "id": "os-2025-CS-1-54",
+    "chapter": 7,
+    "topic": "Bounded lookahead",
+    "why": "The first three accesses fill memory. On 4, the next requests are 2, 3, 1 so evict 1. On 1 evict 3, then on 3 evict 2. The other requests hit. Three initial loads plus three replacements give six faults.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 54,
+    "marks": 2,
+    "type": "NAT",
+    "text": "In optimal page replacement algorithm, information about all future page references is available to the operating system (OS). A modification of the optimal page replacement algorithm is as follows:  \n\nThe OS correctly predicts only up to next 4 page references (including the current page) at the time of allocating a frame to a page.  \n\nA process accesses the pages in the following order of page numbers: \n\n1, 3, 2, 4, 2, 3, 1, 2, 4, 3, 1, 4.  \n\nIf the system has three memory frames that are initially empty, the number of page faults that will occur during execution of the process is _________. (Answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "6",
+    "scan": "os13.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "os-2025-CS-2-26",
+    "chapter": 5,
+    "topic": "SRTF turnaround",
+    "why": "Run P1 until 2, P3 until 8, P1 until 16, P4 until 25 and P2 until 38. In process order, completion minus arrival gives 16, 37, 6 and 17. Their mean is 19 ms.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 26,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Processes [latex]P_1, P_2, P_3, P_4 [/latex] arrive in that order at times 0, 1, 2, and 8 milliseconds respectively, and have execution times of 10, 13, 6, and 9 milliseconds respectively. Shortest Remaining Time First (SRTF) algorithm is used as the CPU scheduling policy. Ignore context switching times.\n\nWhich ONE of the following correctly gives the average turnaround time of the four processes in milliseconds?",
+    "options": [
+      "22",
+      "15",
+      "37",
+      "19"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "D",
+    "scan": "os12.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "os-2025-CS-2-47",
+    "chapter": 7,
+    "topic": "Replacement trace",
+    "why": "When 4 arrives, page 2 will be needed later than 1 or 3. When 5 arrives, 3 is farthest away. On 6, evict 1 even though it was just used. These are future-based decisions. The later removal of 4 while 6 is less frequent also rules out LFU.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 47,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a demand paging system with three frames, and the following page reference string:  \n1 2 3 4 5 4 1 6 4 5 1 3 2. The contents of the frames are as follows initially and after each reference (from left to right):\n\n[img:os11-0.webp]\n\nThe *-marked references cause page replacements.  \n\nWhich one or more of the following could be the page replacement policy/policies in use?",
+    "options": [
+      "Least Recently Used page replacement policy",
+      "Least Frequently Used page replacement policy",
+      "Most Frequently Used page replacement policy",
+      "Optimal page replacement policy"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "D",
+    "scan": "os11.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "os-2025-CS-2-48",
+    "chapter": 4,
+    "topic": "Wait-for cycles",
+    "why": "Replace each requested resource with its owner. The cycles are 1 → 2 → 3 → 1 and 2 → 4 → 2. Removing 2 breaks both. Removing 1 and 4 also breaks both. Removing 1 or 3 alone leaves the second cycle.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 48,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "[latex]P = \\{P_1, P_2, P_3, P_4\\} [/latex] consists of all active processes in an operating system.  \n[latex]R = \\{R_1, R_2, R_3, R_4\\} [/latex] consists of single instances of distinct types of resources in the system.  \n\nThe resource allocation graph has the following assignment and claim edges.\n\n[latex]\n\\text{Assignment edges: } R_1 \\to P_1,  R_2 \\to P_2,  R_3 \\to P_3,  R_4 \\to P_4 \n[/latex] (the assignment edge [latex]R_1 \\to P_1[/latex] means resource [latex]R_1[/latex] is assigned to process [latex]P_1[/latex], and so on for others) \n\n[latex]\n\\text{Claim edges: } P_1 \\to R_2, P_2 \\to R_3, P_3 \\to R_1, P_2 \\to R_4, P_4 \\to R_2\n[/latex] (the claim edge [latex]P_1 \\to R_2[/latex] means process [latex]P_1[/latex] is waiting for resource [latex]R_2[/latex], and so on for others)  \n\nWhich of the following statement(s) is/are CORRECT?",
+    "options": [
+      "Aborting [latex]P_1 [/latex] makes the system deadlock free.",
+      "Aborting [latex]P_3 [/latex] makes the system deadlock free.",
+      "Aborting [latex]P_2 [/latex] makes the system deadlock free.",
+      "Aborting [latex]P_1 [/latex] and [latex]P_4 [/latex] makes the system deadlock free."
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "CD",
+    "scan": "os10.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "os-2025-CS-2-58",
+    "chapter": 7,
+    "topic": "Two-level paging",
+    "why": "A 4 KiB page reserves 12 offset bits. The inner table holds 4096/8 = 512 entries, using nine index bits. The outer index receives the remaining 32 − 12 − 9 = 11 bits.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 58,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A computer system supports a logical address space of [latex]2^{32}[/latex] bytes. It uses two-level hierarchical paging with a page size of 4096 bytes. A logical address is divided into a [latex]b[/latex]-bit index to the outer page table, an offset within the page of the inner page table, and an offset within the desired page. Each entry of the inner page table uses eight bytes. All the pages in the system have the same size. \n\nThe value of [latex]b[/latex] is ___________ . (Answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "11",
+    "scan": "os9.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "ranges": [
+      [
+        11,
+        11
+      ]
+    ]
+  },
+  {
+    "id": "os-2026-CS-1-29",
+    "chapter": 4,
+    "topic": "Deadlock terminology",
+    "why": "Banker’s checks for a safe continuation, so it is avoidance. Assignment arrows run from resource to process. These make A and C false. Breaking hold-and-wait prevents deadlock and a safe sequence permits completion.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 29,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "With respect to deadlocks in an operating system, which of the following statements is/are FALSE?",
+    "options": [
+      "Banker's algorithm is used to prevent deadlocks",
+      "Deadlock formation can be prevented by ensuring that the hold and wait condition is not allowed",
+      "An assignment edge in a resource allocation graph is marked from a process to a resource",
+      "A safe state guarantees that all processes can finish without formation of a deadlock"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "AC",
+    "scan": "os8.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "os-2026-CS-1-35",
+    "chapter": 4,
+    "topic": "Identical resources",
+    "why": "Five resources can leave each process holding one and waiting for one. With a sixth, at least one process can finish and return its pair. Thus the smallest guaranteed count is 5 × (2 − 1) + 1.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 35,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider a system consisting of [latex]k[/latex] instances of a resource [latex]R[/latex], being shared by [latex]5[/latex] processes. Assume that each process requires a maximum of two instances of resource [latex]R[/latex] and a process can request or release only one instance at a time. Further, a process can request the second instance of the resource only after acquiring the first instance.\n\n The minimum value of [latex]k[/latex] for the system to be deadlock-free is ________. (answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "6",
+    "scan": "os7.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf",
+    "ranges": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "os-2026-CS-1-54",
+    "chapter": 7,
+    "topic": "Translation and residency",
+    "why": "A valid TLB hit already supplies a resident translation, excluding B. On a page miss the old cache lines have been invalidated, excluding C. A TLB miss alone says nothing about the data cache.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 54,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider a system that has a cache memory unit and a memory management unit (MMU). The address input to the cache memory is a physical address. The MMU has a translation lookaside buffer (TLB). Assume that when a page is evicted from the main memory, the corresponding blocks in the cache are marked as invalid. \n\nFor a given memory reference, which of the following sequences of events can NEVER happen?",
+    "options": [
+      "TLB miss, Page table hit, Cache hit",
+      "TLB hit, Page table miss, Cache hit",
+      "TLB miss, Page table miss, Cache hit",
+      "TLB miss, Page table miss, Cache miss"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "BC",
+    "scan": "os6.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "os-2026-CS-1-63",
+    "chapter": 1,
+    "topic": "Fork control flow",
+    "why": "Trace both return values. The parent breaks immediately and only the child continues the loop. Three iterations create a chain of three children. All four processes reach the single print after the loop.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 63,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider the following program snippet. Assume that the program compiles and runs successfully. Further, assume that the fork() system call is always successful in creating a process. [code]int main () {\n  int i;\n  for (i = 0; i < 3; i++) {\n  \tif (fork() == 0) {\n  \t\tcontinue;\n  \t}\n  \tbreak;\n  }\n  printf(\"Hello!\");\n  return 0;\n }[/code]The total number of times that the printf statement gets executed is ________. (answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "4",
+    "scan": "os5.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "os-2026-CS-1-64",
+    "chapter": 5,
+    "topic": "FCFS waiting time",
+    "why": "The jobs alternate A and C. Each pair takes 14 seconds, so A starts at 10, 24, 38, 52, 66 and C starts six seconds later. Subtract arrivals to get A waits of 0, 4, 8, 12, 16 and C waits of 5, 8, 11, 14, 17. Divide 95 by 10.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 64,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a CPU that has to execute two types of processes. The first type, Actuators (A), requires a CPU burst of [latex]6[/latex] seconds. The second type, Controllers (C), requires a CPU burst of [latex]8[/latex] seconds. A new process of type A arrives at time [latex]t=10[/latex], [latex]20, 30, 40[/latex], and [latex]50[/latex] (in seconds). Similarly, a new process of type C arrives at time [latex]t=[/latex] [latex]11, 22, 33, 44[/latex], and [latex]55[/latex] (in seconds). The CPU scheduling policy is First Come First Serve (FCFS). The first process of type A starts running at [latex]t=10[/latex] seconds. The average waiting time (in seconds) for the [latex]10[/latex] processes is ________. (rounded off to one decimal place)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "9.5",
+    "scan": "os4.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf",
+    "ranges": [
+      [
+        9.5,
+        9.5
+      ]
+    ]
+  },
+  {
+    "id": "os-2026-CS-2-23",
+    "chapter": 5,
+    "topic": "Preemption",
+    "why": "FCFS lets the current burst finish or block before dispatching another job. SRTF can interrupt on arrival, round robin on quantum expiry, and a preemptive priority scheduler on a higher-priority arrival.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 23,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following CPU scheduling algorithms cannot be preemptive?",
+    "options": [
+      "Shortest Remaining Time First (SRTF) Scheduling",
+      "First Come First Serve (FCFS) Scheduling",
+      "Round Robin Scheduling",
+      "Priority Scheduling"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "B",
+    "scan": "os3.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "os-2026-CS-2-51",
+    "chapter": 3,
+    "topic": "Semaphore ordering",
+    "why": "A serializes the first section, so the second star must be followed by the dollar sign before a third star can print. B now lets the first two processes print zero, one or two hashes before the third star. Only D violates this order.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 51,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Consider three processes [latex]\\text{P1, P2}[/latex], and [latex]\\text{P3}[/latex] running identical code, as shown in the pseudocode below. [latex]\\text{A}[/latex] and [latex]\\text{B}[/latex] are two binary semaphores initialized to [latex]1[/latex] and [latex]0[/latex], respectively. [latex]\\text{X}[/latex] is a shared variable initialized to [latex]0[/latex]. Each line in the pseudocode is executed atomically.\n\nPseudocode of P1, P2, and P3[code]Wait(A);\n  Print(*);\n  X = X+1;\n  If (X == 2)\n  \t{\n  \t\tPrint($);\n  \t\tSignal(B);\n  \t}\n  Signal(A);\n  Wait(B);\n  Print(#);\n  Signal(B);[/code]Assume that any of the three processes can start to execute first and context switching can happen between these processes at any arbitrary time and in any arbitrary order. \n\nWhich of the following patterns is/are possible to be generated as an outcome of the execution of these three processes?",
+    "options": [
+      "**$*###",
+      "**$#*##",
+      "**$##*#",
+      "***$###"
+    ],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "ABC",
+    "scan": "os2.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "os-2026-CS-2-53",
+    "chapter": 9,
+    "topic": "Free-block lists",
+    "why": "There are 2³⁴/2¹¹ = 8,388,608 block numbers. Each list block reserves four bytes for the link and fits (2048 − 4)/4 = 511 numbers. Round 8,388,608/511 up to 16,417 blocks.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 53,
+    "marks": 2,
+    "type": "NAT",
+    "text": "To keep track of free blocks in a file system, one of the two approaches is generally used - using bitmaps (bit vectors) or using linked lists. Consider that the linked list approach is used to keep track of free blocks in a file system. Assume that the disk size is [latex]16[/latex] GB , block size is [latex]2[/latex] KB , and block numbers used are [latex]32[/latex]-bit long. A single pointer of size [latex]4[/latex] bytes is used in each block of the list to point to the next block of the list. The number of blocks required to hold the free disk block numbers is ________. (answer in integer)\n Note: [latex]1 {K}=2^{10}[/latex] and [latex]1 {G}=2^{30}[/latex]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/secondary-storage?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "16417",
+    "scan": "os131.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        16417,
+        16417
+      ]
+    ]
+  },
+  {
+    "id": "os-2026-CS-2-54",
+    "chapter": 7,
+    "topic": "TLB reach",
+    "why": "Divide 1 MiB by 4 KiB to get 256 entries. Remove 12 offset bits from the 36-bit virtual and 30-bit physical addresses. Each entry needs 24 + 18 + 4 + 2 = 48 bits. At six bytes each, the table occupies 1,536 bytes.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 54,
+    "marks": 2,
+    "type": "NAT",
+    "text": "A system has a Translation Lookaside Buffer (TLB) that has a reach of [latex]1[/latex] MB. TLB reach is defined as the total amount of physical memory that can be accessed through the TLB entries. The paging system uses pages of size [latex]4[/latex] KB. The virtual address space is [latex]64[/latex] GB and physical address space is [latex]1[/latex] GB. If each TLB entry stores a [latex]4[/latex]-bit process id, page number, frame number, and a [latex]2[/latex]-bit control field, then the size of the TLB (in bytes) is ________. (answer in integer) \nNote: [latex]1 {K}=2^{10}, 1 {M}=2^{20}, 1 {G}=2^{30}[/latex]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "1536",
+    "scan": "os1.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        1536,
+        1536
+      ]
+    ]
+  },
+  {
+    "id": "os-2026-CS-2-55",
+    "chapter": 6,
+    "topic": "Best fit",
+    "why": "Choose the smallest adequate hole each time. The 16 KB request uses 18 KB and leaves 2 KB. The 9 KB request consumes the exact match. Only 2, 4 and 7 KB are below 8 KB.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 55,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider contiguous allocation of physical memory to processes using variable partitioning scheme. Suppose there are [latex]8[/latex] holes in the memory of sizes [latex]20 \\text{KB}, 4 \\text{KB}[/latex], [latex]25 \\text{KB}, 18 \\text{KB}, 7 \\text{KB}, 9 \\text{KB}, 15 \\text{KB}[/latex], and [latex]12\\text{KB}[/latex]. Assume that no two holes are adjacent. Two processes [latex]\\text{P1}[/latex] of size [latex]16KB[/latex]  and [latex]\\text{P2}[/latex] of size [latex]9KB[/latex]  arrive in that order, and they are allocated memory using the best-fit technique. After allocating space to [latex]\\text{P1}[/latex] and [latex]\\text{P2}[/latex], the number of holes of size less than [latex]8KB[/latex]  is ________. (answer in integer) \nNote: [latex]1 {K}=2^{10}[/latex]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/operating-system?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "3",
+    "scan": "os0.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  }
+]

@@ -1,0 +1,755 @@
+[
+  {
+    "id": "calc-2010-CS-5",
+    "chapter": 1,
+    "topic": "Exponential sequence",
+    "why": "Group the expression as the square of (1 − 1/n)ⁿ. The standard limit (1 + a/n)ⁿ → eᵃ with a = −1 makes the inner limit e⁻¹. Squaring gives e⁻².",
+    "year": 2010,
+    "paper": "CS",
+    "no": 5,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "What is the value of [latex]\\lim_{n\\rightarrow \\infty }(1-\\frac{1}{n})^{2n}[/latex]?",
+    "options": [
+      "0",
+      "[latex]e^{-2}[/latex]",
+      "[latex]e^{-1/2}[/latex]",
+      "1"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=9",
+    "reference": "https://gateoverflow.in/1151/gate2010-5",
+    "answer": "B"
+  },
+  {
+    "id": "calc-2011-CS-31",
+    "chapter": 6,
+    "topic": "Complex exponential integral",
+    "why": "Euler’s formula rewrites the numerator as eⁱˣ and the denominator as e⁻ⁱˣ. Their quotient is e²ⁱˣ. Evaluating e²ⁱˣ/(2i) between 0 and π/2 gives (−1 − 1)/(2i) = i. This is D in the paper’s option order.",
+    "year": 2011,
+    "paper": "CS",
+    "no": 31,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Given [latex]i=\\sqrt{-1}[/latex], what will be the evaluation of the definite integral [latex]\\int_{0}^{\\pi /2}\\frac{\\cos x + i \\sin x}{\\cos x -i \\sin x} dx[/latex]?",
+    "options": [
+      "0",
+      "2",
+      "[latex]-i[/latex]",
+      "[latex]i[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=9",
+    "reference": "https://gateoverflow.in/2133/gate2011-31",
+    "answer": "D"
+  },
+  {
+    "id": "calc-2012-CS-9",
+    "chapter": 4,
+    "topic": "Endpoint extrema",
+    "why": "Use neighborhoods restricted to the given interval. Sine increases immediately to the right of π/4, making the left endpoint a local minimum. The derivative cos x changes from negative to positive at 3π/2, giving the other minimum. At π/2 there is a maximum, and values just left of 7π/4 are smaller than the endpoint value.",
+    "year": 2012,
+    "paper": "CS",
+    "no": 9,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the function f(x)=sin(x) in the interval x [latex]\\in [\\pi/4, 7\\pi/4][/latex]. The number and location(s) of the local minima of this function are",
+    "options": [
+      "One, at [latex]\\pi[/latex]/2",
+      "One, at 3[latex]\\pi[/latex]/2",
+      "Two, at [latex]\\pi[/latex]/2 and 3[latex]\\pi[/latex]/2",
+      "Two, at [latex]\\pi[/latex]/4 and 3[latex]\\pi[/latex]/2"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=9",
+    "reference": "https://gateoverflow.in/41/gate2012-9",
+    "answer": "D"
+  },
+  {
+    "id": "calc-2013-CS-22",
+    "chapter": 2,
+    "topic": "Comparing one-sided limits",
+    "why": "For A the left limit is (3 + 3)/3 = 2, the right limit is 3 − 1 = 2 and the assigned value is 2. In B the limit is 5 while the value is 4. In C the limits are 6 and −1. In D the denominator vanishes and no value is assigned at 3.",
+    "year": 2013,
+    "paper": "CS",
+    "no": 22,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Which one of the following functions is continuous at x = 3?",
+    "options": [
+      "[latex]f(x)=\\left\\{\\begin{matrix} 2, & if \\; x=3\\\\ x-1,& if \\;  x \\gt 3\\\\ \\frac{x+3}{3},&if \\; x \\lt 3 \\end{matrix}\\right.[/latex]",
+      "[latex]f(x)=\\left\\{\\begin{matrix} 4, & if \\; x=3\\\\ 8-x&if \\;  x\\neq 3 \\end{matrix}\\right.[/latex]",
+      "[latex]f(x)=\\left\\{\\begin{matrix} x+3, & if  \\; x\\leq 3\\\\ x-4&if \\; x \\gt  3 \\end{matrix}\\right.[/latex]",
+      "[latex]f(x)=\\frac{1}{x^{3}-27}, if \\; x\\neq 3[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=8",
+    "reference": "https://gateoverflow.in/1533/gate2013-22",
+    "answer": "A"
+  },
+  {
+    "id": "calc-2014-CS-1-6",
+    "chapter": 5,
+    "topic": "Repeated rows and Rolle’s theorem",
+    "why": "At either endpoint the first row repeats another row, so both endpoint determinants vanish. All entries are smooth here, and Rolle’s theorem gives I. At π/4 expansion gives √2(3 − √3)/3 − 1/2, which is nonzero. The mean value theorem between π/6 and π/4 gives a nonzero derivative somewhere, proving II.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 6,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let the function \n [latex]f(\\theta)=\\begin{vmatrix} \\sin\\theta & \\cos\\theta & \\tan\\theta \\\\ \\sin(\\frac{\\pi}{6}) & \\cos(\\frac{\\pi}{6}) & \\tan(\\frac{\\pi}{6})\\\\ \\sin(\\frac{\\pi}{3})& \\cos(\\frac{\\pi}{3}) & \\tan(\\frac{\\pi}{3}) \\end{vmatrix}[/latex] \n  where [latex]\\theta \\in [\\frac{\\pi}{6},\\frac{\\pi}{3}][/latex] and [latex]f'(\\theta )[/latex] denote the derivative of  f with respect to [latex]\\theta[/latex] . Which of the following\nstatements is/are TRUE? \n(I) There exists [latex]\\theta \\in (\\frac{\\pi}{6},\\frac{\\pi}{3})[/latex] such that [latex]f'(\\theta )=0[/latex] \n (II) There exists [latex]\\theta \\in (\\frac{\\pi}{6},\\frac{\\pi}{3})[/latex] such that [latex]f'(\\theta )\\neq 0[/latex]",
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "source": "https://practicepaper.in/gate-cse/engineering-mathematics?page_no=20",
+    "reference": "https://gateoverflow.in/1763/gate2014-1-6",
+    "answer": "C"
+  },
+  {
+    "id": "calc-2014-CS-1-46",
+    "chapter": 3,
+    "topic": "Differentiating a product twice",
+    "why": "The product rule gives f′ = sin x + x cos x. A second differentiation gives f″ = 2 cos x − x sin x. Adding f cancels the x sin x term, leaving (2 + t)cos x = 0 for every x. Taking x = 0 gives t = −2.",
+    "year": 2014,
+    "paper": "CS-1",
+    "no": 46,
+    "marks": 2,
+    "type": "NAT",
+    "text": "The function [latex]f(x)=x \\sin  x[/latex] satisfies the following equation: [latex]f''(x)+f(x)+t\\cos x=0[/latex]. The value of t is______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=8",
+    "reference": "https://gateoverflow.in/1924/gate2014-1-46",
+    "answer": "-2",
+    "ranges": [
+      [
+        -2,
+        -2
+      ]
+    ]
+  },
+  {
+    "id": "calc-2014-CS-2-5",
+    "chapter": 2,
+    "topic": "Mixed topic · Sign changes at simple roots",
+    "why": "A continuous polynomial keeps its sign between consecutive roots. These three distinct roots exhaust the degree, so each is simple and the sign switches three times between 0 and 4. Explicitly f(x) = c(x − 1)(x − 2)(x − 3) gives f(0) = −6c and f(4) = 6c. Their product is negative and their sum is zero.",
+    "year": 2014,
+    "paper": "CS-2",
+    "no": 5,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A non-zero polynomial f(x) of degree 3 has roots at x = 1,x = 2 and x = 3. Which one of the following must be TRUE?",
+    "options": [
+      "[latex]f(0)f(4) \\lt 0[/latex]",
+      "[latex]f(0)f(4) \\gt 0[/latex]",
+      "[latex]f(0)+f(4) \\gt 0[/latex]",
+      "[latex]f(0)+f(4) \\lt 0[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/engineering-mathematics?page_no=19",
+    "reference": "https://gateoverflow.in/1957/gate2014-2-5",
+    "answer": "A"
+  },
+  {
+    "id": "calc-2014-CS-3-6",
+    "chapter": 6,
+    "topic": "Splitting an absolute value",
+    "why": "On [0,π] use x sin x. On [π,2π] use −x sin x. The primitive −x cos x + sin x takes values 0, π and −2π at the three boundaries. The required integral is π − (−2π − π) = 4π, so k = 4.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 6,
+    "marks": 1,
+    "type": "NAT",
+    "text": "If [latex]\\int_{0}^{2\\pi}|x \\sin x| dx=k \\pi[/latex], then the value of k is equal to _______.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=8",
+    "reference": "https://gateoverflow.in/2040/gate2014-3-6",
+    "answer": "4",
+    "ranges": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "calc-2014-CS-3-47",
+    "chapter": 6,
+    "topic": "Two integrations by parts",
+    "why": "Take u = x² and dv = cos x dx. The endpoint term x² sin x vanishes at both ends, leaving −2 times the integral of x sin x. Its antiderivative −x cos x + sin x gives π between 0 and π. The original value is −2π.",
+    "year": 2014,
+    "paper": "CS-3",
+    "no": 47,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The value of the integral given below is \n [latex]\\int_{0}^{\\pi }x^{2}\\cos x\\,dx[/latex]",
+    "options": [
+      "[latex]-2\\pi[/latex]",
+      "[latex]\\pi[/latex]",
+      "[latex]-\\pi[/latex]",
+      "[latex]2\\pi[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=7",
+    "reference": "https://gateoverflow.in/2081/gate2014-3-47",
+    "answer": "A"
+  },
+  {
+    "id": "calc-2015-CS-1-4",
+    "chapter": 1,
+    "topic": "Logarithm of an indeterminate power",
+    "why": "For y = x^(1/x), take ln y = (ln x)/x. This is an infinity-over-infinity form. Differentiating numerator and denominator gives 1/x, which tends to zero. Continuity of the exponential gives y → 1.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 4,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "[latex]\\lim_{x\\rightarrow \\infty }x^{1/x}[/latex] is",
+    "options": [
+      "[latex]\\infty[/latex]",
+      "0",
+      "1",
+      "Not defined"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=7",
+    "reference": "https://gateoverflow.in/8021/gate2015-1-2",
+    "answer": "C"
+  },
+  {
+    "id": "calc-2015-CS-1-44",
+    "chapter": 6,
+    "topic": "Reversing substitution bounds",
+    "why": "With u = 1/x we have du = −dx/x². The lower bound becomes π and the upper becomes π/2. Absorb the minus sign by reversing those bounds. The result is sin π − sin(π/2) = −1.",
+    "year": 2015,
+    "paper": "CS-1",
+    "no": 44,
+    "marks": 2,
+    "type": "NAT",
+    "text": "[latex]\\int_{1/ \\pi }^{2/ \\pi}\\frac{\\cos (1/x)}{x^{2}}dx=[/latex]_________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=7",
+    "reference": "https://gateoverflow.in/8314/gate2015-1-48",
+    "answer": "-1",
+    "ranges": [
+      [
+        -1,
+        -1
+      ]
+    ]
+  },
+  {
+    "id": "calc-2015-CS-2-26",
+    "chapter": 6,
+    "topic": "Improper area at a singularity",
+    "why": "The reciprocal cube root is undefined and unbounded at zero. Geometric area uses the absolute value, so the two halves add. On [ε,1] the integral of x⁻¹ᐟ³ is (3/2)(1 − ε²ᐟ³). Let ε decrease to zero and double the result to obtain area 3. Only II and III hold.",
+    "year": 2015,
+    "paper": "CS-2",
+    "no": 26,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Let [latex]f(x)=x^{-(1/3)}[/latex] and A denote the area of the region bounded by f(x) and the x-axis, when x varies from -1 to 1. Which of the following statements is/are TRUE?\n\nI) f is continuous in [-1,1] \n\nII) f is not bounded in [-1,1] \n\nIII) A is nonzero and finite",
+    "options": [
+      "II only",
+      "III only",
+      "II and III only",
+      "I, II and III"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=6",
+    "reference": "https://gateoverflow.in/8124/gate2015-2-46",
+    "answer": "C"
+  },
+  {
+    "id": "calc-2015-CS-3-9",
+    "chapter": 1,
+    "topic": "A growing base with a vanishing exponent",
+    "why": "Take the logarithm first. It becomes ln(1 + x²)/eˣ. The numerator grows like 2 ln x while the denominator grows exponentially, so the quotient tends to zero. Exponentiating gives e⁰ = 1.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 9,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The value of [latex]\\lim_{x\\rightarrow \\infty }(1+x^{2})^{e^{-x}}[/latex] is",
+    "options": [
+      "0",
+      "[latex]\\frac{1}{2}[/latex]",
+      "1",
+      "[latex]\\infty[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=6",
+    "reference": "https://gateoverflow.in/8403/gate2015-3-14",
+    "answer": "C"
+  },
+  {
+    "id": "calc-2015-CS-3-45",
+    "chapter": 6,
+    "topic": "Reciprocal arguments",
+    "why": "Replace x by 1/x to get af(1/x) + bf(x) = x − 25. Eliminate f(1/x) to obtain (a² − b²)f(x) = a(1/x − 25) − b(x − 25). Between 1 and 2 the two integrals are ln 2 − 25 and −47/2, yielding A. The case a = −b cannot satisfy the premise at x = 1, so division is valid.",
+    "year": 2015,
+    "paper": "CS-3",
+    "no": 45,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "If for non-zero  [latex]x,\\; af(x)+bf\\left ( \\frac{1}{x} \\right )=\\frac{1}{x}-25[/latex] where [latex] a\\neq b[/latex]  then [latex] \\int_{1}^{2}f(x)dx[/latex] is",
+    "options": [
+      "[latex]\\frac{1}{a^{2}-b^{2}}[a(\\ln 2-25)+\\frac{47b}{2}][/latex]",
+      "[latex]\\frac{1}{a^{2}-b^{2}}[a(2\\ln 2-25)-\\frac{47b}{2}][/latex]",
+      "[latex]\\frac{1}{a^{2}-b^{2}}[a(2\\ln 2-25)+\\frac{47b}{2}][/latex]",
+      "[latex]\\frac{1}{a^{2}-b^{2}}[a(\\ln 2-25)-\\frac{47b}{2}][/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=6",
+    "reference": "https://gateoverflow.in/8554/gate2015-3-44",
+    "answer": "A"
+  },
+  {
+    "id": "calc-2016-CS-1-3",
+    "chapter": 1,
+    "topic": "Shifted sine limit",
+    "why": "Put h = x − 4. As x tends to 4 from either side, h tends to zero and the expression becomes sin h / h. With angles in radians this standard limit equals 1. The original expression need not be defined at 4.",
+    "year": 2016,
+    "paper": "CS-1",
+    "no": 3,
+    "marks": 1,
+    "type": "NAT",
+    "text": "[latex]\\lim_{x\\rightarrow 4}\\frac{\\sin (x-4)}{x-4}[/latex]=_________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=6",
+    "reference": "https://gateoverflow.in/39630/gate2016-1-3",
+    "answer": "1",
+    "ranges": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "calc-2016-CS-2-2",
+    "chapter": 3,
+    "topic": "Chain rule under reflection",
+    "why": "Let H(x) = f(x) + f(−x). The chain rule supplies a minus sign in H′(x) = g(x) − g(−x). A real polynomial of degree 10 has a nonzero leading term cx¹⁰, which differentiates to 10cx⁹. Thus the required degree is 9.",
+    "year": 2016,
+    "paper": "CS-2",
+    "no": 2,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Let f(x) be a polynomial and g(x) = f'(x) be its derivative. If the degree of (f(x)+ f(-x)) is 10, then the degree of (g(x)-g(-x)) is ________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=6",
+    "reference": "https://gateoverflow.in/39571/gate2016-2-2",
+    "answer": "9",
+    "ranges": [
+      [
+        9,
+        9
+      ]
+    ]
+  },
+  {
+    "id": "calc-2017-CS-1-28",
+    "chapter": 1,
+    "topic": "Polynomial limit at a common zero",
+    "why": "Both polynomials vanish at 1. The denominator derivative 3x² − 6x is nonzero near 1. Applying L’Hôpital’s rule once gives the ratio (7x⁶ − 10x⁴)/(3x² − 6x). At 1 this is (−3)/(−3) = 1.",
+    "year": 2017,
+    "paper": "CS-1",
+    "no": 28,
+    "marks": 2,
+    "type": "MCQ",
+    "text": "The value of [latex]\\lim_{x\\rightarrow 1}\\frac{x^{7}-2x^{5}+1}{x^{3}-3x^{2}+2}[/latex]",
+    "options": [
+      "is 0",
+      "is -1",
+      "is 1",
+      "does not exist"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=5",
+    "reference": "https://gateoverflow.in/118309/gate2017-1-28",
+    "answer": "C"
+  },
+  {
+    "id": "calc-2017-CS-2-10",
+    "chapter": 6,
+    "topic": "Determining two constants",
+    "why": "Differentiation gives f′(1/2) = R(π/2)cos(π/4) = Rπ√2/4. Equating this to √2 gives R = 4/π. Integrating over [0,1] gives 2R/π + S. The specified value forces S = 0.",
+    "year": 2017,
+    "paper": "CS-2",
+    "no": 10,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "If [latex]f(x)=R \\sin (\\frac{\\pi x}{2})+S,f'(\\frac{1}{2})=\\sqrt{2}[/latex] and [latex] \\int_{0}^{1}f(x)dx=\\frac{2R}{\\pi }[/latex], then the constants R and S are, respectively",
+    "options": [
+      "[latex]\\frac{2}{\\pi}[/latex] and [latex] \\frac{16}{\\pi}[/latex]",
+      "[latex]\\frac{2}{\\pi}[/latex] and 0",
+      "[latex]\\frac{4}{\\pi}[/latex] and 0",
+      "[latex]\\frac{4}{\\pi}[/latex] and [latex] \\frac{16}{\\pi}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=5",
+    "reference": "https://gateoverflow.in/118262/gate2017-2-10",
+    "answer": "C"
+  },
+  {
+    "id": "calc-2018-CS-16",
+    "chapter": 6,
+    "topic": "Changing variables and rounding",
+    "why": "Set u = x² so x dx = du/2. The new limits are 0 and π²/16. Integration gives sin(π²/16)/2. Using 3.14 in radians gives sin(0.616225)/2 ≈ 0.289. Round only after evaluating the sine.",
+    "year": 2018,
+    "paper": "CS",
+    "no": 16,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The value of [latex]\\int_{0}^{\\frac{\\pi }{4}}x\\cos (x^{2})dx[/latex] correct to three decimal places\n(assuming that [latex]\\pi[/latex]  = 3.14 ) is",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=4",
+    "reference": "https://gateoverflow.in/204090/gate2018-16",
+    "answer": "0.27 to 0.30",
+    "ranges": [
+      [
+        0.27,
+        0.3
+      ]
+    ]
+  },
+  {
+    "id": "calc-2019-CS-13",
+    "chapter": 1,
+    "topic": "Cancelling a common factor",
+    "why": "The numerator factors as (x − 3)(x + 3)(x² + 9). The denominator is (x − 3)(2x + 1). Cancel the shared factor for x ≠ 3. Substitution into the remaining expression gives 6 × 18 / 7 = 108/7.",
+    "year": 2019,
+    "paper": "CS",
+    "no": 13,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Compute [latex]\\lim_{x \\to 3}\\frac{x^4-81}{2x^2-5x-3}[/latex]",
+    "options": [
+      "1",
+      "53/12",
+      "108/7",
+      "Limit does not exist"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=4",
+    "reference": "https://gateoverflow.in/302835/gate2019-cs-13",
+    "answer": "C",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2019/cs_2019.pdf"
+  },
+  {
+    "id": "calc-2020-CS-1",
+    "chapter": 4,
+    "topic": "Testing monotonicity",
+    "why": "The derivative of I is −e⁻ˣ, always negative. For II the derivative 2x − cos x starts at −1 and stays negative near zero. For III, x³ + 1 increases on the interval and square root preserves order. Its horizontal tangent at zero does not prevent strict increase.",
+    "year": 2020,
+    "paper": "CS",
+    "no": 1,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Consider the functions \n\nI. [latex]e^{-x}[/latex] \nII. [latex]x^2-\\sin x[/latex] \nIII. [latex]\\sqrt{x^3+1}[/latex] \n\nWhich of the above functions is/are increasing everywhere in  [0,1] ?",
+    "options": [
+      "III only",
+      "II only",
+      "II and III only",
+      "I and III only"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=3",
+    "reference": "https://gateoverflow.in/333230/gate2020-cs-1",
+    "answer": "A",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2020/cs_2020.pdf"
+  },
+  {
+    "id": "calc-2021-CS-1-20",
+    "chapter": 1,
+    "topic": "Rationalizing a radical",
+    "why": "Direct substitution gives 0/0. Multiply both parts by √(2x + 22) + 4. The new numerator is 2x + 6 = 2(x + 3). Cancel x + 3 away from −3 and take the limit of 2/(√(2x + 22) + 4), obtaining 2/8 = 0.25.",
+    "year": 2021,
+    "paper": "CS-1",
+    "no": 20,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the following expression.\n[latex]\\lim_{x\\rightarrow-3}\\frac{\\sqrt{2x+22}-4}{x+3}[/latex]\n\nThe value of the above expression (rounded to 2 decimal places) is ___________.",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=3",
+    "reference": "https://gateoverflow.in/357431/gate-cse-2021-set-1-question-20",
+    "answer": "0.25",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        0.25,
+        0.25
+      ]
+    ]
+  },
+  {
+    "id": "calc-2021-CS-2-25",
+    "chapter": 5,
+    "topic": "Bounding change by a derivative",
+    "why": "The hypotheses allow the mean value theorem on [−3,3]. For some interior c, f(3) − 7 = 6f′(c) ≤ 12. Hence f(3) ≤ 19. Equality is attainable with the line f(x) = 2x + 13, so a smaller upper bound would fail.",
+    "year": 2021,
+    "paper": "CS-2",
+    "no": 25,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Suppose that [latex]f: \\mathbb{R} \\rightarrow \\mathbb{R}[/latex] is a continuous function on the interval [-3,3] and a differentiable function in the interval (-3,3) such that for every [latex]x[/latex] in the interval, [latex]f'(x) \\leq 2[/latex]. If [latex]f(-3) =7[/latex], then [latex]f(3) [/latex] is at most __________",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=3",
+    "reference": "https://gateoverflow.in/357515/gate-cse-2021-set-2-question-25",
+    "answer": "19",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+    "ranges": [
+      [
+        19,
+        19
+      ]
+    ]
+  },
+  {
+    "id": "calc-2022-CS-34",
+    "chapter": 1,
+    "topic": "Exponential limit from the right",
+    "why": "Put u = 2√x, so u tends to zero from above. The ratio becomes −u/[2(eᵘ − 1)]. Since (eᵘ − 1)/u tends to 1, the limit is −1/2. The negative sign agrees with the denominator being negative for positive x.",
+    "year": 2022,
+    "paper": "CS",
+    "no": 34,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The value of the following limit is _____\n[latex] \\lim_{x  \\to 0+} \\frac{ \\sqrt{x}}{1-e^{2 \\sqrt{x}}}[/latex]",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=3",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "answer": "-0.5",
+    "scan": "calc10.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "ranges": [
+      [
+        -0.5,
+        -0.5
+      ]
+    ]
+  },
+  {
+    "id": "calc-2023-CS-28",
+    "chapter": 4,
+    "topic": "Cubic turning points",
+    "why": "Differentiate to get 3x² + 30x − 33 = 3(x + 11)(x − 1). The derivative is positive, negative, then positive on the intervals separated by −11 and 1. Thus −11 gives a local maximum and 1 a local minimum. Both B and D hold.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 28,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Let [latex]f(x)=x^3+15x^2-33x-36 [/latex] be a real-valued function.\n\nWhich of the following statements is/are TRUE?",
+    "options": [
+      "[latex]f(x)[/latex] does not have a local maximum.",
+      "[latex]f(x)[/latex]  has a local maximum.",
+      "[latex]f(x)[/latex] does not have a local minimum.",
+      "[latex]f(x)[/latex]  has a local minimum."
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "BD",
+    "scan": "calc9.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf"
+  },
+  {
+    "id": "calc-2023-CS-31",
+    "chapter": 6,
+    "topic": "Symmetry in repeated integrals",
+    "why": "Integrate in z first. The odd term −z³ cancels between −1 and 1. The constant-in-z term contributes 8x²y. That is odd in y, so its integral from −2 to 2 vanishes for each x. The outer integral is consequently zero.",
+    "year": 2023,
+    "paper": "CS",
+    "no": 31,
+    "marks": 1,
+    "type": "NAT",
+    "text": "The value of the definite integral [latex] \\int_{-3}^{3}  \\int_{-2}^{2}  \\int_{-1}^{1} (4x^2y-z^3)dzdydx[/latex] is _____. (Rounded off to the nearest integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "answer": "0",
+    "scan": "calc8.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "ranges": [
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "calc-2024-CS-1-11",
+    "chapter": 3,
+    "topic": "Corners of a maximum",
+    "why": "The branches meet when x³ − x = x(x − 1)(x + 1) vanishes. Its sign flips at each of −1, 0 and 1, so the active branch changes at each point. The slopes 1 and 3x² disagree at all three. Elsewhere one smooth polynomial applies locally.",
+    "year": 2024,
+    "paper": "CS-1",
+    "no": 11,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex]f: \\mathbb{R} \\rightarrow \\mathbb{R} [/latex] be a function such that [latex]f(x)=\\max \\left\\{x, x^3\\right\\}, x \\in \\mathbb{R} [/latex], where [latex]\\mathbb{R} [/latex] is the set of all real numbers. The set of all points where [latex]f(x) [/latex] is NOT differentiable is",
+    "options": [
+      "[latex]\\{-1,1,2 \\}[/latex]",
+      "[latex]\\{-2,-1,1 \\}[/latex]",
+      "[latex]\\{0,1 \\}[/latex]",
+      "[latex]\\{-1,0,1\\}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/gate-cse-2024-set-1?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "answer": "D",
+    "scan": "calc40.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf"
+  },
+  {
+    "id": "calc-2024-CS-2-16",
+    "chapter": 6,
+    "topic": "Reflection of the interval",
+    "why": "Write I for the integral and substitute u = 2 − x. Reversing the bounds cancels the minus sign, so I also equals the integral of f(2 − u). Adding the two expressions gives 2I equal to the integral of 1 over [0,2]. Therefore 2I = 2 and I = 1.",
+    "year": 2024,
+    "paper": "CS-2",
+    "no": 16,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Let [latex] f(x) [/latex] be a continuous function from [latex] \\mathbb{R} [/latex] to [latex] \\mathbb{R} [/latex] such that\n\n [latex]\nf(x)=1-f(2-x)\n [/latex] \n\nWhich one of the following options is the CORRECT value of [latex] \\int_0^2 f(x) d x [/latex] ?",
+    "options": [
+      "[latex] 0  [/latex]",
+      "[latex] 1  [/latex]",
+      "[latex] 2  [/latex]",
+      "[latex] -1  [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "answer": "B",
+    "scan": "calc7.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf"
+  },
+  {
+    "id": "calc-2025-CS-1-31",
+    "chapter": 3,
+    "topic": "Matching value and slope",
+    "why": "Only the join x = 1 needs checking. The polynomial has value 3 and slope 3x² + 2x = 5 there. The line must satisfy both a + b = 3 and a = 5. Hence b = −2.0. Continuity alone would leave two unknowns.",
+    "year": 2025,
+    "paper": "CS-1",
+    "no": 31,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the given function [latex]f(x)[/latex].\n\n[latex]f(x) =\n\\begin{cases}\nax + b & \\text{for } x < 1 \\\\\nx^3 + x^2 + 1 & \\text{for } x \\geq 1\n\\end{cases}[/latex]\n\nIf the function is differentiable everywhere, the value of [latex]b[/latex] must be ________. (rounded off to one decimal place)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=2",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "answer": "-2.1 to -1.9",
+    "scan": "calc5.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "ranges": [
+      [
+        -2.1,
+        -1.9
+      ]
+    ]
+  },
+  {
+    "id": "calc-2025-CS-2-12",
+    "chapter": 6,
+    "topic": "Integrating a logarithmic product",
+    "why": "Integrate by parts with u = ln t and dv = t dt. An antiderivative is t² ln(t)/2 − t²/4. Its value at 1 is −1/4. The given equation therefore reduces to x²(2 ln x − 1) = 0. Since x > 1, ln x = 1/2 and x = √e.",
+    "year": 2025,
+    "paper": "CS-2",
+    "no": 12,
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The value of [latex]x [/latex] such that [latex]x > 1 [/latex], satisfying the equation\n[latex]  \\int_{1}^{x}t \\ln t \\, dt = \\frac{1}{4} [/latex] is",
+    "options": [
+      "[latex]\\sqrt{e} [/latex]",
+      "[latex]e [/latex]",
+      "[latex]e^2 [/latex]",
+      "[latex]e - 1 [/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "answer": "A",
+    "scan": "calc4.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf"
+  },
+  {
+    "id": "calc-2026-CS-1-32",
+    "chapter": 2,
+    "topic": "Eliminating a divergent term",
+    "why": "As x tends to zero from the right, ln(1/x) grows without bound while eˣ tends to one. A finite limit forces c₂ = 0. The right limit then equals c₁. Matching the value 3 on the other branch gives c₁ = 3, so the requested sum is 3.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 32,
+    "marks": 1,
+    "type": "NAT",
+    "text": "Consider the function [latex]f: \\mathbb{R} \\rightarrow \\mathbb{R}[/latex] defined as follows: \n\n[latex] f(x)=\\left\\{\\begin{array}{lr} c_{1} e^{x}-c_{2} \\log _{{e}}\\left(\\frac{1}{x}\\right), & \\text { if } x>0 \\\\ 3 & \\text { otherwise } \\end{array}\\right. [/latex] \n\n where [latex]c_{1}, c_{2} \\in \\mathbb{R}[/latex].\n\n If [latex]f[/latex] is continuous at [latex]x=0[/latex], then [latex]c_{1}+c_{2}=[/latex] ________. (answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "3",
+    "scan": "calc3.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf",
+    "ranges": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "calc-2026-CS-1-46",
+    "chapter": 3,
+    "topic": "Smooth first derivative at a join",
+    "why": "The product is −(x − |x|/2)². It equals −9x²/4 on the left and −x²/4 on the right. Both sides are negative away from the maximum at zero and neither branch has a minimum. The slopes −9x/2 and −x/2 approach zero, matching the derivative at zero. Their slopes differ, so f′ is continuous but lacks a derivative there.",
+    "year": 2026,
+    "paper": "CS-1",
+    "no": 46,
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let [latex]f: \\mathbb{R} \\rightarrow \\mathbb{R}[/latex] be defined as follows: \n\n[latex] f(x)=\\left(\\frac{|x|}{2}-x\\right)\\left(x-\\frac{|x|}{2}\\right) [/latex] \n\nWhich of the following statements is/are true?",
+    "options": [
+      "[latex]f[/latex] has a local maximum",
+      "[latex]f[/latex] has a local minimum",
+      "[latex]f^{\\prime}[/latex] is continuous over [latex]\\mathbb{R}[/latex]",
+      "[latex]f^{\\prime}[/latex] is not differentiable over [latex]\\mathbb{R}[/latex]"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "answer": "ACD",
+    "scan": "calc2.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf"
+  },
+  {
+    "id": "calc-2026-CS-2-27",
+    "chapter": 6,
+    "topic": "Cancelling the odd term",
+    "why": "The term −ax is odd and integrates to zero on [−1,1] for every real a. The remaining integral is [x³ + x] from −1 to 1, which equals 4. Thus I is constant and positive. This proves A and C and rules out B and D.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 27,
+    "marks": 1,
+    "type": "MSQ",
+    "text": "For a real number [latex]a[/latex], let [latex]I(a)=\\int_{-1}^{1}\\left(3 x^{2}-a x+1\\right) d x[/latex]. Which of the following statements is/are true?",
+    "options": [
+      "The value of [latex]I(a)[/latex] is independent of the value of [latex]a[/latex]",
+      "The value of [latex]I(a)[/latex] can vary with the value of [latex]a[/latex]",
+      "There exists [latex]a \\in(-\\infty,+\\infty)[/latex] such that [latex]I(a)[/latex] is a positive real number",
+      "There exists [latex]a \\in(-\\infty,+\\infty)[/latex] such that [latex]I(a)[/latex] is a negative real number"
+    ],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "AC",
+    "scan": "calc1.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf"
+  },
+  {
+    "id": "calc-2026-CS-2-64",
+    "chapter": 2,
+    "topic": "Decimal step function",
+    "why": "In each tenth, the hundredths digit runs from 0 through 9. The value jumps up at 2 and 6 and down at 4 and 8. There is no jump at 3 or 7, or from 9 to the next 0. Ten tenths give 10 × 4 = 40 jumps. Use the usual terminating representation at decimal boundaries.",
+    "year": 2026,
+    "paper": "CS-2",
+    "no": 64,
+    "marks": 2,
+    "type": "NAT",
+    "text": "Consider a function [latex]f : (0,1) \\rightarrow \\{0,1\\}[/latex] defined as follows.\n\nFor a real number [latex]r \\in (0,1)[/latex], [latex]f(r) = 1[/latex] if the second digit after the decimal point in [latex]r[/latex] is one of the four digits [latex]2, 3, 6,[/latex] and [latex]7[/latex]. Otherwise, [latex]f(r)[/latex] is equal to [latex]0[/latex].\n\nThe number of points in [latex](0,1)[/latex] at which [latex]f[/latex] is discontinuous is ______. (Answer in integer)",
+    "options": [],
+    "source": "https://practicepaper.in/gate-cse/calculus?page_no=1",
+    "reference": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "answer": "40",
+    "scan": "calc0.png",
+    "key": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "ranges": [
+      [
+        40,
+        40
+      ]
+    ]
+  }
+]

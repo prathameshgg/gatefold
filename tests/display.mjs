@@ -60,7 +60,21 @@ try {
       assert.ok(await p.locator("#navigation").isVisible());
       await click("Toggle navigation");
       await checkLayout();
+      await p.evaluate(() => (location.hash = "planner"));
+      await p.locator("main h1").waitFor();
+      await p.goto(base + "?subject=dbms#practice/plan/dbms-2010-CS-19");
+      await p.reload();
+      await p.getByRole("button", { name: "Show sidebar" }).waitFor();
+      await checkLayout();
+      await p.setViewportSize({ width: 360, height: 800 });
+      await click("Toggle navigation");
+      await click("Close menu");
+      await p.setViewportSize({ width: 1280, height: 800 });
+      await p.getByRole("button", { name: "Show sidebar" }).waitFor();
+      await checkLayout();
       await p.keyboard.press("Escape");
+      await p.goto(base + "#practice/plan/dbms-2010-CS-18,dbms-2010-CS-19");
+      await p.locator(".option").nth(1).click();
       assert.ok(await p.locator("#navigation").isVisible());
     }
     await click("Submit answer");

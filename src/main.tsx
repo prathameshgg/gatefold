@@ -1,3 +1,4 @@
+import { scoped, account, provider } from "./account.ts";
 import { Welcome, SubjectIcon } from "./Welcome";
 import { Mocks } from "./mocks/Mocks";
 import { Revision } from "./Revision";
@@ -34,6 +35,7 @@ import {
   Menu,
   X,
   CloudCheck,
+  UserRound,
   ArrowUpDown,
   Layers,
   ChevronDown,
@@ -53,7 +55,7 @@ import "./style.css";
 const explicitSubject =
   new URLSearchParams(location.search).get("subject") === subject.id;
 const sharedPages = ["planner", "revision", "mocks", "trends"];
-const key = "gatefold:" + subject.id;
+const key = scoped(subject.id);
 const empty: Progress = {
   version: 1,
   subject: subject.id,
@@ -84,6 +86,7 @@ const links = [
   ["audit", "Question bank", Layers],
   ["backup", "Backup & restore", ArrowUpDown],
 ] as const;
+const sidebarKey = "gatefold:sidebar-hidden";
 function App() {
   const syncStatus = useSyncExternalStore(subscribe, status);
   const saveLabel = syncStatus.label;
@@ -111,13 +114,28 @@ function App() {
   const [p, set] = useState(initial),
     [error, warn] = useState(warning),
     [hash, navigate] = useState(location.hash),
-    [open, toggle] = useState(false),
+    [drawer, setDrawer] = useState(false),
+    [hidden, setHidden] = useState(() => {
+      try {
+        return localStorage.getItem(sidebarKey) === "true";
+      } catch {
+        return false;
+      }
+    }),
     [chooser, choose] = useState(false);
   const [compact, setCompact] = useState(
     () => matchMedia("(max-width: 980px)").matches,
   );
+  function sidebar(next: boolean) {
+    setHidden(next);
+    try {
+      localStorage.setItem(sidebarKey, String(next));
+    } catch {
+      /* Keep the preference for this page. */
+    }
+  }
   function closeMenu() {
-    toggle(false);
+    setDrawer(false);
     choose(false);
   }
   useEffect(() => {
@@ -130,19 +148,20 @@ function App() {
     return () => media.removeEventListener("change", resize);
   }, []);
   useEffect(() => {
-    if (compact && open) {
+    if (compact && drawer) {
       document.getElementById("close-menu")?.focus({ preventScroll: true });
     }
-  }, [compact, open]);
+  }, [compact, drawer]);
   const [page, arg, target] = hash.slice(1).split("/");
   useEffect(() => {
     function change() {
       navigate(location.hash);
-      toggle(false);
+      setDrawer(false);
       choose(false);
       window.scrollTo(0, 0);
     }
     function sync(e: StorageEvent) {
+      if (e.key === sidebarKey) setHidden(e.newValue === "true");
       if (e.key === "gatefold:theme")
         theme(
           e.newValue === "contrast" || e.newValue === "dark"
@@ -167,7 +186,8 @@ function App() {
     window.addEventListener("storage", sync);
     function escape(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        toggle(false);
+        if (!matchMedia("(max-width: 980px)").matches) sidebar(false);
+        setDrawer(false);
         choose(false);
       }
     }
@@ -223,8 +243,8 @@ function App() {
     </a>
   );
   return (
-    <div className={"shell " + (open ? "toggled" : "")}>
-      {open && (
+    <div className={"shell " + ((compact ? drawer : hidden) ? "toggled" : "")}>
+      {drawer && (
         <button
           className="shade"
           aria-label="Close navigation"
@@ -290,15 +310,15 @@ function App() {
             .map(item)}
         </nav>
       </aside>
-      <div className="workspace" inert={compact && open}>
+      <div className="workspace" inert={compact && drawer}>
         <header>
           <div className="inline">
             <button
               className="icon"
               aria-label="Toggle navigation"
               aria-controls="navigation"
-              aria-expanded={compact ? open : !open}
-              onClick={() => toggle(!open)}
+              aria-expanded={compact ? drawer : !hidden}
+              onClick={() => (compact ? setDrawer(!drawer) : sidebar(!hidden))}
             >
               {compact ? <Menu size={22} /> : <PanelLeft size={19} />}
             </button>
@@ -321,6 +341,17 @@ function App() {
             </div>
           </div>
           <div className="headerTools">
+            {provider && (
+              <a
+                className="account-link inline"
+                href="#backup"
+                title={account?.username ?? "Sign in"}
+                aria-label={account ? "Account " + account.username : "Sign in"}
+              >
+                <UserRound size={18} />
+                <span>{account ? account.username : "Sign in"}</span>
+              </a>
+            )}
             <a
               title={syncStatus.detail || saveLabel}
               href="#backup"
@@ -358,7 +389,10 @@ function App() {
             <Practice
               sidebarToggle={
                 !compact && (
-                  <SidebarButton hidden={open} onClick={() => toggle(!open)} />
+                  <SidebarButton
+                    hidden={hidden}
+                    onClick={() => sidebar(!hidden)}
+                  />
                 )
               }
               {...props}

@@ -27,7 +27,8 @@ import {
 } from "lucide-react";
 import { Landscape } from "./Landscape";
 import { subjects } from "./content";
-import { studyHistory } from "./studyHistory";
+import { account } from "./account";
+import { studyHistory, practiceCounts } from "./studyHistory";
 import { stats, type Progress } from "./model";
 import { changed } from "./sync";
 import { examDates, examDay, indiaDay } from "./planner";
@@ -90,7 +91,7 @@ export function Welcome({ p }: { p: Progress }) {
       for (const e of events) window.removeEventListener(e, update);
     };
   }, []);
-  const { cards, errors } = useMemo(() => {
+  const { cards, errors, counts } = useMemo(() => {
     const { data, errors } = studyHistory(p);
     const cards = subjects.map((s) => {
       const progress = data.find((d) => d.subject === s.id);
@@ -108,7 +109,7 @@ export function Welcome({ p }: { p: Progress }) {
         done: stats(s.bank, progress?.history ?? []).done,
       };
     });
-    return { cards, errors };
+    return { cards, errors, counts: account ? practiceCounts(data) : null };
   }, [p, version]);
   const latest = cards
     .filter((c) => c.last)
@@ -144,9 +145,11 @@ export function Welcome({ p }: { p: Progress }) {
             {!latest && <strong>Gatefold</strong>}
           </h1>
           <p>
-            {latest
-              ? `You’ve attempted ${latest.done} of ${latest.s.bank.length} questions in ${latest.s.name}. Pick up where you left off.`
-              : `Practice ${total} past questions across ${subjects.length} subjects, plan your revision and take full-length mocks.`}
+            {counts
+              ? `You’ve solved ${counts.solved} of ${counts.attempted} attempted PYQs across all subjects. ${latest ? "Resume " + latest.s.name + " or open your study plan." : "Open your study plan to begin."}`
+              : latest
+                ? `You’ve attempted ${latest.done} of ${latest.s.bank.length} questions in ${latest.s.name}. Pick up where you left off.`
+                : `Practice ${total} past questions across ${subjects.length} subjects, plan your revision and take full-length mocks.`}
           </p>
           <div className="actions">
             {latest ? (

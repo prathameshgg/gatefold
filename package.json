@@ -18,7 +18,8 @@
     "test:trends": "node tests/trends.mjs",
     "test:mocks": "node tests/mocks.mjs",
     "test:revision": "node tests/revision.mjs",
-    "test:planner": "node tests/planner.mjs"
+    "test:planner": "node tests/planner.mjs",
+    "test:accounts": "node tests/accounts.mjs"
   },
   "keywords": [],
   "author": "",
@@ -27,6 +28,7 @@
   "dependencies": {
     "@fontsource-variable/outfit": "^6.0.1",
     "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
+    "@supabase/supabase-js": "^2.121.0",
     "katex": "^0.19.5",
     "lucide-react": "^1.97.0",
     "react": "^19.3.1",

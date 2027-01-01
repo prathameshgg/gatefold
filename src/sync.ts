@@ -1,16 +1,17 @@
-import { reconcileSettings } from "./plannerSettings";
+import { scoped, account, provider } from "./account.ts";
+import { reconcileSettings, readSetting } from "./plannerSettings";
 import { subjects } from "./content";
 import { restore, type Progress } from "./model";
 import { merge } from "./merge";
 
 type Bundle = Record<string, Progress>;
 const credential = "gatefold:private-sync";
-const snapshot = "gatefold:before-sync";
-const progressKey = (id: string) => "gatefold:" + id;
+const snapshot = scoped("before-sync");
+const progressKey = (id: string) => scoped(id);
 export const changed = "gatefold-synced";
 export function connected() {
   try {
-    return !!localStorage.getItem(credential);
+    return !!account || !!localStorage.getItem(credential);
   } catch {
     return false;
   }
@@ -22,10 +23,12 @@ export function original(id: string): Progress | undefined {
     return undefined;
   }
 }
-function local(): Bundle {
+function local(guest = false): Bundle {
   const result: Bundle = {};
   for (const { id, bank } of subjects) {
-    const raw = localStorage.getItem(progressKey(id));
+    const raw = localStorage.getItem(
+      guest ? "gatefold:" + id : progressKey(id),
+    );
     if (raw !== null) result[id] = restore(raw, bank, id);
   }
   return result;
@@ -171,6 +174,63 @@ async function exchange(token: string, signal: AbortSignal) {
   await syncFile("planner", reconcileSettings);
 }
 
+export function importGuest() {
+  if (!account) throw Error();
+  const guest = local(true);
+  const merged = combine(local(), guest);
+  const settings = {
+    date: readSetting("date", "gatefold:planner:"),
+    pace: readSetting("pace", "gatefold:planner:"),
+  };
+  reconcileSettings(json({ version: 1, settings }));
+  apply(merged);
+  edited();
+}
+
+async function syncAccount(signal: AbortSignal) {
+  if (!provider || !account) throw Error();
+  const user = account.id;
+  const table = () => provider!.from("gatefold_progress");
+  for (let retry = 0; retry < 3; retry++) {
+    const { data, error } = await table()
+      .select("revision,progress,planner")
+      .eq("user_id", user)
+      .abortSignal(signal)
+      .maybeSingle();
+    if (error)
+      throw new SyncError(
+        "Could not load this account. Check your connection or sign in again.",
+      );
+    signal.throwIfAborted();
+    const cloud = data ? decode(json(data.progress)) : {};
+    const merged = combine(local(), cloud);
+    const planner = reconcileSettings(data ? json(data.planner) : undefined);
+    apply(merged);
+    // JSONB may reorder object keys. Compare decoded, normalized progress.
+    if (!planner && json(merged) === json(combine({}, cloud))) return;
+    const row = {
+      user_id: user,
+      revision: (data?.revision ?? 0) + 1,
+      progress: { version: 1, subjects: merged },
+      planner: planner
+        ? JSON.parse(planner)
+        : (data?.planner ?? { version: 1, settings: {} }),
+    };
+    const write = data
+      ? table().update(row).eq("user_id", user).eq("revision", data.revision)
+      : table().insert(row);
+    const result = await write.select("revision").abortSignal(signal);
+    if (result.error && result.error.code !== "23505")
+      throw new SyncError(
+        "Could not save to this account. Your device copy will retry.",
+      );
+    if (result.data?.length) {
+      lastWrite = Date.now();
+      return;
+    }
+  }
+  throw new SyncError("Another device is syncing. Gatefold will retry.");
+}
 type State = { label: string; detail: string };
 let state: State = { label: "Saved locally", detail: "" };
 const listeners = new Set<() => void>();
@@ -208,13 +268,14 @@ export async function syncNow() {
     show("Offline", "Saved on this device. Sync resumes when you reconnect.");
     return;
   }
-  const token = localStorage.getItem(credential)!;
+  const token = account ? null : localStorage.getItem(credential);
   const controller = new AbortController(),
     start = generation;
   running = controller;
   show("Syncing…", "Syncing progress and planner settings.");
   try {
-    await exchange(token, controller.signal);
+    if (account) await syncAccount(controller.signal);
+    else if (token) await exchange(token, controller.signal);
     if (controller.signal.aborted) return;
     if (start !== generation) edited();
     else

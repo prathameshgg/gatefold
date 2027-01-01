@@ -1,3 +1,6 @@
+import { practiceOnly } from "./examBank";
+import { reviewStates } from "./review";
+import { scoped } from "./account.ts";
 import { subjects } from "./content";
 import { subject } from "./common";
 import { type Progress, restore } from "./model";
@@ -9,7 +12,7 @@ export function studyHistory(p: Progress) {
     errors: string[] = [];
   for (const s of subjects) {
     try {
-      const raw = localStorage.getItem("gatefold:" + s.id);
+      const raw = localStorage.getItem(scoped(s.id));
       if (raw !== null) {
         const stored = restore(raw, s.bank, s.id);
         data.push(
@@ -24,4 +27,12 @@ export function studyHistory(p: Progress) {
     }
   }
   return { data, errors };
+}
+
+export function practiceCounts(data: Progress[]) {
+  const attempts = reviewStates(practiceOnly, questions, data);
+  return {
+    attempted: attempts.size,
+    solved: [...attempts.values()].filter((a) => a.right).length,
+  };
 }

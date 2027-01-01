@@ -1,3 +1,4 @@
+import { scoped } from "../account.ts";
 import { SidebarButton } from "../SidebarButton";
 import { useState, useEffect, useRef } from "react";
 import { Clock3, ArrowRight, Calculator, ClipboardList } from "lucide-react";
@@ -19,7 +20,7 @@ import {
 } from "./engine";
 import "./mocks.css";
 import { Prompt, Inline } from "./Prompt";
-const key = "gatefold:mock-sittings:v1";
+const key = scoped("mock-sittings:v1");
 function read(): Run[] {
   const data = JSON.parse(localStorage.getItem(key) ?? "[]");
   if (

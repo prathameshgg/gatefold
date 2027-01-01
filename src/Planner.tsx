@@ -1,3 +1,4 @@
+import { scoped } from "./account.ts";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
@@ -67,7 +68,7 @@ export function Planner({ p }: { p: Progress }) {
       setPace(Number(load("pace") ?? 0));
     };
     const storage = (event: StorageEvent) => {
-      if (event.key === null || event.key.startsWith("gatefold:planner:"))
+      if (event.key === null || event.key.startsWith(scoped("planner:")))
         hydrate();
       reload();
     };

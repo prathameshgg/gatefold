@@ -1,3 +1,4 @@
+import { scoped } from "./account.ts";
 import { examDates } from "./planner.ts";
 
 export const choices = [0, 5, 10, 15, 20, 30, 40, 50, 60, 80, 100];
@@ -6,7 +7,7 @@ const fields = ["date", "pace"] as const;
 export type Field = (typeof fields)[number];
 type Setting = { value: string; time: number };
 type Settings = Partial<Record<Field, Setting>>;
-const prefix = "gatefold:planner:";
+const prefix = scoped("planner:");
 const key = (field: Field) => prefix + "v1:" + field;
 function valid(field: Field, value: string) {
   return field === "date"
@@ -38,11 +39,14 @@ export function parseSettings(raw: string): Settings {
       result[field] = checked(field, data.settings[field]);
   return result;
 }
-export function readSetting(field: Field): Setting | undefined {
-  const raw = localStorage.getItem(key(field));
+export function readSetting(
+  field: Field,
+  source = prefix,
+): Setting | undefined {
+  const raw = localStorage.getItem(source + "v1:" + field);
   if (raw !== null) return checked(field, JSON.parse(raw));
   // Leave the original browser preferences intact. Defaults have no vote.
-  const value = localStorage.getItem(prefix + field);
+  const value = localStorage.getItem(source + field);
   if (value !== null && valid(field, value)) return { value, time: 0 };
 }
 export function writeSetting(field: Field, value: string) {

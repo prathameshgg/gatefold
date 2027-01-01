@@ -1,3 +1,5 @@
+import { AccountPanel } from "./AccountPanel";
+import { account } from "./account";
 import { SyncPanel } from "./SyncPanel";
 import { connected } from "./sync";
 import gaStudy from "./content/gaStudy.json";
@@ -502,7 +504,8 @@ export function Backup({ p, save }: Props) {
   return (
     <>
       <Title title="Backup & restore" />
-      <SyncPanel />
+      <AccountPanel p={p} />
+      {!account && <SyncPanel />}
       <div className="panel pad notes">
         <h2 className="inline">
           <ShieldCheck /> Local progress

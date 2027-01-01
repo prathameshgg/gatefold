@@ -80,7 +80,11 @@ Each subject links to its question ledger. Totals count subject entries, so a qu
 
 No account is required for practice. The first visit downloads about 43 MB of assets. Give the service worker time to finish before testing an offline reload. Browser storage belongs to the current site and browser profile. Export a backup before clearing site data.
 
-Optional sync uses a private GitHub repository on the free tier. [Connect your devices](docs/sync.md) to merge existing progress and resume after an offline session. The app saves answers locally first. Sync runs while the app is open and resumes on reconnection.
+[Sign in](https://gatefold.surge.sh/#backup) with a Gatefold username and password to sync practice history and planner settings across devices. The home page counts each distinct exam question once and uses its latest answer. **Import guest progress** merges existing attempts and planner preferences while retaining the browser’s guest copy. Keep your password safe because accounts have no email recovery. Sign out on shared devices. Local copies remain in browser storage.
+
+Supabase Auth manages sessions. PostgreSQL row-level security isolates each account, and revision checks retry concurrent updates. [Account deployment and test instructions](docs/accounts.md) cover the database migrations and registration service.
+
+Guest mode also supports optional sync through a private GitHub repository. [Connect your devices](docs/sync.md) to merge existing progress and resume after an offline session. The app saves answers locally first. Sync runs while the app is open and resumes on reconnection.
 
 ## Development
 

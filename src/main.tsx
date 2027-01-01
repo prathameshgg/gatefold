@@ -1,3 +1,4 @@
+import { Welcome, SubjectIcon } from "./Welcome";
 import { Mocks } from "./mocks/Mocks";
 import { Revision } from "./Revision";
 import { Planner } from "./Planner";
@@ -24,21 +25,7 @@ import {
   CircleX,
   NotebookText,
   ChartNoAxesCombined,
-  Database,
-  Cpu,
-  Binary,
-  CodeXml,
-  TreePine,
-  Route,
-  Orbit,
-  Braces,
-  BrainCircuit,
-  Dices,
-  ChartSpline,
-  Grid3X3,
-  Sigma,
-  CircuitBoard,
-  Network,
+  House,
   Moon,
   Sun,
   ChevronRight,
@@ -61,6 +48,9 @@ import "@fontsource-variable/outfit";
 import "katex/dist/katex.min.css";
 import "./style.css";
 
+const explicitSubject =
+  new URLSearchParams(location.search).get("subject") === subject.id;
+const sharedPages = ["planner", "revision", "mocks", "trends"];
 const key = "gatefold:" + subject.id;
 const empty: Progress = {
   version: 1,
@@ -196,7 +186,14 @@ function App() {
     }
   }
   const props = { p, save };
-  const current = page === "quick" ? "notes" : page || "overview";
+  const welcome = page === "home" || (!page && !explicitSubject);
+  const globalPage =
+    welcome || (!explicitSubject && sharedPages.includes(page));
+  const current = welcome
+    ? "home"
+    : page === "quick"
+      ? "notes"
+      : page || "overview";
   const wrong = stats(bank, p.history).wrong;
   const item = ([id, title, Icon]: (typeof links)[number]) => (
     <a
@@ -226,7 +223,7 @@ function App() {
             <X size={20} />
           </button>
         )}
-        <a href="#overview" className="brand" onClick={closeMenu}>
+        <a href="/" className="brand" onClick={closeMenu}>
           <svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor">
             <path d="M17 2 2 10v16l15 8v-6L7 23V13l10-5zM19 2l15 8v6l-15-8zM19 12l15 8v6l-10 5.5v-6l4-2.3-9-5zM10 15l7-3v6l-7 3zM19 21l3 1.5v10L19 34z" />
           </svg>
@@ -238,40 +235,10 @@ function App() {
           aria-expanded={chooser}
         >
           <span className="db">
-            {subject.id === "ga" ? (
-              <BrainCircuit />
-            ) : subject.id === "ps" ? (
-              <Dices />
-            ) : subject.id === "calc" ? (
-              <ChartSpline />
-            ) : subject.id === "la" ? (
-              <Grid3X3 />
-            ) : subject.id === "dm" ? (
-              <Sigma />
-            ) : subject.id === "cd" ? (
-              <Braces />
-            ) : subject.id === "toc" ? (
-              <Orbit />
-            ) : subject.id === "daa" ? (
-              <Route />
-            ) : subject.id === "ds" ? (
-              <TreePine />
-            ) : subject.id === "c" ? (
-              <CodeXml />
-            ) : subject.id === "dl" ? (
-              <Binary />
-            ) : subject.id === "coa" ? (
-              <CircuitBoard />
-            ) : subject.id === "cn" ? (
-              <Network />
-            ) : subject.id === "os" ? (
-              <Cpu />
-            ) : (
-              <Database />
-            )}
+            {globalPage ? <Layers /> : <SubjectIcon id={subject.id} />}
           </span>
           <span>
-            <b>{subject.name}</b>
+            <b>{globalPage ? "All subjects" : subject.name}</b>
             <small>GATE CSE 2027</small>
           </span>
           <ChevronDown size={17} />
@@ -281,14 +248,33 @@ function App() {
             {subjects.map((s) => (
               <a key={s.id} href={"?subject=" + s.id} className="split">
                 {s.name}
-                {s === subject && <Check size={16} />}
+                {!globalPage && s === subject && <Check size={16} />}
               </a>
             ))}
             <small>Available subjects</small>
           </div>
         )}
-        <nav>{links.slice(0, 10).map(item)}</nav>
-        <nav className="lower">{links.slice(10).map(item)}</nav>
+        <nav>
+          <a
+            href="/"
+            className={welcome ? "active" : ""}
+            aria-current={welcome ? "page" : undefined}
+            onClick={closeMenu}
+          >
+            <House />
+            Home
+          </a>
+          {links
+            .slice(0, 10)
+            .filter(([id]) => !globalPage || sharedPages.includes(id))
+            .map(item)}
+        </nav>
+        <nav className="lower">
+          {links
+            .slice(10)
+            .filter(([id]) => !globalPage || id === "backup")
+            .map(item)}
+        </nav>
       </aside>
       <div className="workspace" inert={compact && open}>
         <header>
@@ -305,12 +291,18 @@ function App() {
             <div className="crumb">
               <span>GATE CSE 2027</span>
               <ChevronRight />
-              {subject.name}
-              <ChevronRight />
+              {!globalPage && (
+                <>
+                  {subject.name}
+                  <ChevronRight />
+                </>
+              )}
               <b>
-                {page === "quick"
-                  ? "Quick revision"
-                  : (links.find((t) => t[0] === current)?.[1] ?? "Overview")}
+                {welcome
+                  ? "Home"
+                  : page === "quick"
+                    ? "Quick revision"
+                    : (links.find((t) => t[0] === current)?.[1] ?? "Overview")}
               </b>
             </div>
           </div>
@@ -337,7 +329,9 @@ function App() {
         </header>
         <main>
           {error && <p role="alert">{error}</p>}
-          {page === "practice" ? (
+          {welcome ? (
+            <Welcome p={p} />
+          ) : page === "practice" ? (
             <Practice
               {...props}
               target={target}

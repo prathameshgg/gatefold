@@ -1087,7 +1087,7 @@ legend {
   align-items: center;
   gap: 18px;
 }
-.themeButton {
+.theme-control {
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
@@ -1096,7 +1096,7 @@ legend {
   height: 35px;
   color: var(--ink);
 }
-.themeButton:hover {
+.theme-control:hover {
   color: var(--green);
   background: var(--mint);
 }
@@ -1128,7 +1128,7 @@ legend {
   .crumb {
     font-size: 11px;
   }
-  .themeButton {
+  .theme-control {
     width: 31px;
     height: 31px;
   }
@@ -1390,7 +1390,7 @@ legend {
     scroll-padding-top: 74px;
   }
   .icon,
-  .themeButton,
+  .theme-control,
   .saved {
     width: 44px;
     height: 44px;
@@ -1628,4 +1628,62 @@ legend {
 }
 .sync small {
   line-height: 1.6;
+}
+
+:root[data-high-contrast] {
+  --ink: #fff;
+  --soft: #e0e9ea;
+  --line: #91a5a5;
+  --green: #66ffce;
+  --mint: #003e31;
+  --surface: #050809;
+  --hover: #203538;
+  background: black;
+  accent-color: var(--green);
+}
+[data-high-contrast] .contrast-button,
+[data-high-contrast] .primary {
+  background: var(--green);
+  color: black;
+}
+[data-high-contrast]
+  :is(
+    nav a,
+    .notes p,
+    .mistake p,
+    .review p,
+    .progress,
+    .accuracy,
+    .count,
+    .hero .meta,
+    .metric strong small,
+    .metric .eyeline,
+    input::placeholder
+  ) {
+  color: var(--soft);
+}
+[data-high-contrast]
+  :is(
+    .option.chosen,
+    .option.right,
+    .mock-choice:has(:checked),
+    .review.pass,
+    nav a.active
+  ) {
+  background: var(--mint);
+  color: white;
+  box-shadow: inset 0 0 0 2px var(--green);
+}
+[data-high-contrast] :is(.option.bad, .review.fail, [role="alert"]) {
+  background: #46000c;
+  color: white;
+  box-shadow: inset 0 0 0 2px #ff99a6;
+}
+[data-high-contrast] .mock-bar {
+  background: black;
+  border-bottom: 1px solid var(--line);
+}
+[data-high-contrast] :focus-visible {
+  outline: 3px solid #ffeb68;
+  outline-offset: 2px;
 }

@@ -1,5 +1,4 @@
-import { FullscreenButton } from "./FullscreenButton";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -131,7 +130,8 @@ export function Practice({
   save,
   mode,
   target,
-}: { mode: string; target?: string } & Props) {
+  sidebarToggle,
+}: { sidebarToggle: ReactNode; mode: string; target?: string } & Props) {
   const retry = mode.startsWith("retry");
   const adaptive = mode === "revision";
   const planned = mode === "plan" || adaptive;
@@ -268,7 +268,7 @@ export function Practice({
               </option>
             ))}
           </select>
-          <FullscreenButton />
+          {sidebarToggle}
         </div>
       </Title>
       <div className="panel exam" key={q.id}>

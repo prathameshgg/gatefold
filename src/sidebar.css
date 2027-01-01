@@ -1,5 +1,5 @@
 .solve-controls,
-.screen-toggle {
+.sidebar-button {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -11,7 +11,7 @@
   min-width: 0;
   flex: 1;
 }
-.screen-toggle {
+.sidebar-button {
   flex: none;
   min-height: 44px;
   padding: 0 14px;
@@ -23,70 +23,44 @@
   font-size: 13px;
   color: var(--green);
 }
-.screen-toggle:hover {
+.sidebar-button:hover {
   background: var(--mint);
 }
-.solving #navigation,
-.solving .workspace > header,
-.solving .shade {
-  display: none;
+@media (min-width: 841px) {
+  .mock-layout.collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mock-layout.collapsed .mock-side {
+    display: none;
+  }
 }
-.solving .workspace {
-  margin: 0;
-}
-.solving .practice .title {
-  margin-top: 0;
-}
-.solving .practice h1 {
-  font-size: 23px;
-}
-.solving .mock-layout {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 1040px;
-  margin: auto;
-}
-.solving .mock-side,
-.solving .mock-actions .palette-jump {
-  display: none;
-}
-.mock-bar .screen-toggle {
+.mock-bar .sidebar-button {
   min-height: 36px;
   border: 1px solid #ffffff66;
   background: transparent;
   color: white;
 }
-.mock-bar .screen-toggle span {
+.mock-bar .sidebar-button span {
   font: inherit;
   letter-spacing: normal;
 }
-.mock-bar .screen-toggle svg {
+.mock-bar .sidebar-button svg {
   display: block;
 }
-.mock-bar .screen-toggle:hover {
+.mock-bar .sidebar-button:hover {
   background: #ffffff22;
 }
 .mock-bar [role="timer"] {
   margin-inline: auto;
 }
 @media (max-width: 840px) {
-  .mock-bar .screen-toggle {
-    width: 38px;
-    padding: 0;
-  }
-  .mock-bar .screen-toggle span {
+  .mock-bar .sidebar-button {
     display: none;
   }
 }
 @media (max-width: 740px) {
   .solve-controls {
     width: 100%;
-  }
-  .solve-controls .screen-toggle {
-    width: 44px;
-    padding: 0;
-  }
-  .solve-controls .screen-toggle span {
-    display: none;
   }
   .solve-controls select {
     padding: 0 6px;

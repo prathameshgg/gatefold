@@ -6,7 +6,10 @@
     <link rel="icon" href="/favicon.svg" />
     <script>
       try {
-        if (localStorage.getItem("gatefold:theme") === "dark")
+        const theme = localStorage.getItem("gatefold:theme");
+        if (theme === "contrast")
+          document.documentElement.toggleAttribute("data-high-contrast", true);
+        if (theme === "dark" || theme === "contrast")
           document.documentElement.dataset.theme = "dark";
       } catch {}
     </script>
@@ -14,6 +17,9 @@
       html[data-theme="dark"] {
         background: #101718;
         color-scheme: dark;
+      }
+      html[data-high-contrast] {
+        background: black;
       }
     </style>
     <title>Gatefold · GATE CSE 2027</title>

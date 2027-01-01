@@ -13,10 +13,6 @@ try {
     });
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
-    if (mobile)
-      await p.addInitScript(() =>
-        Object.defineProperty(document, "fullscreenEnabled", { value: false }),
-      );
     await p.goto(base + "#practice/plan/dbms-2010-CS-18,dbms-2010-CS-19");
     if (process.env.OFFLINE) {
       await p.waitForFunction(
@@ -29,71 +25,73 @@ try {
     }
     const click = (name) =>
       p.getByRole("button", { name, exact: true }).click();
-    const active = async () => {
-      await p.waitForFunction(() =>
-        document.body.classList.contains("solving"),
-      );
-      assert.ok(await p.locator("#navigation").isHidden());
-      assert.ok(await p.locator("header").isHidden());
+    await click("High contrast dark mode");
+    await p.reload();
+    await p.locator(".contrast-button[aria-pressed=true]").waitFor();
+    assert.equal(
+      await p.evaluate(
+        () => getComputedStyle(document.documentElement).backgroundColor,
+      ),
+      "rgb(0, 0, 0)",
+    );
+    const checkLayout = async () => {
       assert.ok(
         await p.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
+          () =>
+            !document.fullscreenElement &&
+            document.documentElement.scrollWidth <= innerWidth,
         ),
       );
-    };
-    const normal = async () => {
-      await p.waitForFunction(
-        () =>
-          !document.fullscreenElement &&
-          !document.body.classList.contains("solving"),
-      );
       assert.ok(await p.locator("header").isVisible());
-      if (!mobile) assert.ok(await p.locator("#navigation").isVisible());
+      assert.ok(await p.locator("#navigation").isHidden());
     };
     await p.locator(".option").nth(1).click();
-    await click("Full screen");
-    await active();
-    if (!mobile) await p.waitForFunction(() => !!document.fullscreenElement);
+    if (mobile) {
+      await click("Toggle navigation");
+      await click("Close menu");
+    } else await click("Hide sidebar");
+    await checkLayout();
     await click("Next");
-    await active();
+    await checkLayout();
     await click("Previous");
     assert.ok(await p.locator(".option input").nth(1).isChecked());
-    if (mobile) await p.keyboard.press("Escape");
-    else await p.evaluate(() => document.exitFullscreen());
-    await normal();
-    assert.ok(await p.locator(".option input").nth(1).isChecked());
-    await click("Full screen");
-    await active();
+    if (!mobile) {
+      await click("Show sidebar");
+      assert.ok(await p.locator("#navigation").isVisible());
+      await click("Toggle navigation");
+      await checkLayout();
+      await p.keyboard.press("Escape");
+      assert.ok(await p.locator("#navigation").isVisible());
+    }
     await click("Submit answer");
     await p.locator(".review.pass").waitFor();
-    await p.locator(".practice > a.link").click();
-    await normal();
-    await p.evaluate(() => (location.hash = "practice"));
-    await click("Full screen");
-    await active();
-    await click("Exit full screen");
-    await normal();
+    await click("High contrast dark mode");
+    assert.equal(
+      await p.locator(".themeButton").getAttribute("aria-pressed"),
+      "true",
+    );
+    await click("High contrast dark mode");
     await p.evaluate(() => (location.hash = "mocks"));
     await p.getByText("Instructions", { exact: true }).first().click();
     await click("Start mock 1");
     await p.locator(".mock-choice").first().click();
-    await click("Full screen");
-    await active();
-    assert.ok(await p.locator(".mock-side").isHidden());
-    assert.ok(await p.getByRole("timer").isVisible());
-    await click("Exit full screen");
-    await p.waitForFunction(
-      () =>
-        !document.fullscreenElement &&
-        !document.body.classList.contains("solving"),
-    );
+    if (!mobile) {
+      await click("Hide palette");
+      assert.ok(await p.locator(".mock-side").isHidden());
+      assert.ok(await p.getByRole("timer").isVisible());
+      assert.ok(
+        await p.getByRole("button", { name: "Review & submit" }).isVisible(),
+      );
+      assert.ok(await p.evaluate(() => !document.fullscreenElement));
+      await click("Show palette");
+    }
     assert.ok(await p.locator(".mock-side").isVisible());
     assert.ok(await p.locator(".mock-choice input").first().isChecked());
     assert.deepEqual(errors, []);
     await p.close();
   }
   console.log(
-    "Native and fallback full screen, draft, submission, exit and mock timer passed",
+    "Sidebar, high contrast, draft, submission and mock timer passed",
   );
 } finally {
   await browser.close();

@@ -27,6 +27,7 @@ import {
   ChartNoAxesCombined,
   House,
   Moon,
+  Contrast,
   Sun,
   ChevronRight,
   PanelLeft,
@@ -39,6 +40,7 @@ import {
   Check,
 } from "lucide-react";
 import { Home, Notes, Analytics, Audit, Backup } from "./Pages";
+import { SidebarButton } from "./SidebarButton";
 import { Practice, Wrong } from "./Practice";
 import { bank, subject } from "./common";
 import { subjects } from "./content";
@@ -85,17 +87,23 @@ const links = [
 function App() {
   const syncStatus = useSyncExternalStore(subscribe, status);
   const saveLabel = syncStatus.label;
-  const [dark, setDark] = useState(
-    document.documentElement.dataset.theme === "dark",
+  type Theme = "light" | "dark" | "contrast";
+  const root = document.documentElement;
+  const [mode, setMode] = useState<Theme>(
+    root.hasAttribute("data-high-contrast")
+      ? "contrast"
+      : root.dataset.theme === "dark"
+        ? "dark"
+        : "light",
   );
-  function theme(value: boolean) {
-    document.documentElement.dataset.theme = value ? "dark" : "light";
-    setDark(value);
-  }
-  function toggleTheme() {
-    theme(!dark);
+  const dark = mode !== "light";
+  function theme(value: Theme, persist = true) {
+    root.dataset.theme = value === "light" ? "light" : "dark";
+    root.toggleAttribute("data-high-contrast", value === "contrast");
+    setMode(value);
+    if (!persist) return;
     try {
-      localStorage.setItem("gatefold:theme", dark ? "light" : "dark");
+      localStorage.setItem("gatefold:theme", value);
     } catch {
       /* Theme remains active in this tab. */
     }
@@ -135,7 +143,13 @@ function App() {
       window.scrollTo(0, 0);
     }
     function sync(e: StorageEvent) {
-      if (e.key === "gatefold:theme") theme(e.newValue === "dark");
+      if (e.key === "gatefold:theme")
+        theme(
+          e.newValue === "contrast" || e.newValue === "dark"
+            ? e.newValue
+            : "light",
+          false,
+        );
       if (e.key === key && e.newValue) {
         try {
           set(restore(e.newValue, bank, subject.id));
@@ -317,11 +331,20 @@ function App() {
               <span>{error ? "Save issue" : saveLabel}</span>
             </a>
             <button
-              className="themeButton"
+              className="theme-control contrast-button"
+              aria-label="High contrast dark mode"
+              title="High contrast dark mode"
+              aria-pressed={mode === "contrast"}
+              onClick={() => theme(mode === "contrast" ? "dark" : "contrast")}
+            >
+              <Contrast size={19} />
+            </button>
+            <button
+              className="themeButton theme-control"
               aria-label="Dark mode"
               aria-pressed={dark}
               title={dark ? "Switch to light mode" : "Switch to dark mode"}
-              onClick={toggleTheme}
+              onClick={() => theme(dark ? "light" : "dark")}
             >
               {dark ? <Sun size={19} /> : <Moon size={18} />}
             </button>
@@ -333,6 +356,11 @@ function App() {
             <Welcome p={p} />
           ) : page === "practice" ? (
             <Practice
+              sidebarToggle={
+                !compact && (
+                  <SidebarButton hidden={open} onClick={() => toggle(!open)} />
+                )
+              }
               {...props}
               target={target}
               mode={arg || "mixed"}

@@ -1,4 +1,4 @@
-import { FullscreenButton } from "../FullscreenButton";
+import { SidebarButton } from "../SidebarButton";
 import { useState, useEffect, useRef } from "react";
 import { Clock3, ArrowRight, Calculator, ClipboardList } from "lucide-react";
 import { valid } from "../model";
@@ -135,6 +135,7 @@ function Exam({
   now: number;
   error: string;
 }) {
+  const [collapsed, collapse] = useState(false);
   const [confirm, ask] = useState(false);
   const bank = papers[r.paper],
     i = r.index,
@@ -160,7 +161,11 @@ function Exam({
         <span role="timer" className={remaining <= 600000 ? "urgent" : ""}>
           <Clock3 size={18} /> {clock(remaining)}
         </span>
-        <FullscreenButton />
+        <SidebarButton
+          palette
+          hidden={collapsed}
+          onClick={() => collapse(!collapsed)}
+        />
         <button
           onClick={() => {
             ask(false);
@@ -172,7 +177,7 @@ function Exam({
         </button>
       </div>
       {error && <p role="alert">{error}</p>}
-      <div className="mock-layout">
+      <div className={collapsed ? "mock-layout collapsed" : "mock-layout"}>
         <section className="mock-body">
           {r.summary ? (
             <>
@@ -360,7 +365,7 @@ function Exam({
             </>
           )}
         </section>
-        <div className="mock-side">
+        <div id="mock-palette" className="mock-side">
           <h3>Question palette</h3>
           <div className="mock-legend">
             {statuses.map((s, n) => (

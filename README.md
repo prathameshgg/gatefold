@@ -2,7 +2,7 @@
 
 **An offline-first practice app for GATE Computer Science.** Solve a past exam question, inspect the reasoning behind the answer, and see which topics cost you the most marks. Pick up the same practice set on a different device.
 
-[Try Gatefold](https://gatefold.surge.sh/) · [Explore exam trends](https://gatefold.surge.sh/#trends) · [Review the scoring engine](src/model.ts) · [See the two-device test](tests/sync.mjs)
+[Try Gatefold](https://gatefold.surge.sh/) · [Plan a study session](https://gatefold.surge.sh/#planner) · [Explore exam trends](https://gatefold.surge.sh/#trends) · [Review the scoring engine](src/model.ts) · [See the two-device test](tests/sync.mjs)
 
 ![Gatefold dashboard showing chapter completion, accuracy, negative marks and a queue of questions to revisit](docs/dashboard.png)
 
@@ -17,6 +17,14 @@
 [Exam trends](https://gatefold.surge.sh/#trends) ranks 15 subjects, 135 chapters and 263 recurring topics by question count or printed marks. The distinction matters. Vocabulary and Idioms appeared 37 times for 39 marks, while Virtual Memory appeared 31 times for 54 marks.
 
 Select a quadrant in the priority matrix to filter the ranking. Expand a row to open its original questions, or narrow the analysis to a single subject or chapter. The [complete rankings](TRENDS.md) document overlapping questions, the four study-only items and the difficulty estimates.
+
+## Turn past marks into a daily plan
+
+The [study planner](https://gatefold.surge.sh/#planner) combines the weightage matrix with your latest answer to each distinct scored question. Select the exam session from the [tentative GATE 2027 timetable](https://gate2027.iitm.ac.in/examination_schedule) and choose a daily target. Auto pace divides the remaining workload across study days, with a target of 10–50 questions per day. Days roll over at midnight in India.
+
+- **Priorities** combine chapter and topic marks, estimated difficulty and topic accuracy. The [scheduling algorithm](src/planner.ts) tempers small samples, boosts missed questions and gives easier topics more weight in the last two weeks.
+- **Study sets** group up to five questions by topic. They record attempts without moving the resume point for regular practice. Misses become eligible for retry the following day. Spare capacity brings back older questions after at least three days.
+- **Updates** reflect practice, imported history, changes in other tabs and optional device sync. The weekly schedule assumes planned work is completed and adjusts as actual answers arrive. The exam session and pace are browser preferences. Progress sync shares answers across connected devices.
 
 ## Try a revision session
 
@@ -70,6 +78,7 @@ For a production preview with offline caching, run `npm run build` followed by `
 | `npm run test:browser` | Practice, retries, analytics, persistence and backup restoration |
 | `npm run test:mobile` | Touch navigation and responsive layouts across all subjects |
 | `npm run test:sync` | Two isolated browser profiles, offline edits, conflicting writes and corrupt remote data against a simulated GitHub API |
+| `npm run test:planner` | Session countdown, study sets, cross-tab progress and responsive layouts |
 | `npm run test:trends` | Ranking controls, matrix filters, deep links and responsive layouts |
 | `npm run audit` | Regenerate the subject ledgers and exam trends report |
 

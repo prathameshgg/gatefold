@@ -1,0 +1,397 @@
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowRight,
+  BookOpen,
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+  CheckCircle2,
+} from "lucide-react";
+import { entries } from "./examBank";
+import { subjects } from "./content";
+import { subject } from "./common";
+import { type Progress, restore } from "./model";
+import { buildPlan, dayMs, examDates, examDay, indiaDay } from "./planner";
+import { changed } from "./sync";
+import { quadrants } from "./trends";
+import "./planner.css";
+
+const questions = new Map(
+  subjects.flatMap((s) => s.bank.map((q) => [q.id, q] as const)),
+);
+const choices = [0, 5, 10, 15, 20, 30, 40, 50, 60, 80, 100];
+const format = (day: number, options: Intl.DateTimeFormatOptions) =>
+  new Date(day * dayMs).toLocaleDateString("en-GB", {
+    timeZone: "UTC",
+    ...options,
+  });
+function load(key: string) {
+  try {
+    return localStorage.getItem("gatefold:planner:" + key);
+  } catch {
+    return null;
+  }
+}
+export function Planner({ p }: { p: Progress }) {
+  const [today, setToday] = useState(() => indiaDay(Date.now()));
+  const [date, setDate] = useState(
+    () => examDates.find((d) => d === load("date")) ?? examDates[0],
+  );
+  const [pace, setPace] = useState(() => {
+    const value = Number(load("pace"));
+    return choices.includes(value) ? value : 0;
+  });
+  const [offset, select] = useState(0);
+  const [revision, refresh] = useState(0);
+  const [unsaved, flag] = useState(false);
+  const exam = examDay(date);
+  function set(key: string, value: string) {
+    if (key === "date") setDate(value);
+    else setPace(Number(value));
+    select(0);
+    try {
+      localStorage.setItem("gatefold:planner:" + key, value);
+    } catch {
+      flag(true);
+    }
+  }
+  useEffect(() => {
+    const tick = () => setToday(indiaDay(Date.now()));
+    const reload = () => {
+      tick();
+      refresh((n) => n + 1);
+    };
+    const storage = (event: StorageEvent) => {
+      if (
+        event.key === "gatefold:planner:date" &&
+        examDates.includes(event.newValue ?? "")
+      )
+        setDate(event.newValue!);
+      if (
+        event.key === "gatefold:planner:pace" &&
+        choices.includes(Number(event.newValue))
+      )
+        setPace(Number(event.newValue));
+      reload();
+    };
+    const timer = setInterval(tick, 30000);
+    window.addEventListener(changed, reload);
+    window.addEventListener("storage", storage);
+    window.addEventListener("pageshow", reload);
+    document.addEventListener("visibilitychange", reload);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener(changed, reload);
+      window.removeEventListener("storage", storage);
+      window.removeEventListener("pageshow", reload);
+      document.removeEventListener("visibilitychange", reload);
+    };
+  }, []);
+  useEffect(() => select(0), [today]);
+  const { plan, errors } = useMemo(() => {
+    const data: Progress[] = [],
+      errors: string[] = [];
+    for (const s of subjects) {
+      try {
+        const raw = localStorage.getItem("gatefold:" + s.id);
+        if (raw !== null) {
+          const stored = restore(raw, s.bank, s.id);
+          data.push(
+            s.id === subject.id && p.history.length > stored.history.length
+              ? p
+              : stored,
+          );
+        } else if (s.id === subject.id) data.push(p);
+      } catch {
+        if (s.id === subject.id) data.push(p);
+        errors.push(s.name);
+      }
+    }
+    return {
+      plan: buildPlan(entries, questions, data, today, exam, pace),
+      errors,
+    };
+  }, [p, revision, pace, today, exam]);
+  const index = Math.min(offset, Math.max(0, plan.days - 1));
+  const start = 7 * Math.floor(index / 7);
+  const active = plan.schedule[index];
+  const dates = plan.schedule.slice(start, start + 7);
+  return (
+    <div className="planner">
+      <div className="split plan-head">
+        <div>
+          <h1>Study planner</h1>
+          <p>GATE CS 2027 · All 15 subjects</p>
+        </div>
+        <div className="plan-settings">
+          <label>
+            Exam session
+            <select value={date} onChange={(e) => set("date", e.target.value)}>
+              <option value={examDates[0]}>CS1 / CS2 · 6 Feb</option>
+              <option value={examDates[1]}>CS3 · 7 Feb</option>
+            </select>
+          </label>
+          <label>
+            Daily questions
+            <select value={pace} onChange={(e) => set("pace", e.target.value)}>
+              {choices.map((n) => (
+                <option key={n} value={n}>
+                  {n || "Auto"}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </div>
+      {unsaved && (
+        <p role="alert">
+          Planner preferences could not be saved on this device.
+        </p>
+      )}
+      {errors.length > 0 && (
+        <p role="alert">
+          Could not read progress for {errors.join(", ")}. Those subjects are
+          treated as unattempted.
+        </p>
+      )}
+      <section className="panel plan-summary">
+        <div>
+          <span>
+            <CalendarDays size={16} /> Study days left
+          </span>
+          <strong>{plan.days}</strong>
+          <small>
+            Until{" "}
+            {format(exam, { day: "numeric", month: "short", year: "numeric" })}{" "}
+            · IST
+          </small>
+        </div>
+        <div>
+          <span>Today’s progress</span>
+          <strong>
+            {plan.done}
+            <small> / {plan.daily}</small>
+          </strong>
+          <span className="track">
+            <i
+              style={{
+                width:
+                  Math.min(100, (100 * plan.done) / (plan.daily || 1)) + "%",
+              }}
+            />
+          </span>
+        </div>
+        <div>
+          <span>Accuracy</span>
+          <strong>
+            {plan.attempted
+              ? Math.round((100 * plan.right) / plan.attempted) + "%"
+              : "—"}
+          </strong>
+          <small>
+            {plan.attempted
+              ? plan.right + " of " + plan.attempted + " correct"
+              : "No attempts yet"}
+          </small>
+        </div>
+        <div>
+          <span>Questions left</span>
+          <strong>
+            {(plan.unseen + plan.retries).toLocaleString("en-IN")}
+          </strong>
+          <small>
+            {plan.unseen} new · {plan.retries} to retry
+          </small>
+        </div>
+      </section>
+      {plan.days > 0 && plan.gap > 0 && (
+        <p className="plan-notice">
+          At this pace, up to {plan.gap} questions may remain. Full coverage
+          needs about {plan.needed} a day. Higher priorities come first.
+        </p>
+      )}
+      {active ? (
+        <>
+          <div className="split plan-week">
+            <h2>
+              {format(dates[0].date, { day: "numeric", month: "short" })} –{" "}
+              {format(dates.at(-1)!.date, { day: "numeric", month: "short" })}
+            </h2>
+            <div className="inline">
+              <button className="link" onClick={() => select(0)}>
+                Today
+              </button>
+              <button
+                aria-label="Previous week"
+                disabled={!start}
+                onClick={() => select(start - 7)}
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                aria-label="Next week"
+                disabled={start + 7 >= plan.days}
+                onClick={() => select(start + 7)}
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
+          <div className="plan-days">
+            {dates.map((d, i) => (
+              <button
+                key={d.date}
+                aria-pressed={index === start + i}
+                onClick={() => select(start + i)}
+              >
+                <span>{format(d.date, { weekday: "short" })}</span>
+                <strong>{format(d.date, { day: "numeric" })}</strong>
+                <small>{d.count ? d.count + " Q" : "Free"}</small>
+              </button>
+            ))}
+          </div>
+          <div className="split plan-tasks">
+            <h2>
+              {index === 0
+                ? "Today’s plan"
+                : format(active.date, {
+                    weekday: "long",
+                    month: "short",
+                    day: "numeric",
+                  })}
+            </h2>
+            <p>
+              {active.blocks.length} study sets · {active.count} questions
+              {index === 0 ? " left" : " planned"}
+            </p>
+          </div>
+          {!index && plan.done > 0 && (
+            <p className="plan-feedback">
+              {plan.done} distinct questions answered today. Incorrect answers
+              move into the retry queue for the next study day.
+            </p>
+          )}
+          {!active.blocks.length && (
+            <div className="panel pad">
+              <h2>
+                <CheckCircle2 size={21} />{" "}
+                {index === 0 && plan.done >= plan.daily
+                  ? "Daily goal reached"
+                  : "No questions due"}
+              </h2>
+              <p>
+                Take a break or review your{" "}
+                <a href="#wrong" className="link">
+                  past mistakes
+                </a>
+                .
+              </p>
+            </div>
+          )}
+          <div className="plan-list">
+            {active.blocks.map((block, i) => {
+              const { first, kind, ids, topic } = block;
+              return (
+                <article className="panel plan-block" key={ids.join("/")}>
+                  <span className="plan-index">{i + 1}</span>
+                  <div>
+                    <span className="plan-label">
+                      {first.short} · {first.chapter}
+                    </span>
+                    <h3>{topic.name}</h3>
+                    <p>
+                      {quadrants[topic.quadrant]} · {topic.marks} past marks
+                    </p>
+                    <p>
+                      {topic.accuracy === null
+                        ? "No attempts yet"
+                        : topic.accuracy +
+                          "% accuracy on " +
+                          topic.tried +
+                          " attempted"}{" "}
+                      ·{" "}
+                      {kind === "Retry"
+                        ? "Retry mistakes"
+                        : kind === "Review"
+                          ? "Spaced review"
+                          : "New questions"}
+                    </p>
+                  </div>
+                  <div className="plan-go">
+                    <a
+                      className="link"
+                      href={
+                        "?subject=" +
+                        first.subject +
+                        "#notes/" +
+                        first.q.chapter
+                      }
+                    >
+                      <BookOpen size={16} /> Notes
+                    </a>
+                    <a
+                      className={i === 0 ? "primary" : "secondary"}
+                      href={
+                        "?subject=" +
+                        first.subject +
+                        "#practice/plan/" +
+                        ids.join(",")
+                      }
+                    >
+                      {kind} {ids.length} <ArrowRight />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </>
+      ) : (
+        <section className="panel pad notes">
+          <h2>{exam === today ? "Exam day" : "Exam date passed"}</h2>
+          <p>
+            Your study schedule ends the day before your selected session. Your
+            history and{" "}
+            <a className="link" href="#quick">
+              revision notes
+            </a>{" "}
+            remain available.
+          </p>
+        </section>
+      )}
+      <details className="notes panel pad">
+        <summary>How your plan updates</summary>
+        <p>
+          Topic and chapter marks from{" "}
+          <a href="#trends" className="link">
+            Exam trends
+          </a>{" "}
+          set the starting priority. High-weight topics, weak accuracy and
+          missed questions move up. Difficulty is estimated. Easier topics gain
+          priority in the last two weeks. Untried topics start neutral.
+        </p>
+        <p>
+          The planner uses the latest answer per distinct exam question across
+          subjects. Mastered mistakes leave the retry queue. Today’s total
+          counts each question once, including regular practice. Skips do not
+          count. Spare slots revisit older questions after at least three days.
+        </p>
+        <p>
+          Auto divides the workload by remaining study days, targeting 10–50
+          questions daily. Future days assume successful completion and adjust
+          after practice or sync. Settings stay on this browser. Dates follow
+          India Standard Time and the{" "}
+          <a
+            href="https://gate2027.iitm.ac.in/examination_schedule"
+            target="_blank"
+            rel="noreferrer"
+            className="link"
+          >
+            tentative official schedule ↗
+          </a>
+          .
+        </p>
+      </details>
+    </div>
+  );
+}

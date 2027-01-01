@@ -128,13 +128,19 @@ export function Practice({
   target,
 }: { mode: string; target?: string } & Props) {
   const retry = mode.startsWith("retry");
-  const list = retry
-    ? mode === "retry"
-      ? missed(p)
-      : bank.filter((q) => q.id === mode.slice(6))
-    : subset(Number(mode) || 0);
+  const planned = mode === "plan";
+  const list = planned
+    ? (target ?? "")
+        .split(",")
+        .slice(0, 5)
+        .flatMap((id) => bank.filter((q) => q.id === id))
+    : retry
+      ? mode === "retry"
+        ? missed(p)
+        : bank.filter((q) => q.id === mode.slice(6))
+      : subset(Number(mode) || 0);
   const [index, setIndex] = useState(() =>
-    retry
+    retry || planned
       ? 0
       : Math.max(
           0,
@@ -153,7 +159,7 @@ export function Practice({
     };
   }
   const [fresh, setFresh] = useState<string[]>(() =>
-    retry ? list.map((q) => q.id) : [],
+    retry || planned ? list.map((q) => q.id) : [],
   );
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [finished, finish] = useState(false);
@@ -166,13 +172,15 @@ export function Practice({
   const change = (s: string) => setDraft({ ...draft, [q.id]: s });
   function move(i: number) {
     setIndex(i);
-    save({ ...p, ...position(list[i].id) });
+    if (!planned) save({ ...p, ...position(list[i].id) });
     window.scrollTo(0, 0);
   }
   function submit() {
     if (result || !valid(q, response)) return;
     const time = Date.now();
-    const cursor = position(q.id, time);
+    const cursor = planned
+      ? { updates: { ...p.updates } }
+      : position(q.id, time);
     if (!correct(q, response))
       Object.assign(cursor.updates, { ["m:" + q.id]: time });
     save({
@@ -186,11 +194,13 @@ export function Practice({
     });
     setFresh(fresh.filter((id) => id !== q.id));
   }
-  const name = retry
-    ? "Retry mistakes"
-    : Number(mode)
-      ? chapters[q.chapter - 1].name
-      : "Mixed practice";
+  const name = planned
+    ? "Study set"
+    : retry
+      ? "Retry mistakes"
+      : Number(mode)
+        ? chapters[q.chapter - 1].name
+        : "Mixed practice";
   if (finished)
     return (
       <>
@@ -219,6 +229,11 @@ export function Practice({
     );
   return (
     <div className="practice">
+      {planned && (
+        <a href="#planner" className="link">
+          <ChevronLeft size={18} /> Study planner
+        </a>
+      )}
       <Title
         title={name}
         sub={
@@ -353,10 +368,15 @@ export function Practice({
         <button
           className={result ? "primary" : "secondary"}
           onClick={() =>
-            index === list.length - 1 ? finish(true) : move(index + 1)
+            index === list.length - 1
+              ? planned
+                ? (window.location.hash = "planner")
+                : finish(true)
+              : move(index + 1)
           }
         >
-          {index === list.length - 1 ? "Finish" : "Next"} <ChevronRight />
+          {index === list.length - 1 ? (planned ? "Plan" : "Finish") : "Next"}{" "}
+          <ChevronRight />
         </button>
       </div>
     </div>

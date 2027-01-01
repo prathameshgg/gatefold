@@ -13,7 +13,8 @@
     "audit": "node scripts/audit.mjs && node scripts/trends.mjs",
     "test:mobile": "node tests/mobile.mjs",
     "test:sync": "node tests/sync.mjs",
-    "test:trends": "node tests/trends.mjs"
+    "test:trends": "node tests/trends.mjs",
+    "test:planner": "node tests/planner.mjs"
   },
   "keywords": [],
   "author": "",

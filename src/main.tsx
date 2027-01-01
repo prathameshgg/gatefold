@@ -1,3 +1,4 @@
+import { Planner } from "./Planner";
 import { Trends } from "./Trends";
 import {
   changed,
@@ -12,6 +13,7 @@ import { createRoot } from "react-dom/client";
 import { useState, useEffect, useSyncExternalStore } from "react";
 import {
   LayoutDashboard,
+  CalendarDays,
   ChartColumnDecreasing,
   BookOpen,
   PlayCircle,
@@ -74,6 +76,7 @@ try {
 }
 const links = [
   ["overview", "Overview", LayoutDashboard],
+  ["planner", "Study planner", CalendarDays],
   ["chapters", "Chapters", BookOpen],
   ["practice", "Practice", PlayCircle],
   ["wrong", "Wrong answers", CircleX],
@@ -278,8 +281,8 @@ function App() {
             <small>Available subjects</small>
           </div>
         )}
-        <nav>{links.slice(0, 7).map(item)}</nav>
-        <nav className="lower">{links.slice(7).map(item)}</nav>
+        <nav>{links.slice(0, 8).map(item)}</nav>
+        <nav className="lower">{links.slice(8).map(item)}</nav>
       </aside>
       <div className="workspace" inert={compact && open}>
         <header>
@@ -337,6 +340,8 @@ function App() {
             />
           ) : page === "wrong" ? (
             <Wrong {...props} />
+          ) : page === "planner" ? (
+            <Planner p={p} />
           ) : page === "trends" ? (
             <Trends />
           ) : page === "analytics" ? (

@@ -10,6 +10,8 @@ const browser = await chromium.launch({
 });
 const [id, other] = bank.map((q) => q.id);
 const remote = { version: 1, subjects: {} };
+let planner,
+  revision = 0;
 let version = 1,
   conflict = false,
   invalid = false,
@@ -24,6 +26,25 @@ async function api(route) {
   if (path === "/user") return reply({ login: "student" });
   if (path === "/repos/student/gatefold-progress")
     return reply({ owner: { login: "student" }, private: privateRepo });
+  if (path === "/repos/student/gatefold-progress/contents/planner.json") {
+    const hash = revision ? String(revision).padStart(40, "0") : undefined;
+    if (req.method() === "GET")
+      return planner
+        ? reply({
+            type: "file",
+            sha: hash,
+            encoding: "base64",
+            content: btoa(JSON.stringify(planner)),
+          })
+        : reply({}, 404);
+    const body = req.postDataJSON();
+    if (body.sha !== hash) return reply({}, 409);
+    const raw = atob(body.content);
+    assert.ok(!raw.includes(auth));
+    planner = JSON.parse(raw);
+    revision++;
+    return reply({});
+  }
   assert.equal(path, "/repos/student/gatefold-progress/contents/progress.json");
   if (req.method() === "GET")
     return reply({
@@ -57,6 +78,7 @@ async function network(p, offline) {
 async function device(mobile, time) {
   const ctx = await browser.newContext({
     isMobile: mobile,
+    serviceWorkers: process.env.OFFLINE ? "allow" : "block",
     hasTouch: mobile,
     viewport: mobile
       ? { width: 360, height: 760 }
@@ -83,6 +105,13 @@ async function device(mobile, time) {
       lastMode: "mixed",
       mastered: [],
     },
+  );
+  await p.evaluate(
+    (mobile) =>
+      mobile
+        ? localStorage.setItem("gatefold:planner:date", "2027-02-07")
+        : localStorage.setItem("gatefold:planner:pace", "15"),
+    mobile,
   );
   await p.reload();
   await p.locator(".sync summary").click();
@@ -119,9 +148,26 @@ try {
     () =>
       JSON.parse(localStorage.getItem("gatefold:dbms")).history.length === 2,
   );
+  await synced(a);
+  assert.deepEqual(planner.settings, {
+    date: { value: "2027-02-07", time: 0 },
+    pace: { value: "15", time: 0 },
+  });
   await network(a, true);
   await network(b, true);
   for (const page of [a, b]) {
+    await page.evaluate(() => (location.hash = "planner"));
+    const inputs = page.locator(".plan-settings select");
+    assert.equal(await inputs.first().inputValue(), "2027-02-07");
+    assert.equal(await inputs.last().inputValue(), "15");
+    if (page === a) await inputs.first().selectOption("CS2");
+    else await inputs.last().selectOption("0");
+    if (process.env.OFFLINE) await page.reload();
+    assert.equal(
+      await inputs.first().inputValue(),
+      page === a ? "CS2" : "2027-02-07",
+    );
+    assert.equal(await inputs.last().inputValue(), page === a ? "15" : "0");
     await page.evaluate(() => (location.hash = "practice"));
     await page.locator(".bottom .link").click();
     await page.locator(".option").nth(1).click();
@@ -142,6 +188,29 @@ try {
   await a.reload();
   await synced(a);
   assert.deepEqual(await history(a), await history(b));
+  assert.equal(planner.settings.date.value, "CS2");
+  assert.equal(planner.settings.pace.value, "0");
+  for (const page of [a, b]) {
+    await page.evaluate(() => (location.hash = "planner"));
+    const inputs = page.locator(".plan-settings select");
+    assert.equal(await inputs.first().inputValue(), "CS2");
+    assert.equal(await inputs.last().inputValue(), "0");
+  }
+  assert.equal(
+    await a.locator(".plan-summary").innerText(),
+    await b.locator(".plan-summary").innerText(),
+  );
+  await b.locator(".plan-settings select").last().selectOption("30");
+  await b.evaluate(() => (location.hash = "backup"));
+  await b.getByText("Sync now", { exact: true }).click();
+  await synced(b);
+  await network(a, false);
+  await a.waitForFunction(
+    () => document.querySelectorAll(".plan-settings select")[1]?.value === "30",
+  );
+  await a.evaluate(() => (location.hash = "backup"));
+  await synced(a);
+  assert.equal(revision, 5);
   const old = version;
   for (const mode of ["private", "invalid"]) {
     privateRepo = mode !== "private";
@@ -158,7 +227,7 @@ try {
   );
   assert.equal((await history(a)).length, 5);
   console.log(
-    "Two-device merge, offline retries, write conflicts, invalid data and disconnect passed",
+    "Two-device planner and progress merge, offline retries, write conflicts, invalid data and disconnect passed",
   );
 } finally {
   await browser.close();

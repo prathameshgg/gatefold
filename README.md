@@ -24,7 +24,7 @@ The [study planner](https://gatefold.surge.sh/#planner) combines the weightage m
 
 - **Priorities** combine chapter and topic marks, estimated difficulty and topic accuracy. The [scheduling algorithm](src/planner.ts) tempers small samples, boosts missed questions and gives easier topics more weight in the last two weeks.
 - **Study sets** group up to five questions by topic. They record attempts without moving the resume point for regular practice. Misses become eligible for retry the following day. Spare capacity brings back older questions after at least three days.
-- **Updates** reflect practice, imported history, changes in other tabs and optional device sync. The weekly schedule assumes planned work is completed and adjusts as actual answers arrive. The exam session and pace are browser preferences. Progress sync shares answers across connected devices.
+- **Updates** reflect practice, imported history, changes in other tabs and optional device sync. The weekly schedule assumes planned work is completed and adjusts as actual answers arrive. Connected devices share answers, exam session and daily target. Each device builds the schedule locally, even offline.
 
 ## Try a revision session
 

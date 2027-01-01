@@ -12,31 +12,35 @@ import { subjects } from "./content";
 import { subject } from "./common";
 import { type Progress, restore } from "./model";
 import { buildPlan, dayMs, examDates, examDay, indiaDay } from "./planner";
-import { changed } from "./sync";
+import {
+  choices,
+  plannerChanged,
+  readSetting,
+  writeSetting,
+  type Field,
+} from "./plannerSettings";
+import { changed, edited } from "./sync";
 import { quadrants } from "./trends";
 import "./planner.css";
 
 const questions = new Map(
   subjects.flatMap((s) => s.bank.map((q) => [q.id, q] as const)),
 );
-const choices = [0, 5, 10, 15, 20, 30, 40, 50, 60, 80, 100];
 const format = (day: number, options: Intl.DateTimeFormatOptions) =>
   new Date(day * dayMs).toLocaleDateString("en-GB", {
     timeZone: "UTC",
     ...options,
   });
-function load(key: string) {
+function load(key: Field) {
   try {
-    return localStorage.getItem("gatefold:planner:" + key);
+    return readSetting(key)?.value;
   } catch {
     return null;
   }
 }
 export function Planner({ p }: { p: Progress }) {
   const [today, setToday] = useState(() => indiaDay(Date.now()));
-  const [date, setDate] = useState(
-    () => examDates.find((d) => d === load("date")) ?? examDates[0],
-  );
+  const [date, setDate] = useState(() => load("date") ?? examDates[0]);
   const [pace, setPace] = useState(() => {
     const value = Number(load("pace"));
     return choices.includes(value) ? value : 0;
@@ -44,13 +48,14 @@ export function Planner({ p }: { p: Progress }) {
   const [offset, select] = useState(0);
   const [revision, refresh] = useState(0);
   const [unsaved, flag] = useState(false);
-  const exam = examDay(date);
-  function set(key: string, value: string) {
+  const exam = examDay(date === "CS1" || date === "CS2" ? examDates[0] : date);
+  function set(key: Field, value: string) {
     if (key === "date") setDate(value);
     else setPace(Number(value));
     select(0);
     try {
-      localStorage.setItem("gatefold:planner:" + key, value);
+      writeSetting(key, value);
+      edited();
     } catch {
       flag(true);
     }
@@ -61,33 +66,31 @@ export function Planner({ p }: { p: Progress }) {
       tick();
       refresh((n) => n + 1);
     };
+    const hydrate = () => {
+      setDate(load("date") ?? examDates[0]);
+      setPace(Number(load("pace") ?? 0));
+    };
     const storage = (event: StorageEvent) => {
-      if (
-        event.key === "gatefold:planner:date" &&
-        examDates.includes(event.newValue ?? "")
-      )
-        setDate(event.newValue!);
-      if (
-        event.key === "gatefold:planner:pace" &&
-        choices.includes(Number(event.newValue))
-      )
-        setPace(Number(event.newValue));
+      if (event.key === null || event.key.startsWith("gatefold:planner:"))
+        hydrate();
       reload();
     };
     const timer = setInterval(tick, 30000);
+    window.addEventListener(plannerChanged, hydrate);
     window.addEventListener(changed, reload);
     window.addEventListener("storage", storage);
     window.addEventListener("pageshow", reload);
     document.addEventListener("visibilitychange", reload);
     return () => {
       clearInterval(timer);
+      window.removeEventListener(plannerChanged, hydrate);
       window.removeEventListener(changed, reload);
       window.removeEventListener("storage", storage);
       window.removeEventListener("pageshow", reload);
       document.removeEventListener("visibilitychange", reload);
     };
   }, []);
-  useEffect(() => select(0), [today]);
+  useEffect(() => select(0), [today, date, pace]);
   const { plan, errors } = useMemo(() => {
     const data: Progress[] = [],
       errors: string[] = [];
@@ -128,6 +131,8 @@ export function Planner({ p }: { p: Progress }) {
             Exam session
             <select value={date} onChange={(e) => set("date", e.target.value)}>
               <option value={examDates[0]}>CS1 / CS2 · 6 Feb</option>
+              <option value="CS1">CS1 · 6 Feb</option>
+              <option value="CS2">CS2 · 6 Feb</option>
               <option value={examDates[1]}>CS3 · 7 Feb</option>
             </select>
           </label>
@@ -379,8 +384,12 @@ export function Planner({ p }: { p: Progress }) {
         <p>
           Auto divides the workload by remaining study days, targeting 10–50
           questions daily. Future days assume successful completion and adjust
-          after practice or sync. Settings stay on this browser. Dates follow
-          India Standard Time and the{" "}
+          after practice or sync. Your exam session and daily target work
+          offline and sync on{" "}
+          <a className="link" href="#backup">
+            connected devices
+          </a>
+          . Dates follow India Standard Time and the{" "}
           <a
             href="https://gate2027.iitm.ac.in/examination_schedule"
             target="_blank"

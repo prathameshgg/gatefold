@@ -1,0 +1,84 @@
+import { examDates } from "./planner.ts";
+
+export const choices = [0, 5, 10, 15, 20, 30, 40, 50, 60, 80, 100];
+export const plannerChanged = "gatefold-planner-synced";
+const fields = ["date", "pace"] as const;
+export type Field = (typeof fields)[number];
+type Setting = { value: string; time: number };
+type Settings = Partial<Record<Field, Setting>>;
+const prefix = "gatefold:planner:";
+const key = (field: Field) => prefix + "v1:" + field;
+function valid(field: Field, value: string) {
+  return field === "date"
+    ? [...examDates, "CS1", "CS2"].includes(value)
+    : choices.some((n) => String(n) === value);
+}
+function checked(field: Field, entry: Setting): Setting {
+  if (
+    !entry ||
+    !valid(field, entry.value) ||
+    !Number.isSafeInteger(entry.time) ||
+    entry.time < 0
+  )
+    throw Error("Invalid planner setting");
+  return { value: entry.value, time: entry.time };
+}
+export function parseSettings(raw: string): Settings {
+  const data = JSON.parse(raw);
+  if (
+    data?.version !== 1 ||
+    !data.settings ||
+    typeof data.settings !== "object" ||
+    Array.isArray(data.settings)
+  )
+    throw Error("Invalid planner file");
+  const result: Settings = {};
+  for (const field of fields)
+    if (field in data.settings)
+      result[field] = checked(field, data.settings[field]);
+  return result;
+}
+export function readSetting(field: Field): Setting | undefined {
+  const raw = localStorage.getItem(key(field));
+  if (raw !== null) return checked(field, JSON.parse(raw));
+  // Leave the original browser preferences intact. Defaults have no vote.
+  const value = localStorage.getItem(prefix + field);
+  if (value !== null && valid(field, value)) return { value, time: 0 };
+}
+export function writeSetting(field: Field, value: string) {
+  const time = Math.max(Date.now(), (readSetting(field)?.time ?? 0) + 1);
+  localStorage.setItem(
+    key(field),
+    JSON.stringify(checked(field, { value, time })),
+  );
+}
+export function mergeSettings(local: Settings, remote: Settings) {
+  const result: Settings = {};
+  for (const field of fields) {
+    const a = local[field],
+      b = remote[field];
+    // The committed choice breaks ties, including two undated legacy values.
+    if (a || b) result[field] = a && (!b || a.time > b.time) ? a : b;
+  }
+  return result;
+}
+export function reconcileSettings(raw?: string) {
+  const remote = raw === undefined ? {} : parseSettings(raw);
+  const settings = mergeSettings(
+    { date: readSetting("date"), pace: readSetting("pace") },
+    remote,
+  );
+  let changed = false;
+  for (const field of fields) {
+    const entry = settings[field];
+    if (!entry) continue;
+    const text = JSON.stringify(entry);
+    if (localStorage.getItem(key(field)) !== text) {
+      localStorage.setItem(key(field), text);
+      changed = true;
+    }
+  }
+  if (changed) window.dispatchEvent(new Event(plannerChanged));
+  if (JSON.stringify(settings) !== JSON.stringify(remote))
+    return JSON.stringify({ version: 1, settings });
+}

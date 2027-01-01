@@ -26,9 +26,9 @@ export function SyncPanel() {
             <strong>{state.label}</strong> · {state.detail}
           </p>
           <p>
-            All subjects sync to your private GitHub repository. Your browser
-            keeps a local copy for offline practice. Imported attempts merge
-            with existing history.
+            Progress, exam session and daily target sync to your private GitHub
+            repository. Your browser keeps a local copy for offline practice.
+            Imported attempts merge with existing history.
           </p>
           <div className="actions">
             <button
@@ -59,8 +59,8 @@ export function SyncPanel() {
         <>
           <p>
             Connect each device once to combine attempts, mastery and resume
-            points across all subjects. Gatefold keeps a local copy before the
-            first merge.
+            points across all subjects. Your exam session and daily target sync
+            too. Gatefold keeps a local copy before the first merge.
           </p>
           {!window.isSecureContext ? (
             <p>Open Gatefold over HTTPS to connect securely.</p>

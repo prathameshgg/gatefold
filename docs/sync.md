@@ -16,6 +16,10 @@ A browser that already has progress keeps a pre-sync snapshot. Download it from 
 
 Gatefold stores each attempt locally before contacting GitHub. It checks for changes at startup, after edits, when the page becomes visible, on reconnection and once a minute while visible. Closing the app before upload leaves changes on the device until the next visit. Choose **Sync now** before switching devices if you need the latest changes immediately.
 
+The planner rebuilds from your answers, exam session and daily target on each device. Gatefold stores the two choices in `planner.json` alongside `progress.json` in the same private repository. Existing connections need no new permissions. Subject exports contain practice data only.
+
+On the first sync, an untouched default yields to a saved choice. If two older browsers have conflicting choices without timestamps, the first one synced wins for that setting. Select your preferred value again to change it. After that, the latest edit to each setting wins independently, including a switch back to Auto. A tie keeps the choice already on GitHub.
+
 Attempts from different devices are combined. Matching legacy attempts are counted once across imported copies. New attempts have individual event IDs. For conflicting mastery or position updates, the newer timestamp wins. Keep device clocks accurate. The current question stays in place while you practice. Return to the overview to resume a session at its latest saved position.
 
 ## Privacy and recovery

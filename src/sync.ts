@@ -1,3 +1,4 @@
+import { reconcileSettings } from "./plannerSettings";
 import { subjects } from "./content";
 import { restore, type Progress } from "./model";
 import { merge } from "./merge";
@@ -113,47 +114,61 @@ async function exchange(token: string, signal: AbortSignal) {
     throw new SyncError(
       "Sync requires a private gatefold-progress repository owned by your account.",
     );
-  const path = repo + "/contents/progress.json";
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const res = await request(path);
-    if (!res.ok && res.status !== 404) throw failure(res.status);
-    let cloud: Bundle = {},
-      sha: string | undefined;
-    if (res.ok) {
-      let file = await res.json();
-      if (file.type !== "file" || !/^[0-9a-f]{40}$/.test(file.sha))
-        throw Error();
-      sha = file.sha;
-      if (file.encoding === "none")
-        file = await get(repo + "/git/blobs/" + sha);
-      if (file.encoding !== "base64" || !file.content) throw Error();
-      cloud = decode(atob(file.content));
+  async function syncFile(
+    name: string,
+    prepare: (raw?: string) => string | undefined,
+  ) {
+    const path = repo + "/contents/" + name + ".json";
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (localStorage.getItem(credential) !== token) return;
+      const res = await request(path);
+      if (!res.ok && res.status !== 404) throw failure(res.status);
+      let raw: string | undefined, sha: string | undefined;
+      if (res.ok) {
+        let file = await res.json();
+        if (file.type !== "file" || !/^[0-9a-f]{40}$/.test(file.sha))
+          throw Error();
+        sha = file.sha;
+        if (file.encoding === "none")
+          file = await get(repo + "/git/blobs/" + sha);
+        if (file.encoding !== "base64" || !file.content) throw Error();
+        raw = atob(file.content);
+      }
+      // Read localStorage after network waits so in-flight edits join this round.
+      signal.throwIfAborted();
+      if (localStorage.getItem(credential) !== token) return;
+      const content = prepare(raw);
+      if (content === undefined) return;
+      // All validated identifiers, modes and answer strings are ASCII.
+      const write = await request(path, {
+        message: "Sync Gatefold " + name,
+        content: btoa(content),
+        sha,
+      });
+      if (write.ok) {
+        lastWrite = Date.now();
+        return;
+      }
+      if (write.status !== 409 && write.status !== 422)
+        throw failure(write.status);
     }
-    // Read localStorage after network waits so in-flight edits join this round.
-    signal.throwIfAborted();
-    if (localStorage.getItem(credential) !== token) return;
+    throw new SyncError(
+      "Another device updated Gatefold. Retrying on the next sync.",
+    );
+  }
+  await syncFile("progress", (raw) => {
+    const cloud = raw === undefined ? {} : decode(raw);
     const here = local(),
       merged = combine(here, cloud);
     if (localStorage.getItem(snapshot) === null)
       localStorage.setItem(snapshot, json(here));
     apply(merged);
-    if (sha && json(merged) === json(cloud)) return;
-    // All validated identifiers, modes and answer strings are ASCII.
-    const write = await request(path, {
-      message: "Sync Gatefold progress",
-      content: btoa(json({ version: 1, subjects: merged })),
-      sha,
-    });
-    if (write.ok) {
-      lastWrite = Date.now();
-      return;
-    }
-    if (write.status !== 409 && write.status !== 422)
-      throw failure(write.status);
-  }
-  throw new SyncError(
-    "Another device updated progress. Retrying on the next sync.",
-  );
+    if (raw !== undefined && json(merged) === json(cloud)) return;
+
+    return json({ version: 1, subjects: merged });
+  });
+  // Older clients continue to sync progress without overwriting planner choices.
+  await syncFile("planner", reconcileSettings);
 }
 
 type State = { label: string; detail: string };
@@ -197,7 +212,7 @@ export async function syncNow() {
   const controller = new AbortController(),
     start = generation;
   running = controller;
-  show("Syncing…", "Merging progress across subjects.");
+  show("Syncing…", "Syncing progress and planner settings.");
   try {
     await exchange(token, controller.signal);
     if (controller.signal.aborted) return;
@@ -218,7 +233,7 @@ export async function syncNow() {
         : e instanceof TypeError ||
             (e instanceof DOMException && e.name === "TimeoutError")
           ? "Network unavailable. Your progress stays local and will retry automatically."
-          : "Could not validate or store progress. Check storage space and your backups.",
+          : "Could not validate or store synced data. Check storage space and your backups.",
     );
   } finally {
     if (running === controller) running = undefined;

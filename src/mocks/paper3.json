@@ -4,7 +4,7 @@
     "topic": "Usage",
     "marks": 1,
     "type": "MCQ",
-    "text": "Had the technician logged the fault, the team ____ it before dispatch. Choose the standard past counterfactual completion.",
+    "text": "Choose the standard past counterfactual completion.\n“Had the technician logged the fault, the team ____ it before dispatch.”",
     "options": [
       "will notice",
       "would have noticed",
@@ -25,7 +25,7 @@
     "topic": "Inference",
     "marks": 1,
     "type": "MCQ",
-    "text": "A pass is valid only if stamped. A valid pass is sufficient for entry. Ravi was denied entry under these rules. What follows?",
+    "text": "A pass is valid only if stamped. A valid pass is sufficient for entry.\nRavi was denied entry under these rules. What follows?",
     "options": [
       "His pass was unstamped",
       "His pass was stamped",
@@ -46,7 +46,7 @@
     "topic": "Ratios",
     "marks": 1,
     "type": "MCQ",
-    "text": "Two equal-volume vessels contain dye at 12% and 30%. One third of the first and half of the second are mixed. Dye percentage in the mixture?",
+    "text": "Two vessels of equal volume contain dye solutions. The following portions are mixed.\n|Vessel|Dye concentration|Portion used\n|First|12%|$1/3$\n|Second|30%|$1/2$\nWhat percentage of the mixture is dye?",
     "options": [
       "18",
       "21",
@@ -67,7 +67,7 @@
     "topic": "Spatial reasoning",
     "marks": 1,
     "type": "MCQ",
-    "text": "A solid cube is painted only on two adjacent faces and cut into 125 equal small cubes. How many small cubes have exactly one painted face?",
+    "text": "A solid cube is painted on only two adjacent faces and then cut into 125 equal small cubes.\n!cube\nHow many small cubes have exactly one painted face?",
     "options": [
       "30",
       "35",
@@ -88,7 +88,7 @@
     "topic": "Word meaning",
     "marks": 1,
     "type": "MCQ",
-    "text": "In “The committee waived the fee but retained the deposit”, waived most nearly means",
+    "text": "“The committee *waived* the fee but retained the deposit.”\nWhat does *waived* most nearly mean?",
     "options": [
       "increased",
       "deferred",
@@ -109,7 +109,7 @@
     "topic": "Data interpretation",
     "marks": 2,
     "type": "MCQ",
-    "text": "A plant's output increased 25% while its fraction defective fell from 8% to 5%. By what percentage did the number of good units rise, to one decimal place?",
+    "text": "A plant’s output increased by $25\\%$ while its fraction of defective units fell from $8\\%$ to $5\\%$.\nBy what percentage did the number of good units increase? Round to one decimal place.",
     "options": [
       "25.0",
       "28.0",
@@ -130,7 +130,7 @@
     "topic": "Ordering",
     "marks": 2,
     "type": "MCQ",
-    "text": "Six consecutive slots are filled by A through F. A is immediately before B. C is first, D is last and E must precede F. How many valid orders?",
+    "text": "Six consecutive slots are filled by A through F, one person per slot.\n• A is immediately before B.\n• C is first and D is last.\n• E must precede F.\nHow many orders satisfy these conditions?",
     "options": [
       "2",
       "3",
@@ -151,12 +151,12 @@
     "topic": "Rates",
     "marks": 2,
     "type": "MCQ",
-    "text": "A cyclist covers the first third of a route at 12 km/h and the rest at 18 km/h. A stop adds one sixth of the moving time. Overall average speed in km/h?",
+    "text": "A cyclist travels the first third of a route at 12 km/h and the remainder at 18 km/h. A stop adds one sixth of the moving time.\nWhat is the overall average speed in km/h?",
     "options": [
       "12",
-      "648/49",
+      "$\\frac{648}{49}$",
       "14",
-      "108/7"
+      "$\\frac{108}{7}$"
     ],
     "answer": "B",
     "why": [
@@ -172,7 +172,7 @@
     "topic": "Counting",
     "marks": 2,
     "type": "MCQ",
-    "text": "A keypad code is a string of five letters from A,B,C with exactly two As, which cannot be adjacent. How many codes?",
+    "text": "A keypad code consists of five letters chosen from $\\{A,B,C\\}$. Exactly two letters are A, and they cannot be adjacent.\nHow many codes are possible?",
     "options": [
       "24",
       "36",
@@ -181,7 +181,7 @@
     ],
     "answer": "C",
     "why": [
-      "Write three non-A letters in 2³ ways.",
+      "Write three non-A letters in $2^3$ ways.",
       "They define four gaps. Choose two different gaps for As, giving 8 × 6 = 48."
     ],
     "tip": "Use gaps rather than rejecting adjacent pairs.",
@@ -193,7 +193,7 @@
     "topic": "Critical reading",
     "marks": 2,
     "type": "MCQ",
-    "text": "Every trial in which a sensor overheated was discarded. The remaining trials showed no failures. A report concludes the sensor never fails under any tested condition. Which information would most directly test the unsupported part of that conclusion?",
+    "text": "Every trial in which a sensor overheated was discarded. The remaining trials showed no failures. A report concludes that the sensor never fails under any tested condition.\nWhich information would most directly test the unsupported part of that conclusion?",
     "options": [
       "The cost of each trial",
       "Failure records for overheated trials",
@@ -214,7 +214,7 @@
     "topic": "Groups",
     "marks": 1,
     "type": "MCQ",
-    "text": "A cyclic group has order 36 and generator g. Order of the subgroup generated by g¹⁴ and g²¹?",
+    "text": "A cyclic group $G$ has order $36$ and generator $g$.\nWhat is the order of the subgroup $\\langle g^{14},g^{21}\\rangle$?",
     "options": [
       "6",
       "12",
@@ -224,7 +224,7 @@
     "answer": "D",
     "why": [
       "The generated exponents include 21−14=7.",
-      "Since gcd(7,36)=1, g⁷ alone generates all 36 elements."
+      "Since $\\gcd(7,36)=1$, $g^7$ alone generates all 36 elements."
     ],
     "tip": "Use gcd with the group order as well as both exponents.",
     "pitfall": "The generated subgroup includes differences of exponents.",
@@ -235,7 +235,7 @@
     "topic": "Eigenvalues",
     "marks": 1,
     "type": "MCQ",
-    "text": "An invertible 3 × 3 matrix has eigenvalues 1,2,4. The trace of its adjugate is",
+    "text": "An invertible $3\\times3$ matrix $A$ has eigenvalues $1,2,4$.\nFind $\\operatorname{tr}(\\operatorname{adj} A)$.",
     "options": [
       "7",
       "8",
@@ -244,7 +244,7 @@
     ],
     "answer": "C",
     "why": [
-      "The adjugate equals det(A)A⁻¹ and the determinant is 8.",
+      "The adjugate equals $\\det(A)A^{-1}$ and the determinant is 8.",
       "Its eigenvalues are 8,4,2, giving sum 14."
     ],
     "tip": "Sum pairwise products of eigenvalues.",
@@ -256,7 +256,7 @@
     "topic": "Conditional probability",
     "marks": 1,
     "type": "MCQ",
-    "text": "An exponential lifetime has probability 0.6 of exceeding 4 hours. Given survival for 7 hours, probability of surviving beyond hour 15?",
+    "text": "A lifetime $T$, measured in hours, is exponentially distributed with $P(T>4)=0.6$.\nFind $P(T>15\\mid T>7)$.",
     "options": [
       "0.36",
       "0.216",
@@ -266,7 +266,7 @@
     "answer": "A",
     "why": [
       "Memorylessness leaves an eight-hour requirement.",
-      "Two four-hour survival factors multiply to 0.6²=0.36."
+      "Two four-hour survival factors multiply to $0.6^2=0.36$."
     ],
     "tip": "Subtract elapsed time first.",
     "pitfall": "Survival to hour seven is already given.",
@@ -277,7 +277,7 @@
     "topic": "Floating point",
     "marks": 1,
     "type": "MCQ",
-    "text": "A custom normalized binary float uses 4 exponent bits biased by 7 and 3 stored fraction bits with hidden leading 1. Spacing between adjacent positive values in [8,16)?",
+    "text": "A normalized binary floating-point format uses four exponent bits with bias $7$, three stored fraction bits and a hidden leading $1$.\nWhat is the spacing between adjacent positive values in $[8,16)$?",
     "options": [
       "0.125",
       "1",
@@ -287,7 +287,7 @@
     "answer": "B",
     "why": [
       "Numbers in the bin have exponent 3.",
-      "Incrementing the last fraction bit adds 2³ × 2⁻³ = 1."
+      "Incrementing the last fraction bit adds $2^3\\times 2^{-3}=1$."
     ],
     "tip": "Bias changes the encoding, not precision.",
     "pitfall": "Fraction bits set the spacing after the exponent scale is applied.",
@@ -298,7 +298,7 @@
     "topic": "Addressing",
     "marks": 1,
     "type": "MCQ",
-    "text": "A stack grows toward lower byte addresses. SP points at the last full 8-byte slot. Starting at 4096, three pushes followed by two pops leave SP at",
+    "text": "A stack grows toward lower byte addresses. The stack pointer ~SP~ points to the last full 8-byte slot and initially equals 4096.\nWhat is ~SP~ after three pushes followed by two pops?",
     "options": [
       "4080",
       "4088",
@@ -319,7 +319,7 @@
     "topic": "Cache mapping",
     "marks": 1,
     "type": "MCQ",
-    "text": "A virtually indexed physically tagged cache has 4 KiB pages and 64-byte lines. To keep all index bits inside the page offset, the maximum number of sets is",
+    "text": "A virtually indexed, physically tagged cache uses 4 KiB pages and 64-byte lines.\nWhat is the maximum number of sets if all index bits must lie within the page offset?",
     "options": [
       "16",
       "32",
@@ -340,7 +340,7 @@
     "topic": "Pointers",
     "marks": 1,
     "type": "MCQ",
-    "text": "In C, void f(int *p,int *q){ *p+=2; *q*=*p; } If x starts at 3, what is x after f(&x,&x)?",
+    "text": "Consider the following C function.\n:C\n    void f(int *p, int *q) {\n        *p += 2;\n        *q *= *p;\n    }\nIf ~x~ starts at ~3~, what is its value after ~f(&x, &x)~?",
     "options": [
       "10",
       "15",
@@ -361,7 +361,7 @@
     "topic": "Control flow",
     "marks": 1,
     "type": "MCQ",
-    "text": "In C, unsigned x=40; int k=0; while(x){ x &= x-1; ++k; } Final k?",
+    "text": "Consider this C fragment.\n:C\n    unsigned x = 40;\n    int k = 0;\n    while (x) {\n        x &= x - 1;\n        ++k;\n    }\nWhat is the final value of ~k~?",
     "options": [
       "2",
       "3",
@@ -382,7 +382,7 @@
     "topic": "Heaps",
     "marks": 1,
     "type": "MCQ",
-    "text": "A binary min-heap uses one-based indices. After inserting 2 into [3,7,4,12,8,9], how many parent-child swaps occur?",
+    "text": "The diagram shows a binary min-heap stored in one-based level order as ~[3, 7, 4, 12, 8, 9]~.\n!heap\nHow many parent–child swaps occur when $2$ is inserted?",
     "options": [
       "1",
       "2",
@@ -403,7 +403,7 @@
     "topic": "Asymptotics",
     "marks": 1,
     "type": "MCQ",
-    "text": "T(n)=T(n−2)+n for even positive n with T(0)=0. What is lim T(n)/n² as even n grows?",
+    "text": "For positive even $n$, let\n=T(n)=T(n-2)+n,\\qquad T(0)=0.\nEvaluate the limit along even integers.\n=\\lim_{\\substack{n\\to\\infty\\\\n\\ \\mathrm{even}}}\\frac{T(n)}{n^2}",
     "options": [
       "0.125",
       "0.5",
@@ -413,7 +413,7 @@
     "answer": "C",
     "why": [
       "Sum 2+4+…+n to get (n/2)(n/2+1).",
-      "Dividing by n² leaves 1/4 plus a vanishing term."
+      "Dividing by $n^2$ leaves 1/4 plus a vanishing term."
     ],
     "tip": "There are n/2 terms, not n.",
     "pitfall": "The recurrence skips every other integer.",
@@ -424,7 +424,7 @@
     "topic": "Finite automata",
     "marks": 1,
     "type": "MCQ",
-    "text": "A unary language accepts lengths congruent to 1 or 4 modulo 6. Minimum states of a complete DFA?",
+    "text": "A unary language accepts precisely the words whose lengths satisfy\n=n\\equiv 1\\ \\text{or}\\ 4\\pmod 6.\nWhat is the minimum number of states in a complete DFA for this language?",
     "options": [
       "2",
       "3",
@@ -445,7 +445,7 @@
     "topic": "Lexical analysis",
     "marks": 1,
     "type": "MCQ",
-    "text": "A lexer recognizes operators >, >>, >=, >>=, = by longest match. How many operator tokens does >>>=>>== produce?",
+    "text": "A lexer recognizes the operators ~>~, ~>>~, ~>=~, ~>>=~ and ~=~ by longest match.\n:Input\n    >>>=>>==\nHow many operator tokens are produced?",
     "options": [
       "2",
       "3",
@@ -466,7 +466,7 @@
     "topic": "Parsing",
     "marks": 1,
     "type": "MCQ",
-    "text": "An LR parser stack has 9 grammar symbols excluding states. After two shifts and reductions with right-side lengths 3,0,2, how many grammar symbols remain?",
+    "text": "An LR parser stack contains nine grammar symbols, excluding states. Two shifts are followed by three reductions whose right-hand sides have lengths $3,0,2$, in that order.\nHow many grammar symbols remain?",
     "options": [
       "9",
       "8",
@@ -487,7 +487,7 @@
     "topic": "Scheduling",
     "marks": 1,
     "type": "MCQ",
-    "text": "Shortest remaining time first schedules A(0,8), B(2,3), C(3,1), where pairs are arrival and burst times. No overhead. Waiting time of A?",
+    "text": "The following processes are scheduled by shortest remaining time first, with zero overhead.\n|Process|Arrival|Burst\n|A|0|8\n|B|2|3\n|C|3|1\nWhat is the waiting time of A?",
     "options": [
       "3",
       "4",
@@ -508,7 +508,7 @@
     "topic": "Dependencies",
     "marks": 1,
     "type": "MCQ",
-    "text": "R(A,B,C) has A→B and B→C, with no other independent dependencies. Highest normal form among these, assuming atomic attributes?",
+    "text": "Relation $R(A,B,C)$ has atomic attributes and the following functional dependencies, with no other independent dependencies.\n=A\\to B,\\qquad B\\to C\nWhat is the highest normal form it satisfies?",
     "options": [
       "1NF only",
       "2NF but not 3NF",
@@ -518,7 +518,7 @@
     "answer": "B",
     "why": [
       "A is the sole candidate key and has no nonempty proper subset.",
-      "B→C has a nonkey determinant and nonprime right side. It violates 3NF but not 2NF."
+      "$B\\to C$ has a nonkey determinant and nonprime right side. It violates 3NF but not 2NF."
     ],
     "tip": "Check partial dependence before transitive dependence.",
     "pitfall": "A single-attribute key does not prevent a transitive dependency.",
@@ -529,7 +529,7 @@
     "topic": "SQL semantics",
     "marks": 1,
     "type": "MCQ",
-    "text": "R(x) holds 1,1,2,NULL and S(x) holds 1,1,3,NULL. Number of rows in R LEFT JOIN S ON R.x=S.x without duplicate elimination?",
+    "text": "The column ~R.x~ contains ~1, 1, 2, NULL~ and ~S.x~ contains ~1, 1, 3, NULL~.\n:SQL\n    SELECT *\n    FROM R\n    LEFT JOIN S ON R.x = S.x;\nHow many rows are returned without duplicate elimination?",
     "options": [
       "4",
       "5",
@@ -550,7 +550,7 @@
     "topic": "Addressing",
     "marks": 1,
     "type": "MCQ",
-    "text": "A block begins at 192.0.2.64/26. Broadcast address final octet?",
+    "text": "Consider the IPv4 block ~192.0.2.64/26~.\nWhat is the final octet of its broadcast address?",
     "options": [
       "127",
       "126",
@@ -571,7 +571,7 @@
     "topic": "Transport",
     "marks": 1,
     "type": "MCQ",
-    "text": "A TCP segment has sequence number 4300, 250 data bytes and FIN set, without SYN. With all previous bytes received, next cumulative ACK?",
+    "text": "A TCP segment has sequence number 4300 and carries 250 data bytes. The ~FIN~ flag is set and ~SYN~ is clear.\nIf all previous bytes have arrived, what is the next cumulative ACK?",
     "options": [
       "4549",
       "4550",
@@ -592,12 +592,12 @@
     "topic": "Logic",
     "marks": 1,
     "type": "MSQ",
-    "text": "Which formulas are tautologies?",
+    "text": "Which of the following propositional formulas are tautologies?",
     "options": [
-      "(p ⇒ q) ∨ (q ⇒ p)",
-      "(p ∨ q) ⇒ (p ∧ q)",
-      "((p ⇒ q) ∧ p) ⇒ q",
-      "(p ⇒ q) ⇒ (q ⇒ p)"
+      "$(p\\Rightarrow q)\\lor(q\\Rightarrow p)$",
+      "$(p\\lor q)\\Rightarrow(p\\land q)$",
+      "$((p\\Rightarrow q)\\land p)\\Rightarrow q$",
+      "$(p\\Rightarrow q)\\Rightarrow(q\\Rightarrow p)$"
     ],
     "answer": "AC",
     "why": [
@@ -613,12 +613,12 @@
     "topic": "Boolean reduction",
     "marks": 1,
     "type": "MSQ",
-    "text": "Which equal the complement of a XOR b?",
+    "text": "Which Boolean expressions are equivalent to $\\overline{a\\oplus b}$?",
     "options": [
-      "ab + a′b′",
-      "(a+b′)(a′+b)",
-      "a′b+ab′",
-      "(a+b)(a′+b′)"
+      "$ab+\\bar a\\bar b$",
+      "$(a+\\bar b)(\\bar a+b)$",
+      "$\\bar a b+a\\bar b$",
+      "$(a+b)(\\bar a+\\bar b)$"
     ],
     "answer": "AB",
     "why": [
@@ -634,7 +634,7 @@
     "topic": "Sorting",
     "marks": 1,
     "type": "MSQ",
-    "text": "Which remain stable under the stated standard implementations?",
+    "text": "Which sorting algorithms are stable under the implementations described below?",
     "options": [
       "Merge sort taking left on ties",
       "Insertion sort shifting only greater keys",
@@ -655,12 +655,12 @@
     "topic": "Closure",
     "marks": 1,
     "type": "MSQ",
-    "text": "For regular languages A and B, which are necessarily regular?",
+    "text": "Let $A$ and $B$ be regular languages.\nWhich of the following languages are necessarily regular?",
     "options": [
       "Reversals of words in A",
       "All prefixes of A",
       "Intersection of A and B",
-      "{ww : w in A} over a binary alphabet"
+      "$\\{ww\\mid w\\in A\\}$ over a binary alphabet"
     ],
     "answer": "ABC",
     "why": [
@@ -676,7 +676,7 @@
     "topic": "Variance",
     "marks": 1,
     "type": "NAT",
-    "text": "A fair spinner returns −2,0,2 with equal probabilities. For 12 independent spins, variance of their sum?",
+    "text": "A fair spinner returns $-2$, $0$ or $2$ with equal probability. Let $X_i$ be the result of spin $i$.\nFor 12 independent spins, compute\n=\\operatorname{Var}\\!\\left(\\sum_{i=1}^{12}X_i\\right).",
     "options": [],
     "answer": "32",
     "why": [
@@ -692,7 +692,7 @@
     "topic": "Stacks",
     "marks": 1,
     "type": "NAT",
-    "text": "A postfix evaluator starts empty. What is its maximum stack size for “a b c * d e + / + f −” with binary operators?",
+    "text": "A postfix evaluator starts with an empty stack. All operators in the following expression are binary.\n:Postfix expression\n    a b c * d e + / + f -\nWhat is the maximum stack size during evaluation?",
     "options": [],
     "answer": "4",
     "why": [
@@ -708,7 +708,7 @@
     "topic": "Synchronization",
     "marks": 1,
     "type": "NAT",
-    "text": "A bounded buffer of capacity 9 uses empty and full semaphores. A producer has decremented empty but has not yet inserted. A consumer has decremented full but has not yet removed. No other operation is in progress. If full now equals 3, what is empty?",
+    "text": "A bounded buffer of capacity nine uses semaphores ~empty~ and ~full~.\n• A producer has decremented ~empty~ but has not inserted its item.\n• A consumer has decremented ~full~ but has not removed its item.\nNo other operation is in progress. If ~full = 3~, what is the value of ~empty~?",
     "options": [],
     "answer": "4",
     "why": [
@@ -724,7 +724,7 @@
     "topic": "Sequential logic",
     "marks": 2,
     "type": "MCQ",
-    "text": "A Moore detector outputs 1 precisely when the binary prefix read so far ends in 101, allowing overlaps. Minimum number of states including the initial state?",
+    "text": "A Moore detector outputs ~1~ exactly when the binary prefix read so far ends in ~101~. Overlapping occurrences are allowed.\nWhat is the minimum number of states, including the initial state?",
     "options": [
       "2",
       "3",
@@ -745,7 +745,7 @@
     "topic": "Combinational design",
     "marks": 2,
     "type": "MCQ",
-    "text": "An unsigned 4-bit adder receives X and its bit reversal. How many of the 16 possible X produce a carry out?",
+    "text": "An unsigned 4-bit adder receives $X$ and the bit reversal of $X$.\n=\\begin{aligned}X&=(x_3x_2x_1x_0)_2\\\\X^R&=(x_0x_1x_2x_3)_2\\end{aligned}\nFor how many of the 16 possible inputs does $X+X^R$ produce a carry out?",
     "options": [
       "6",
       "4",
@@ -766,7 +766,7 @@
     "topic": "Cache mapping",
     "marks": 2,
     "type": "MCQ",
-    "text": "A cold fully associative cache holds three blocks. Which policies produce exactly 5 misses for A,B,C,A,D,A,B? Assume optimal means minimum misses with full foresight.",
+    "text": "A cold fully associative cache holds three blocks. Consider the reference sequence below.\n:Block references\n    A  B  C  A  D  A  B\nWhich replacement policies produce exactly five misses? Optimal replacement minimizes misses with full foresight.",
     "options": [
       "FIFO only",
       "LRU only",
@@ -787,7 +787,7 @@
     "topic": "Topological ordering",
     "marks": 2,
     "type": "MCQ",
-    "text": "A DAG on a,b,c,d,e has edges a→c,b→c,b→d,c→e,d→e. How many topological orders?",
+    "text": "Consider the directed acyclic graph shown below.\n!dag\nHow many topological orders does it admit?",
     "options": [
       "4",
       "6",
@@ -808,7 +808,7 @@
     "topic": "Dynamic programming",
     "marks": 2,
     "type": "MCQ",
-    "text": "Strings ABCBD and BACDB have what longest common subsequence length?",
+    "text": "Consider the strings ~ABCBD~ and ~BACDB~.\nWhat is the length of their longest common subsequence?",
     "options": [
       "3",
       "2",
@@ -829,7 +829,7 @@
     "topic": "Translation",
     "marks": 2,
     "type": "MCQ",
-    "text": "P lexically encloses siblings Q and R. Q encloses S. There are no displays or cached links. An activation of S directly calls S recursively once. This second S calls R. Inside R a nonlocal variable declared in P is read. Count static-link traversals in total to set up these two calls and access the variable. Count one traversal per link followed, none for storing a link.",
+    "text": "The tree shows lexical nesting. There are no displays or cached links.\n!scope\nAn activation of S calls S recursively once. This second S calls R, which reads a nonlocal variable declared in P.\nHow many static links are traversed in total to set up both calls and access the variable? Count one per link followed and none for storing a link.",
     "options": [
       "1",
       "2",
@@ -851,17 +851,17 @@
     "topic": "Transactions",
     "marks": 2,
     "type": "MCQ",
-    "text": "A schedule contains r1(A),r2(B),w1(B),w3(C),r2(C),w1(A). Which serial orders are conflict equivalent?",
+    "text": "Consider the following schedule, in execution order.\n|Step|$T_1$|$T_2$|$T_3$\n|1|$r(A)$||\n|2||$r(B)$|\n|3|$w(B)$||\n|4|||$w(C)$\n|5||$r(C)$|\n|6|$w(A)$||\nWhich serial order is conflict equivalent to this schedule?",
     "options": [
-      "T1,T2,T3",
-      "T3,T1,T2",
-      "T3,T2,T1",
-      "T2,T1,T3"
+      "$T_1,T_2,T_3$",
+      "$T_3,T_1,T_2$",
+      "$T_3,T_2,T_1$",
+      "$T_2,T_1,T_3$"
     ],
     "answer": "C",
     "why": [
       "On B the read of T2 precedes T1’s write. On C the write of T3 precedes T2’s read.",
-      "Thus 3→2→1 is mandatory. A is private to T1 and adds nothing."
+      "Thus $3\\to 2\\to 1$ is mandatory. A is private to T1 and adds nothing."
     ],
     "tip": "Ignore conflicts within a single transaction.",
     "pitfall": "The only two inter-transaction conflicts involve different items.",
@@ -872,7 +872,7 @@
     "topic": "Graph colouring",
     "marks": 2,
     "type": "MSQ",
-    "text": "A cycle of length 6 gains the edge joining vertices 1 and 4 in cyclic numbering. Which hold?",
+    "text": "A cycle of length six gains an edge between vertices 1 and 4, as shown.\n!cycle\nWhich statements hold for the resulting graph?",
     "options": [
       "It is bipartite",
       "It has exactly three perfect matchings",
@@ -893,17 +893,17 @@
     "topic": "Linear systems",
     "marks": 2,
     "type": "MSQ",
-    "text": "Let A be real 5 × 3 of rank 2. Which are always true?",
+    "text": "Let $A\\in\\mathbb{R}^{5\\times3}$ with $\\operatorname{rank}(A)=2$.\nWhich statements are always true?",
     "options": [
-      "AᵀA has nullity 1",
-      "AAᵀ has rank 3",
-      "AᵀAx=Aᵀb is consistent for every real five-vector b",
-      "Ax=0 has only the zero solution"
+      "$A^\\mathsf{T}A$ has nullity 1",
+      "$AA^\\mathsf{T}$ has rank 3",
+      "$A^\\mathsf{T}Ax=A^\\mathsf{T}b$ is consistent for every real five-vector $b$",
+      "$Ax=0$ has only the zero solution"
     ],
     "answer": "AC",
     "why": [
-      "The identity xᵀAᵀAx=‖Ax‖² gives equal kernels, so AᵀA has rank 2 and nullity 1.",
-      "Its column space lies in that of Aᵀ and has equal dimension. Thus Aᵀb is always reachable. AAᵀ also has rank 2."
+      "The identity $x^\\mathsf{T} A^\\mathsf{T} A x=\\lVert Ax\\rVert^2$ gives equal kernels, so $A^\\mathsf{T}A$ has rank 2 and nullity 1.",
+      "Its column space lies in that of $A^\\mathsf{T}$ and has equal dimension. Thus $A^\\mathsf{T}b$ is always reachable. $AA^\\mathsf{T}$ also has rank 2."
     ],
     "tip": "Use equal kernels rather than multiplying dimensions.",
     "pitfall": "Full column rank would be required for a trivial kernel.",
@@ -914,12 +914,12 @@
     "topic": "Arrays",
     "marks": 2,
     "type": "MSQ",
-    "text": "In C, int a[4]={1,3,5,7}; for(int i=1;i<4;i++) a[i]+=a[i-1]; for(int i=2;i>=0;i--) a[i]=a[i+1]-a[i]; Which hold at exit?",
+    "text": "Consider this C fragment.\n:C\n    int a[4] = {1, 3, 5, 7};\n    for (int i = 1; i < 4; i++)\n        a[i] += a[i - 1];\n    for (int i = 2; i >= 0; i--)\n        a[i] = a[i + 1] - a[i];\nWhich statements hold after execution?",
     "options": [
-      "a[0]==3",
-      "a[1]==3",
-      "a[2]==7",
-      "a[3]==16"
+      "~a[0] == 3~",
+      "~a[1] == 3~",
+      "~a[2] == 7~",
+      "~a[3] == 16~"
     ],
     "answer": "BCD",
     "why": [
@@ -935,7 +935,7 @@
     "topic": "Hashing",
     "marks": 2,
     "type": "MSQ",
-    "text": "A table has slots 0 through 15. A probe starting at 3 uses (3+i²) mod 16 for i=0,1,… . Which slots can be reached?",
+    "text": "A hash table has slots numbered 0 through 15. Starting at slot 3, the probe sequence is\n=p_i=(3+i^2)\\bmod 16,\\qquad i=0,1,\\ldots\nWhich slots can be reached?",
     "options": [
       "3",
       "4",
@@ -956,12 +956,12 @@
     "topic": "Language classes",
     "marks": 2,
     "type": "MSQ",
-    "text": "A logger writes a block of a symbols for arrivals and then b symbols for departures. For nonnegative block lengths i and j, which filters on aⁱbʲ yield context-free languages?",
+    "text": "A logger writes a block of ~a~ symbols for arrivals, followed by a block of ~b~ symbols for departures.\nFor nonnegative integers $i,j$, which restrictions on $a^i b^j$ give context-free languages?",
     "options": [
-      "j=2i+1",
-      "i≤j≤2i",
-      "i=j and i is prime",
-      "i−j is divisible by 5"
+      "$j=2i+1$",
+      "$i\\le j\\le 2i$",
+      "$i=j$ and $i$ is prime",
+      "$i-j$ is divisible by $5$"
     ],
     "answer": "ABD",
     "why": [
@@ -977,12 +977,12 @@
     "topic": "Decidability",
     "marks": 2,
     "type": "MSQ",
-    "text": "Given a CFG G and a DFA D over the same alphabet, which are decidable?",
+    "text": "Let $G$ be a context-free grammar and $D$ a DFA over the same alphabet.\nWhich problems are decidable?",
     "options": [
-      "L(G) is empty",
-      "L(G) is contained in L(D)",
-      "L(D) is contained in L(G)",
-      "L(G) ∩ L(D) is empty"
+      "$L(G)$ is empty",
+      "$L(G)\\subseteq L(D)$",
+      "$L(D)\\subseteq L(G)$",
+      "$L(G)\\cap L(D)=\\varnothing$"
     ],
     "answer": "ABD",
     "why": [
@@ -998,11 +998,11 @@
     "topic": "Data flow",
     "marks": 2,
     "type": "MSQ",
-    "text": "A flow graph has entry A, edges A→B,A→C,B→D,C→D,D→E,E→D,D→F. Which statements hold?",
+    "text": "Consider the following control-flow graph with entry A.\n!dom\nWhich statements hold?",
     "options": [
       "D dominates E",
       "B dominates D",
-      "E→D is a back edge under the dominance criterion",
+      "$E\\to D$ is a back edge under the dominance criterion",
       "D immediately dominates F"
     ],
     "answer": "ACD",
@@ -1019,7 +1019,7 @@
     "topic": "Deadlocks",
     "marks": 2,
     "type": "MSQ",
-    "text": "Resources X,Y have totals (4,4). P,Q,R hold (1,1),(1,2),(1,0) and have remaining needs (1,2),(2,0),(0,1). Which statements hold under the safety test?",
+    "text": "Resources X and Y have four units each. Each ordered pair below lists X first and Y second.\n|Process|Allocation|Remaining need\n|P|$(1,1)$|$(1,2)$\n|Q|$(1,2)$|$(2,0)$\n|R|$(1,0)$|$(0,1)$\nWhich statements hold under the safety test?",
     "options": [
       "Initially only R can finish",
       "After R, Q can finish",
@@ -1040,10 +1040,10 @@
     "topic": "Relational design",
     "marks": 2,
     "type": "MSQ",
-    "text": "R(A,B,C) with AB→C and C→B is decomposed into CB and AC. Which hold?",
+    "text": "Relation $R(A,B,C)$ has the functional dependencies\n=AB\\to C,\\qquad C\\to B.\nIt is decomposed into $CB$ and $AC$. Which statements hold?",
     "options": [
       "The join is lossless",
-      "The decomposition preserves AB→C",
+      "The decomposition preserves $AB\\to C$",
       "Both components are BCNF",
       "The original relation is in 3NF"
     ],
@@ -1061,12 +1061,12 @@
     "topic": "Counting",
     "marks": 2,
     "type": "NAT",
-    "text": "Binary strings of length 9 have exactly three maximal runs of ones and exactly four ones. How many are there?",
+    "text": "Consider binary strings of length nine with exactly four ones. The ones must form exactly three maximal runs.\nHow many such strings exist?",
     "options": [],
     "answer": "60",
     "why": [
-      "Split four ones into three positive runs in C(3,2)=3 ways.",
-      "Reserve two internal separating zeros. Distribute three spare zeros among four gaps in C(6,3)=20 ways. Multiply."
+      "Split four ones into three positive runs in $\\binom{3}{2}$=3 ways.",
+      "Reserve two internal separating zeros. Distribute three spare zeros among four gaps in $\\binom{6}{3}$=20 ways. Multiply."
     ],
     "tip": "Endpoints may have zero padding.",
     "pitfall": "Only interior gaps must contain at least one zero.",
@@ -1077,12 +1077,12 @@
     "topic": "Extrema",
     "marks": 2,
     "type": "NAT",
-    "text": "At which real x is ∫ from x to x+2 of (t−3)² dt minimized?",
+    "text": "For real $x$, define\n=F(x)=\\int_x^{x+2}(t-3)^2\\,\\mathrm{d}t.\nAt what value of $x$ is $F(x)$ minimized?",
     "options": [],
     "answer": "2",
     "why": [
-      "Differentiate both moving endpoints to get (x−1)²−(x−3)²=4x−8.",
-      "The zero at 2 is a minimum because the derivative increases through zero."
+      "Differentiate both moving endpoints to obtain $F'(x)=(x-1)^2-(x-3)^2=4x-8$.",
+      "Solving $F'(x)=0$ gives $x=2$. Since $F''(x)=4>0$ everywhere, this is the unique minimum."
     ],
     "tip": "Centre the interval at the parabola’s vertex.",
     "pitfall": "The lower endpoint contributes a negative derivative term.",
@@ -1093,7 +1093,7 @@
     "topic": "Pipelines",
     "marks": 2,
     "type": "NAT",
-    "text": "A nonpipelined instruction takes 900 ps. A four-stage pipeline uses logic delays 180,240,150,230 ps with register overhead 20 ps per stage. With no stalls, smallest batch size for strictly more than 3× speedup?",
+    "text": "A nonpipelined instruction takes 900 ps. A four-stage pipeline has a register overhead of 20 ps per stage and the following logic delays.\n|Stage|1|2|3|4\n|Delay (ps)|180|240|150|230\nWith no stalls, what is the smallest batch size that gives a speedup strictly greater than $3$?",
     "options": [],
     "answer": "20",
     "why": [
@@ -1109,7 +1109,7 @@
     "topic": "Control store",
     "marks": 2,
     "type": "NAT",
-    "text": "A control store has 512 microwords. Each encodes one of 24 ALU actions, one of 9 bus sources, any subset of 6 independent enables and an explicit next address. Using separate minimal fixed fields, total size in bits?",
+    "text": "A control store contains 512 microwords. Each microword has separate fixed-width fields for the following.\n• One of 24 ALU actions\n• One of nine bus sources\n• Any subset of six independent enables\n• An explicit next address\nUsing minimum field widths, what is the total control-store size in bits?",
     "options": [],
     "answer": "12288",
     "why": [
@@ -1125,7 +1125,7 @@
     "topic": "Recursion",
     "marks": 2,
     "type": "NAT",
-    "text": "C function void g(int n,int *s){ if(!n)return; *s+=n; g(n-1,s); *s-=n/2; } If x initially equals 1, what is x after g(6,&x)?",
+    "text": "Consider the following C function.\n:C\n    void g(int n, int *s) {\n        if (!n) return;\n        *s += n;\n        g(n - 1, s);\n        *s -= n / 2;\n    }\nIf ~x~ initially equals ~1~, what is its value after ~g(6, &x)~?",
     "options": [],
     "answer": "13",
     "why": [
@@ -1141,11 +1141,11 @@
     "topic": "Trees",
     "marks": 2,
     "type": "NAT",
-    "text": "How many insertion permutations of keys 1 through 7 yield a perfectly balanced BST with all leaves at depth 2?",
+    "text": "The keys $1,2,\\ldots,7$ are inserted into an empty binary search tree.\nHow many insertion permutations produce a perfectly balanced tree with all leaves at depth two?",
     "options": [],
     "answer": "80",
     "why": [
-      "Root 4 must appear first. Interleave the two size-three subsequences in C(6,3)=20 ways.",
+      "Root 4 must appear first. Interleave the two size-three subsequences in $\\binom{6}{3}$=20 ways.",
       "Each subtree must have its middle key first and allows two orders of the remaining keys. Product 20×2×2."
     ],
     "tip": "Interleaving preserves relative order inside each subtree.",
@@ -1157,7 +1157,7 @@
     "topic": "Greedy choice",
     "marks": 2,
     "type": "NAT",
-    "text": "Prefix-free binary coding of six symbols with frequencies 3,4,5,6,8,10 minimizes weighted path length. Minimum number of bits for one batch containing those counts?",
+    "text": "A binary prefix-free code minimizes the weighted path length for the following symbol frequencies.\n|Symbol|A|B|C|D|E|F\n|Frequency|3|4|5|6|8|10\nWhat is the minimum number of bits needed for one batch containing these counts?",
     "options": [],
     "answer": "90",
     "why": [
@@ -1173,12 +1173,12 @@
     "topic": "Grammars",
     "marks": 2,
     "type": "NAT",
-    "text": "Grammar S → aS or Sb or ab. How many distinct parse trees yield aaaabbb?",
+    "text": "Consider the grammar\n=S\\to aS\\mid Sb\\mid ab.\nHow many distinct parse trees yield ~aaaabbb~?",
     "options": [],
     "answer": "10",
     "why": [
       "The base contributes one a and one b. Three extra a layers and two extra b layers are needed.",
-      "The order of these five unary recursive choices fixes the tree, giving C(5,2)=10."
+      "The order of these five unary recursive choices fixes the tree, giving $\\binom{5}{2}$=10."
     ],
     "tip": "The terminal order stays fixed even as recursion order changes.",
     "pitfall": "The compulsory base production consumes one of each symbol.",
@@ -1189,7 +1189,7 @@
     "topic": "Paging",
     "marks": 2,
     "type": "NAT",
-    "text": "An LRU pager with three empty frames handles W1,R2,R3,R1,W4,R2,R1,W5,R2,R4, where W dirties a page and R preserves its dirty bit. No background cleaning or final flush occurs. A fault costs 5 units plus 3 per dirty eviction. Total cost?",
+    "text": "A pager uses LRU with three initially empty frames. ~W~ dirties a page and ~R~ preserves its dirty bit.\n:Page references\n    W1 R2 R3 R1 W4 R2 R1 W5 R2 R4\nA page fault costs five units, plus three units per dirty eviction. There is no background cleaning or final flush.\nWhat is the total cost?",
     "options": [],
     "answer": "41",
     "why": [
@@ -1206,11 +1206,11 @@
     "topic": "File systems",
     "marks": 2,
     "type": "NAT",
-    "text": "On a 1 TiB volume with 4 KiB blocks, a level-zero bitmap has one bit per volume block, including metadata. Each summary bitmap has one bit per block of the preceding bitmap. Add summary levels until a bitmap fits within one block. How many blocks do all bitmap levels occupy together?",
+    "text": "A 1 TiB volume uses 4 KiB blocks. The level-zero bitmap has one bit per volume block, including metadata. Each summary bitmap has one bit per block of the preceding bitmap.\nAdd summary levels until a bitmap fits in one block. How many blocks do all bitmap levels occupy together?",
     "options": [],
     "answer": "8193",
     "why": [
-      "There are 2²⁸ volume blocks. A bitmap block contains 2¹⁵ bits, so the lowest level occupies 2¹³=8192 blocks.",
+      "There are $2^{28}$ volume blocks. A bitmap block contains $2^{15}$ bits, so the lowest level occupies $2^{13}=8192$ blocks.",
       "A single summary block suffices for 8192 bits. Add it once for a total of 8193 blocks."
     ],
     "tip": "Compare bits per block with the preceding level’s block count.",
@@ -1222,7 +1222,7 @@
     "topic": "Indexes",
     "marks": 2,
     "type": "NAT",
-    "text": "A sorted file has 12,000 blocks with 50 distinct consecutive keys per block. A sparse primary index locates the starting block. A range spans 127 consecutive existing keys starting at the 43rd record of a block. Data blocks touched?",
+    "text": "A sorted file has 12,000 blocks, with 50 distinct consecutive keys per block. A sparse primary index locates the starting block.\nA range spans 127 consecutive existing keys starting at the 43rd record of a block. How many data blocks are touched?",
     "options": [],
     "answer": "4",
     "why": [
@@ -1238,7 +1238,7 @@
     "topic": "Medium access",
     "marks": 2,
     "type": "NAT",
-    "text": "A shared 100 Mb/s half-duplex CSMA/CD link has maximum one-way propagation including repeaters of 3.2 μs. Ignoring all other delays and overhead, minimum whole frame bytes to permit collision detection?",
+    "text": "A shared 100 Mb/s half-duplex CSMA/CD link has a maximum one-way propagation delay of $3.2\\,\\mu\\mathrm{s}$, including repeaters.\nIgnoring all other delays and overhead, find the minimum frame size in whole bytes that permits collision detection.",
     "options": [],
     "answer": "80",
     "why": [
@@ -1254,7 +1254,7 @@
     "topic": "Routing",
     "marks": 2,
     "type": "NAT",
-    "text": "Undirected link costs are AB=2, AC=6, BC=1, BD=5, CD=2, DE=1, CE=6. If BC fails and routing reconverges, by how much does shortest A-to-E cost increase?",
+    "text": "The graph shows undirected links and their costs.\n!network\nIf link BC fails and routing reconverges, by how much does the shortest-path cost from A to E increase?",
     "options": [],
     "answer": "2",
     "why": [
@@ -1270,7 +1270,7 @@
     "topic": "Sliding windows",
     "marks": 2,
     "type": "NAT",
-    "text": "A sender transmits fixed 1000-byte frames on a 40 Mb/s link with one-way propagation 4 ms. ACK transmission is negligible and ACK is sent when a complete frame arrives. Minimum sender window in frames to keep the link continuously busy without loss?",
+    "text": "A sender transmits fixed 1,000-byte frames over a 40 Mb/s link. One-way propagation takes 4 ms. The receiver sends an ACK as soon as a complete frame arrives, and ACK transmission time is negligible.\nWhat is the minimum sender window, in frames, that keeps the link continuously busy without loss?",
     "options": [],
     "answer": "41",
     "why": [

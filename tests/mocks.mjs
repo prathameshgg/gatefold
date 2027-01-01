@@ -84,6 +84,33 @@ try {
       await p.getByText("Worked solution", { exact: true }).count(),
       65,
     );
+    // Check all 65 prompts, options and solutions at phone width, including
+    // off-screen questions and diagrams that were skipped during the sitting.
+    await p
+      .locator("details:has(.mock-prompt)")
+      .evaluateAll((ds) => ds.forEach((d) => (d.open = true)));
+    await p.setViewportSize({ width: 320, height: 850 });
+    await p.evaluate(() => document.fonts.ready);
+    assert.equal(await p.locator(".mock-prompt").count(), 65);
+    assert.equal(await p.locator(".katex-error").count(), 0);
+    assert.equal(
+      await p.locator(".exam-figure[aria-label]").count(),
+      [3, 5, 7][i],
+    );
+    assert.deepEqual(
+      await p
+        .locator(
+          "details .exam-inline,.exam-equation,.exam-data,.exam-code pre",
+        )
+        .evaluateAll((els) =>
+          els
+            .filter(
+              (el) => el.clientWidth && el.scrollWidth > el.clientWidth + 2,
+            )
+            .map((el) => el.textContent.slice(0, 60)),
+        ),
+      [],
+    );
     await fit();
     await p.locator(".mocks > a").first().click();
     now = new Date(+now + 5000);

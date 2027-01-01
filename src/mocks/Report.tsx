@@ -1,3 +1,4 @@
+import { Prompt, Inline } from "./Prompt";
 import { useState } from "react";
 import { subjects } from "../content";
 import {
@@ -200,9 +201,6 @@ function Breakdown({
       </div>
     </details>
   );
-}
-export function Prompt({ q }: { q: Item }) {
-  return <div className="mock-prompt">{q.text}</div>;
 }
 function Plan({ rows, runs }: { rows: Row[]; runs: Run[] }) {
   const prior = unique(runs).flatMap(results);
@@ -438,11 +436,16 @@ export function Report({ run, runs }: { run: Run; runs: Run[] }) {
                 suggested
               </p>
               <Prompt q={r.q} />
-              {r.q.options.map((o, i) => (
-                <p key={i}>
-                  {"ABCD"[i]}. {o}
-                </p>
-              ))}
+              {r.q.options.length > 0 && (
+                <div className="exam-options">
+                  {r.q.options.map((o, i) => (
+                    <div key={i}>
+                      <b>{"ABCD"[i]}.</b>
+                      <Inline text={o} />
+                    </div>
+                  ))}
+                </div>
+              )}
               <p>
                 <b>Your answer</b> {r.attempted ? r.cell.answer : "—"} ·{" "}
                 <b>Correct answer</b> {r.q.answer}
@@ -451,7 +454,7 @@ export function Report({ run, runs }: { run: Run; runs: Run[] }) {
                 {r.reason && r.attempted && (
                   <b>Possible cause · {r.reason}. </b>
                 )}
-                {diagnose(r)}
+                <Inline text={diagnose(r)} />
               </p>
               <p>
                 <b>Common pitfall</b> · {r.q.pitfall}
@@ -459,7 +462,9 @@ export function Report({ run, runs }: { run: Run; runs: Run[] }) {
               <h3>Worked solution</h3>
               <ol>
                 {r.q.why.map((step) => (
-                  <li key={step}>{step}</li>
+                  <li key={step}>
+                    <Inline text={step} />
+                  </li>
                 ))}
               </ol>
               <p>

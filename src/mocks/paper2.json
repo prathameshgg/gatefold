@@ -4,7 +4,7 @@
     "topic": "Usage",
     "marks": 1,
     "type": "MCQ",
-    "text": "Neither the diagrams nor the accompanying note ____ why the relay failed. Choose the standard present-tense form.",
+    "text": "Choose the standard present-tense form to complete the sentence.\n“Neither the diagrams nor the accompanying note ____ why the relay failed.”",
     "options": [
       "explain",
       "explains",
@@ -25,7 +25,7 @@
     "topic": "Word meaning",
     "marks": 1,
     "type": "MCQ",
-    "text": "The editor asked for a more succinct account without sacrificing precision. What change was requested?",
+    "text": "An editor asks for a more *succinct* account without sacrificing precision.\nWhat change is being requested?",
     "options": [
       "More examples",
       "Less certainty",
@@ -46,7 +46,7 @@
     "topic": "Ratios",
     "marks": 1,
     "type": "MCQ",
-    "text": "The ratio of red to blue tokens is 4:7. Replacing 9 blue tokens by 9 red ones makes the counts equal. Original total?",
+    "text": "The ratio of red to blue tokens is $4:7$. Replacing nine blue tokens with nine red tokens makes the counts equal.\nHow many tokens were there originally?",
     "options": [
       "33",
       "55",
@@ -67,7 +67,7 @@
     "topic": "Spatial reasoning",
     "marks": 1,
     "type": "MCQ",
-    "text": "Facing east, a walker turns 135° clockwise, then 90° anticlockwise, then 45° clockwise. Final direction?",
+    "text": "A walker faces east and makes three turns in order.\n• $135^\\circ$ clockwise\n• $90^\\circ$ anticlockwise\n• $45^\\circ$ clockwise\nWhich direction is the walker facing now?",
     "options": [
       "West",
       "South",
@@ -88,7 +88,7 @@
     "topic": "Inference",
     "marks": 1,
     "type": "MCQ",
-    "text": "No sealed box is inspected. Every returned box is inspected. Which statement must hold?",
+    "text": "Consider the following statements.\n• No sealed box is inspected.\n• Every returned box is inspected.\nWhich statement must hold?",
     "options": [
       "No returned box is sealed",
       "Every unsealed box is returned",
@@ -109,12 +109,12 @@
     "topic": "Data interpretation",
     "marks": 2,
     "type": "MCQ",
-    "text": "A firm reports 60% of visits on mobile, with 5% of those converting. Desktop accounts for the rest and converts at 12%. Among conversions, what fraction came from mobile?",
+    "text": "A firm reports the following visit and conversion data.\n|Device|Share of visits|Conversion rate\n|Mobile|60%|5%\n|Desktop|Remaining visits|12%\nWhat fraction of all conversions came from mobile visits?",
     "options": [
-      "3/8",
-      "5/13",
-      "5/17",
-      "3/5"
+      "$\\frac{3}{8}$",
+      "$\\frac{5}{13}$",
+      "$\\frac{5}{17}$",
+      "$\\frac{3}{5}$"
     ],
     "answer": "B",
     "why": [
@@ -130,7 +130,7 @@
     "topic": "Ordering",
     "marks": 2,
     "type": "MCQ",
-    "text": "Four runners A,B,C,D finish without ties. Exactly one of “A beat B” and “C beat D” is true. B beat C. If D finished last, who finished first?",
+    "text": "Four runners $A,B,C,D$ finish without ties. Exactly one of the following statements is true.\n• A beat B.\n• C beat D.\nIt is also known that B beat C and D finished last. Who finished first?",
     "options": [
       "A",
       "B",
@@ -151,11 +151,11 @@
     "topic": "Rates",
     "marks": 2,
     "type": "MCQ",
-    "text": "A boat takes 50 minutes downstream and 80 minutes upstream on the same stretch. Current speed is 3 km/h. Assuming constant still-water speed, find the distance in km.",
+    "text": "A boat takes 50 minutes downstream and 80 minutes upstream to cover the same stretch. The current flows at 3 km/h.\nAssuming constant speed in still water, find the distance in kilometres.",
     "options": [
       "10",
       "12",
-      "40/3",
+      "$\\frac{40}{3}$",
       "16"
     ],
     "answer": "C",
@@ -172,7 +172,7 @@
     "topic": "Counting",
     "marks": 2,
     "type": "MCQ",
-    "text": "Five different delegates occupy numbered seats around a circular table. A and B cannot be adjacent. C must sit immediately clockwise from D. How many seat assignments are possible?",
+    "text": "Five different delegates occupy numbered seats around a circular table.\n• A and B cannot sit next to each other.\n• C must sit immediately clockwise from D.\nHow many seat assignments are possible?",
     "options": [
       "5",
       "10",
@@ -193,7 +193,7 @@
     "topic": "Critical reading",
     "marks": 2,
     "type": "MCQ",
-    "text": "A library survey sent only to users who renewed a loan found that 90% wanted longer loan periods. A proposal claims 90% of all patrons want this change. Which concern most directly undermines the extrapolation?",
+    "text": "A library survey sent only to users who renewed a loan found that 90% wanted longer loan periods. A proposal claims that 90% of all patrons want this change.\nWhich concern most directly undermines this extrapolation?",
     "options": [
       "The survey was electronic",
       "Loan periods have integer lengths",
@@ -214,7 +214,7 @@
     "topic": "Relations",
     "marks": 1,
     "type": "MCQ",
-    "text": "On integers modulo 12, x relates to y iff 8x ≡ 8y modulo 12. Number of equivalence classes?",
+    "text": "On the integers modulo $12$, define a relation by\n=x\\sim y\\iff 8x\\equiv 8y\\pmod{12}.\nHow many equivalence classes are there?",
     "options": [
       "2",
       "4",
@@ -235,12 +235,12 @@
     "topic": "Conditional probability",
     "marks": 1,
     "type": "MCQ",
-    "text": "A fair coin selects one of two machines. Defect rates are 1% and 4%. Given a non-defective output, probability it came from the first?",
+    "text": "A fair coin selects one of two machines. The defect rates of the first and second machines are $1\\%$ and $4\\%$, respectively.\nGiven that the output is not defective, what is the probability it came from the first machine?",
     "options": [
-      "1/5",
-      "4/5",
-      "33/65",
-      "32/65"
+      "$\\frac{1}{5}$",
+      "$\\frac{4}{5}$",
+      "$\\frac{33}{65}$",
+      "$\\frac{32}{65}$"
     ],
     "answer": "C",
     "why": [
@@ -256,7 +256,7 @@
     "topic": "Variance",
     "marks": 1,
     "type": "MCQ",
-    "text": "A Poisson variable X has P(X=2)=P(X=3)>0. Variance of X+X?",
+    "text": "A Poisson random variable $X$ satisfies\n=P(X=2)=P(X=3)>0.\nFind $\\operatorname{Var}(X+X)$.",
     "options": [
       "3",
       "6",
@@ -265,8 +265,8 @@
     ],
     "answer": "C",
     "why": [
-      "The consecutive probability ratio is λ/3=1, so λ=3.",
-      "X+X is twice the same variable, giving 4λ=12."
+      "The consecutive probability ratio is $\\lambda/3=1$, so $\\lambda=3$.",
+      "X+X is twice the same variable, giving $4\\lambda=12$."
     ],
     "tip": "Do not assume independent copies.",
     "pitfall": "Perfect dependence doubles the variable rather than forming two independent observations.",
@@ -277,7 +277,7 @@
     "topic": "Signed arithmetic",
     "marks": 1,
     "type": "MCQ",
-    "text": "An 8-bit two’s complement value −45 undergoes an arithmetic right shift by two positions. Decimal result?",
+    "text": "The 8-bit two’s complement representation of $-45$ undergoes an arithmetic right shift by two positions.\nWhat is the decimal result?",
     "options": [
       "-11",
       "-12",
@@ -298,11 +298,11 @@
     "topic": "Boolean reduction",
     "marks": 1,
     "type": "MCQ",
-    "text": "For F=ab + a′c + bc, which single product terms can individually be deleted without changing F?",
+    "text": "Consider the Boolean function\n=F=ab+\\bar a c+bc.\nWhich single product term can be deleted without changing $F$?",
     "options": [
-      "ab only",
-      "a′c only",
-      "bc only",
+      "$ab$ only",
+      "$\\bar a c$ only",
+      "$bc$ only",
       "None"
     ],
     "answer": "C",
@@ -319,7 +319,7 @@
     "topic": "Addressing",
     "marks": 1,
     "type": "MCQ",
-    "text": "A 24-bit instruction must encode one of 42 opcodes, two independently chosen registers from 32, and a signed two’s complement immediate in fixed fields. Largest positive immediate?",
+    "text": "A 24-bit instruction uses fixed-width fields to encode the following.\n• One of 42 opcodes\n• Two independently selected registers from a set of 32\n• A signed two’s complement immediate\nWhat is the largest possible positive immediate?",
     "options": [
       "127",
       "128",
@@ -329,7 +329,7 @@
     "answer": "A",
     "why": [
       "The opcode needs 6 bits and each register needs 5.",
-      "Eight bits remain, so the signed positive maximum is 2⁷−1."
+      "Eight bits remain, so the signed positive maximum is $2^7-1$."
     ],
     "tip": "Round up the opcode width before subtracting.",
     "pitfall": "One immediate bit is needed for the sign.",
@@ -340,7 +340,7 @@
     "topic": "Pointers",
     "marks": 1,
     "type": "MCQ",
-    "text": "In C, int a[]={6,2,8}; int *p=a; int **q=&p; ++*q; **q+=3; What is a[1]?",
+    "text": "Consider the C fragment below.\n:C\n    int a[] = {6, 2, 8};\n    int *p = a;\n    int **q = &p;\n    ++*q;\n    **q += 3;\nWhat is the resulting value of ~a[1]~?",
     "options": [
       "2",
       "3",
@@ -361,7 +361,7 @@
     "topic": "Queues",
     "marks": 1,
     "type": "MCQ",
-    "text": "A circular queue of array size 13 reserves one unused slot. Front denotes first item and rear next insertion. If front=9 and rear=4, how many more items fit?",
+    "text": "A circular queue uses a 13-slot array and reserves one slot. The index ~front~ points to the first item and ~rear~ to the next insertion position.\nIf ~front = 9~ and ~rear = 4~, how many additional items fit?",
     "options": [
       "4",
       "3",
@@ -382,7 +382,7 @@
     "topic": "Sorting",
     "marks": 1,
     "type": "MCQ",
-    "text": "A comparison decision tree must distinguish which three of eight distinct elements are the smallest, without ordering the three. Information-theoretic lower bound rounded up to an integer number of binary comparisons?",
+    "text": "A comparison decision tree must identify the three smallest of eight distinct elements without ordering those three.\nWhat is the information-theoretic lower bound on the number of binary comparisons, rounded up to an integer?",
     "options": [
       "3",
       "5",
@@ -391,8 +391,8 @@
     ],
     "answer": "C",
     "why": [
-      "The output has C(8,3)=56 possibilities.",
-      "A depth-five tree has at most 32 leaves. Ceiling log₂56 is 6, a lower bound only."
+      "The output has $\\binom{8}{3}$=56 possibilities.",
+      "A depth-five tree has at most 32 leaves. $\\lceil\\log_2 56\\rceil$ is 6, a lower bound only."
     ],
     "tip": "Count possible outputs, not input permutations.",
     "pitfall": "Internal ordering of the three selected items is irrelevant.",
@@ -403,7 +403,7 @@
     "topic": "Finite automata",
     "marks": 1,
     "type": "MCQ",
-    "text": "Minimum states of a complete DFA over {a,b} for words whose final two letters are different, rejecting words shorter than two?",
+    "text": "A complete DFA over $\\{a,b\\}$ accepts exactly the words whose final two letters differ. It rejects words of length less than two.\nWhat is the minimum number of states?",
     "options": [
       "3",
       "5",
@@ -424,7 +424,7 @@
     "topic": "Lexical analysis",
     "marks": 1,
     "type": "MCQ",
-    "text": "An identifier matches a letter followed by letters or digits. The keyword in has priority on ties. With longest match, how many identifiers occur in “in in2 inner in 2in” if digits also form integer tokens?",
+    "text": "A lexer recognizes identifiers consisting of a letter followed by zero or more letters or digits. Digits can also form integer tokens. The keyword ~in~ wins ties.\n:Input\n    in in2 inner in 2in\nHow many identifier tokens does longest match produce?",
     "options": [
       "2",
       "3",
@@ -445,7 +445,7 @@
     "topic": "Parsing",
     "marks": 1,
     "type": "MCQ",
-    "text": "S → Aa or b, A → b or ε. For the start symbol S, which input causes an LL(1) table conflict in its row?",
+    "text": "Consider this grammar with start symbol $S$.\n=\\begin{aligned}S&\\to Aa\\mid b\\\\A&\\to b\\mid\\varepsilon\\end{aligned}\nWhich lookahead causes a conflict in row $S$ of the $\\mathrm{LL}(1)$ parsing table?",
     "options": [
       "a",
       "b",
@@ -454,7 +454,7 @@
     ],
     "answer": "B",
     "why": [
-      "Aa may begin with b via A→b, or a via ε.",
+      "Aa may begin with b via $A\\to b$, or a via ε.",
       "The alternative b shares lookahead b with Aa, so that table cell receives two rules."
     ],
     "tip": "Compute FIRST of the entire right side.",
@@ -466,7 +466,7 @@
     "topic": "Scheduling",
     "marks": 1,
     "type": "MCQ",
-    "text": "Round robin starts with jobs A,B,C needing 5,2,4 ms respectively, all arriving at zero in that order. Quantum 2 ms, zero overhead. Completion time of C in ms?",
+    "text": "Three jobs arrive at time zero in the order shown. Round robin uses a 2 ms quantum and has zero overhead.\n|Job|CPU burst\n|A|5 ms\n|B|2 ms\n|C|4 ms\nAt what time, in milliseconds, does C complete?",
     "options": [
       "8",
       "9",
@@ -487,7 +487,7 @@
     "topic": "Dependencies",
     "marks": 1,
     "type": "MCQ",
-    "text": "R(A,B,C,D,E) has AB→C, C→D, D→B, E→A. Size of the closure of CE?",
+    "text": "Relation $R(A,B,C,D,E)$ has the dependencies\n=\\begin{aligned}AB&\\to C & C&\\to D\\\\D&\\to B & E&\\to A\\end{aligned}\nHow many attributes belong to the closure $(CE)^+$?",
     "options": [
       "2",
       "3",
@@ -508,7 +508,7 @@
     "topic": "SQL semantics",
     "marks": 1,
     "type": "MCQ",
-    "text": "T(x) contains 1,2,3,NULL. How many rows satisfy x NOT IN (2,NULL) in SQL?",
+    "text": "Table ~T(x)~ contains ~1~, ~2~, ~3~ and ~NULL~.\n:SQL\n    SELECT *\n    FROM T\n    WHERE x NOT IN (2, NULL);\nHow many rows does this query return?",
     "options": [
       "1",
       "0",
@@ -529,7 +529,7 @@
     "topic": "Transport",
     "marks": 1,
     "type": "MCQ",
-    "text": "TCP has congestion window 13 KiB and advertised window 9 KiB. With 6144 bytes outstanding and no other restrictions, how many additional bytes may be sent immediately?",
+    "text": "A TCP sender has the following window and transmission state.\n|Parameter|Value\n|Congestion window|13 KiB\n|Advertised window|9 KiB\n|Outstanding data|6,144 bytes\nWith no other restrictions, how many more bytes may be sent immediately?",
     "options": [
       "5120",
       "7168",
@@ -538,7 +538,7 @@
     ],
     "answer": "C",
     "why": [
-      "The effective ceiling is min(13,9)=9 KiB.",
+      "The effective ceiling is $\\min(13,9)=9$ KiB.",
       "Six KiB are already outstanding, leaving 3 KiB or 3072 bytes."
     ],
     "tip": "Subtract flight size from the smaller window.",
@@ -550,12 +550,12 @@
     "topic": "Logic",
     "marks": 1,
     "type": "MSQ",
-    "text": "Assume p ⇒ q and ¬r ⇒ ¬q. Which always follow?",
+    "text": "Assume both implications hold.\n=p\\Rightarrow q,\\qquad \\neg r\\Rightarrow\\neg q\nWhich statements always follow?",
     "options": [
-      "r ⇒ p",
-      "p ⇒ r",
-      "¬r ⇒ ¬p",
-      "q ⇒ p"
+      "$r\\Rightarrow p$",
+      "$p\\Rightarrow r$",
+      "$\\neg r\\Rightarrow\\neg p$",
+      "$q\\Rightarrow p$"
     ],
     "answer": "BC",
     "why": [
@@ -571,12 +571,12 @@
     "topic": "Cache mapping",
     "marks": 1,
     "type": "MSQ",
-    "text": "In a direct-mapped cache of 16 lines and 32 bytes per line, which byte addresses map to the same line as 0x46?",
+    "text": "A direct-mapped cache contains 16 lines of 32 bytes each.\nWhich byte addresses map to the same line as ~0x46~?",
     "options": [
-      "0x5F",
-      "0x246",
-      "0x146",
-      "0x440"
+      "~0x5F~",
+      "~0x246~",
+      "~0x146~",
+      "~0x440~"
     ],
     "answer": "ABD",
     "why": [
@@ -592,7 +592,7 @@
     "topic": "Heaps",
     "marks": 1,
     "type": "MSQ",
-    "text": "In a max heap with distinct keys and at least seven nodes, which one-based indices can hold the third largest key?",
+    "text": "A max heap with distinct keys has at least seven nodes and uses one-based indexing.\nWhich indices can hold the third-largest key?",
     "options": [
       "2",
       "3",
@@ -613,16 +613,16 @@
     "topic": "Asymptotics",
     "marks": 1,
     "type": "MSQ",
-    "text": "For positive integers n, which are O(n log n)?",
+    "text": "For positive integers $n$, which functions belong to $O(n\\log n)$?",
     "options": [
-      "log₂(n!)",
-      "n√(log₂ n)",
-      "n(log₂ n)²",
-      "Σ from i=1 to n of floor(n/i)"
+      "$\\log_2(n!)$",
+      "$n\\sqrt{\\log_2 n}$",
+      "$n(\\log_2 n)^2$",
+      "$\\displaystyle\\sum_{i=1}^{n}\\left\\lfloor\\frac ni\\right\\rfloor$"
     ],
     "answer": "ABD",
     "why": [
-      "Bound log(n!) by n log n and the square root by the logarithm for n≥2.",
+      "Bound $\\log(n!)$ by $n\\log n$ and the square root by the logarithm for $n\\ge2$.",
       "The sum is at most n times a harmonic number. The squared log has an unbounded extra factor."
     ],
     "tip": "Divide candidates by n log n to check growth.",
@@ -634,7 +634,7 @@
     "topic": "Closure",
     "marks": 1,
     "type": "MSQ",
-    "text": "Which classes are closed under complement over a fixed alphabet?",
+    "text": "Consider languages over a fixed alphabet.\nWhich classes are closed under complementation?",
     "options": [
       "Regular",
       "Context-free",
@@ -655,7 +655,7 @@
     "topic": "Synchronization",
     "marks": 1,
     "type": "MSQ",
-    "text": "Two threads each execute one unsynchronized read, add one locally, then write a shared integer initially 4. Reads and writes are atomic, sequentially consistent, and each thread respects program order. Which final values are possible?",
+    "text": "Two threads operate on a shared integer initially equal to $4$. Each thread performs three steps in order.\n• Read the shared integer.\n• Add one to the local copy.\n• Write the result back.\nReads and writes are atomic and sequentially consistent. There is no other synchronization. Which final values are possible?",
     "options": [
       "4",
       "5",
@@ -676,12 +676,12 @@
     "topic": "Addressing",
     "marks": 1,
     "type": "MSQ",
-    "text": "Which hosts lie inside 172.23.68.0/22?",
+    "text": "Which host addresses lie inside the network ~172.23.68.0/22~?",
     "options": [
-      "172.23.67.254",
-      "172.23.68.1",
-      "172.23.71.253",
-      "172.23.72.1"
+      "~172.23.67.254~",
+      "~172.23.68.1~",
+      "~172.23.71.253~",
+      "~172.23.72.1~"
     ],
     "answer": "BC",
     "why": [
@@ -697,11 +697,11 @@
     "topic": "Eigenvalues",
     "marks": 1,
     "type": "NAT",
-    "text": "A real 2 × 2 matrix has trace 1 and determinant −6. What is the trace of its cube?",
+    "text": "A real $2\\times2$ matrix $A$ satisfies\n=\\operatorname{tr}(A)=1,\\qquad\\det(A)=-6.\nFind $\\operatorname{tr}(A^3)$.",
     "options": [],
     "answer": "19",
     "why": [
-      "The characteristic polynomial is t²−t−6.",
+      "The characteristic polynomial is $t^2-t-6$.",
       "Roots are 3 and −2, so the cubed eigenvalues sum to 27−8."
     ],
     "tip": "Cube eigenvalues separately, not the trace.",
@@ -713,7 +713,7 @@
     "topic": "Control flow",
     "marks": 1,
     "type": "NAT",
-    "text": "C fragment: int i=0,s=0; for(;i<6;i++){ if(i%3==1)continue; s+=i; } Final s?",
+    "text": "Consider the C fragment below.\n:C\n    int i = 0, s = 0;\n    for (; i < 6; i++) {\n        if (i % 3 == 1) continue;\n        s += i;\n    }\nWhat is the final value of ~s~?",
     "options": [],
     "answer": "10",
     "why": [
@@ -729,7 +729,7 @@
     "topic": "Matching",
     "marks": 2,
     "type": "MCQ",
-    "text": "A bipartite graph has left vertices a,b,c,d and right vertices 1,2,3,4. Their respective neighbour sets are {1,2},{1,2},{2,3,4},{3,4}. How many perfect matchings?",
+    "text": "Consider the bipartite graph shown below.\n!matching\nHow many perfect matchings does it have?",
     "options": [
       "2",
       "3",
@@ -750,7 +750,7 @@
     "topic": "Linear systems",
     "marks": 2,
     "type": "MCQ",
-    "text": "Rows of A are (1,2,−1), (2,5,1), (3,7,k). For how many real k does Ax=(1,4,6)ᵀ have no solution?",
+    "text": "Consider the linear system\n=\\begin{pmatrix}1&2&-1\\\\2&5&1\\\\3&7&k\\end{pmatrix}x=\\begin{pmatrix}1\\\\4\\\\6\\end{pmatrix}.\nFor how many real values of $k$ does the system have no solution?",
     "options": [
       "1",
       "0",
@@ -771,12 +771,12 @@
     "topic": "Sequential logic",
     "marks": 2,
     "type": "MCQ",
-    "text": "Two D flip-flops start at (p,q)=00. At each edge p becomes q XOR x and q becomes NOT p, using old values. Input x repeats 1,0,0. State after 100 edges?",
+    "text": "Two D flip-flops start in state $(p,q)=(0,0)$. At each clock edge, both use their old values to update simultaneously.\n=p^+=q\\oplus x,\\qquad q^+=\\bar p\nInput $x$ repeats the sequence $1,0,0$. What is the state after 100 clock edges?",
     "options": [
-      "00",
-      "01",
-      "10",
-      "11"
+      "~00~",
+      "~01~",
+      "~10~",
+      "~11~"
     ],
     "answer": "D",
     "why": [
@@ -792,7 +792,7 @@
     "topic": "Pipelines",
     "marks": 2,
     "type": "MCQ",
-    "text": "A single-issue in-order IF,ID,EX,MEM,WB pipeline has no forwarding. WB writes before ID reads in the same cycle. Four consecutive instructions produce r1, consume r1 to produce r2, independently produce r3, then consume both r2 and r3. No other hazards. Cycles through final WB?",
+    "text": "An in-order, single-issue pipeline has no forwarding. WB writes before ID reads in the same cycle.\n=\\mathrm{IF}\\to\\mathrm{ID}\\to\\mathrm{EX}\\to\\mathrm{MEM}\\to\\mathrm{WB}\nThe dependencies among four consecutive instructions are shown below. There are no other hazards.\n|Instruction|Consumes|Produces\n|$I_1$|—|$r_1$\n|$I_2$|$r_1$|$r_2$\n|$I_3$|—|$r_3$\n|$I_4$|$r_2,r_3$|—\nHow many cycles elapse through the final WB?",
     "options": [
       "8",
       "10",
@@ -813,7 +813,7 @@
     "topic": "Recursion",
     "marks": 2,
     "type": "MCQ",
-    "text": "In C: int h(int n){ if(n<2)return n; return h(n/2)+h(n/2)+n%2; } Counting the first call, how many calls occur for h(23), ignoring optimizations?",
+    "text": "Consider this C function.\n:C\n    int h(int n) {\n        if (n < 2) return n;\n        return h(n / 2)\n             + h(n / 2) + n % 2;\n    }\nIgnoring optimizations and including the initial call, how many calls occur for ~h(23)~?",
     "options": [
       "15",
       "31",
@@ -834,7 +834,7 @@
     "topic": "Hashing",
     "marks": 2,
     "type": "MCQ",
-    "text": "Double hashing uses h₁(k)=k mod 13, h₂(k)=1+(k mod 5) and index (h₁+i h₂) mod 13 from i=0. Insert 26,39,52,65,78 in order. Final slot of 78?",
+    "text": "A double-hashing scheme uses\n=\\begin{aligned}h_1(k)&=k\\bmod 13\\\\h_2(k)&=1+(k\\bmod5)\\\\p_i(k)&=(h_1(k)+i\\,h_2(k))\\bmod13.\\end{aligned}\nProbing starts at $i=0$. Insert $26,39,52,65,78$ into an empty table in that order.\nWhich slot holds $78$?",
     "options": [
       "1",
       "2",
@@ -855,7 +855,7 @@
     "topic": "Language classes",
     "marks": 2,
     "type": "MCQ",
-    "text": "L consists of binary strings w such that ww has an even number of occurrences of substring 01, counting all positions. Which describes L?",
+    "text": "Let $L$ consist of the binary strings $w$ for which $ww$ has an even number of occurrences of the substring ~01~, counting all positions.\nWhich statement describes $L$?",
     "options": [
       "All binary strings",
       "Only even-length strings",
@@ -876,7 +876,7 @@
     "topic": "Relational design",
     "marks": 2,
     "type": "MCQ",
-    "text": "Relation Takes(student,course) has pairs (a,x),(a,y),(b,x),(b,z),(c,x),(c,y),(c,z). Required(course) contains x,y. How many tuples are in Takes divided by Required under set semantics?",
+    "text": "Relation ~Takes(student, course)~ has the following tuples, grouped by student.\n|Student|Courses taken\n|a|x, y\n|b|x, z\n|c|x, y, z\nRelation ~Required(course)~ contains ~x~ and ~y~. Under set semantics, how many tuples are in $\\mathrm{Takes}\\div\\mathrm{Required}$?",
     "options": [
       "2",
       "1",
@@ -897,17 +897,17 @@
     "topic": "Extrema",
     "marks": 2,
     "type": "MSQ",
-    "text": "For x>0, f(x)=x² exp(−x). Which hold?",
+    "text": "For $x>0$, define\n=f(x)=x^2 e^{-x}.\nWhich statements hold?",
     "options": [
       "The unique maximum occurs at 2",
       "The infimum is 0",
-      "f has a minimum at 1",
-      "f is strictly decreasing for x>2"
+      "$f$ has a minimum at 1",
+      "$f$ is strictly decreasing for $x>2$"
     ],
     "answer": "ABD",
     "why": [
-      "Differentiating yields x(2−x)exp(−x). It changes from positive to negative at 2.",
-      "The function is positive but tends to zero at both ends, so the infimum is unattained."
+      "Differentiate to obtain $f'(x)=x(2-x)e^{-x}$. Its sign changes from positive to negative at $x=2$.",
+      "The function is positive for $x>0$ and approaches $0$ as $x\\to 0^+$ or $x\\to\\infty$. The infimum is not attained."
     ],
     "tip": "Factor out strictly positive terms in the derivative.",
     "pitfall": "Approaching zero does not attain zero in this open domain.",
@@ -918,12 +918,12 @@
     "topic": "Arrays",
     "marks": 2,
     "type": "MSQ",
-    "text": "For C declarations char a[]=\"ab\\0cd\"; char *p=a; assume 8-byte pointers and valid string library declarations. Which are true?",
+    "text": "Consider the C declarations below. Assume 8-byte pointers and valid string library declarations.\n:C\n    char a[] = \"ab\\0cd\";\n    char *p = a;\nWhich statements are true?",
     "options": [
-      "sizeof a == 6",
-      "strlen(p) == 5",
-      "sizeof p == 8",
-      "strlen(p+3) == 2"
+      "~sizeof a  ==  6~",
+      "~strlen(p)  ==  5~",
+      "~sizeof p  ==  8~",
+      "~strlen(p + 3)  ==  2~"
     ],
     "answer": "ACD",
     "why": [
@@ -939,7 +939,7 @@
     "topic": "Greedy choice",
     "marks": 2,
     "type": "MSQ",
-    "text": "Five unit-time jobs (deadline,profit) are A(2,50), B(1,40), C(2,35), D(3,20), E(3,18). One machine, slots 1 to 3, finishing by deadline earns profit. Which hold?",
+    "text": "A single machine has slots 1 through 3. Each job takes one slot and earns its profit only if completed by its deadline.\n|Job|Deadline|Profit\n|A|2|50\n|B|1|40\n|C|2|35\n|D|3|20\n|E|3|18\nWhich statements hold?",
     "options": [
       "Maximum profit is 110",
       "Every optimum schedules B first",
@@ -960,12 +960,12 @@
     "topic": "Grammars",
     "marks": 2,
     "type": "MSQ",
-    "text": "Grammar S → aSb or bSa or ε. Which words are generated?",
+    "text": "Consider the grammar\n=S\\to aSb\\mid bSa\\mid\\varepsilon.\nWhich words can it generate?",
     "options": [
-      "aabb",
-      "abab",
-      "abba",
-      "baab"
+      "~aabb~",
+      "~abab~",
+      "~abba~",
+      "~baab~"
     ],
     "answer": "AB",
     "why": [
@@ -981,7 +981,7 @@
     "topic": "Decidability",
     "marks": 2,
     "type": "MSQ",
-    "text": "Let K be a recognizable but undecidable language over alphabet Σ. Which must hold?",
+    "text": "Let $K$ be a recognizable but undecidable language over alphabet $\\Sigma$.\nWhich statements must hold?",
     "options": [
       "Its complement is recognizable",
       "K is infinite",
@@ -1002,11 +1002,11 @@
     "topic": "Data flow",
     "marks": 2,
     "type": "MSQ",
-    "text": "Block B1 defines d1: x=1 and branches to B2 or B3. B2 defines d2: x=2. B3 defines d3: y=x. Both join at B4, which first reads x and y. Which definitions may reach entry of B4?",
+    "text": "Consider this control-flow graph. Block $B_4$ first reads ~x~ and ~y~.\n!flow\nWhich definitions may reach the entry of $B_4$?",
     "options": [
-      "d1",
-      "d2",
-      "d3",
+      "$d_1$",
+      "$d_2$",
+      "$d_3$",
       "None"
     ],
     "answer": "ABC",
@@ -1023,16 +1023,16 @@
     "topic": "Transactions",
     "marks": 2,
     "type": "MSQ",
-    "text": "Schedule w1(A), r2(A), w2(B), c1, r3(B), c3, c2 uses c for commit. Which apply?",
+    "text": "Consider this schedule, where $c$ denotes commit.\n|Step|$T_1$|$T_2$|$T_3$\n|1|$w(A)$||\n|2||$r(A)$|\n|3||$w(B)$|\n|4|$c$||\n|5|||$r(B)$\n|6|||$c$\n|7||$c$|\nWhich statements apply?",
     "options": [
       "Conflict serializable",
       "Recoverable",
       "Cascadeless",
-      "T3 reads uncommitted data"
+      "$T_3$ reads uncommitted data"
     ],
     "answer": "AD",
     "why": [
-      "Conflicts impose 1→2→3, an acyclic order.",
+      "Conflicts impose $1\\to 2\\to 3$, an acyclic order.",
       "T2 reads before c1 and T3 before c2. T3 even commits before T2, violating recoverability."
     ],
     "tip": "Check commit order separately from conflict edges.",
@@ -1044,12 +1044,12 @@
     "topic": "Counting",
     "marks": 2,
     "type": "NAT",
-    "text": "How many nonnegative integer triples sum to 17 with each entry at most 8?",
+    "text": "How many nonnegative integer triples $(x,y,z)$ satisfy both constraints?\n=x+y+z=17,\\qquad 0\\le x,y,z\\le8",
     "options": [],
     "answer": "36",
     "why": [
-      "Without caps there are C(19,2)=171.",
-      "For each entry at least 9 subtract C(10,2)=45. Two violations need 18 so no overlap. Result 36."
+      "Without caps there are $\\binom{19}{2}$=171.",
+      "For each entry at least 9 subtract $\\binom{10}{2}$=45. Two violations need 18 so no overlap. Result 36."
     ],
     "tip": "Complement each entry to 8 to count triples summing to 7 directly.",
     "pitfall": "A bound of eight is violated first at nine.",
@@ -1060,12 +1060,12 @@
     "topic": "Combinational design",
     "marks": 2,
     "type": "NAT",
-    "text": "A circuit outputs parity and strict majority of five input bits. For how many input words are both outputs 1?",
+    "text": "A circuit outputs the odd-parity bit and the strict-majority bit of five input bits.\nFor how many input words are both outputs $1$?",
     "options": [],
     "answer": "11",
     "why": [
       "Strict majority requires weight at least three. Odd parity restricts this to three or five.",
-      "There are C(5,3)+C(5,5)=11 words."
+      "There are $\\binom{5}{3}$+$\\binom{5}{5}$=11 words."
     ],
     "tip": "Count by Hamming weight.",
     "pitfall": "Weight four is a strict majority but has even parity.",
@@ -1076,7 +1076,7 @@
     "topic": "Cache mapping",
     "marks": 2,
     "type": "NAT",
-    "text": "L1 hit time is 1 ns. A miss adds 6 ns for L2 lookup and another 90 ns on L2 miss. L1 miss rate is 10% and 2% of all references reach memory. Mean access time in ns?",
+    "text": "A two-level cache has the following access costs and miss statistics.\n|Parameter|Value\n|L1 hit time|1 ns\n|Additional L2 lookup|6 ns\n|Additional memory access|90 ns\n|L1 miss rate|10%\n|All references reaching memory|2%\nWhat is the mean access time in nanoseconds?",
     "options": [],
     "answer": "3.4",
     "why": [
@@ -1092,7 +1092,7 @@
     "topic": "Memory interface",
     "marks": 2,
     "type": "NAT",
-    "text": "A DMA controller uses a 100 MHz bus for 16-word bursts. Each burst costs 4 setup cycles then 1 cycle per 32-bit word. With half the bus cycles available to DMA, maximum sustained decimal MB/s?",
+    "text": "A DMA controller uses a 100 MHz bus for 16-word bursts. Each burst needs four setup cycles, followed by one cycle per 32-bit word.\nIf half the bus cycles are available to DMA, what is its maximum sustained throughput in decimal MB/s?",
     "options": [],
     "answer": "160",
     "why": [
@@ -1108,7 +1108,7 @@
     "topic": "Trees",
     "marks": 2,
     "type": "NAT",
-    "text": "Insert 40,20,65,10,30,50,80,25,35,27 into an ordinary empty BST. Delete 20 using its inorder successor. Number of key comparisons in a successful search for 27 afterwards, one per visited node?",
+    "text": "Insert the keys below, in order, into an empty ordinary binary search tree.\n:Insertion order\n    40 20 65 10 30 50 80 25 35 27\nDelete $20$ using its inorder successor. Counting one key comparison per visited node, how many comparisons does a successful search for $27$ require afterwards?",
     "options": [],
     "answer": "4",
     "why": [
@@ -1124,7 +1124,7 @@
     "topic": "Graph algorithms",
     "marks": 2,
     "type": "NAT",
-    "text": "Directed edges s→a=2,s→b=5,b→a=−6,a→t=3,b→t=1. Dijkstra permanently settles vertices and never revises settled distances. By how much does its final label at t exceed the true shortest distance?",
+    "text": "Run Dijkstra’s algorithm from $s$ on this directed graph. Once a vertex is settled, its label is never revised.\n!dijkstra\nBy how much does the final label at $t$ exceed the true shortest-path distance?",
     "options": [],
     "answer": "3",
     "why": [
@@ -1140,11 +1140,11 @@
     "topic": "Dynamic programming",
     "marks": 2,
     "type": "NAT",
-    "text": "A robot moves right or down from (0,0) to (4,4). How many paths avoid both (1,2) and (3,3)?",
+    "text": "A robot can move one unit right or down from $(0,0)$ to $(4,4)$. The two blocked points are $(1,2)$ and $(3,3)$.\n!grid\nHow many paths avoid both blocked points?",
     "options": [],
     "answer": "18",
     "why": [
-      "Total paths are C(8,4)=70. Visits to the first and second obstacles count 3×10=30 and 20×2=40.",
+      "Total paths are $\\binom{8}{4}$=70. Visits to the first and second obstacles count 3×10=30 and 20×2=40.",
       "Paths through both count 3×3×2=18 and must be restored once. Thus 70−30−40+18=18."
     ],
     "tip": "Split paths at compulsory points.",
@@ -1156,7 +1156,7 @@
     "topic": "Translation",
     "marks": 2,
     "type": "NAT",
-    "text": "An expression tree has root + with children (a+b)*(c+d) and (e+f). On a register machine each leaf is loaded into one register and a binary operation overwrites an operand. Either child may be evaluated first. Minimum registers without spilling or recomputation?",
+    "text": "Consider the expression tree below.\n!expression\nEach leaf is loaded into one register. A binary operation overwrites one operand, and either child may be evaluated first.\nWhat is the minimum number of registers required without spilling or recomputation?",
     "options": [],
     "answer": "3",
     "why": [
@@ -1172,7 +1172,7 @@
     "topic": "Paging",
     "marks": 2,
     "type": "NAT",
-    "text": "A fully associative TLB lookup costs 5 ns. A memory reference costs 80 ns. A TLB miss requires two memory reads for a walk followed by the data access. No overlaps or page faults. What hit rate in percent gives mean access time 101 ns?",
+    "text": "A fully associative TLB lookup takes 5 ns. A memory reference takes 80 ns. A TLB miss requires two memory reads for the page-table walk, followed by the data access. No overlaps or page faults occur.\nWhat hit rate, as a percentage, gives a mean access time of 101 ns?",
     "options": [],
     "answer": "90",
     "why": [
@@ -1188,7 +1188,7 @@
     "topic": "Deadlocks",
     "marks": 2,
     "type": "NAT",
-    "text": "Four processes can each request up to 4,3,6,2 units respectively of one reusable resource. Units are acquired one at a time and all released upon completing the demand. Minimum total units guaranteeing no deadlock for any interleaving?",
+    "text": "Four processes can request up to $4,3,6,2$ units, respectively, of one reusable resource. Each acquires units one at a time and releases all of them on completing its demand.\nWhat minimum total number of units guarantees freedom from deadlock for every interleaving?",
     "options": [],
     "answer": "12",
     "why": [
@@ -1204,7 +1204,7 @@
     "topic": "Disk scheduling",
     "marks": 2,
     "type": "NAT",
-    "text": "A disk head at track 47 moves upward under LOOK. Pending tracks are 11,25,49,60,95,98. No new arrivals. Total track movement to serve all?",
+    "text": "A disk head starts at track 47 and initially moves toward higher track numbers under LOOK.\n:Pending tracks\n    11  25  49  60  95  98\nNo new requests arrive. What is the total head movement in tracks?",
     "options": [],
     "answer": "138",
     "why": [
@@ -1220,11 +1220,11 @@
     "topic": "Indexes",
     "marks": 2,
     "type": "NAT",
-    "text": "A B+ tree has a root, one nonroot internal level and leaves. The root has 2–6 children, internal nodes have 3–6 children each and leaves hold 3–5 records each. The tree stores 83 records. What is the maximum total number of nodes, including the root?",
+    "text": "A B+ tree stores 83 records and has exactly three levels.\n|Level|Occupancy per node\n|Root|2–6 children\n|Nonroot internal|3–6 children\n|Leaf|3–5 records\nWhat is the maximum total number of nodes, including the root?",
     "options": [],
     "answer": "34",
     "why": [
-      "Each leaf needs at least three records, so at most floor(83/3)=27 leaves are possible. The root can have at most six children.",
+      "Each leaf needs at least three records, so at most $\\lfloor83/3\\rfloor=27$ leaves are possible. The root can have at most six children.",
       "Realize 27 leaves using three internal nodes of degree four and three of degree five. Give each leaf three records and add the two remaining records to one leaf.",
       "Thus 1 root + 6 internal nodes + 27 leaves = 34. All occupancy limits hold."
     ],
@@ -1237,7 +1237,7 @@
     "topic": "Link protocols",
     "marks": 2,
     "type": "NAT",
-    "text": "A link uses bit stuffing, inserting 0 after every five consecutive data ones, resetting the run. Payload consists of runs of 11,4,10 ones separated by single zeros. Total transmitted payload bits after stuffing, excluding flags?",
+    "text": "A link inserts a ~0~ after every five consecutive data ones, resetting the run. The payload consists of three runs of $11,4,10$ ones separated by single zeros.\nHow many payload bits are transmitted after stuffing, excluding flags?",
     "options": [],
     "answer": "31",
     "why": [
@@ -1253,7 +1253,7 @@
     "topic": "Routing",
     "marks": 2,
     "type": "NAT",
-    "text": "An IPv4 datagram of total length 4020 bytes and 20-byte header crosses a link of MTU 1500. Each fragment has a 20-byte header and all but the last use maximum payload. Last fragment offset in 8-byte units?",
+    "text": "An IPv4 datagram of total length 4,020 bytes, including a 20-byte header, crosses a link with MTU 1,500 bytes. Each fragment has a 20-byte header. All but the last carry the maximum possible payload.\nWhat is the last fragment’s offset in 8-byte units?",
     "options": [],
     "answer": "370",
     "why": [
@@ -1269,7 +1269,7 @@
     "topic": "Delay",
     "marks": 2,
     "type": "NAT",
-    "text": "A browser must fetch an HTML page and then four assets. One TCP connection (one RTT to establish) is used for HTML and kept open. After HTML arrives a second connection may be opened to the same host. No pipelining, DNS, TLS, processing or transmission delays. RTT is 35 ms. Minimum elapsed ms to receive everything?",
+    "text": "A browser fetches an HTML page followed by four assets from one host. Establishing a TCP connection takes one RTT of 35 ms.\n• The connection used for HTML stays open.\n• A second connection may open only after the HTML arrives.\n• There is no pipelining. Ignore DNS, TLS, processing and transmission delays.\nWhat is the minimum elapsed time in milliseconds?",
     "options": [],
     "answer": "175",
     "why": [

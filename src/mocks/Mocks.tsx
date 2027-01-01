@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Clock3, ArrowRight, Calculator, ClipboardList } from "lucide-react";
 import { valid } from "../model";
-import { Report, Trend, Prompt } from "./Report";
+import { Report, Trend } from "./Report";
 import {
   advance,
   begin,
@@ -17,6 +17,7 @@ import {
   type Action,
 } from "./engine";
 import "./mocks.css";
+import { Prompt, Inline } from "./Prompt";
 const key = "gatefold:mock-sittings:v1";
 function read(): Run[] {
   const data = JSON.parse(localStorage.getItem(key) ?? "[]");
@@ -208,7 +209,7 @@ function Exam({
                     Q{n + 1} · {item.type} · {statuses[states[n]]} ·{" "}
                     {valid(item, r.cells[n].answer) ? r.cells[n].answer : "—"}
                   </b>
-                  <span>{item.text}</span>
+                  <Prompt q={item} />
                 </button>
               ))}
             </>
@@ -312,7 +313,7 @@ function Exam({
                             })
                           }
                         />
-                        <b>{l}</b> {v}
+                        <b>{l}</b> <Inline text={v} />
                       </label>
                     );
                   })}

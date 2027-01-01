@@ -24,10 +24,24 @@ function cachedUser(): { id: string; username: string } | undefined {
 export const account = cachedUser();
 export const scoped = (name: string) =>
   account ? "gatefold:user:" + account.id + ":" + name : "gatefold:" + name;
+let signingOut = false;
+function check() {
+  if (!signingOut && cachedUser()?.id !== account?.id) location.reload();
+}
+// Local sign-out emits SIGNED_OUT before revoking the refresh token.
+// Keep this document alive until the provider finishes that request.
+export async function signOutDevice() {
+  if (!provider) return;
+  signingOut = true;
+  try {
+    const { error } = await provider.auth.signOut({ scope: "local" });
+    if (error) throw error;
+  } finally {
+    signingOut = false;
+    check();
+  }
+}
 if (provider) {
-  const check = () => {
-    if (cachedUser()?.id !== account?.id) location.reload();
-  };
   provider.auth.onAuthStateChange(() => check());
   window.addEventListener("pageshow", check);
   window.addEventListener("storage", (e) => {

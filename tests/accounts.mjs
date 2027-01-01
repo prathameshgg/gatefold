@@ -94,7 +94,9 @@ try {
   await b.reload();
   await count(b, 1);
   await b.context().setOffline(false);
+  const logout = b.waitForResponse((r) => r.url().includes("/auth/v1/logout"));
   await b.getByText("Sign out", { exact: true }).click();
+  assert.ok((await logout).ok());
   await b.getByText("Guest progress", { exact: true }).waitFor();
   await count(b, 0);
   await login(b, "bob");

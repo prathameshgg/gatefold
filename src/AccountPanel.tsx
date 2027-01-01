@@ -1,6 +1,6 @@
 import { useState, useSyncExternalStore } from "react";
 import { UserRound } from "lucide-react";
-import { account, provider } from "./account";
+import { account, provider, signOutDevice } from "./account";
 import { importGuest, status, subscribe, syncNow } from "./sync";
 import { studyHistory, practiceCounts } from "./studyHistory";
 import type { Progress } from "./model";
@@ -84,13 +84,7 @@ export function AccountPanel({ p }: { p: Progress }) {
               <button
                 className="secondary"
                 disabled={busy}
-                onClick={() =>
-                  void submit(async () => {
-                    const { error } = await auth.signOut({ scope: "local" });
-                    if (error)
-                      report("Sign-out failed. Reconnect and try again.");
-                  })
-                }
+                onClick={() => void submit(signOutDevice)}
               >
                 Sign out
               </button>

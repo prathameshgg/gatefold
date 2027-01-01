@@ -1,0 +1,1284 @@
+[
+  {
+    "subject": "ga",
+    "topic": "Usage",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Had the technician logged the fault, the team ____ it before dispatch. Choose the standard past counterfactual completion.",
+    "options": [
+      "will notice",
+      "would have noticed",
+      "notices",
+      "would notice yesterday"
+    ],
+    "answer": "B",
+    "why": [
+      "Had the technician logged means if the technician had logged.",
+      "A hypothetical past result takes would have plus the past participle."
+    ],
+    "tip": "Restore the omitted if clause.",
+    "pitfall": "A past counterfactual result needs perfect aspect.",
+    "chapter": 1
+  },
+  {
+    "subject": "ga",
+    "topic": "Inference",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A pass is valid only if stamped. A valid pass is sufficient for entry. Ravi was denied entry under these rules. What follows?",
+    "options": [
+      "His pass was unstamped",
+      "His pass was stamped",
+      "He had no valid pass",
+      "Every stamped pass is valid"
+    ],
+    "answer": "C",
+    "why": [
+      "Validity guarantees entry, so denial excludes validity.",
+      "A stamp is necessary but need not guarantee validity, leaving stamp status unknown."
+    ],
+    "tip": "Contrapose only the implication ending in entry.",
+    "pitfall": "Lacking validity does not prove which necessary condition failed.",
+    "chapter": 9
+  },
+  {
+    "subject": "ga",
+    "topic": "Ratios",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Two equal-volume vessels contain dye at 12% and 30%. One third of the first and half of the second are mixed. Dye percentage in the mixture?",
+    "options": [
+      "18",
+      "21",
+      "22.8",
+      "24"
+    ],
+    "answer": "C",
+    "why": [
+      "The transferred volumes are in ratio 2:3.",
+      "The weighted percentage is (24 + 90)/5 = 22.8."
+    ],
+    "tip": "Scale fractions by their common denominator.",
+    "pitfall": "Equal original volumes do not imply equal transferred volumes.",
+    "chapter": 4
+  },
+  {
+    "subject": "ga",
+    "topic": "Spatial reasoning",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A solid cube is painted only on two adjacent faces and cut into 125 equal small cubes. How many small cubes have exactly one painted face?",
+    "options": [
+      "30",
+      "35",
+      "40",
+      "45"
+    ],
+    "answer": "C",
+    "why": [
+      "Each painted face contains 25 small faces.",
+      "Five cubes on the shared edge occur twice and must be removed from both counts. Thus 50 − 10 = 40."
+    ],
+    "tip": "The shared edge includes its endpoints.",
+    "pitfall": "Cubes on the shared edge have two painted faces.",
+    "chapter": 11
+  },
+  {
+    "subject": "ga",
+    "topic": "Word meaning",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In “The committee waived the fee but retained the deposit”, waived most nearly means",
+    "options": [
+      "increased",
+      "deferred",
+      "collected",
+      "dispensed with"
+    ],
+    "answer": "D",
+    "why": [
+      "Waiving a charge removes the requirement to pay it.",
+      "Retaining the other charge creates a contrast with cancellation, not postponement."
+    ],
+    "tip": "Test whether the substituted phrase removes the obligation.",
+    "pitfall": "Waiving a charge is different from delaying its collection.",
+    "chapter": 2
+  },
+  {
+    "subject": "ga",
+    "topic": "Data interpretation",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A plant's output increased 25% while its fraction defective fell from 8% to 5%. By what percentage did the number of good units rise, to one decimal place?",
+    "options": [
+      "25.0",
+      "28.0",
+      "29.1",
+      "32.5"
+    ],
+    "answer": "C",
+    "why": [
+      "For 100 original units, 92 were good. Now 0.95 × 125 = 118.75 are good on the same scale.",
+      "Growth equals 26.75/92 × 100 = 29.08…%."
+    ],
+    "tip": "Keep the original good output as the base.",
+    "pitfall": "The old number of good units is smaller than the old total output.",
+    "chapter": 8
+  },
+  {
+    "subject": "ga",
+    "topic": "Ordering",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Six consecutive slots are filled by A through F. A is immediately before B. C is first, D is last and E must precede F. How many valid orders?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "answer": "B",
+    "why": [
+      "The middle four slots contain blocks AB, E and F.",
+      "There are 3! orders of the blocks and half put E before F."
+    ],
+    "tip": "Collapse adjacent fixed-order items.",
+    "pitfall": "Fixing C and D still permits the AB block to move.",
+    "chapter": 9
+  },
+  {
+    "subject": "ga",
+    "topic": "Rates",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A cyclist covers the first third of a route at 12 km/h and the rest at 18 km/h. A stop adds one sixth of the moving time. Overall average speed in km/h?",
+    "options": [
+      "12",
+      "648/49",
+      "14",
+      "108/7"
+    ],
+    "answer": "B",
+    "why": [
+      "For 108 km the moving time is 36/12 + 72/18 = 7 hours.",
+      "Including the stop gives 49/6 hours and speed 648/49."
+    ],
+    "tip": "Choose a distance divisible by the denominators.",
+    "pitfall": "The stop is a fraction of moving time, not total elapsed time.",
+    "chapter": 4
+  },
+  {
+    "subject": "ga",
+    "topic": "Counting",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A keypad code is a string of five letters from A,B,C with exactly two As, which cannot be adjacent. How many codes?",
+    "options": [
+      "24",
+      "36",
+      "48",
+      "64"
+    ],
+    "answer": "C",
+    "why": [
+      "Write three non-A letters in 2³ ways.",
+      "They define four gaps. Choose two different gaps for As, giving 8 × 6 = 48."
+    ],
+    "tip": "Use gaps rather than rejecting adjacent pairs.",
+    "pitfall": "Adjacent As would occupy the same gap between non-A letters.",
+    "chapter": 7
+  },
+  {
+    "subject": "ga",
+    "topic": "Critical reading",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Every trial in which a sensor overheated was discarded. The remaining trials showed no failures. A report concludes the sensor never fails under any tested condition. Which information would most directly test the unsupported part of that conclusion?",
+    "options": [
+      "The cost of each trial",
+      "Failure records for overheated trials",
+      "The number of staff on duty",
+      "The average duration of retained trials"
+    ],
+    "answer": "B",
+    "why": [
+      "The evidence establishes success only within retained trials.",
+      "The universal conclusion also covers discarded trials, so their outcomes supply the missing evidence."
+    ],
+    "tip": "Identify the cases excluded from the premise.",
+    "pitfall": "Discarded observations may have a different failure rate.",
+    "chapter": 3
+  },
+  {
+    "subject": "dm",
+    "topic": "Groups",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A cyclic group has order 36 and generator g. Order of the subgroup generated by g¹⁴ and g²¹?",
+    "options": [
+      "6",
+      "12",
+      "18",
+      "36"
+    ],
+    "answer": "D",
+    "why": [
+      "The generated exponents include 21−14=7.",
+      "Since gcd(7,36)=1, g⁷ alone generates all 36 elements."
+    ],
+    "tip": "Use gcd with the group order as well as both exponents.",
+    "pitfall": "The generated subgroup includes differences of exponents.",
+    "chapter": 6
+  },
+  {
+    "subject": "la",
+    "topic": "Eigenvalues",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "An invertible 3 × 3 matrix has eigenvalues 1,2,4. The trace of its adjugate is",
+    "options": [
+      "7",
+      "8",
+      "14",
+      "16"
+    ],
+    "answer": "C",
+    "why": [
+      "The adjugate equals det(A)A⁻¹ and the determinant is 8.",
+      "Its eigenvalues are 8,4,2, giving sum 14."
+    ],
+    "tip": "Sum pairwise products of eigenvalues.",
+    "pitfall": "The adjugate scales all inverse eigenvalues by the determinant.",
+    "chapter": 5
+  },
+  {
+    "subject": "ps",
+    "topic": "Conditional probability",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "An exponential lifetime has probability 0.6 of exceeding 4 hours. Given survival for 7 hours, probability of surviving beyond hour 15?",
+    "options": [
+      "0.36",
+      "0.216",
+      "0.4",
+      "0.6"
+    ],
+    "answer": "A",
+    "why": [
+      "Memorylessness leaves an eight-hour requirement.",
+      "Two four-hour survival factors multiply to 0.6²=0.36."
+    ],
+    "tip": "Subtract elapsed time first.",
+    "pitfall": "Survival to hour seven is already given.",
+    "chapter": 9
+  },
+  {
+    "subject": "dl",
+    "topic": "Floating point",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A custom normalized binary float uses 4 exponent bits biased by 7 and 3 stored fraction bits with hidden leading 1. Spacing between adjacent positive values in [8,16)?",
+    "options": [
+      "0.125",
+      "1",
+      "0.5",
+      "2"
+    ],
+    "answer": "B",
+    "why": [
+      "Numbers in the bin have exponent 3.",
+      "Incrementing the last fraction bit adds 2³ × 2⁻³ = 1."
+    ],
+    "tip": "Bias changes the encoding, not precision.",
+    "pitfall": "Fraction bits set the spacing after the exponent scale is applied.",
+    "chapter": 9
+  },
+  {
+    "subject": "coa",
+    "topic": "Addressing",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A stack grows toward lower byte addresses. SP points at the last full 8-byte slot. Starting at 4096, three pushes followed by two pops leave SP at",
+    "options": [
+      "4080",
+      "4088",
+      "4096",
+      "4104"
+    ],
+    "answer": "B",
+    "why": [
+      "Push decrements SP by 8 and pop increments it by 8.",
+      "The net effect is one push, giving 4096−8."
+    ],
+    "tip": "Cancel paired operations.",
+    "pitfall": "For this stack a push decreases the address.",
+    "chapter": 1
+  },
+  {
+    "subject": "coa",
+    "topic": "Cache mapping",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A virtually indexed physically tagged cache has 4 KiB pages and 64-byte lines. To keep all index bits inside the page offset, the maximum number of sets is",
+    "options": [
+      "16",
+      "32",
+      "64",
+      "128"
+    ],
+    "answer": "C",
+    "why": [
+      "Offset has 12 bits, of which 6 locate a line byte.",
+      "Only 6 remain for set selection, giving 64 sets."
+    ],
+    "tip": "Count lines in one page.",
+    "pitfall": "Tag bits cannot be borrowed for indexing within the page offset.",
+    "chapter": 7
+  },
+  {
+    "subject": "c",
+    "topic": "Pointers",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In C, void f(int *p,int *q){ *p+=2; *q*=*p; } If x starts at 3, what is x after f(&x,&x)?",
+    "options": [
+      "10",
+      "15",
+      "20",
+      "25"
+    ],
+    "answer": "D",
+    "why": [
+      "Both parameters alias x. The first statement stores 5.",
+      "The second squares that value, storing 25."
+    ],
+    "tip": "Track objects rather than parameter names.",
+    "pitfall": "Both updates refer to the same object.",
+    "chapter": 6
+  },
+  {
+    "subject": "c",
+    "topic": "Control flow",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In C, unsigned x=40; int k=0; while(x){ x &= x-1; ++k; } Final k?",
+    "options": [
+      "2",
+      "3",
+      "5",
+      "6"
+    ],
+    "answer": "A",
+    "why": [
+      "40 is 101000 in binary.",
+      "Each AND clears the lowest set bit, so 40 becomes 32 and then 0."
+    ],
+    "tip": "Count ones directly.",
+    "pitfall": "The loop clears a bit rather than shifting past every bit position.",
+    "chapter": 2
+  },
+  {
+    "subject": "ds",
+    "topic": "Heaps",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A binary min-heap uses one-based indices. After inserting 2 into [3,7,4,12,8,9], how many parent-child swaps occur?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "B",
+    "why": [
+      "Append at index 7, compare with 4 at index 3 and swap.",
+      "Then 2 swaps with 3 at the root. There are two upward moves."
+    ],
+    "tip": "Trace floor(i/2) from the appended position.",
+    "pitfall": "Insertion starts at the next unused array index.",
+    "chapter": 7
+  },
+  {
+    "subject": "daa",
+    "topic": "Asymptotics",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "T(n)=T(n−2)+n for even positive n with T(0)=0. What is lim T(n)/n² as even n grows?",
+    "options": [
+      "0.125",
+      "0.5",
+      "0.25",
+      "1"
+    ],
+    "answer": "C",
+    "why": [
+      "Sum 2+4+…+n to get (n/2)(n/2+1).",
+      "Dividing by n² leaves 1/4 plus a vanishing term."
+    ],
+    "tip": "There are n/2 terms, not n.",
+    "pitfall": "The recurrence skips every other integer.",
+    "chapter": 1
+  },
+  {
+    "subject": "toc",
+    "topic": "Finite automata",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A unary language accepts lengths congruent to 1 or 4 modulo 6. Minimum states of a complete DFA?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "answer": "B",
+    "why": [
+      "Both residues together mean length congruent to 1 modulo 3.",
+      "A three-state cycle suffices and the three residues need different suffixes to reach acceptance."
+    ],
+    "tip": "Reduce the period before constructing states.",
+    "pitfall": "A modulus in the description is only an upper bound on the period.",
+    "chapter": 3
+  },
+  {
+    "subject": "cd",
+    "topic": "Lexical analysis",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A lexer recognizes operators >, >>, >=, >>=, = by longest match. How many operator tokens does >>>=>>== produce?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "C",
+    "why": [
+      "The first two characters match >> since the third is >. Then >= is taken.",
+      "The tail >>= followed by = gives two more tokens. Four in total."
+    ],
+    "tip": "Inspect the next character before committing to a shorter operator.",
+    "pitfall": "The third character of the first candidate prevents the longer assignment token.",
+    "chapter": 1
+  },
+  {
+    "subject": "cd",
+    "topic": "Parsing",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "An LR parser stack has 9 grammar symbols excluding states. After two shifts and reductions with right-side lengths 3,0,2, how many grammar symbols remain?",
+    "options": [
+      "9",
+      "8",
+      "10",
+      "11"
+    ],
+    "answer": "A",
+    "why": [
+      "Shifts raise the count to 11. A reduction of length k changes the count by 1−k.",
+      "Changes −2,+1,−1 leave 9. An epsilon rule still pushes its left side."
+    ],
+    "tip": "Ignore state entries when counting symbols.",
+    "pitfall": "An empty reduction pops nothing but still pushes its head.",
+    "chapter": 4
+  },
+  {
+    "subject": "os",
+    "topic": "Scheduling",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Shortest remaining time first schedules A(0,8), B(2,3), C(3,1), where pairs are arrival and burst times. No overhead. Waiting time of A?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "B",
+    "why": [
+      "A runs until time 2. B runs for 1, C for 1 and B for 2 more.",
+      "A resumes at 6, having waited from 2 to 6. It faces no further interruptions."
+    ],
+    "tip": "All other CPU work falls inside A’s lifetime.",
+    "pitfall": "A preemption does not restart the interrupted job.",
+    "chapter": 5
+  },
+  {
+    "subject": "dbms",
+    "topic": "Dependencies",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "R(A,B,C) has A→B and B→C, with no other independent dependencies. Highest normal form among these, assuming atomic attributes?",
+    "options": [
+      "1NF only",
+      "2NF but not 3NF",
+      "3NF but not BCNF",
+      "BCNF"
+    ],
+    "answer": "B",
+    "why": [
+      "A is the sole candidate key and has no nonempty proper subset.",
+      "B→C has a nonkey determinant and nonprime right side. It violates 3NF but not 2NF."
+    ],
+    "tip": "Check partial dependence before transitive dependence.",
+    "pitfall": "A single-attribute key does not prevent a transitive dependency.",
+    "chapter": 4
+  },
+  {
+    "subject": "dbms",
+    "topic": "SQL semantics",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "R(x) holds 1,1,2,NULL and S(x) holds 1,1,3,NULL. Number of rows in R LEFT JOIN S ON R.x=S.x without duplicate elimination?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": "C",
+    "why": [
+      "Two left 1s each match two right 1s, producing four rows.",
+      "Left 2 and NULL each add one unmatched row. NULL equality is not true."
+    ],
+    "tip": "Multiply matching frequencies, then add unmatched left rows.",
+    "pitfall": "A left join retains an unmatched NULL row without matching two NULLs.",
+    "chapter": 2
+  },
+  {
+    "subject": "cn",
+    "topic": "Addressing",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A block begins at 192.0.2.64/26. Broadcast address final octet?",
+    "options": [
+      "127",
+      "126",
+      "128",
+      "191"
+    ],
+    "answer": "A",
+    "why": [
+      "Six host bits give 64 addresses starting at 64.",
+      "The final address is 64+63=127, where all host bits are one."
+    ],
+    "tip": "Subtract one from the next subnet start.",
+    "pitfall": "The subnet contains 64 addresses including both endpoints.",
+    "chapter": 5
+  },
+  {
+    "subject": "cn",
+    "topic": "Transport",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A TCP segment has sequence number 4300, 250 data bytes and FIN set, without SYN. With all previous bytes received, next cumulative ACK?",
+    "options": [
+      "4549",
+      "4550",
+      "4552",
+      "4551"
+    ],
+    "answer": "D",
+    "why": [
+      "The payload covers 4300 through 4549.",
+      "FIN consumes sequence number 4550. The next expected sequence is 4551."
+    ],
+    "tip": "Count FIN once, unlike ACK.",
+    "pitfall": "FIN advances the sequence even without extra data.",
+    "chapter": 7
+  },
+  {
+    "subject": "dm",
+    "topic": "Logic",
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which formulas are tautologies?",
+    "options": [
+      "(p ⇒ q) ∨ (q ⇒ p)",
+      "(p ∨ q) ⇒ (p ∧ q)",
+      "((p ⇒ q) ∧ p) ⇒ q",
+      "(p ⇒ q) ⇒ (q ⇒ p)"
+    ],
+    "answer": "AC",
+    "why": [
+      "Both opposite implications cannot be false simultaneously. C is modus ponens.",
+      "For B take p alone true. For D take q alone true."
+    ],
+    "tip": "Look for a single countermodel per candidate.",
+    "pitfall": "The converse of a true implication may be false.",
+    "chapter": 1
+  },
+  {
+    "subject": "dl",
+    "topic": "Boolean reduction",
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which equal the complement of a XOR b?",
+    "options": [
+      "ab + a′b′",
+      "(a+b′)(a′+b)",
+      "a′b+ab′",
+      "(a+b)(a′+b′)"
+    ],
+    "answer": "AB",
+    "why": [
+      "Equality holds on rows 00 and 11, giving A.",
+      "B excludes precisely the two unequal rows. C and D accept those unequal rows instead."
+    ],
+    "tip": "Test equal inputs first.",
+    "pitfall": "The product of sums excludes the rows that make either factor zero.",
+    "chapter": 1
+  },
+  {
+    "subject": "daa",
+    "topic": "Sorting",
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Which remain stable under the stated standard implementations?",
+    "options": [
+      "Merge sort taking left on ties",
+      "Insertion sort shifting only greater keys",
+      "Selection sort swapping the first minimum into position",
+      "Counting sort filling cumulative end positions by scanning backwards"
+    ],
+    "answer": "ABD",
+    "why": [
+      "Left-first merges and strict shifts preserve equal order. Backward placement at decreasing end positions does too.",
+      "For selection sort, 2a,2b,1 becomes 1,2b,2a, reversing a tie."
+    ],
+    "tip": "Use labelled equal keys for counterexamples.",
+    "pitfall": "Swapping distant keys can reverse equals that were never directly compared.",
+    "chapter": 3
+  },
+  {
+    "subject": "toc",
+    "topic": "Closure",
+    "marks": 1,
+    "type": "MSQ",
+    "text": "For regular languages A and B, which are necessarily regular?",
+    "options": [
+      "Reversals of words in A",
+      "All prefixes of A",
+      "Intersection of A and B",
+      "{ww : w in A} over a binary alphabet"
+    ],
+    "answer": "ABC",
+    "why": [
+      "Reverse the NFA edges and exchange boundary roles for reversal. For prefixes mark all states that can reach a final state. A product recognizes intersection.",
+      "Taking A to be all binary words gives the nonregular copy language for D."
+    ],
+    "tip": "Duplicating a word imposes equality, unlike ordinary concatenation.",
+    "pitfall": "Two concatenated copies must be identical, which ordinary concatenation does not enforce.",
+    "chapter": 4
+  },
+  {
+    "subject": "ps",
+    "topic": "Variance",
+    "marks": 1,
+    "type": "NAT",
+    "text": "A fair spinner returns −2,0,2 with equal probabilities. For 12 independent spins, variance of their sum?",
+    "options": [],
+    "answer": "32",
+    "why": [
+      "The mean is zero and second moment is (4+0+4)/3.",
+      "Independence makes the sum variance 12 × 8/3 = 32."
+    ],
+    "tip": "Add variances, not standard deviations.",
+    "pitfall": "The variance of a sum differs from the variance of the sample mean.",
+    "chapter": 6
+  },
+  {
+    "subject": "ds",
+    "topic": "Stacks",
+    "marks": 1,
+    "type": "NAT",
+    "text": "A postfix evaluator starts empty. What is its maximum stack size for “a b c * d e + / + f −” with binary operators?",
+    "options": [],
+    "answer": "4",
+    "why": [
+      "Stack sizes through the first product are 1,2,3,2.",
+      "Pushing d and e reaches 4. The remaining sizes are 3,2,1,2,1."
+    ],
+    "tip": "Each binary operator reduces size by one.",
+    "pitfall": "The maximum can occur before the final series of reductions.",
+    "chapter": 2
+  },
+  {
+    "subject": "os",
+    "topic": "Synchronization",
+    "marks": 1,
+    "type": "NAT",
+    "text": "A bounded buffer of capacity 9 uses empty and full semaphores. A producer has decremented empty but has not yet inserted. A consumer has decremented full but has not yet removed. No other operation is in progress. If full now equals 3, what is empty?",
+    "options": [],
+    "answer": "4",
+    "why": [
+      "Four items physically remain since one full slot is reserved.",
+      "Five spaces physically remain but the producer reserved one, leaving empty=4."
+    ],
+    "tip": "Subtract both in-flight reservations from the semaphore sum.",
+    "pitfall": "Both semaphore reservations exist before either physical buffer change.",
+    "chapter": 3
+  },
+  {
+    "subject": "dl",
+    "topic": "Sequential logic",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A Moore detector outputs 1 precisely when the binary prefix read so far ends in 101, allowing overlaps. Minimum number of states including the initial state?",
+    "options": [
+      "2",
+      "3",
+      "5",
+      "4"
+    ],
+    "answer": "D",
+    "why": [
+      "Track the longest suffix that is a prefix of 101, of length 0,1,2 or 3.",
+      "Length 3 differs by output. Appending 1 distinguishes 2 from 0 and 1, and appending 01 separates 1 from 0."
+    ],
+    "tip": "A Moore machine needs an accepting output state.",
+    "pitfall": "An overlap can reuse the suffix 1 after a match.",
+    "chapter": 6
+  },
+  {
+    "subject": "dl",
+    "topic": "Combinational design",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "An unsigned 4-bit adder receives X and its bit reversal. How many of the 16 possible X produce a carry out?",
+    "options": [
+      "6",
+      "4",
+      "8",
+      "10"
+    ],
+    "answer": "A",
+    "why": [
+      "Complementing all bits of X also complements its reversal. Paired sums add to 30.",
+      "Sum 15 would require 9 times the outer-bit sum plus 6 times the inner-bit sum to equal 15, so each pair must contain one 1. There are four ties. Of the remaining 12 inputs half exceed 15."
+    ],
+    "tip": "Exclude ties before halving.",
+    "pitfall": "Sums equal to fifteen are not carries and pair with other ties.",
+    "chapter": 8
+  },
+  {
+    "subject": "coa",
+    "topic": "Cache mapping",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A cold fully associative cache holds three blocks. Which policies produce exactly 5 misses for A,B,C,A,D,A,B? Assume optimal means minimum misses with full foresight.",
+    "options": [
+      "FIFO only",
+      "LRU only",
+      "FIFO and LRU",
+      "Optimal only"
+    ],
+    "answer": "B",
+    "why": [
+      "FIFO evicts A then B then C after the initial fills, for six misses.",
+      "LRU evicts B on D, hits A and misses B, giving five. Optimal evicts C on D and misses only four times."
+    ],
+    "tip": "A hit changes LRU but leaves FIFO order unchanged.",
+    "pitfall": "The second reference to A updates recency but not arrival order.",
+    "chapter": 7
+  },
+  {
+    "subject": "daa",
+    "topic": "Topological ordering",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A DAG on a,b,c,d,e has edges a→c,b→c,b→d,c→e,d→e. How many topological orders?",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "5"
+    ],
+    "answer": "D",
+    "why": [
+      "e must be last. Starting with a forces b next and then either order of c,d.",
+      "Starting with b leaves a,c,d subject only to a before c, giving three orders. Total five."
+    ],
+    "tip": "Branch only on the first available zero-indegree vertex.",
+    "pitfall": "After starting with b, d can occur even before a.",
+    "chapter": 8
+  },
+  {
+    "subject": "daa",
+    "topic": "Dynamic programming",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Strings ABCBD and BACDB have what longest common subsequence length?",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "answer": "A",
+    "why": [
+      "ACD occurs in both. For length four the first string gives BCBD,ACBD,ABBD,ABCD,ABCB by one deletion.",
+      "The second gives ACDB,BCDB,BADB,BACB,BACD. No lists intersect, ruling out length four or five."
+    ],
+    "tip": "For short strings, rule out a length just below full length via deletions.",
+    "pitfall": "A subsequence can skip positions but cannot exchange the last two letters.",
+    "chapter": 7
+  },
+  {
+    "subject": "cd",
+    "topic": "Translation",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "P lexically encloses siblings Q and R. Q encloses S. There are no displays or cached links. An activation of S directly calls S recursively once. This second S calls R. Inside R a nonlocal variable declared in P is read. Count static-link traversals in total to set up these two calls and access the variable. Count one traversal per link followed, none for storing a link.",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "D",
+    "why": [
+      "To call another S, the first S follows one link to Q, the lexical parent shared by both activations.",
+      "The second S links directly to Q. To call R it follows two links, S to Q and Q to P.",
+      "R accesses P by one more traversal. Total 1+2+1=4."
+    ],
+    "tip": "Write the lexical parent of every callee before following links.",
+    "pitfall": "The recursive caller is a dynamic predecessor, not the lexical parent of the recursive activation.",
+    "chapter": 6
+  },
+  {
+    "subject": "dbms",
+    "topic": "Transactions",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A schedule contains r1(A),r2(B),w1(B),w3(C),r2(C),w1(A). Which serial orders are conflict equivalent?",
+    "options": [
+      "T1,T2,T3",
+      "T3,T1,T2",
+      "T3,T2,T1",
+      "T2,T1,T3"
+    ],
+    "answer": "C",
+    "why": [
+      "On B the read of T2 precedes T1’s write. On C the write of T3 precedes T2’s read.",
+      "Thus 3→2→1 is mandatory. A is private to T1 and adds nothing."
+    ],
+    "tip": "Ignore conflicts within a single transaction.",
+    "pitfall": "The only two inter-transaction conflicts involve different items.",
+    "chapter": 7
+  },
+  {
+    "subject": "dm",
+    "topic": "Graph colouring",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "A cycle of length 6 gains the edge joining vertices 1 and 4 in cyclic numbering. Which hold?",
+    "options": [
+      "It is bipartite",
+      "It has exactly three perfect matchings",
+      "It has a bridge",
+      "Its minimum vertex cover has size 3"
+    ],
+    "answer": "ABD",
+    "why": [
+      "The new edge crosses the alternating partition. The cycle already puts every old edge on a cycle and the chord lies on one too.",
+      "Two perfect matchings avoid the chord and one uses it. A matching requires three cover vertices and one part suffices."
+    ],
+    "tip": "Separate matchings by chord use.",
+    "pitfall": "A perfect matching can use the chord and match the two remaining paths.",
+    "chapter": 9
+  },
+  {
+    "subject": "la",
+    "topic": "Linear systems",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let A be real 5 × 3 of rank 2. Which are always true?",
+    "options": [
+      "AᵀA has nullity 1",
+      "AAᵀ has rank 3",
+      "AᵀAx=Aᵀb is consistent for every real five-vector b",
+      "Ax=0 has only the zero solution"
+    ],
+    "answer": "AC",
+    "why": [
+      "The identity xᵀAᵀAx=‖Ax‖² gives equal kernels, so AᵀA has rank 2 and nullity 1.",
+      "Its column space lies in that of Aᵀ and has equal dimension. Thus Aᵀb is always reachable. AAᵀ also has rank 2."
+    ],
+    "tip": "Use equal kernels rather than multiplying dimensions.",
+    "pitfall": "Full column rank would be required for a trivial kernel.",
+    "chapter": 2
+  },
+  {
+    "subject": "c",
+    "topic": "Arrays",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "In C, int a[4]={1,3,5,7}; for(int i=1;i<4;i++) a[i]+=a[i-1]; for(int i=2;i>=0;i--) a[i]=a[i+1]-a[i]; Which hold at exit?",
+    "options": [
+      "a[0]==3",
+      "a[1]==3",
+      "a[2]==7",
+      "a[3]==16"
+    ],
+    "answer": "BCD",
+    "why": [
+      "The first loop builds [1,4,9,16].",
+      "The reverse loop writes 7, then 7−4=3, then 3−1=2. Index 3 stays at 16."
+    ],
+    "tip": "Use the overwritten neighbour on each reverse step.",
+    "pitfall": "The second loop reads the already updated element on its right.",
+    "chapter": 5
+  },
+  {
+    "subject": "daa",
+    "topic": "Hashing",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "A table has slots 0 through 15. A probe starting at 3 uses (3+i²) mod 16 for i=0,1,… . Which slots can be reached?",
+    "options": [
+      "3",
+      "4",
+      "7",
+      "11"
+    ],
+    "answer": "ABC",
+    "why": [
+      "Squares modulo 16 run through 0,1,4,9 before repeating values by symmetry.",
+      "Adding 3 gives 3,4,7,12. Slot 11 would require residue 8."
+    ],
+    "tip": "List square residues only through i=8.",
+    "pitfall": "A quadratic probe sequence need not reach every slot.",
+    "chapter": 4
+  },
+  {
+    "subject": "toc",
+    "topic": "Language classes",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "A logger writes a block of a symbols for arrivals and then b symbols for departures. For nonnegative block lengths i and j, which filters on aⁱbʲ yield context-free languages?",
+    "options": [
+      "j=2i+1",
+      "i≤j≤2i",
+      "i=j and i is prime",
+      "i−j is divisible by 5"
+    ],
+    "answer": "ABD",
+    "why": [
+      "For A a PDA can push twice per arrival and allow one final extra departure. For B it nondeterministically pushes one or two symbols per arrival, realizing every integer in the interval.",
+      "For C erasing b would yield unary prime lengths. Unary CFLs are regular, but primes are not ultimately periodic. For D a DFA tracks the difference modulo five."
+    ],
+    "tip": "Use a finite counter for a fixed modulus, and variable stack pushes for an interval.",
+    "pitfall": "A finite modulus condition differs from a prime-length constraint.",
+    "chapter": 7
+  },
+  {
+    "subject": "toc",
+    "topic": "Decidability",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Given a CFG G and a DFA D over the same alphabet, which are decidable?",
+    "options": [
+      "L(G) is empty",
+      "L(G) is contained in L(D)",
+      "L(D) is contained in L(G)",
+      "L(G) ∩ L(D) is empty"
+    ],
+    "answer": "ABD",
+    "why": [
+      "Mark productive nonterminals for CFG emptiness. Intersection with a regular language is effectively context-free.",
+      "For B intersect G with the complement of D. Reversing inclusion would decide CFG universality by taking D universal."
+    ],
+    "tip": "Complement the DFA, never assume effective CFG complement.",
+    "pitfall": "Language inclusion is sensitive to which operand is regular.",
+    "chapter": 10
+  },
+  {
+    "subject": "cd",
+    "topic": "Data flow",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "A flow graph has entry A, edges A→B,A→C,B→D,C→D,D→E,E→D,D→F. Which statements hold?",
+    "options": [
+      "D dominates E",
+      "B dominates D",
+      "E→D is a back edge under the dominance criterion",
+      "D immediately dominates F"
+    ],
+    "answer": "ACD",
+    "why": [
+      "Every route to E or F first passes D, and F has only predecessor D.",
+      "C offers a path avoiding B. E returns to its dominator D, which meets the back-edge definition."
+    ],
+    "tip": "Test dominance using all entry paths.",
+    "pitfall": "A path through C bypasses B even though both can reach D.",
+    "chapter": 8
+  },
+  {
+    "subject": "os",
+    "topic": "Deadlocks",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Resources X,Y have totals (4,4). P,Q,R hold (1,1),(1,2),(1,0) and have remaining needs (1,2),(2,0),(0,1). Which statements hold under the safety test?",
+    "options": [
+      "Initially only R can finish",
+      "After R, Q can finish",
+      "P can finish first",
+      "The state is safe"
+    ],
+    "answer": "ABD",
+    "why": [
+      "Available (1,1) permits only R. Releasing its allocation gives (2,1).",
+      "Q can now finish and release (1,2), giving (3,3) for P. The sequence R,Q,P proves safety."
+    ],
+    "tip": "Compare both coordinates, never just the total.",
+    "pitfall": "An excess of X cannot compensate for a shortage of Y.",
+    "chapter": 4
+  },
+  {
+    "subject": "dbms",
+    "topic": "Relational design",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "R(A,B,C) with AB→C and C→B is decomposed into CB and AC. Which hold?",
+    "options": [
+      "The join is lossless",
+      "The decomposition preserves AB→C",
+      "Both components are BCNF",
+      "The original relation is in 3NF"
+    ],
+    "answer": "ACD",
+    "why": [
+      "Shared C determines CB, making the join lossless. CB has key C and AC has no nontrivial projected dependency.",
+      "Local dependencies cannot derive C from AB. Original keys AB and AC make all attributes prime, ensuring 3NF."
+    ],
+    "tip": "Test preservation using only projected dependencies.",
+    "pitfall": "A lossless decomposition need not preserve every original dependency.",
+    "chapter": 4
+  },
+  {
+    "subject": "dm",
+    "topic": "Counting",
+    "marks": 2,
+    "type": "NAT",
+    "text": "Binary strings of length 9 have exactly three maximal runs of ones and exactly four ones. How many are there?",
+    "options": [],
+    "answer": "60",
+    "why": [
+      "Split four ones into three positive runs in C(3,2)=3 ways.",
+      "Reserve two internal separating zeros. Distribute three spare zeros among four gaps in C(6,3)=20 ways. Multiply."
+    ],
+    "tip": "Endpoints may have zero padding.",
+    "pitfall": "Only interior gaps must contain at least one zero.",
+    "chapter": 10
+  },
+  {
+    "subject": "calc",
+    "topic": "Extrema",
+    "marks": 2,
+    "type": "NAT",
+    "text": "At which real x is ∫ from x to x+2 of (t−3)² dt minimized?",
+    "options": [],
+    "answer": "2",
+    "why": [
+      "Differentiate both moving endpoints to get (x−1)²−(x−3)²=4x−8.",
+      "The zero at 2 is a minimum because the derivative increases through zero."
+    ],
+    "tip": "Centre the interval at the parabola’s vertex.",
+    "pitfall": "The lower endpoint contributes a negative derivative term.",
+    "chapter": 4
+  },
+  {
+    "subject": "coa",
+    "topic": "Pipelines",
+    "marks": 2,
+    "type": "NAT",
+    "text": "A nonpipelined instruction takes 900 ps. A four-stage pipeline uses logic delays 180,240,150,230 ps with register overhead 20 ps per stage. With no stalls, smallest batch size for strictly more than 3× speedup?",
+    "options": [],
+    "answer": "20",
+    "why": [
+      "Pipeline period is 260 ps and n instructions take (n+3) cycles.",
+      "900n > 780(n+3) reduces to n > 19.5, so 20 is minimal."
+    ],
+    "tip": "Use the slowest stage and include fill time.",
+    "pitfall": "The strict speedup threshold must include three pipeline fill cycles.",
+    "chapter": 4
+  },
+  {
+    "subject": "coa",
+    "topic": "Control store",
+    "marks": 2,
+    "type": "NAT",
+    "text": "A control store has 512 microwords. Each encodes one of 24 ALU actions, one of 9 bus sources, any subset of 6 independent enables and an explicit next address. Using separate minimal fixed fields, total size in bits?",
+    "options": [],
+    "answer": "12288",
+    "why": [
+      "Field widths are 5,4,6 and 9 respectively.",
+      "A word uses 24 bits so 512 words need 12,288 bits."
+    ],
+    "tip": "Independent enables require one bit each.",
+    "pitfall": "A subset of enables requires six independent choices.",
+    "chapter": 2
+  },
+  {
+    "subject": "c",
+    "topic": "Recursion",
+    "marks": 2,
+    "type": "NAT",
+    "text": "C function void g(int n,int *s){ if(!n)return; *s+=n; g(n-1,s); *s-=n/2; } If x initially equals 1, what is x after g(6,&x)?",
+    "options": [],
+    "answer": "13",
+    "why": [
+      "Descent adds 6+5+4+3+2+1=21.",
+      "Unwinding subtracts 0+1+1+2+2+3=9, leaving 1+21−9=13."
+    ],
+    "tip": "Apply integer division to each term before summing.",
+    "pitfall": "Summing integer quotients differs from dividing the sum once.",
+    "chapter": 4
+  },
+  {
+    "subject": "ds",
+    "topic": "Trees",
+    "marks": 2,
+    "type": "NAT",
+    "text": "How many insertion permutations of keys 1 through 7 yield a perfectly balanced BST with all leaves at depth 2?",
+    "options": [],
+    "answer": "80",
+    "why": [
+      "Root 4 must appear first. Interleave the two size-three subsequences in C(6,3)=20 ways.",
+      "Each subtree must have its middle key first and allows two orders of the remaining keys. Product 20×2×2."
+    ],
+    "tip": "Interleaving preserves relative order inside each subtree.",
+    "pitfall": "A correct root alone does not ensure balanced subtrees.",
+    "chapter": 6
+  },
+  {
+    "subject": "daa",
+    "topic": "Greedy choice",
+    "marks": 2,
+    "type": "NAT",
+    "text": "Prefix-free binary coding of six symbols with frequencies 3,4,5,6,8,10 minimizes weighted path length. Minimum number of bits for one batch containing those counts?",
+    "options": [],
+    "answer": "90",
+    "why": [
+      "Huffman combines 3+4=7, 5+6=11, 7+8=15.",
+      "Then 10+11=21 and 15+21=36. The merge costs total 90, equal to the weighted path length."
+    ],
+    "tip": "Sum merge weights instead of drawing codewords.",
+    "pitfall": "Only the two smallest current weights should be combined.",
+    "chapter": 6
+  },
+  {
+    "subject": "toc",
+    "topic": "Grammars",
+    "marks": 2,
+    "type": "NAT",
+    "text": "Grammar S → aS or Sb or ab. How many distinct parse trees yield aaaabbb?",
+    "options": [],
+    "answer": "10",
+    "why": [
+      "The base contributes one a and one b. Three extra a layers and two extra b layers are needed.",
+      "The order of these five unary recursive choices fixes the tree, giving C(5,2)=10."
+    ],
+    "tip": "The terminal order stays fixed even as recursion order changes.",
+    "pitfall": "The compulsory base production consumes one of each symbol.",
+    "chapter": 5
+  },
+  {
+    "subject": "os",
+    "topic": "Paging",
+    "marks": 2,
+    "type": "NAT",
+    "text": "An LRU pager with three empty frames handles W1,R2,R3,R1,W4,R2,R1,W5,R2,R4, where W dirties a page and R preserves its dirty bit. No background cleaning or final flush occurs. A fault costs 5 units plus 3 per dirty eviction. Total cost?",
+    "options": [],
+    "answer": "41",
+    "why": [
+      "The first three references fault. R1 refreshes 1, so W4 evicts clean 2 and R2 evicts clean 3. R1 then hits.",
+      "W5 evicts dirty 4. R2 refreshes 2, then R4 evicts dirty 1. This gives seven faults and two writebacks.",
+      "The cost is 7×5 + 2×3 = 41. Dirty page 5 remains resident."
+    ],
+    "tip": "Keep dirty flags separate from recency order.",
+    "pitfall": "A dirty page still in memory incurs no writeback in this model.",
+    "chapter": 7
+  },
+  {
+    "subject": "os",
+    "topic": "File systems",
+    "marks": 2,
+    "type": "NAT",
+    "text": "On a 1 TiB volume with 4 KiB blocks, a level-zero bitmap has one bit per volume block, including metadata. Each summary bitmap has one bit per block of the preceding bitmap. Add summary levels until a bitmap fits within one block. How many blocks do all bitmap levels occupy together?",
+    "options": [],
+    "answer": "8193",
+    "why": [
+      "There are 2²⁸ volume blocks. A bitmap block contains 2¹⁵ bits, so the lowest level occupies 2¹³=8192 blocks.",
+      "A single summary block suffices for 8192 bits. Add it once for a total of 8193 blocks."
+    ],
+    "tip": "Compare bits per block with the preceding level’s block count.",
+    "pitfall": "The lowest bitmap itself has a summary stored separately.",
+    "chapter": 9
+  },
+  {
+    "subject": "dbms",
+    "topic": "Indexes",
+    "marks": 2,
+    "type": "NAT",
+    "text": "A sorted file has 12,000 blocks with 50 distinct consecutive keys per block. A sparse primary index locates the starting block. A range spans 127 consecutive existing keys starting at the 43rd record of a block. Data blocks touched?",
+    "options": [],
+    "answer": "4",
+    "why": [
+      "Eight records remain in the first block including position 43.",
+      "The remaining 119 need three blocks. Total four."
+    ],
+    "tip": "Use ceiling((42+127)/50) to incorporate the initial offset.",
+    "pitfall": "The starting block is already partly occupied by earlier keys.",
+    "chapter": 6
+  },
+  {
+    "subject": "cn",
+    "topic": "Medium access",
+    "marks": 2,
+    "type": "NAT",
+    "text": "A shared 100 Mb/s half-duplex CSMA/CD link has maximum one-way propagation including repeaters of 3.2 μs. Ignoring all other delays and overhead, minimum whole frame bytes to permit collision detection?",
+    "options": [],
+    "answer": "80",
+    "why": [
+      "A far-end collision can require 6.4 μs to return.",
+      "At 100 bits/μs this requires 640 bits, or 80 bytes."
+    ],
+    "tip": "Use round-trip propagation, not one way.",
+    "pitfall": "A collision can be detected near the end of a full round trip.",
+    "chapter": 3
+  },
+  {
+    "subject": "cn",
+    "topic": "Routing",
+    "marks": 2,
+    "type": "NAT",
+    "text": "Undirected link costs are AB=2, AC=6, BC=1, BD=5, CD=2, DE=1, CE=6. If BC fails and routing reconverges, by how much does shortest A-to-E cost increase?",
+    "options": [],
+    "answer": "2",
+    "why": [
+      "Initially A-B-C-D-E costs 2+1+2+1=6.",
+      "Without BC the path A-B-D-E costs 8, beating A-C-D-E at 9 and A-C-E at 12. Increase is 2."
+    ],
+    "tip": "Recompute from both neighbours of A.",
+    "pitfall": "Simply removing the failed path misses a cheaper alternative via B.",
+    "chapter": 4
+  },
+  {
+    "subject": "cn",
+    "topic": "Sliding windows",
+    "marks": 2,
+    "type": "NAT",
+    "text": "A sender transmits fixed 1000-byte frames on a 40 Mb/s link with one-way propagation 4 ms. ACK transmission is negligible and ACK is sent when a complete frame arrives. Minimum sender window in frames to keep the link continuously busy without loss?",
+    "options": [],
+    "answer": "41",
+    "why": [
+      "One frame takes 0.2 ms. The first ACK arrives 8.2 ms after transmission starts.",
+      "The sender needs at least 8.2/0.2=41 frames in its window to avoid idle time."
+    ],
+    "tip": "Add one serialization interval to round-trip propagation.",
+    "pitfall": "The receiver waits for the last data bit before sending its ACK.",
+    "chapter": 7
+  }
+]

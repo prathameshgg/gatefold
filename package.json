@@ -14,6 +14,7 @@
     "test:mobile": "node tests/mobile.mjs",
     "test:sync": "node tests/sync.mjs",
     "test:trends": "node tests/trends.mjs",
+    "test:mocks": "node tests/mocks.mjs",
     "test:revision": "node tests/revision.mjs",
     "test:planner": "node tests/planner.mjs"
   },

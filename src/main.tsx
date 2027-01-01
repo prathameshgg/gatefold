@@ -1,3 +1,4 @@
+import { Mocks } from "./mocks/Mocks";
 import { Revision } from "./Revision";
 import { Planner } from "./Planner";
 import { Trends } from "./Trends";
@@ -14,6 +15,7 @@ import { createRoot } from "react-dom/client";
 import { useState, useEffect, useSyncExternalStore } from "react";
 import {
   ScanSearch,
+  ClipboardList,
   LayoutDashboard,
   CalendarDays,
   ChartColumnDecreasing,
@@ -80,6 +82,7 @@ const links = [
   ["overview", "Overview", LayoutDashboard],
   ["planner", "Study planner", CalendarDays],
   ["revision", "Adaptive revision", ScanSearch],
+  ["mocks", "Mock tests", ClipboardList],
   ["chapters", "Chapters", BookOpen],
   ["practice", "Practice", PlayCircle],
   ["wrong", "Wrong answers", CircleX],
@@ -284,8 +287,8 @@ function App() {
             <small>Available subjects</small>
           </div>
         )}
-        <nav>{links.slice(0, 9).map(item)}</nav>
-        <nav className="lower">{links.slice(9).map(item)}</nav>
+        <nav>{links.slice(0, 10).map(item)}</nav>
+        <nav className="lower">{links.slice(10).map(item)}</nav>
       </aside>
       <div className="workspace" inert={compact && open}>
         <header>
@@ -343,6 +346,8 @@ function App() {
             />
           ) : page === "wrong" ? (
             <Wrong {...props} />
+          ) : page === "mocks" ? (
+            <Mocks arg={arg} />
           ) : page === "revision" ? (
             <Revision p={p} anchor={arg} key={hash} />
           ) : page === "planner" ? (

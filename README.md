@@ -12,6 +12,21 @@
 | --- | --- | --- |
 | 1,731 scored entries across 15 subjects | 27 CS papers from 2010–2026 | 1,098 single-choice · 168 multiple-select · 465 numerical |
 
+## Sit a full GATE CS mock
+
+[Mock tests](https://gatefold.surge.sh/#mocks) includes three original 180-minute papers with 65 questions each. Each paper allocates 15 marks to General Aptitude, 13 to Engineering Mathematics and 72 to core CS. The blueprint follows the [GATE 2027 pattern](https://gate2027.iitm.ac.in/question_paper_pattern) and [CS syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf).
+
+| Paper | MCQ | MSQ | NAT | Total marks |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 33 | 15 | 17 | 100 |
+| 2 | 34 | 14 | 17 | 100 |
+| 3 | 35 | 13 | 17 | 100 |
+
+- **During a sitting** the [exam engine](src/mocks/engine.ts) saves responses, flags, navigation and a fixed deadline locally. Reloading preserves the deadline. When closed, the browser finalizes an expired sitting on reopening. Use one tab and keep your device clock accurate.
+- **After submission** inspect each answer, derivation, pitfall and shortcut. Ranked practice recommendations link directly to chapter notes and question sets. The dashboard compares the latest sitting of each paper while retaining earlier reports.
+- **Interpreting results** accuracy is correct answers divided by attempts. Time includes time away from an open question. Mistake categories are inferred. The illustrative percentile assumes a logistic distribution with median 35 and scale 9 and has no measured cohort behind it.
+- **Privacy** mock history stays in this browser profile. It is separate from practice exports, device sync and the historical question bank. Clearing site data removes mock history. This is a self-assessment tool with client-side scoring.
+
 ## Where do the marks come from?
 
 [Exam trends](https://gatefold.surge.sh/#trends) ranks 15 subjects, 135 chapters and 263 recurring topics by question count or printed marks. The distinction matters. Vocabulary and Idioms appeared 37 times for 39 marks, while Virtual Memory appeared 31 times for 54 marks.
@@ -85,6 +100,7 @@ For a production preview with offline caching, run `npm run build` followed by `
 | `npm run test:browser` | Practice, retries, analytics, persistence and backup restoration |
 | `npm run test:mobile` | Touch navigation and responsive layouts across all subjects |
 | `npm run test:sync` | Two isolated browser profiles, offline edits, conflicting writes and corrupt remote data against a simulated GitHub API |
+| `npm run test:mocks` | Three papers, answer editing, flags, reloads, expiry, reports and cross-paper comparisons |
 | `npm run test:revision` | Diagnostic, repeated error, offline retry, correction and next-day review |
 | `npm run test:planner` | Session countdown, study sets, cross-tab progress and responsive layouts |
 | `npm run test:trends` | Ranking controls, matrix filters, deep links and responsive layouts |

@@ -1,0 +1,1285 @@
+[
+  {
+    "subject": "ga",
+    "topic": "Usage",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "The panel found the pilot promising, ____ too small to warrant a rollout. Choose the most appropriate connector.",
+    "options": [
+      "albeit",
+      "therefore",
+      "unless",
+      "lest"
+    ],
+    "answer": "A",
+    "why": [
+      "The second description qualifies the favourable first one.",
+      "Albeit means although and can introduce an adjective phrase here."
+    ],
+    "tip": "Look for concession, not consequence.",
+    "pitfall": "Treating the second clause as a result reverses the writer’s qualification.",
+    "chapter": 1
+  },
+  {
+    "subject": "ga",
+    "topic": "Inference",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Only calibrated meters enter the lab. Some borrowed meters enter it. Which follows?",
+    "options": [
+      "Every borrowed meter is calibrated",
+      "Some calibrated meters are borrowed",
+      "Only borrowed meters enter",
+      "Some borrowed meters are uncalibrated"
+    ],
+    "answer": "B",
+    "why": [
+      "Entry implies calibration.",
+      "The borrowed meter witnessing the second premise therefore belongs to both groups."
+    ],
+    "tip": "Only introduces a necessary condition.",
+    "pitfall": "Reversing the entry rule makes calibration sufficient for admission.",
+    "chapter": 9
+  },
+  {
+    "subject": "ga",
+    "topic": "Ratios",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A shop reduces pack weight by 20% and raises price per pack by 8%. Percentage increase in price per gram?",
+    "options": [
+      "28",
+      "30",
+      "35",
+      "40"
+    ],
+    "answer": "C",
+    "why": [
+      "Normalize both original quantities to 100.",
+      "The new unit price is 108/80 = 1.35 times the original."
+    ],
+    "tip": "Divide the two growth factors.",
+    "pitfall": "Adding the price and weight percentages uses different bases.",
+    "chapter": 4
+  },
+  {
+    "subject": "ga",
+    "topic": "Spatial reasoning",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A square sheet is folded in half vertically and then horizontally. One hole is punched through the folded packet on the second crease, away from the first crease and edges. How many distinct holes after unfolding?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "B",
+    "why": [
+      "Reflection across the second crease fixes the punch.",
+      "Across the first crease it generates one different point."
+    ],
+    "tip": "Count reflections that change position.",
+    "pitfall": "A punch lying on a crease does not double across that crease.",
+    "chapter": 11
+  },
+  {
+    "subject": "ga",
+    "topic": "Word meaning",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A finding that is tenable but not conclusive is best described as",
+    "options": [
+      "indefensible",
+      "decisive",
+      "irrelevant",
+      "defensible"
+    ],
+    "answer": "D",
+    "why": [
+      "Tenable means capable of being maintained under criticism.",
+      "Lack of final proof rules out decisive without implying falsehood."
+    ],
+    "tip": "Separate plausibility from proof.",
+    "pitfall": "A claim can be supported without being proved.",
+    "chapter": 2
+  },
+  {
+    "subject": "ga",
+    "topic": "Data interpretation",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A and B processed 120 and 80 requests, rejecting 10% and 25% respectively. On appeal one quarter of all rejections were reversed. What percentage of all requests were finally accepted?",
+    "options": [
+      "84",
+      "86",
+      "88",
+      "92"
+    ],
+    "answer": "C",
+    "why": [
+      "Initial rejections total 12 + 20 = 32.",
+      "Only 24 remain rejected, so 176 of 200 are accepted."
+    ],
+    "tip": "Weight the rates by volumes before combining.",
+    "pitfall": "Averaging the rejection percentages gives the smaller team too much weight.",
+    "chapter": 8
+  },
+  {
+    "subject": "ga",
+    "topic": "Ordering",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Five talks P,Q,R,S,T occupy distinct consecutive slots. Q immediately follows P, S precedes P, and exactly two talks lie between R and S. If T is last, which talk is second?",
+    "options": [
+      "P",
+      "Q",
+      "R",
+      "S"
+    ],
+    "answer": "A",
+    "why": [
+      "R and S must occupy slots 1 and 4 since slot 5 is taken.",
+      "S needs room for PQ after it, so S is first and PQ fill 2 and 3."
+    ],
+    "tip": "Place the widest separation first.",
+    "pitfall": "The gap of two intervening talks means a distance of three slots.",
+    "chapter": 9
+  },
+  {
+    "subject": "ga",
+    "topic": "Rates",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A scans a file in 12 minutes and B in 18. They scan disjoint parts together for 4 minutes. A then stops and B runs at twice its usual rate. Total minutes to finish?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": "C",
+    "why": [
+      "Together they finish 4(1/12 + 1/18) = 5/9.",
+      "At 1/9 per minute B needs 4 more minutes, giving 8 total."
+    ],
+    "tip": "Subtract completed work before changing rates.",
+    "pitfall": "The second phase uses B’s accelerated rate alone.",
+    "chapter": 4
+  },
+  {
+    "subject": "ga",
+    "topic": "Counting",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Four distinct badges are distributed to three named desks. Every desk must receive a badge. How many assignments?",
+    "options": [
+      "18",
+      "24",
+      "30",
+      "36"
+    ],
+    "answer": "D",
+    "why": [
+      "Occupancies must be 2,1,1.",
+      "Choose the double desk in 3 ways, its pair in 6 and distribute the rest in 2 ways."
+    ],
+    "tip": "A single forced occupancy pattern avoids inclusion–exclusion.",
+    "pitfall": "The desk with two badges is also a choice.",
+    "chapter": 7
+  },
+  {
+    "subject": "ga",
+    "topic": "Critical reading",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "After a city moved ticket sales online, the average wait at staffed counters fell. At the same time the city doubled counter staffing. Which conclusion is justified solely by these observations?",
+    "options": [
+      "Online sales alone reduced waits",
+      "Staffing had no effect",
+      "The contribution of online sales is not isolated",
+      "Total passenger demand declined"
+    ],
+    "answer": "C",
+    "why": [
+      "Both the service channel and staffing changed.",
+      "The before–after difference cannot distinguish their effects without a comparison holding one fixed."
+    ],
+    "tip": "Check for simultaneous interventions.",
+    "pitfall": "Counter staffing is a confounding factor.",
+    "chapter": 3
+  },
+  {
+    "subject": "dm",
+    "topic": "Orders",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In divisibility on positive divisors of 72, how many elements cover 2?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "B",
+    "why": [
+      "A cover multiplies by exactly one prime without leaving the set.",
+      "Both 2 and 3 can multiply 2, giving 4 and 6."
+    ],
+    "tip": "Factor the quotient 72/2 and count distinct primes.",
+    "pitfall": "Higher multiples may have intermediate divisors.",
+    "chapter": 5
+  },
+  {
+    "subject": "la",
+    "topic": "Eigenvalues",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A real 3 × 3 matrix A satisfies A² = 5A and has trace 10. Its rank is",
+    "options": [
+      "0",
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": "D",
+    "why": [
+      "The annihilating polynomial has distinct roots 0 and 5, so A is diagonalizable.",
+      "Trace forces two eigenvalues equal to 5. They give rank 2."
+    ],
+    "tip": "Scale by 1/5 to obtain a projection.",
+    "pitfall": "Trace counts eigenvalues with their values, not just their number.",
+    "chapter": 5
+  },
+  {
+    "subject": "ps",
+    "topic": "Conditional probability",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Two fair dice are rolled. Given that their sum is divisible by 5, probability that they match is",
+    "options": [
+      "1/6",
+      "1/7",
+      "1/4",
+      "2/7"
+    ],
+    "answer": "B",
+    "why": [
+      "Sums 5 and 10 have four and three ordered outcomes.",
+      "Only (5,5) matches, leaving one of seven."
+    ],
+    "tip": "Count ordered outcomes, not sums.",
+    "pitfall": "The two admissible sums are not equally likely.",
+    "chapter": 3
+  },
+  {
+    "subject": "dl",
+    "topic": "Boolean reduction",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "For bits a,b,c, F=(a XOR b) AND (b XOR c). How many input rows give F=1?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "answer": "A",
+    "why": [
+      "Both neighbours of b must differ from it.",
+      "Once b is chosen, a and c are forced. This gives 010 and 101."
+    ],
+    "tip": "Choose the shared variable first.",
+    "pitfall": "The shared bit prevents treating both XOR outputs as independent choices of inputs.",
+    "chapter": 1
+  },
+  {
+    "subject": "coa",
+    "topic": "Addressing",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A byte-addressed CPU fetches a 4-byte branch at 0x140. The signed 8-bit displacement FC hex counts 4-byte words relative to the next instruction. Target in hex?",
+    "options": [
+      "130",
+      "134",
+      "140",
+      "144"
+    ],
+    "answer": "B",
+    "why": [
+      "Next PC is 144 hex. FC encodes −4 words, or −16 bytes.",
+      "Subtract 10 hex from 144 hex to get 134 hex."
+    ],
+    "tip": "Sign-extend before scaling.",
+    "pitfall": "The branch base is the next PC and the offset is signed.",
+    "chapter": 1
+  },
+  {
+    "subject": "coa",
+    "topic": "Cache mapping",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A 32 KiB four-way cache with 64-byte lines and 36-bit byte addresses has how many tag bits per line?",
+    "options": [
+      "21",
+      "22",
+      "23",
+      "25"
+    ],
+    "answer": "C",
+    "why": [
+      "There are 512 lines grouped into 128 sets.",
+      "Subtract 7 set and 6 offset bits from 36 to obtain 23."
+    ],
+    "tip": "Divide capacity by associativity to get the indexed byte span.",
+    "pitfall": "Ways do not add index bits.",
+    "chapter": 7
+  },
+  {
+    "subject": "c",
+    "topic": "Pointers",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In C, int a[]={3,5,7,9}, *p=a+1; p[1]+=*p; What is a[2]?",
+    "options": [
+      "5",
+      "7",
+      "10",
+      "12"
+    ],
+    "answer": "D",
+    "why": [
+      "p points to a[1], holding 5.",
+      "p[1] aliases a[2], so the stored value becomes 7+5."
+    ],
+    "tip": "Rewrite subscripting as pointer addition.",
+    "pitfall": "The index is relative to p, not to the array base.",
+    "chapter": 6
+  },
+  {
+    "subject": "c",
+    "topic": "Control flow",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In C, int x=2,y=0; if (x-- && ++y) y+=x; What is 10*x+y afterwards?",
+    "options": [
+      "11",
+      "12",
+      "21",
+      "22"
+    ],
+    "answer": "B",
+    "why": [
+      "The first operand tests 2 and then x becomes 1. The second increments y to 1 and succeeds.",
+      "The body adds 1 to y, giving x=1,y=2."
+    ],
+    "tip": "Logical AND sequences its operands.",
+    "pitfall": "Post-decrement changes x before the second operand is evaluated.",
+    "chapter": 2
+  },
+  {
+    "subject": "ds",
+    "topic": "Heaps",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "In a complete binary heap of 46 elements stored from index 1, how many nodes have exactly one child?",
+    "options": [
+      "0",
+      "2",
+      "23",
+      "1"
+    ],
+    "answer": "D",
+    "why": [
+      "Internal nodes end at index 23.",
+      "Node 23 has child 46 but no 47. Earlier parents have both children."
+    ],
+    "tip": "A complete tree with even positive size has one such node.",
+    "pitfall": "A leaf with no children is not a one-child node.",
+    "chapter": 7
+  },
+  {
+    "subject": "ds",
+    "topic": "Stacks",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Keys 1 through 5 arrive in order at a single stack with interleaved pops. Which output is impossible?",
+    "options": [
+      "2,1,4,5,3",
+      "3,1,2,5,4",
+      "4,3,2,1,5",
+      "1,3,5,4,2"
+    ],
+    "answer": "B",
+    "why": [
+      "To emit 3 first, 2 must still sit above 1.",
+      "So 1 cannot follow immediately. The other orders pop pending keys in reverse order whenever they resume."
+    ],
+    "tip": "After a peak, inspect the order of smaller unpopped keys.",
+    "pitfall": "A buried 1 cannot bypass 2.",
+    "chapter": 2
+  },
+  {
+    "subject": "daa",
+    "topic": "Asymptotics",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "T(n)=2T(n/2)+n log₂ n for powers of two with T(1)=1. Tight bound?",
+    "options": [
+      "Θ(n log n)",
+      "Θ(n log² n)",
+      "Θ(n²)",
+      "Θ(n)"
+    ],
+    "answer": "B",
+    "why": [
+      "At level i the nonrecursive work is n(log₂ n−i).",
+      "Summing this decreasing arithmetic sequence gives Θ(n log² n). Leaves add only n."
+    ],
+    "tip": "Factor n out of the level sum.",
+    "pitfall": "The logarithmic factor shrinks at each level but the number of levels also grows.",
+    "chapter": 1
+  },
+  {
+    "subject": "daa",
+    "topic": "Sorting",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "An array is sorted except for exactly seven inversions. Standard insertion sort shifts larger keys right. Total single-position shifts excluding placement of saved keys?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "14"
+    ],
+    "answer": "B",
+    "why": [
+      "A shift happens precisely when a predecessor exceeds the key being inserted.",
+      "Each inverted pair crosses exactly once, so seven shifts occur."
+    ],
+    "tip": "Count crossings rather than comparisons.",
+    "pitfall": "Failed comparisons cause no shifts.",
+    "chapter": 3
+  },
+  {
+    "subject": "toc",
+    "topic": "Finite automata",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A complete DFA recognizes binary strings with even number of zeros and odd number of ones. Minimum states?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "5"
+    ],
+    "answer": "A",
+    "why": [
+      "Both parity bits toggle independently, giving four reachable pairs.",
+      "From any pair a suffix can reach the target parity only from that pair, proving distinguishability."
+    ],
+    "tip": "Choose a suffix that corrects both parities.",
+    "pitfall": "Knowing only the total length parity loses which count is odd.",
+    "chapter": 2
+  },
+  {
+    "subject": "cd",
+    "topic": "Lexical analysis",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A lexer uses longest match for tokens ab, aba, b and a. How many tokens are emitted on abababaa?",
+    "options": [
+      "2",
+      "3",
+      "5",
+      "4"
+    ],
+    "answer": "D",
+    "why": [
+      "The first three letters form aba, followed by the single b.",
+      "The remaining abaa splits as aba and a. Total four."
+    ],
+    "tip": "Restart matching only after consuming the longest token.",
+    "pitfall": "A shorter valid token may still be a prefix of a longer match.",
+    "chapter": 1
+  },
+  {
+    "subject": "os",
+    "topic": "Scheduling",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Three ready jobs of CPU lengths 7,3,5 arrive together. Under nonpreemptive shortest-job-first, sum of waiting times?",
+    "options": [
+      "8",
+      "10",
+      "11",
+      "15"
+    ],
+    "answer": "C",
+    "why": [
+      "Execution order is 3,5,7.",
+      "Waits are 0,3 and 8. Their sum is 11."
+    ],
+    "tip": "Use start times rather than completion times.",
+    "pitfall": "The final job’s running time contributes no waiting time.",
+    "chapter": 5
+  },
+  {
+    "subject": "dbms",
+    "topic": "SQL semantics",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "Column x holds 2,2,NULL,5. What does SELECT COUNT(DISTINCT x)+COUNT(x) FROM T return?",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "answer": "A",
+    "why": [
+      "DISTINCT counting sees values 2 and 5. Ordinary column counting sees three non-null occurrences.",
+      "The sum is 2+3=5."
+    ],
+    "tip": "COUNT(*) alone includes every row.",
+    "pitfall": "The aggregate ignores NULL before deduplication.",
+    "chapter": 2
+  },
+  {
+    "subject": "cn",
+    "topic": "Transport",
+    "marks": 1,
+    "type": "MCQ",
+    "text": "A TCP receiver expects byte 800. It receives bytes 900–999 then 800–849, buffering out-of-order data. Cumulative ACK after both segments?",
+    "options": [
+      "800",
+      "849",
+      "1000",
+      "850"
+    ],
+    "answer": "D",
+    "why": [
+      "The second arrival fills only bytes through 849.",
+      "The hole starts at 850, so that is the next byte requested even though 900–999 are buffered."
+    ],
+    "tip": "Track the first missing byte.",
+    "pitfall": "The largest byte received need not be in the contiguous prefix.",
+    "chapter": 7
+  },
+  {
+    "subject": "dm",
+    "topic": "Logic",
+    "marks": 1,
+    "type": "MSQ",
+    "text": "Over a nonempty domain, which negate ∀x(P(x) ⇒ ∃y R(x,y))?",
+    "options": [
+      "∃x(P(x) ∧ ∀y ¬R(x,y))",
+      "∀x(P(x) ∧ ∃y ¬R(x,y))",
+      "∃x ¬(¬P(x) ∨ ∃y R(x,y))",
+      "∃x(P(x) ⇒ ∀y ¬R(x,y))"
+    ],
+    "answer": "AC",
+    "why": [
+      "Failure requires one witness satisfying P but having no R successor.",
+      "Expanding implication first yields C and pushing negation through yields A."
+    ],
+    "tip": "A vacuous implication in D may hold even if P is empty.",
+    "pitfall": "Negating an implication requires its premise to hold.",
+    "chapter": 2
+  },
+  {
+    "subject": "dl",
+    "topic": "Signed arithmetic",
+    "marks": 1,
+    "type": "MSQ",
+    "text": "An 8-bit two’s complement ALU adds hexadecimal 9C and E7. Which flags are set?",
+    "options": [
+      "Carry out",
+      "Signed overflow",
+      "Zero",
+      "Negative result"
+    ],
+    "answer": "AD",
+    "why": [
+      "The operands represent −100 and −25. Their sum −125 fits.",
+      "Unsigned addition yields 183 hex, so the byte is 83 hex with carry and sign set."
+    ],
+    "tip": "Evaluate carry and signed overflow separately.",
+    "pitfall": "Carry out is not the signed overflow flag.",
+    "chapter": 8
+  },
+  {
+    "subject": "toc",
+    "topic": "Closure",
+    "marks": 1,
+    "type": "MSQ",
+    "text": "A parser recognizes a context-free token stream L. A finite monitor tags each token with the parity of the number of earlier semicolons. Which post-processing steps always give a context-free language?",
+    "options": [
+      "Retain only streams ending in even parity",
+      "Erase all tags after monitoring",
+      "Intersect two independently chosen context-free parser languages",
+      "Reverse the tagged streams"
+    ],
+    "answer": "ABD",
+    "why": [
+      "A PDA can pair its control state with the monitor state, checking each supplied tag and optionally the final parity. This establishes A.",
+      "Erasing tags is a homomorphism. Reversing productions gives closure under reversal.",
+      "Two arbitrary parsers can separately enforce equality of the first two and last two block counts, yielding non-context-free triple equality."
+    ],
+    "tip": "One stack can carry finite side information without a second stack.",
+    "pitfall": "Two unconstrained stack checks cannot generally be merged into one PDA.",
+    "chapter": 7
+  },
+  {
+    "subject": "cd",
+    "topic": "Parsing",
+    "marks": 1,
+    "type": "MSQ",
+    "text": "S → XY, X → x or ε, Y → y or ε. Which are in FOLLOW(X) for start S?",
+    "options": [
+      "x",
+      "y",
+      "End marker",
+      "ε"
+    ],
+    "answer": "BC",
+    "why": [
+      "Y contributes y from FIRST(Y).",
+      "Y is nullable, so the end marker propagates from S. Epsilon itself is never a lookahead."
+    ],
+    "tip": "Distinguish FIRST from FOLLOW.",
+    "pitfall": "Nullable X does not put its own terminals into FOLLOW.",
+    "chapter": 3
+  },
+  {
+    "subject": "dbms",
+    "topic": "Dependencies",
+    "marks": 1,
+    "type": "MSQ",
+    "text": "R(A,B,C,D) has A→B, B→A, C→D. Which are candidate keys?",
+    "options": [
+      "AC",
+      "BC",
+      "AD",
+      "ABC"
+    ],
+    "answer": "AB",
+    "why": [
+      "C must be present because it is never derived. Either A or B then supplies both and C supplies D.",
+      "AC and BC are minimal. AD lacks C, and ABC contains a smaller key."
+    ],
+    "tip": "Start with attributes absent from all right sides.",
+    "pitfall": "A superkey with an unnecessary attribute fails minimality.",
+    "chapter": 4
+  },
+  {
+    "subject": "ps",
+    "topic": "Variance",
+    "marks": 1,
+    "type": "NAT",
+    "text": "X,Y are independent with variances 3 and 2. Variance of 2X−3Y+4?",
+    "options": [],
+    "answer": "30",
+    "why": [
+      "Constants contribute no variance and independence removes covariance.",
+      "Squared coefficients give 4×3+9×2=30."
+    ],
+    "tip": "The minus sign disappears after squaring.",
+    "pitfall": "Independent differences still add the scaled variances.",
+    "chapter": 6
+  },
+  {
+    "subject": "os",
+    "topic": "Synchronization",
+    "marks": 1,
+    "type": "NAT",
+    "text": "A counting semaphore starts at 3. Five wait operations complete and four signal operations complete, with no other calls pending. Final count?",
+    "options": [],
+    "answer": "2",
+    "why": [
+      "Completed waits consume five permits and signals add four.",
+      "The remaining count is 3−5+4=2. Some signals must have preceded later waits."
+    ],
+    "tip": "Only completed waits are counted.",
+    "pitfall": "Blocked requests have not consumed completed permits.",
+    "chapter": 3
+  },
+  {
+    "subject": "cn",
+    "topic": "Addressing",
+    "marks": 1,
+    "type": "NAT",
+    "text": "A network 10.4.8.0/21 is divided into equal /25 subnets. Number of resulting subnets?",
+    "options": [],
+    "answer": "16",
+    "why": [
+      "Four more bits specify subnet identity.",
+      "Each bit doubles the count, giving 2⁴=16."
+    ],
+    "tip": "Subtract prefix lengths before exponentiating.",
+    "pitfall": "Subtracting network and broadcast counts hosts, not subnets.",
+    "chapter": 5
+  },
+  {
+    "subject": "dl",
+    "topic": "Sequential logic",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A synchronous three-bit register (a,b,c) updates to (b,c,a XOR b). Starting in 100, how many clocks until the first return to 100?",
+    "options": [
+      "3",
+      "4",
+      "7",
+      "8"
+    ],
+    "answer": "C",
+    "why": [
+      "The successive states are 001,010,101,011.",
+      "They continue 111,110,100. None earlier is the initial state."
+    ],
+    "tip": "Compute the feedback bit before shifting.",
+    "pitfall": "Sequentially overwriting the bits would change the feedback.",
+    "chapter": 6
+  },
+  {
+    "subject": "dl",
+    "topic": "Combinational design",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A 4:1 multiplexer implements majority of a,b,c. Its select bits are a XOR b (high) and b (low). Data inputs for addresses 00,01,10,11 are respectively",
+    "options": [
+      "0,c,c,1",
+      "0,1,c,c",
+      "c,c,0,1",
+      "1,0,c,c"
+    ],
+    "answer": "B",
+    "why": [
+      "When the high bit is zero the first two original bits agree and majority equals b.",
+      "When it is one the votes split and c decides both addresses."
+    ],
+    "tip": "Decode the transformed select inputs before filling rows.",
+    "pitfall": "The high select line encodes disagreement, not a itself.",
+    "chapter": 4
+  },
+  {
+    "subject": "coa",
+    "topic": "Cache mapping",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A cold two-way cache has four sets and LRU replacement. For the block sequence 0,4,1,0,8,4,1,12,8,0 how many misses occur?",
+    "options": [
+      "8",
+      "6",
+      "7",
+      "9"
+    ],
+    "answer": "A",
+    "why": [
+      "Set 1 misses once and then hits. Set 0 sees 0,4,0,8,4,12,8,0.",
+      "Only the first repeated 0 hits there. Seven misses in set 0 plus one gives eight."
+    ],
+    "tip": "Partition references by set before tracing recency.",
+    "pitfall": "A reference to another set cannot evict either block here.",
+    "chapter": 7
+  },
+  {
+    "subject": "daa",
+    "topic": "Hashing",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A table of size 11 uses linear probing with h(k)=k mod 11. Insert 10,21,32,0,11 in that order into an empty table. Number of probes including the final empty slot for an unsuccessful lookup of 43?",
+    "options": [
+      "6",
+      "4",
+      "5",
+      "7"
+    ],
+    "answer": "A",
+    "why": [
+      "The first three occupy 10,0,1 and the last two occupy 2,3.",
+      "43 starts at 10 and visits 10,0,1,2,3,4. Slot 4 terminates the search."
+    ],
+    "tip": "Follow the cluster across the array boundary.",
+    "pitfall": "Unsuccessful lookup includes the first empty slot.",
+    "chapter": 4
+  },
+  {
+    "subject": "daa",
+    "topic": "Graph algorithms",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "Undirected edges AB,BC,CD,DA,AC,BD have weights 1,2,2,3,2,5. How many distinct minimum spanning trees?",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": "C",
+    "why": [
+      "AB is forced by the cut at B. CD is cheapest across the cut at D.",
+      "Either BC or AC connects the two components with cost 2. Higher-cost choices increase total weight."
+    ],
+    "tip": "Contract forced edges before counting ties.",
+    "pitfall": "The third weight-two edge can form a cycle rather than another valid tree.",
+    "chapter": 9
+  },
+  {
+    "subject": "os",
+    "topic": "Paging",
+    "marks": 2,
+    "type": "MCQ",
+    "text": "A process uses 32-bit byte addresses, 4 KiB pages and two-level page tables with 1024 entries per table. It maps the first 9 MiB and the final 4 KiB of its address space. How many page-table pages including the root, assuming demand allocation of second-level tables?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "10"
+    ],
+    "answer": "B",
+    "why": [
+      "One leaf table spans 4 MiB. The first range intersects three such regions.",
+      "The final page needs another leaf in a different region. Four leaves and one root give five."
+    ],
+    "tip": "Round each disjoint region by its directory coverage.",
+    "pitfall": "The isolated high page cannot share a leaf table with low addresses.",
+    "chapter": 7
+  },
+  {
+    "subject": "la",
+    "topic": "Linear systems",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Let A be the 4 × 4 matrix with diagonal 3 and every off-diagonal entry −1. Which hold?",
+    "options": [
+      "rank A = 3",
+      "Ax = (1,2,−1,−2)ᵀ is consistent",
+      "det(A+I)=25",
+      "A²=4A"
+    ],
+    "answer": "ABD",
+    "why": [
+      "Write A=4I−J for the all-ones matrix. J²=4J, so A²=4A.",
+      "A kills constants and scales the zero-sum subspace by 4. Hence rank 3, the given vector is in its image, and det(A+I)=125."
+    ],
+    "tip": "Split into the constant direction and its orthogonal complement.",
+    "pitfall": "The all-ones direction contributes a factor of one after the diagonal shift.",
+    "chapter": 2
+  },
+  {
+    "subject": "coa",
+    "topic": "Memory interface",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "A byte-addressed 64-bit memory of 8 MiB is built from 256K × 16 chips with word-wide banks. Which hold?",
+    "options": [
+      "16 chips are required",
+      "Each bank needs 4 chips in parallel",
+      "3 bits select a bank",
+      "18 bits address a word within a chip"
+    ],
+    "answer": "ABD",
+    "why": [
+      "Four chips supply 64 bits. Each bank holds 256K × 8 bytes = 2 MiB.",
+      "Four banks need 2 select bits and 16 chips. Each chip has 2¹⁸ rows."
+    ],
+    "tip": "Separate byte lanes, rows and banks.",
+    "pitfall": "Depth expansion and width expansion require separate factors.",
+    "chapter": 6
+  },
+  {
+    "subject": "c",
+    "topic": "Arrays",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "In C, int a[3][4]={{1,2},{3,4},{5,6}}; int (*p)[4]=a+1; Which expressions equal 5?",
+    "options": [
+      "p[1][0]",
+      "(*p)[2]",
+      "**(p+1)",
+      "p[0][1]+a[0][0]"
+    ],
+    "answer": "ACD",
+    "why": [
+      "p designates row 1. Both p[1][0] and **(p+1) access row 2 column 0.",
+      "Unspecified entries are zero. Row 1 column 1 plus row 0 column 0 is 4+1."
+    ],
+    "tip": "Distinguish advancing a row pointer from advancing an int pointer.",
+    "pitfall": "A missing array initializer supplies zero, not an indeterminate integer.",
+    "chapter": 5
+  },
+  {
+    "subject": "toc",
+    "topic": "Language classes",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "For L={aⁱbʲcᵏ : i,j,k≥0 and i=j or j=k}, which hold?",
+    "options": [
+      "L is regular",
+      "L is context-free",
+      "L contains every bⁿcⁿ",
+      "L ∩ a*b* is regular"
+    ],
+    "answer": "BC",
+    "why": [
+      "Union of the two single-equality CFLs is context-free and includes all bⁿcⁿ.",
+      "Restricting to a*b* yields aⁿbⁿ together with a*. Removing a* leaves nonregular positive equal counts, so both regularity claims fail."
+    ],
+    "tip": "Intersect with a regular slice that isolates one comparison.",
+    "pitfall": "Allowing either equality does not require all three counts to match.",
+    "chapter": 7
+  },
+  {
+    "subject": "toc",
+    "topic": "Decidability",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "For arbitrary encoded Turing machines M, which properties are decidable?",
+    "options": [
+      "M accepts ε within 500 steps",
+      "M accepts some word",
+      "M has an even number of states",
+      "M halts on every input"
+    ],
+    "answer": "AC",
+    "why": [
+      "Bounded simulation and reading the finite state list terminate.",
+      "Nonemptiness is a nontrivial language property. Total halting could decide halting by constructing a machine that simulates a fixed computation on all inputs."
+    ],
+    "tip": "Distinguish syntax and bounded runs from unbounded behaviour.",
+    "pitfall": "An unbounded existence test differs from simulation for a fixed step count.",
+    "chapter": 10
+  },
+  {
+    "subject": "cd",
+    "topic": "Data flow",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "A straight-line block executes x=a+b, y=x*c, x=d, z=y+x. Only z is live on exit. Which variables are live immediately before y=x*c?",
+    "options": [
+      "x",
+      "y",
+      "c",
+      "d"
+    ],
+    "answer": "ACD",
+    "why": [
+      "Before z is formed both y and the new x are needed. Moving across x=d replaces that x with d.",
+      "Moving across y=x*c removes y and adds x,c. Thus x,c,d are live."
+    ],
+    "tip": "Walk backward, removing definitions before adding uses.",
+    "pitfall": "The later assignment to x does not supply the earlier multiplication.",
+    "chapter": 10
+  },
+  {
+    "subject": "os",
+    "topic": "Deadlocks",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "A single resource type has 10 units. P,Q,R hold 3,2,2 and declare maxima 7,4,7 respectively. Each may request up to its maximum before finishing. Which are safe sequences?",
+    "options": [
+      "P,Q,R",
+      "Q,P,R",
+      "Q,R,P",
+      "R,Q,P"
+    ],
+    "answer": "BC",
+    "why": [
+      "Available units are 3 and remaining needs are 4,2,5. Only Q can finish first.",
+      "Q releases two, giving 5. Either remaining process can now finish, then the other."
+    ],
+    "tip": "Add the original allocation to available after simulated completion.",
+    "pitfall": "Only allocated units are added back to the original work vector.",
+    "chapter": 4
+  },
+  {
+    "subject": "dbms",
+    "topic": "Transactions",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "A schedule is r1(X), w2(X), r3(Y), w1(Y), r2(Y). Which statements are true?",
+    "options": [
+      "There is an edge T1→T2",
+      "There is an edge T3→T1",
+      "The schedule is conflict serializable",
+      "T2,T3,T1 is a valid conflict-equivalent order"
+    ],
+    "answer": "ABC",
+    "why": [
+      "The X conflict gives 1→2. On Y, r3 precedes w1, and w1 precedes r2, giving 3→1→2.",
+      "The graph is acyclic and forces 3,1,2. The proposed order violates 1→2."
+    ],
+    "tip": "Read-read pairs add no edges.",
+    "pitfall": "The Y read after the write gives an edge in the same direction as the X conflict.",
+    "chapter": 7
+  },
+  {
+    "subject": "dbms",
+    "topic": "Relational design",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "R(A,B,C,D) with A→B, B→C, C→D is decomposed into AB, BC, CD. Which hold?",
+    "options": [
+      "Lossless join",
+      "Dependency preservation",
+      "Each component is BCNF",
+      "A is a key of BC"
+    ],
+    "answer": "ABC",
+    "why": [
+      "AB joins BC losslessly because B determines BC. C then determines CD. Each given dependency appears locally.",
+      "In each binary component the determinant is a key. A is absent from BC and cannot be its key."
+    ],
+    "tip": "Check intersections in a successive join order.",
+    "pitfall": "A determinant must belong to the component whose key is being tested.",
+    "chapter": 4
+  },
+  {
+    "subject": "cn",
+    "topic": "Routing",
+    "marks": 2,
+    "type": "MSQ",
+    "text": "Router entries 10.0.0.0/8→A, 10.16.0.0/12→B, 10.20.8.0/21→C and 10.20.12.0/23→D coexist. Which destinations go to C?",
+    "options": [
+      "10.20.11.255",
+      "10.20.13.1",
+      "10.20.14.0",
+      "10.21.9.1"
+    ],
+    "answer": "AC",
+    "why": [
+      "The /21 spans third octets 8 through 15 within 10.20.",
+      "The /23 overrides octets 12 and 13, leaving A and C as listed destinations for the /21. The last destination differs earlier."
+    ],
+    "tip": "Apply longest matching prefix, not first match.",
+    "pitfall": "The narrower route removes two third-octet values from the larger range.",
+    "chapter": 4
+  },
+  {
+    "subject": "dm",
+    "topic": "Graph colouring",
+    "marks": 2,
+    "type": "NAT",
+    "text": "Two triangles share exactly one vertex. One new edge joins a nonshared vertex from each triangle. How many proper colourings with three named colours?",
+    "options": [],
+    "answer": "6",
+    "why": [
+      "Choose the shared colour in 3 ways. Each triangle must use the remaining two colours once.",
+      "Order them on triangle one in 2 ways. The cross edge forces the order on triangle two. Product 3 × 2."
+    ],
+    "tip": "Fix the articulation colour first.",
+    "pitfall": "The extra edge rules out half the independent triangle assignments.",
+    "chapter": 9
+  },
+  {
+    "subject": "dm",
+    "topic": "Counting",
+    "marks": 2,
+    "type": "NAT",
+    "text": "How many functions from six labelled elements onto three labelled elements have every fibre of even size?",
+    "options": [],
+    "answer": "90",
+    "why": [
+      "Positive even fibre sizes must all be 2.",
+      "Choose the first pair in 15 ways, then the second in 6. The rest are forced."
+    ],
+    "tip": "Do not divide by 3! for named outputs.",
+    "pitfall": "The output labels distinguish the three pairs.",
+    "chapter": 10
+  },
+  {
+    "subject": "calc",
+    "topic": "Extrema",
+    "marks": 2,
+    "type": "NAT",
+    "text": "For x in [0,3], the maximum of ∫ from 0 to x of (t−1)(t−2) dt is what value? Enter exactly.",
+    "options": [],
+    "answer": "1.5",
+    "why": [
+      "The derivative changes sign at 1 and 2, giving a local maximum at 1.",
+      "The primitive x³/3−3x²/2+2x gives 0, 5/6, 2/3 and 3/2 at 0,1,2,3. The right endpoint wins."
+    ],
+    "tip": "Compare endpoints even after finding a local maximum.",
+    "pitfall": "The first stationary maximum need not be the global maximum.",
+    "chapter": 4
+  },
+  {
+    "subject": "coa",
+    "topic": "Pipelines",
+    "marks": 2,
+    "type": "NAT",
+    "text": "In an ideal five-stage single-issue pipeline, 60 instructions include 9 isolated load-use stalls of one cycle each and 4 mispredictions costing 3 cycles each. No penalties overlap. Total cycles from first fetch to last completion?",
+    "options": [],
+    "answer": "85",
+    "why": [
+      "The base schedule takes 60+4 cycles to fill and drain.",
+      "Add 9 data stalls and 12 control cycles, obtaining 85."
+    ],
+    "tip": "Include pipeline depth minus one only once.",
+    "pitfall": "Branch penalties are extra cycles, not extra instructions to pipeline.",
+    "chapter": 5
+  },
+  {
+    "subject": "c",
+    "topic": "Recursion",
+    "marks": 2,
+    "type": "NAT",
+    "text": "In C: int f(int n){ static int k=0; if(!n)return k; ++k; int v=f(n-1); return v+k; } Starting fresh, what does f(4) return?",
+    "options": [],
+    "answer": "20",
+    "why": [
+      "The four nonbase calls raise shared k to 4. The base returns 4.",
+      "Each returning frame adds the same final 4, hence 4+4×4=20."
+    ],
+    "tip": "Static storage does not unwind with the call stack.",
+    "pitfall": "The static variable is shared even during recursion.",
+    "chapter": 4
+  },
+  {
+    "subject": "ds",
+    "topic": "Trees",
+    "marks": 2,
+    "type": "NAT",
+    "text": "Distinct keys have preorder M,F,B,H,G,T,R,Z and inorder B,F,G,H,M,R,T,Z. What is the sum of depths of all nodes, with root depth 0?",
+    "options": [],
+    "answer": "13",
+    "why": [
+      "M splits the left four keys from the right three. F has children B,H and H has left child G. T has children R,Z.",
+      "Depth counts are 1,2,4,1 from levels 0 to 3. The sum is 2+8+3=13."
+    ],
+    "tip": "Use inorder boundaries to locate subtree roots.",
+    "pitfall": "Depth starts at zero, not one.",
+    "chapter": 5
+  },
+  {
+    "subject": "daa",
+    "topic": "Dynamic programming",
+    "marks": 2,
+    "type": "NAT",
+    "text": "A packet scheduler can load at most 10 units. Jobs A,B,C,D,E have (size,reward) (2,6),(3,9),(4,11),(5,15),(6,19). Each is usable once. D requires A, and B and E may not coexist. Maximum reward?",
+    "options": [],
+    "answer": "30",
+    "why": [
+      "With D include A and use the remaining three units for B. This gives 15+6+9=30.",
+      "With E, B is forbidden and C is the best fit, also giving 30. Without D and E even taking A,B,C gives only 26.",
+      "The first two cases certify the attainable upper bound."
+    ],
+    "tip": "Branch on constrained items before building a capacity table.",
+    "pitfall": "Ignoring the prerequisite or the exclusion permits infeasible high-value subsets.",
+    "chapter": 7
+  },
+  {
+    "subject": "daa",
+    "topic": "Greedy choice",
+    "marks": 2,
+    "type": "NAT",
+    "text": "Files of sizes 2,3,7,8,14 are merged two at a time at cost equal to combined size. Minimum total cost?",
+    "options": [],
+    "answer": "71",
+    "why": [
+      "Repeatedly merge the smallest pair. First 2+3=5 and 5+7=12.",
+      "Then 8+12=20 and 14+20=34. Sum 5+12+20+34=71."
+    ],
+    "tip": "Reinsert every merged size before selecting again.",
+    "pitfall": "Sorting once is insufficient because merged weights compete with remaining files.",
+    "chapter": 6
+  },
+  {
+    "subject": "toc",
+    "topic": "Grammars",
+    "marks": 2,
+    "type": "NAT",
+    "text": "A grammar S → SS or a or b derives ababa. How many distinct leftmost derivations produce this word?",
+    "options": [],
+    "answer": "14",
+    "why": [
+      "The terminal leaves in order are fixed. Each binary bracketing corresponds to one leftmost derivation.",
+      "Five leaves have Catalan number C₄ = C(8,4)/5 =14."
+    ],
+    "tip": "Count tree shapes, not arbitrary expansion orders.",
+    "pitfall": "A fixed leftmost order removes scheduling choices but not tree ambiguity.",
+    "chapter": 5
+  },
+  {
+    "subject": "cd",
+    "topic": "Translation",
+    "marks": 2,
+    "type": "NAT",
+    "text": "A compiler evaluates u=(a+b)*(a+b), then assigns a=c, then evaluates v=(a+b)*(c+b)+u. All inputs are independent integer variables with no aliasing or overflow. With copy propagation and common subexpression elimination, how many binary arithmetic instructions remain? Count neither copies nor loads. No algebraic rewriting.",
+    "options": [],
+    "answer": "5",
+    "why": [
+      "Before the assignment, compute a+b once and multiply that temporary by itself. This uses two instructions.",
+      "The assignment changes a, invalidating the old sum for later a+b. Propagating the copy makes both new sums c+b, so compute it just once.",
+      "The new sum, its square and the final addition need three more instructions. The total is five."
+    ],
+    "tip": "Attach a version number to each variable at each assignment.",
+    "pitfall": "The copy kills one common expression but creates a new shared expression.",
+    "chapter": 9
+  },
+  {
+    "subject": "os",
+    "topic": "File systems",
+    "marks": 2,
+    "type": "NAT",
+    "text": "An inode contains 6 direct pointers and one single and one double indirect pointer. Blocks are 1 KiB and pointers 4 bytes. How many indirect metadata blocks are needed for a dense 600-block file, excluding the inode?",
+    "options": [],
+    "answer": "4",
+    "why": [
+      "Six data blocks use direct pointers and 256 use one single indirect block.",
+      "The remaining 338 need two leaf pointer blocks under one double-indirect root. Metadata totals 1+2+1=4."
+    ],
+    "tip": "Count the root of the double-indirect tree.",
+    "pitfall": "Indirect pointer blocks consume space even though they hold no file data.",
+    "chapter": 9
+  },
+  {
+    "subject": "dbms",
+    "topic": "Indexes",
+    "marks": 2,
+    "type": "NAT",
+    "text": "A multilevel sparse index covers 48,000 data blocks with one entry per block at its lowest level. Each index block has room for 80 entries but is packed to at most 75% occupancy. Each upper level indexes blocks of the level below. Pack maximally at each level until one root remains. The root is cached. How many uncached index blocks exist in total?",
+    "options": [],
+    "answer": "814",
+    "why": [
+      "The effective capacity is 60. The lowest level needs 48,000/60=800 blocks.",
+      "The next level needs ceiling(800/60)=14 blocks, and the root needs one. Exclude the cached root to obtain 814."
+    ],
+    "tip": "Distinguish total blocks in the structure from reads along one search path.",
+    "pitfall": "A cached root removes one block from the total, not a whole lower level.",
+    "chapter": 6
+  },
+  {
+    "subject": "cn",
+    "topic": "Link protocols",
+    "marks": 2,
+    "type": "NAT",
+    "text": "A selective repeat protocol uses equal sender and receiver windows of 19 frames and modular sequence numbers of b bits. Minimum b for unambiguous standard operation?",
+    "options": [],
+    "answer": "6",
+    "why": [
+      "The sequence space must accommodate two disjoint windows, requiring at least 38 values.",
+      "Five bits give 32 and six give 64, so choose six."
+    ],
+    "tip": "Round up after doubling the window.",
+    "pitfall": "A receive window as wide as the sender window rules out the go-back-N bound.",
+    "chapter": 2
+  },
+  {
+    "subject": "cn",
+    "topic": "Delay",
+    "marks": 2,
+    "type": "NAT",
+    "text": "Five 1500-byte packets traverse three store-and-forward links of rates 12,6,12 Mb/s. Propagation is 2 ms per link. No other traffic or overhead. Time in ms from first bit sent to last bit received?",
+    "options": [],
+    "answer": "18",
+    "why": [
+      "Packet serialization times are 1,2,1 ms. First arrival takes 4+6=10 ms.",
+      "The slow link spaces later completions by 2 ms. Four further packets add 8 ms, total 18."
+    ],
+    "tip": "Pipeline at the bottleneck rate after the first packet.",
+    "pitfall": "Later packets overlap the earlier packets on different links.",
+    "chapter": 1
+  }
+]

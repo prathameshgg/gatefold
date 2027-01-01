@@ -34,7 +34,11 @@ export type Progress = {
   mastered: string[];
   positions: Record<string, string>;
 };
-export function valid(q: Question, s: string) {
+type Scorable = Pick<
+  Question,
+  "type" | "marks" | "answer" | "ranges" | "acceptedSets"
+>;
+export function valid(q: Scorable, s: string) {
   return (
     typeof s === "string" &&
     (q.type === "NAT"
@@ -44,7 +48,7 @@ export function valid(q: Question, s: string) {
         (q.type === "MSQ" || s.length === 1))
   );
 }
-export function correct(q: Question, s: string) {
+export function correct(q: Scorable, s: string) {
   return (
     valid(q, s) &&
     (q.type === "NAT"
@@ -52,7 +56,7 @@ export function correct(q: Question, s: string) {
       : (q.acceptedSets ?? [q.answer]).includes(s))
   );
 }
-export function score(q: Question, s: string) {
+export function score(q: Scorable, s: string) {
   return !valid(q, s)
     ? 0
     : correct(q, s)

@@ -20,10 +20,11 @@ Select a quadrant in the priority matrix to filter the ranking. Expand a row to 
 
 ## Turn past marks into a daily plan
 
-The [study planner](https://gatefold.surge.sh/#planner) combines the weightage matrix with your latest answer to each distinct scored question. Select the exam session from the [tentative GATE 2027 timetable](https://gate2027.iitm.ac.in/examination_schedule) and choose a daily target. Auto pace divides the remaining workload across study days, with a target of 10–50 questions per day. Days roll over at midnight in India.
+The [study planner](https://gatefold.surge.sh/#planner) combines the weightage matrix with your latest answer to each distinct scored question. Select the exam session from the [tentative GATE 2027 timetable](https://gate2027.iitm.ac.in/examination_schedule) and choose a daily target. Auto pace budgets 10–50 questions a day using the remaining workload, due reviews and days until the selected session. Days roll over at midnight in India.
 
 - **Priorities** combine chapter and topic marks, estimated difficulty and topic accuracy. The [scheduling algorithm](src/planner.ts) tempers small samples, boosts missed questions and gives easier topics more weight in the last two weeks.
-- **Study sets** group up to five questions by topic. They record attempts without moving the resume point for regular practice. Misses become eligible for retry the following day. Spare capacity brings back older questions after at least three days.
+- **Study sets** group up to five questions by topic. They record attempts without moving the resume point for regular practice. Misses become eligible for retry the following day. The planner and Adaptive Revision use the same [recall schedule](src/review.ts).
+- **Daily mix** reserves about 20% each for weak-topic retries and spaced reviews when available. Each share rises toward 35% in the final two weeks. Unused slots go to new PYQs first, including a question on a selected weak topic when possible. Auto can reduce review slots to preserve first-pass coverage. The planner flags projected shortfalls.
 - **Updates** reflect practice, imported history, changes in other tabs and optional device sync. The weekly schedule assumes planned work is completed and adjusts as actual answers arrive. Connected devices share answers, exam session and daily target. Each device builds the schedule locally, even offline.
 
 ## Revisit a weak concept

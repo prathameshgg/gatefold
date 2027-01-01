@@ -105,6 +105,37 @@ try {
         .textContent.includes(n + " / 5"),
     ids.length + 1,
   );
+  await other.evaluate(() => {
+    const key = "gatefold:dbms";
+    const progress = JSON.parse(localStorage.getItem(key));
+    progress.history = [
+      {
+        id: "dbms-2010-CS-18",
+        response: "A",
+        time: Date.parse("2026-12-31T07:00:00Z"),
+      },
+      {
+        id: "dbms-2010-CS-19",
+        response: "C",
+        time: Date.parse("2026-12-31T07:00:00Z"),
+      },
+    ];
+    localStorage.setItem(key, JSON.stringify(progress));
+  });
+  await p.locator(".plan-settings select").last().selectOption("10");
+  await p.getByText("Review the mistake").first().waitFor();
+  const counts = await p.locator(".plan-mix strong").allTextContents();
+  assert.deepEqual(counts.slice(0, 2), ["1", "1"]);
+  assert.equal(
+    counts.map(Number).reduce((a, b) => a + b),
+    10 - ids.length,
+  );
+  await p.setViewportSize({ width: 320, height: 800 });
+  assert.ok(
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  );
+  await p.getByText("Review the mistake").first().click();
+  await p.locator(".rev-evidence").waitFor();
   assert.deepEqual(errors, []);
   console.log(
     "Planner passed session, navigation, daily set, scoring, refresh, cross-tab and width checks",

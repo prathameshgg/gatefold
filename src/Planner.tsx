@@ -195,8 +195,9 @@ export function Planner({ p }: { p: Progress }) {
       </section>
       {plan.days > 0 && plan.gap > 0 && (
         <p className="plan-notice">
-          At this pace, up to {plan.gap} questions may remain. Full coverage
-          needs about {plan.needed} a day. Higher priorities come first.
+          With spaced reviews included, {plan.gap} new or missed questions may
+          remain by exam day. New questions and retries alone need about{" "}
+          {plan.needed} slots per day.
         </p>
       )}
       {active ? (
@@ -254,6 +255,19 @@ export function Planner({ p }: { p: Progress }) {
               {index === 0 ? " left" : " planned"}
             </p>
           </div>
+          {active.count > 0 && (
+            <section className="plan-mix" aria-label="Adaptive question mix">
+              <div>
+                <strong>{active.mix.Retry}</strong> Weak topic retries
+              </div>
+              <div>
+                <strong>{active.mix.Review}</strong> Spaced reviews
+              </div>
+              <div>
+                <strong>{active.mix.Practice}</strong> New PYQs
+              </div>
+            </section>
+          )}
           {!index && plan.done > 0 && (
             <p className="plan-feedback">
               {plan.done} distinct questions answered today. Incorrect answers
@@ -288,6 +302,11 @@ export function Planner({ p }: { p: Progress }) {
                       {first.short} · {first.chapter}
                     </span>
                     <h3>{topic.name}</h3>
+                    {kind === "Retry" && (
+                      <a className="link" href={"#revision/" + ids[0]}>
+                        Review the mistake <ArrowRight size={15} />
+                      </a>
+                    )}
                     <p>
                       {quadrants[topic.quadrant]} · {topic.marks} past marks
                     </p>
@@ -300,10 +319,12 @@ export function Planner({ p }: { p: Progress }) {
                           " attempted"}{" "}
                       ·{" "}
                       {kind === "Retry"
-                        ? "Retry mistakes"
+                        ? "Weak concept retry"
                         : kind === "Review"
                           ? "Spaced review"
-                          : "New questions"}
+                          : topic.weak
+                            ? "New PYQs on a weak topic"
+                            : "New PYQs"}
                     </p>
                   </div>
                   <div className="plan-go">
@@ -363,7 +384,15 @@ export function Planner({ p }: { p: Progress }) {
           The planner uses the latest answer per distinct exam question across
           subjects. Mastered mistakes leave the retry queue. Today’s total
           counts each question once, including regular practice. Skips do not
-          count. Spare slots revisit older questions after at least three days.
+          count. Misses return the next study day. Correct answers become due
+          after 1, 3, 7 and then 14 days of successful recall on separate dates.
+          Overdue questions stay eligible until answered.
+        </p>
+        <p>
+          Weak topics and spaced reviews each get about 20% of your target when
+          available, rising toward 35% each in the final two weeks. Unused slots
+          go to new PYQs first. Auto can trim the review share to fit a first
+          pass before the exam.
         </p>
         <p>
           Auto divides the workload by remaining study days, targeting 10–50

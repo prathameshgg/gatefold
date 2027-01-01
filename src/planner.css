@@ -284,3 +284,35 @@
     padding: 12px 8px;
   }
 }
+.plan-mix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 16px;
+  background: var(--mint);
+  border-radius: 12px;
+  padding: 14px 0;
+}
+.plan-mix div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: center;
+}
+.plan-mix strong {
+  font-size: 22px;
+  color: var(--green);
+}
+.plan-mix div + div {
+  border-left: 1px solid var(--line);
+}
+@media (max-width: 650px) {
+  .plan-mix div {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    padding: 0 4px;
+  }
+}

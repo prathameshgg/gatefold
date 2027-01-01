@@ -1,5 +1,5 @@
-import { matchSet, correct, type Progress, type Question } from "./model.ts";
-import { indiaDay } from "./planner.ts";
+import { matchSet, type Progress, type Question } from "./model.ts";
+import { reviewStates } from "./review.ts";
 import { rank, type Entry } from "./trends.ts";
 
 // Shared PYQs can appear in multiple subjects. Use one timeline per exam slot.
@@ -9,60 +9,7 @@ export function revisionTopics(
   data: Progress[],
   today: number,
 ) {
-  const lookup = new Map(entries.map((e) => [e.q.id, e]));
-  const timelines = new Map<
-    string,
-    {
-      q: Question;
-      time: number;
-      right: boolean;
-      response: string;
-      mastered: boolean;
-    }[]
-  >();
-  for (const p of data) {
-    const mastered = new Set(p.mastered);
-    for (const a of p.history) {
-      const q = questions.get(a.id),
-        entry = lookup.get(a.id);
-      if (!q || !entry) continue;
-      const list = timelines.get(entry.slot) ?? [];
-      list.push({
-        q,
-        time: a.time,
-        right: correct(q, a.response),
-        response: a.response,
-        mastered: mastered.has(a.id),
-      });
-      timelines.set(entry.slot, list);
-    }
-  }
-  const states = new Map(
-    [...timelines].map(([slot, list]) => {
-      list.sort((a, b) => a.time - b.time);
-      const last = list.at(-1)!;
-      const errors = list.filter((a) => !a.right);
-      const days = new Set(
-        list
-          .slice(list.findLastIndex((a) => !a.right) + 1)
-          .map((a) => indiaDay(a.time)),
-      );
-      const interval = [1, 3, 7, 14][Math.max(0, Math.min(3, days.size - 1))];
-      const due = last.right ? indiaDay(last.time) + interval : Infinity;
-      return [
-        slot,
-        {
-          ...last,
-          due,
-          miss: errors.at(-1),
-          errors: errors.length,
-          repeats: errors.filter(
-            (a) => a.q.id === last.q.id && a.response === last.response,
-          ).length,
-        },
-      ];
-    }),
-  );
+  const states = reviewStates(entries, questions, data);
   const used = new Set<string>();
   const unique = entries.filter((e) => {
     const state = states.get(e.slot);

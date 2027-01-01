@@ -1,15 +1,13 @@
-import { correct, type Progress, type Question } from "./model.ts";
+import type { Progress, Question } from "./model.ts";
 import { rank, type Entry } from "./trends.ts";
 
-export const dayMs = 86400000;
+import { dayMs, indiaDay, nextReview, reviewStates } from "./review.ts";
+export { indiaDay, dayMs } from "./review.ts";
 export const examDates = ["2027-02-06", "2027-02-07"];
-export function indiaDay(time: number) {
-  return Math.floor((time + 330 * 60000) / dayMs);
-}
 export function examDay(date: string) {
   return Date.parse(date + "T00:00:00Z") / dayMs;
 }
-type Result = { time: number; right: boolean; mastered: boolean; id: string };
+
 export function buildPlan(
   entries: Entry[],
   questions: Map<string, Question>,
@@ -19,28 +17,11 @@ export function buildPlan(
   limit: number,
 ) {
   const days = Math.max(0, exam - today);
-  const lookup = new Map(entries.map((e) => [e.q.id, e.slot]));
-  const latest = new Map<string, Result>();
-  for (const p of progress) {
-    const mastered = new Set(p.mastered);
-    for (const a of p.history) {
-      const slot = lookup.get(a.id),
-        q = questions.get(a.id);
-      if (!slot || !q) continue;
-      const last = latest.get(slot);
-      if (!last || last.time <= a.time)
-        latest.set(slot, {
-          time: a.time,
-          id: a.id,
-          right: correct(q, a.response),
-          mastered: mastered.has(a.id),
-        });
-    }
-  }
+  const latest = reviewStates(entries, questions, progress);
   const results = [...latest.values()];
   const done = results.filter((r) => indiaDay(r.time) === today).length;
   const right = results.filter((r) => r.right).length;
-  const urgency = Math.max(0, 1 - days / 14);
+
   const chapterWeight = new Map<string, number>();
   for (const r of rank(entries, "Chapters", "marks").rows) {
     for (const e of r.items) chapterWeight.set(e.q.id, r.marks);
@@ -55,19 +36,24 @@ export function buildPlan(
       : null;
     // Two neutral observations temper extreme estimates from a single response.
     const weakness = (tried.length - hits + 1) / (tried.length + 2);
-    const easy = row.quadrant % 2 === 0;
+    const misses = tried.filter((t) => !t.right && !t.mastered);
+    const repeat = Math.min(
+      3,
+      misses.reduce((sum, t) => sum + t.errors - 1, 0),
+    );
     const weight = row.marks + 0.16 * (chapterWeight.get(items[0]?.q.id) ?? 0);
     const priority =
       weight *
       (1 + 2 * weakness) *
       (row.quadrant < 2 ? 1.3 : 1) *
-      (easy ? 1.05 + urgency * 0.55 : 1.12);
+      (1 + repeat * 0.2);
     return {
       name: row.name,
       key: row.key,
       marks: row.marks,
       quadrant: row.quadrant,
       accuracy,
+      weak: misses.length > 0,
       tried: tried.length,
       priority,
       items,
@@ -79,118 +65,169 @@ export function buildPlan(
     entry: Entry;
     kind: "Retry" | "Practice" | "Review";
     priority: number;
+    due: number;
+    streak: number;
   };
   const bySlot = new Map<string, Task>();
   for (const topic of candidates) {
     for (const entry of topic.items) {
       const last = latest.get(entry.slot);
       // A shared exam question uses the subject where it was last answered.
-      if (last && last.id !== entry.q.id) continue;
+      if (last && last.q.id !== entry.q.id) continue;
       const kind = !last
         ? "Practice"
         : last.right || last.mastered
           ? "Review"
           : "Retry";
-      const priority = topic.priority * (kind === "Retry" ? 2.25 : 1);
+      const priority =
+        topic.priority *
+        (kind === "Retry" ? 1 + Math.min(4, last!.errors) * 0.5 : 1);
       const existing = bySlot.get(entry.slot);
       if (!existing || existing.priority < priority)
-        bySlot.set(entry.slot, { entry, topic, priority, kind });
+        bySlot.set(entry.slot, {
+          entry,
+          topic,
+          priority,
+          kind,
+          due: last?.due ?? Infinity,
+          streak: last?.streak ?? 0,
+        });
     }
   }
-  const tasks = [...bySlot.values()].sort(
-    (a, b) => b.priority - a.priority || b.entry.q.year - a.entry.q.year,
-  );
+  const tasks = [...bySlot.values()];
   const retries = tasks.filter((t) => t.kind === "Retry").length;
   const unseen = tasks.length - latest.size;
-  const missedToday = results.filter(
-    (r) => !r.right && !r.mastered && indiaDay(r.time) === today,
-  ).length;
-  const needed = days
-    ? Math.ceil((unseen + retries + done - missedToday) / days)
-    : 0;
-  const daily = days ? limit || Math.max(10, Math.min(50, needed)) : 0;
-  const touched = new Map(
-    [...latest].map(([slot, r]) => [slot, indiaDay(r.time)]),
+  const completed = { Retry: 0, Review: 0, Practice: 0 };
+  for (const r of results) {
+    if (indiaDay(r.time) !== today) continue;
+    completed[
+      !r.previous ? "Practice" : r.previous.right ? "Review" : "Retry"
+    ]++;
+  }
+  // Estimate the workload at the start of today so a completed review
+  // doesn't increase the target partway through the day.
+  const outstanding =
+    unseen +
+    results.filter((r) => !r.right && !r.mastered && indiaDay(r.time) !== today)
+      .length +
+    completed.Retry +
+    completed.Practice;
+  const reviewShare = (left: number) => 0.2 + 0.15 * Math.max(0, 1 - left / 14);
+  const needed = days ? Math.ceil(outstanding / days) : 0;
+  const dueToday = tasks.filter((t) => t.due <= today).length;
+  const auto = Math.ceil(
+    Math.max(
+      needed / (1 - reviewShare(days)),
+      (dueToday + completed.Review) / Math.min(7, days || 1),
+    ),
   );
-  const pending = new Set(
-    tasks.filter((t) => t.kind !== "Review").map((t) => t.entry.slot),
-  );
+  const daily = days ? limit || Math.max(10, Math.min(50, auto)) : 0;
+  // In Auto, protect a first pass when it fits alongside daily reviews.
+  let reviewBudget = daily * days - outstanding;
+  const protectCoverage = !limit && reviewBudget >= days;
+  const pending = new Set(tasks.filter((t) => t.kind !== "Review"));
   type Block = {
     topic: Topic;
     first: Entry;
     kind: Task["kind"];
     ids: string[];
   };
-  // Queue each question once before revisiting it. Review older answers first.
   const schedule = Array.from({ length: days }, (_, offset) => {
     const date = today + offset;
-    let capacity = offset === 0 ? Math.max(0, daily - done) : daily;
+    const left = days - offset;
+    const urgency = Math.max(0, 1 - left / 14);
+    let capacity = Math.max(0, daily - (offset === 0 ? done : 0));
     const blocks: Block[] = [];
-    const available = tasks.filter(
-      (t) => pending.has(t.entry.slot) && touched.get(t.entry.slot) !== date,
-    );
-    if (available.length < capacity) {
-      available.push(
-        ...tasks
-          .filter(
-            (t) =>
-              !pending.has(t.entry.slot) &&
-              date - touched.get(t.entry.slot)! >= 3,
-          )
-          .sort(
-            (a, b) =>
-              touched.get(a.entry.slot)! - touched.get(b.entry.slot)! ||
-              b.priority - a.priority,
-          ),
-      );
-    }
-    // Rotate across skills before filling extra slots in a single area.
+    const queues: Record<Task["kind"], Task[]> = {
+      Retry: [],
+      Practice: [],
+      Review: [],
+    };
     const counts = new Map<string, number>();
+    const retryTopics = new Set<string>();
     function countTask(t: Task) {
       for (const key of [t.topic.key, t.entry.subject])
         counts.set(key, (counts.get(key) ?? 0) + 1);
     }
-    if (offset === 0)
-      for (const task of tasks)
-        if (touched.get(task.entry.slot) === today) countTask(task);
-    const firstPass: Task[] = [],
-      deferred: Task[] = [];
-    for (const task of available) {
-      if (firstPass.length >= capacity) break;
-      if (
-        (counts.get(task.topic.key) ?? 0) >= 5 ||
-        (counts.get(task.entry.subject) ?? 0) >= 10
-      ) {
-        deferred.push(task);
-      } else {
-        firstPass.push(task);
+    for (const task of tasks) {
+      const last = latest.get(task.entry.slot);
+      if (!offset && last && indiaDay(last.time) === today) {
+        if (last.previous && !last.previous.right)
+          retryTopics.add(task.topic.key);
         countTask(task);
+        continue;
       }
+      if (task.kind !== "Review" || task.due <= date)
+        queues[task.kind].push(task);
     }
+    const score = (t: Task) =>
+      t.priority * (t.topic.quadrant % 2 === 0 ? 1.05 + urgency * 0.55 : 1.12);
+    const ranked = (a: Task, b: Task) =>
+      score(b) - score(a) || b.entry.q.year - a.entry.q.year;
+    queues.Retry.sort(ranked);
+    queues.Practice.sort(ranked);
+    queues.Review.sort((a, b) => a.due - b.due || ranked(a, b));
     const groups = new Map<string, Block[]>();
-    for (const t of [...firstPass, ...deferred]) {
-      if (!capacity) break;
-      const { entry, topic } = t;
-      const kind = pending.has(entry.slot) ? t.kind : "Review";
-      const key = topic.key + kind;
-      const siblings = groups.get(key) ?? [];
-      let block = siblings.at(-1);
-      if (!block || block.ids.length === 5) {
-        block = { topic, first: entry, kind, ids: [] };
-        siblings.push(block);
-        groups.set(key, siblings);
-        blocks.push(block);
+    const mix = { Retry: 0, Review: 0, Practice: 0 };
+    function take(kind: Task["kind"], quota: number) {
+      let slots = Math.min(capacity, quota);
+      if (slots <= 0) return;
+      const deferred: Task[] = [];
+      const queue = queues[kind];
+      let i = 0;
+      function add(t: Task) {
+        const { entry, topic } = t;
+        const key = topic.key + kind;
+        const siblings = groups.get(key) ?? [];
+        let block = siblings.at(-1);
+        if (!block || block.ids.length === 5) {
+          block = { topic, first: entry, kind, ids: [] };
+          siblings.push(block);
+          groups.set(key, siblings);
+          blocks.push(block);
+        }
+        block.ids.push(entry.q.id);
+        countTask(t);
+        pending.delete(t);
+        mix[kind]++;
+        if (kind === "Retry") retryTopics.add(topic.key);
+        // The forecast assumes success. Actual answers rebuild the timeline.
+        t.kind = "Review";
+        t.due = nextReview(date, ++t.streak);
+        capacity--;
+        slots--;
       }
-      block.ids.push(entry.q.id);
-      touched.set(entry.slot, date);
-      pending.delete(entry.slot);
-      capacity--;
+      while (slots && i < queue.length) {
+        const t = queue[i++];
+        if (
+          (counts.get(t.topic.key) ?? 0) >= 5 ||
+          (counts.get(t.entry.subject) ?? 0) >= 10
+        )
+          deferred.push(t);
+        else add(t);
+      }
+      let j = 0;
+      while (slots && j < deferred.length) add(deferred[j++]);
+      queues[kind] = deferred.slice(j).concat(queue.slice(i));
     }
-    return {
-      date,
-      blocks,
-      count: blocks.reduce((n, b) => n + b.ids.length, 0),
-    };
+    // Reserve retries and due reviews before filling the remaining slots.
+    const share = Math.round(daily * reviewShare(left));
+    take("Retry", share - (offset ? 0 : completed.Retry));
+    const reviews = protectCoverage
+      ? Math.min(share, Math.floor(reviewBudget / left))
+      : share;
+    take("Review", reviews - (offset ? 0 : completed.Review));
+    // Check transfer on one unseen question from a selected weak topic.
+    const transfer = queues.Practice.findIndex((t) =>
+      retryTopics.has(t.topic.key),
+    );
+    if (transfer > 0)
+      queues.Practice.unshift(...queues.Practice.splice(transfer, 1));
+    take("Practice", capacity);
+    take("Retry", capacity);
+    take("Review", capacity);
+    reviewBudget -= mix.Review + (offset ? 0 : completed.Review);
+    return { date, blocks, mix, count: mix.Retry + mix.Review + mix.Practice };
   });
   return {
     days,

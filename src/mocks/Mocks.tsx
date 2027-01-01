@@ -1,3 +1,4 @@
+import { FullscreenButton } from "../FullscreenButton";
 import { useState, useEffect, useRef } from "react";
 import { Clock3, ArrowRight, Calculator, ClipboardList } from "lucide-react";
 import { valid } from "../model";
@@ -159,6 +160,7 @@ function Exam({
         <span role="timer" className={remaining <= 600000 ? "urgent" : ""}>
           <Clock3 size={18} /> {clock(remaining)}
         </span>
+        <FullscreenButton />
         <button
           onClick={() => {
             ask(false);

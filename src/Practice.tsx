@@ -1,3 +1,4 @@
+import { FullscreenButton } from "./FullscreenButton";
 import { useState } from "react";
 import {
   ChevronLeft,
@@ -252,20 +253,23 @@ export function Practice({
           list.length
         }
       >
-        <select
-          aria-label="Jump to question"
-          value={index}
-          onChange={(e) => move(+e.target.value)}
-        >
-          {list.map((x, i) => (
-            <option key={x.id} value={i}>
-              {i + 1} of {list.length} · {label(x)}{" "}
-              {p.history.some((a) => a.id === x.id) && !fresh.includes(x.id)
-                ? "✓"
-                : ""}
-            </option>
-          ))}
-        </select>
+        <div className="solve-controls">
+          <select
+            aria-label="Jump to question"
+            value={index}
+            onChange={(e) => move(+e.target.value)}
+          >
+            {list.map((x, i) => (
+              <option key={x.id} value={i}>
+                {i + 1} of {list.length} · {label(x)}{" "}
+                {p.history.some((a) => a.id === x.id) && !fresh.includes(x.id)
+                  ? "✓"
+                  : ""}
+              </option>
+            ))}
+          </select>
+          <FullscreenButton />
+        </div>
       </Title>
       <div className="panel exam" key={q.id}>
         <div className="track">

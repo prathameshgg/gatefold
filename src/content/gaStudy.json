@@ -7,7 +7,9 @@
     "scan": "ga-CS-2010-Q8.webp",
     "year": 2010,
     "paper": "CS",
-    "no": 8
+    "no": 8,
+    "chapter": 3,
+    "marks": 2
   },
   {
     "id": "ga-2012-CS-5",
@@ -17,7 +19,9 @@
     "scan": "ga-CS-2012-Q5.webp",
     "year": 2012,
     "paper": "CS",
-    "no": 5
+    "no": 5,
+    "chapter": 1,
+    "marks": 1
   },
   {
     "id": "ga-2015-CS-1-9",
@@ -27,7 +31,9 @@
     "scan": "ga-CS-2015-S1-Q9.webp",
     "year": 2015,
     "paper": "CS-1",
-    "no": 9
+    "no": 9,
+    "chapter": 7,
+    "marks": 2
   },
   {
     "id": "ga-2023-CS-2",
@@ -37,6 +43,8 @@
     "scan": "ga-CS-2023-Q2.webp",
     "year": 2023,
     "paper": "CS",
-    "no": 2
+    "no": 2,
+    "chapter": 10,
+    "marks": 1
   }
 ]

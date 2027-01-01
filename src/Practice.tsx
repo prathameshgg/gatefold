@@ -121,7 +121,12 @@ function Review({ q, response }: { q: Question; response: string }) {
     </div>
   );
 }
-export function Practice({ p, save, mode }: { mode: string } & Props) {
+export function Practice({
+  p,
+  save,
+  mode,
+  target,
+}: { mode: string; target?: string } & Props) {
   const retry = mode.startsWith("retry");
   const list = retry
     ? mode === "retry"
@@ -133,7 +138,7 @@ export function Practice({ p, save, mode }: { mode: string } & Props) {
       ? 0
       : Math.max(
           0,
-          list.findIndex((q) => q.id === p.positions[mode]),
+          list.findIndex((q) => q.id === (target ?? p.positions[mode])),
         ),
   );
   function position(id: string, time = Date.now()) {

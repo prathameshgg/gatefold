@@ -10,9 +10,10 @@
     "preview": "vite preview",
     "typecheck": "tsc",
     "test:browser": "node tests/browser.mjs",
-    "audit": "node scripts/audit.mjs",
+    "audit": "node scripts/audit.mjs && node scripts/trends.mjs",
     "test:mobile": "node tests/mobile.mjs",
-    "test:sync": "node tests/sync.mjs"
+    "test:sync": "node tests/sync.mjs",
+    "test:trends": "node tests/trends.mjs"
   },
   "keywords": [],
   "author": "",

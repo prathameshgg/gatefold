@@ -2,7 +2,7 @@
 
 **An offline-first practice app for GATE Computer Science.** Solve a past exam question, inspect the reasoning behind the answer, and see which topics cost you the most marks. Pick up the same practice set on a different device.
 
-[Try Gatefold](https://gatefold.surge.sh/) · [Explore General Aptitude](https://gatefold.surge.sh/?subject=ga) · [Review the scoring engine](src/model.ts) · [See the two-device test](tests/sync.mjs)
+[Try Gatefold](https://gatefold.surge.sh/) · [Explore exam trends](https://gatefold.surge.sh/#trends) · [Review the scoring engine](src/model.ts) · [See the two-device test](tests/sync.mjs)
 
 ![Gatefold dashboard showing chapter completion, accuracy, negative marks and a queue of questions to revisit](docs/dashboard.png)
 
@@ -11,6 +11,12 @@
 | Practice bank | Coverage | Formats |
 | --- | --- | --- |
 | 1,731 scored entries across 15 subjects | 27 CS papers from 2010–2026 | 1,098 single-choice · 168 multiple-select · 465 numerical |
+
+## Where do the marks come from?
+
+[Exam trends](https://gatefold.surge.sh/#trends) ranks 15 subjects, 135 chapters and 263 recurring topics by question count or printed marks. The distinction matters. Vocabulary and Idioms appeared 37 times for 39 marks, while Virtual Memory appeared 31 times for 54 marks.
+
+Select a quadrant in the priority matrix to filter the ranking. Expand a row to open its original questions, or narrow the analysis to a single subject or chapter. The [complete rankings](TRENDS.md) document overlapping questions, the four study-only items and the difficulty estimates.
 
 ## Try a revision session
 
@@ -64,7 +70,8 @@ For a production preview with offline caching, run `npm run build` followed by `
 | `npm run test:browser` | Practice, retries, analytics, persistence and backup restoration |
 | `npm run test:mobile` | Touch navigation and responsive layouts across all subjects |
 | `npm run test:sync` | Two isolated browser profiles, offline edits, conflicting writes and corrupt remote data against a simulated GitHub API |
-| `npm run audit` | Regenerate the subject ledgers |
+| `npm run test:trends` | Ranking controls, matrix filters, deep links and responsive layouts |
+| `npm run audit` | Regenerate the subject ledgers and exam trends report |
 
 Browser tests use a running development server and Chromium. Set `CHROME_PATH` to override the executable. To exercise the installed service worker, set `URL` to the production preview address with a trailing slash and `OFFLINE=1`.
 

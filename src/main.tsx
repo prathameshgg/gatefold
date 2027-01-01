@@ -1,3 +1,4 @@
+import { Trends } from "./Trends";
 import {
   changed,
   connected,
@@ -11,6 +12,7 @@ import { createRoot } from "react-dom/client";
 import { useState, useEffect, useSyncExternalStore } from "react";
 import {
   LayoutDashboard,
+  ChartColumnDecreasing,
   BookOpen,
   PlayCircle,
   CircleX,
@@ -76,6 +78,7 @@ const links = [
   ["practice", "Practice", PlayCircle],
   ["wrong", "Wrong answers", CircleX],
   ["notes", "Revision notes", NotebookText],
+  ["trends", "Exam trends", ChartColumnDecreasing],
   ["analytics", "Analytics", ChartNoAxesCombined],
   ["audit", "Question bank", Layers],
   ["backup", "Backup & restore", ArrowUpDown],
@@ -124,7 +127,7 @@ function App() {
       document.getElementById("close-menu")?.focus({ preventScroll: true });
     }
   }, [compact, open]);
-  const [page, arg] = hash.slice(1).split("/");
+  const [page, arg, target] = hash.slice(1).split("/");
   useEffect(() => {
     function change() {
       navigate(location.hash);
@@ -275,8 +278,8 @@ function App() {
             <small>Available subjects</small>
           </div>
         )}
-        <nav>{links.slice(0, 6).map(item)}</nav>
-        <nav className="lower">{links.slice(6).map(item)}</nav>
+        <nav>{links.slice(0, 7).map(item)}</nav>
+        <nav className="lower">{links.slice(7).map(item)}</nav>
       </aside>
       <div className="workspace" inert={compact && open}>
         <header>
@@ -326,13 +329,20 @@ function App() {
         <main>
           {error && <p role="alert">{error}</p>}
           {page === "practice" ? (
-            <Practice {...props} mode={arg || "mixed"} key={hash} />
+            <Practice
+              {...props}
+              target={target}
+              mode={arg || "mixed"}
+              key={hash}
+            />
           ) : page === "wrong" ? (
             <Wrong {...props} />
+          ) : page === "trends" ? (
+            <Trends />
           ) : page === "analytics" ? (
             <Analytics p={p} />
           ) : page === "audit" ? (
-            <Audit />
+            <Audit study={arg} />
           ) : page === "backup" ? (
             <Backup {...props} />
           ) : ["notes", "quick", "chapters"].includes(page) ? (

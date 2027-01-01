@@ -1,0 +1,3345 @@
+{
+  "dbms": [
+    {
+      "topic": "ER mapping & notation",
+      "level": 2,
+      "questions": [
+        "2015-CS-1-41",
+        "2017-CS-2-17",
+        "2020-CS-14",
+        "2024-CS-1-20"
+      ]
+    },
+    {
+      "topic": "Entities, attributes & participation",
+      "level": 1,
+      "questions": [
+        "2012-CS-14",
+        "2018-CS-11",
+        "2024-CS-2-20"
+      ]
+    },
+    {
+      "topic": "Joins & cardinality",
+      "level": 3,
+      "questions": [
+        "2010-CS-43",
+        "2011-CS-46",
+        "2012-CS-50",
+        "2015-CS-2-32",
+        "2018-CS-12",
+        "2018-CS-41",
+        "2019-CS-51",
+        "2021-CS-1-23",
+        "2024-CS-1-35",
+        "2024-CS-2-45"
+      ]
+    },
+    {
+      "topic": "SQL subqueries & quantifiers",
+      "level": 3,
+      "questions": [
+        "2010-CS-19",
+        "2012-CS-51",
+        "2014-CS-1-54",
+        "2014-CS-3-54",
+        "2015-CS-3-3",
+        "2017-CS-2-46",
+        "2022-CS-56",
+        "2025-CS-1-55",
+        "2025-CS-2-54"
+      ]
+    },
+    {
+      "topic": "SQL grouping & aggregation",
+      "level": 2,
+      "questions": [
+        "2012-CS-15",
+        "2015-CS-1-27",
+        "2016-CS-2-52",
+        "2017-CS-1-23",
+        "2021-CS-2-31"
+      ]
+    },
+    {
+      "topic": "Relational algebra & division",
+      "level": 3,
+      "questions": [
+        "2013-CS-35",
+        "2014-CS-3-21",
+        "2014-CS-3-30",
+        "2017-CS-1-46",
+        "2019-CS-55",
+        "2021-CS-1-27",
+        "2022-CS-25"
+      ]
+    },
+    {
+      "topic": "Relational calculus",
+      "level": 3,
+      "questions": [
+        "2017-CS-1-41",
+        "2025-CS-1-39",
+        "2026-CS-1-43"
+      ]
+    },
+    {
+      "topic": "Selection, projection & duplicates",
+      "level": 2,
+      "questions": [
+        "2011-CS-32",
+        "2014-CS-2-54",
+        "2015-CS-1-7",
+        "2020-CS-13",
+        "2023-CS-16",
+        "2023-CS-61"
+      ]
+    },
+    {
+      "topic": "Foreign keys & referential integrity",
+      "level": 2,
+      "questions": [
+        "2012-CS-43",
+        "2014-CS-1-22",
+        "2017-CS-2-19",
+        "2021-CS-2-6"
+      ]
+    },
+    {
+      "topic": "Keys & attribute closure",
+      "level": 3,
+      "questions": [
+        "2011-CS-12",
+        "2013-CS-54",
+        "2014-CS-1-21",
+        "2014-CS-2-21",
+        "2014-CS-2-22",
+        "2016-CS-1-21",
+        "2022-CS-31",
+        "2026-CS-1-65"
+      ]
+    },
+    {
+      "topic": "Functional dependencies & covers",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-30",
+        "2015-CS-3-20",
+        "2017-CS-1-16",
+        "2021-CS-2-40",
+        "2024-CS-1-44",
+        "2024-CS-2-56",
+        "2026-CS-1-30",
+        "2026-CS-2-42"
+      ]
+    },
+    {
+      "topic": "Lossless join & preservation",
+      "level": 4,
+      "questions": [
+        "2019-CS-32",
+        "2021-CS-1-33",
+        "2025-CS-1-47",
+        "2026-CS-1-31"
+      ]
+    },
+    {
+      "topic": "Normal form tests",
+      "level": 3,
+      "questions": [
+        "2012-CS-2",
+        "2013-CS-55",
+        "2014-CS-3-22",
+        "2016-CS-1-23",
+        "2018-CS-42",
+        "2020-CS-36",
+        "2022-CS-14",
+        "2024-CS-1-22",
+        "2025-CS-2-46"
+      ]
+    },
+    {
+      "topic": "File layout & access costs",
+      "level": 2,
+      "questions": [
+        "2013-CS-15",
+        "2015-CS-1-24",
+        "2023-CS-62",
+        "2024-CS-2-26",
+        "2026-CS-2-15"
+      ]
+    },
+    {
+      "topic": "Index types & access paths",
+      "level": 2,
+      "questions": [
+        "2011-CS-39",
+        "2015-CS-2-6",
+        "2021-CS-2-21",
+        "2026-CS-2-46"
+      ]
+    },
+    {
+      "topic": "B+ tree capacity & updates",
+      "level": 3,
+      "questions": [
+        "2010-CS-18",
+        "2015-CS-3-46",
+        "2016-CS-2-21",
+        "2017-CS-2-49",
+        "2019-CS-14",
+        "2020-CS-54",
+        "2024-CS-1-21",
+        "2025-CS-1-21",
+        "2025-CS-2-57"
+      ]
+    },
+    {
+      "topic": "ACID & anomalies",
+      "level": 1,
+      "questions": [
+        "2015-CS-2-1",
+        "2016-CS-1-22",
+        "2024-CS-2-19",
+        "2025-CS-2-27"
+      ]
+    },
+    {
+      "topic": "Recoverability & cascading aborts",
+      "level": 3,
+      "questions": [
+        "2015-CS-3-29",
+        "2016-CS-2-51",
+        "2021-CS-2-32",
+        "2025-CS-1-15"
+      ]
+    },
+    {
+      "topic": "Locks, timestamps & deadlock",
+      "level": 3,
+      "questions": [
+        "2010-CS-20",
+        "2016-CS-1-51",
+        "2017-CS-1-42",
+        "2019-CS-11",
+        "2024-CS-2-27"
+      ]
+    },
+    {
+      "topic": "Serializability & schedule analysis",
+      "level": 4,
+      "questions": [
+        "2010-CS-42",
+        "2012-CS-27",
+        "2014-CS-1-29",
+        "2014-CS-2-29",
+        "2014-CS-3-29",
+        "2016-CS-2-22",
+        "2017-CS-2-44",
+        "2020-CS-37",
+        "2021-CS-1-32",
+        "2022-CS-39",
+        "2024-CS-1-46",
+        "2025-CS-2-53",
+        "2026-CS-2-20"
+      ]
+    }
+  ],
+  "os": [
+    {
+      "topic": "Process creation & fork",
+      "level": 3,
+      "questions": [
+        "2012-CS-8",
+        "2019-CS-17",
+        "2024-CS-1-57",
+        "2026-CS-1-63"
+      ]
+    },
+    {
+      "topic": "Process states & system calls",
+      "level": 1,
+      "questions": [
+        "2011-CS-6",
+        "2015-CS-3-1",
+        "2020-CS-12",
+        "2021-CS-1-14",
+        "2023-CS-23",
+        "2024-CS-1-25",
+        "2024-CS-2-25",
+        "2025-CS-1-29"
+      ]
+    },
+    {
+      "topic": "Threads & shared resources",
+      "level": 2,
+      "questions": [
+        "2011-CS-16",
+        "2014-CS-1-20",
+        "2017-CS-1-18",
+        "2017-CS-2-7",
+        "2021-CS-2-42",
+        "2023-CS-22",
+        "2024-CS-1-24"
+      ]
+    },
+    {
+      "topic": "Critical section protocols",
+      "level": 3,
+      "questions": [
+        "2010-CS-23",
+        "2012-CS-32",
+        "2015-CS-3-10",
+        "2016-CS-1-50",
+        "2016-CS-2-48"
+      ]
+    },
+    {
+      "topic": "Races & interleavings",
+      "level": 4,
+      "questions": [
+        "2013-CS-34",
+        "2015-CS-1-9",
+        "2019-CS-23",
+        "2023-CS-38",
+        "2024-CS-1-40"
+      ]
+    },
+    {
+      "topic": "Semaphores & coordination",
+      "level": 4,
+      "questions": [
+        "2010-CS-45",
+        "2013-CS-39",
+        "2014-CS-2-31",
+        "2016-CS-2-49",
+        "2018-CS-40",
+        "2020-CS-34",
+        "2021-CS-1-46",
+        "2022-CS-19",
+        "2024-CS-2-46",
+        "2026-CS-2-51"
+      ]
+    },
+    {
+      "topic": "Safety & resource allocation",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-31",
+        "2014-CS-3-31",
+        "2017-CS-2-33",
+        "2018-CS-24",
+        "2018-CS-39",
+        "2019-CS-39",
+        "2026-CS-1-35"
+      ]
+    },
+    {
+      "topic": "Deadlock conditions & prevention",
+      "level": 2,
+      "questions": [
+        "2010-CS-46",
+        "2013-CS-16",
+        "2015-CS-3-52",
+        "2017-CS-1-27",
+        "2021-CS-2-43",
+        "2022-CS-26",
+        "2025-CS-2-48",
+        "2026-CS-1-29"
+      ]
+    },
+    {
+      "topic": "Scheduling policies & starvation",
+      "level": 2,
+      "questions": [
+        "2010-CS-25",
+        "2013-CS-10",
+        "2015-CS-3-34",
+        "2021-CS-2-14",
+        "2023-CS-27",
+        "2024-CS-2-37",
+        "2026-CS-2-23"
+      ]
+    },
+    {
+      "topic": "SRTF scheduling",
+      "level": 3,
+      "questions": [
+        "2014-CS-3-32",
+        "2016-CS-2-47",
+        "2017-CS-1-24",
+        "2019-CS-41",
+        "2025-CS-2-26"
+      ]
+    },
+    {
+      "topic": "Scheduling timelines & metrics",
+      "level": 3,
+      "questions": [
+        "2011-CS-35",
+        "2012-CS-31",
+        "2014-CS-1-32",
+        "2014-CS-2-32",
+        "2015-CS-1-46",
+        "2016-CS-1-20",
+        "2017-CS-2-51",
+        "2020-CS-50",
+        "2021-CS-1-25",
+        "2022-CS-42",
+        "2025-CS-1-38",
+        "2026-CS-1-64"
+      ]
+    },
+    {
+      "topic": "Allocation policies",
+      "level": 2,
+      "questions": [
+        "2015-CS-2-30",
+        "2020-CS-11",
+        "2026-CS-2-55"
+      ]
+    },
+    {
+      "topic": "Address translation",
+      "level": 2,
+      "questions": [
+        "2021-CS-1-11",
+        "2024-CS-1-62",
+        "2024-CS-2-24"
+      ]
+    },
+    {
+      "topic": "Page replacement & locality",
+      "level": 3,
+      "questions": [
+        "2010-CS-24",
+        "2012-CS-42",
+        "2014-CS-1-33",
+        "2014-CS-2-33",
+        "2014-CS-3-20",
+        "2015-CS-1-47",
+        "2016-CS-1-49",
+        "2016-CS-2-20",
+        "2017-CS-1-40",
+        "2022-CS-64",
+        "2023-CS-57",
+        "2025-CS-1-54",
+        "2025-CS-2-47"
+      ]
+    },
+    {
+      "topic": "TLB & access costs",
+      "level": 3,
+      "questions": [
+        "2011-CS-20",
+        "2014-CS-3-33",
+        "2015-CS-2-25",
+        "2018-CS-10",
+        "2019-CS-33",
+        "2020-CS-53",
+        "2026-CS-2-54"
+      ]
+    },
+    {
+      "topic": "Page table organization",
+      "level": 3,
+      "questions": [
+        "2013-CS-52",
+        "2015-CS-1-12",
+        "2015-CS-2-47",
+        "2016-CS-1-47",
+        "2021-CS-2-48",
+        "2022-CS-38",
+        "2023-CS-58",
+        "2024-CS-2-64",
+        "2025-CS-1-14",
+        "2025-CS-2-58",
+        "2026-CS-1-54"
+      ]
+    },
+    {
+      "topic": "Disk scheduling",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-19",
+        "2016-CS-1-48",
+        "2018-CS-53",
+        "2020-CS-35"
+      ]
+    },
+    {
+      "topic": "File allocation & inodes",
+      "level": 3,
+      "questions": [
+        "2012-CS-41",
+        "2014-CS-2-20",
+        "2017-CS-2-8",
+        "2019-CS-42",
+        "2021-CS-1-15",
+        "2022-CS-63",
+        "2025-CS-1-51",
+        "2026-CS-2-53"
+      ]
+    }
+  ],
+  "cn": [
+    {
+      "topic": "Protocol layers & overhead",
+      "level": 1,
+      "questions": [
+        "2012-CS-10",
+        "2013-CS-14",
+        "2014-CS-2-26",
+        "2014-CS-3-23",
+        "2017-CS-1-45",
+        "2025-CS-1-16"
+      ]
+    },
+    {
+      "topic": "Link utilization & windows",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-28",
+        "2015-CS-2-8",
+        "2015-CS-3-28",
+        "2016-CS-2-55",
+        "2021-CS-1-49",
+        "2023-CS-17",
+        "2025-CS-2-36",
+        "2026-CS-1-45",
+        "2026-CS-2-65"
+      ]
+    },
+    {
+      "topic": "Transmission delay & throughput",
+      "level": 3,
+      "questions": [
+        "2012-CS-44",
+        "2015-CS-1-53",
+        "2015-CS-3-36",
+        "2016-CS-1-55",
+        "2017-CS-2-35",
+        "2022-CS-59",
+        "2024-CS-1-36",
+        "2026-CS-2-21"
+      ]
+    },
+    {
+      "topic": "CRC calculation",
+      "level": 2,
+      "questions": [
+        "2017-CS-1-32",
+        "2021-CS-2-34",
+        "2026-CS-2-43"
+      ]
+    },
+    {
+      "topic": "Ethernet collisions & timing",
+      "level": 3,
+      "questions": [
+        "2013-CS-36",
+        "2015-CS-3-6",
+        "2016-CS-2-24",
+        "2016-CS-2-53",
+        "2024-CS-2-55"
+      ]
+    },
+    {
+      "topic": "Channel access protocols",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-26",
+        "2015-CS-1-29",
+        "2016-CS-2-54",
+        "2018-CS-55",
+        "2021-CS-2-54"
+      ]
+    },
+    {
+      "topic": "Ethernet forwarding",
+      "level": 2,
+      "questions": [
+        "2019-CS-49",
+        "2024-CS-2-23"
+      ]
+    },
+    {
+      "topic": "Route updates & convergence",
+      "level": 3,
+      "questions": [
+        "2010-CS-54",
+        "2010-CS-55",
+        "2011-CS-52",
+        "2011-CS-53",
+        "2014-CS-1-23",
+        "2021-CS-2-45",
+        "2022-CS-57"
+      ]
+    },
+    {
+      "topic": "Routing protocols",
+      "level": 2,
+      "questions": [
+        "2014-CS-2-23",
+        "2017-CS-2-9",
+        "2023-CS-25",
+        "2025-CS-2-17"
+      ]
+    },
+    {
+      "topic": "Longest prefix matching",
+      "level": 2,
+      "questions": [
+        "2014-CS-3-26",
+        "2015-CS-2-41",
+        "2023-CS-65",
+        "2024-CS-1-58",
+        "2025-CS-1-40"
+      ]
+    },
+    {
+      "topic": "Address aggregation",
+      "level": 3,
+      "questions": [
+        "2010-CS-47",
+        "2022-CS-55",
+        "2024-CS-2-38"
+      ]
+    },
+    {
+      "topic": "Subnetting & allocation",
+      "level": 2,
+      "questions": [
+        "2012-CS-34",
+        "2015-CS-3-38",
+        "2019-CS-28",
+        "2020-CS-38",
+        "2022-CS-22",
+        "2026-CS-1-56",
+        "2026-CS-2-33"
+      ]
+    },
+    {
+      "topic": "NAT translation",
+      "level": 2,
+      "questions": [
+        "2024-CS-1-31"
+      ]
+    },
+    {
+      "topic": "IP fragmentation & offsets",
+      "level": 3,
+      "questions": [
+        "2013-CS-37",
+        "2014-CS-3-25",
+        "2014-CS-3-28",
+        "2015-CS-2-52",
+        "2016-CS-1-53",
+        "2018-CS-54",
+        "2021-CS-1-45",
+        "2024-CS-1-65",
+        "2024-CS-2-28",
+        "2025-CS-1-57",
+        "2025-CS-2-23"
+      ]
+    },
+    {
+      "topic": "TCP congestion & flow control",
+      "level": 3,
+      "questions": [
+        "2012-CS-45",
+        "2014-CS-1-27",
+        "2015-CS-1-19",
+        "2015-CS-2-34",
+        "2018-CS-14",
+        "2020-CS-55",
+        "2024-CS-2-54",
+        "2026-CS-1-44",
+        "2026-CS-2-58"
+      ]
+    },
+    {
+      "topic": "TCP sequence numbers",
+      "level": 3,
+      "questions": [
+        "2018-CS-25",
+        "2021-CS-2-7",
+        "2022-CS-60",
+        "2023-CS-50",
+        "2024-CS-1-29"
+      ]
+    },
+    {
+      "topic": "TCP connection lifecycle",
+      "level": 2,
+      "questions": [
+        "2015-CS-3-22",
+        "2017-CS-1-14",
+        "2025-CS-1-22",
+        "2026-CS-1-18"
+      ]
+    },
+    {
+      "topic": "Socket operations",
+      "level": 2,
+      "questions": [
+        "2014-CS-2-24",
+        "2015-CS-2-20",
+        "2017-CS-2-18",
+        "2021-CS-1-44"
+      ]
+    },
+    {
+      "topic": "DNS & request order",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-25",
+        "2016-CS-2-25",
+        "2022-CS-35",
+        "2024-CS-1-16"
+      ]
+    },
+    {
+      "topic": "HTTP connections & latency",
+      "level": 3,
+      "questions": [
+        "2014-CS-2-28",
+        "2015-CS-2-13",
+        "2020-CS-25",
+        "2023-CS-52",
+        "2026-CS-1-19"
+      ]
+    }
+  ],
+  "coa": [
+    {
+      "topic": "Opcode & field encoding",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-9",
+        "2015-CS-1-8",
+        "2016-CS-2-10",
+        "2016-CS-2-31",
+        "2018-CS-51",
+        "2020-CS-44",
+        "2024-CS-2-57",
+        "2024-CS-2-61",
+        "2025-CS-1-37",
+        "2026-CS-2-44"
+      ]
+    },
+    {
+      "topic": "Addressing & instruction execution",
+      "level": 2,
+      "questions": [
+        "2011-CS-21",
+        "2015-CS-2-42",
+        "2017-CS-1-11",
+        "2017-CS-1-49",
+        "2021-CS-1-55",
+        "2023-CS-41",
+        "2025-CS-2-28",
+        "2026-CS-1-14",
+        "2026-CS-1-15"
+      ]
+    },
+    {
+      "topic": "Datapath & control signals",
+      "level": 3,
+      "questions": [
+        "2013-CS-28",
+        "2018-CS-5",
+        "2020-CS-4",
+        "2022-CS-40",
+        "2025-CS-1-27"
+      ]
+    },
+    {
+      "topic": "CPU time & instruction mix",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-55",
+        "2025-CS-2-61"
+      ]
+    },
+    {
+      "topic": "Stage timing & clock rate",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-43",
+        "2014-CS-3-9",
+        "2015-CS-1-38",
+        "2016-CS-2-33",
+        "2017-CS-1-50"
+      ]
+    },
+    {
+      "topic": "Pipeline performance",
+      "level": 3,
+      "questions": [
+        "2011-CS-41",
+        "2016-CS-1-32",
+        "2016-CS-2-30",
+        "2018-CS-50",
+        "2020-CS-43",
+        "2021-CS-1-53",
+        "2023-CS-33",
+        "2024-CS-2-58",
+        "2025-CS-2-56",
+        "2026-CS-2-57"
+      ]
+    },
+    {
+      "topic": "Branch hazards",
+      "level": 3,
+      "questions": [
+        "2013-CS-45",
+        "2014-CS-3-43",
+        "2022-CS-61"
+      ]
+    },
+    {
+      "topic": "Data dependencies & forwarding",
+      "level": 3,
+      "questions": [
+        "2010-CS-33",
+        "2012-CS-20",
+        "2015-CS-3-47",
+        "2021-CS-2-53",
+        "2024-CS-1-30",
+        "2024-CS-2-31",
+        "2026-CS-1-16"
+      ]
+    },
+    {
+      "topic": "Structural conflicts",
+      "level": 4,
+      "questions": [
+        "2015-CS-2-44",
+        "2015-CS-3-51",
+        "2026-CS-1-60"
+      ]
+    },
+    {
+      "topic": "DRAM refresh",
+      "level": 2,
+      "questions": [
+        "2010-CS-7",
+        "2018-CS-23"
+      ]
+    },
+    {
+      "topic": "Memory banks & decoding",
+      "level": 3,
+      "questions": [
+        "2012-CS-19",
+        "2013-CS-46",
+        "2014-CS-2-55",
+        "2019-CS-2",
+        "2023-CS-42"
+      ]
+    },
+    {
+      "topic": "Cache write policies",
+      "level": 2,
+      "questions": [
+        "2011-CS-43",
+        "2021-CS-2-27",
+        "2022-CS-24",
+        "2024-CS-1-53"
+      ]
+    },
+    {
+      "topic": "Associativity & conflicts",
+      "level": 3,
+      "questions": [
+        "2014-CS-2-43",
+        "2014-CS-2-44",
+        "2017-CS-1-51",
+        "2017-CS-1-54",
+        "2021-CS-2-19",
+        "2022-CS-54",
+        "2026-CS-2-52"
+      ]
+    },
+    {
+      "topic": "Cache address fields & tags",
+      "level": 2,
+      "questions": [
+        "2012-CS-54",
+        "2012-CS-55",
+        "2013-CS-20",
+        "2014-CS-2-9",
+        "2015-CS-3-14",
+        "2016-CS-2-32",
+        "2017-CS-2-53",
+        "2018-CS-34",
+        "2019-CS-1",
+        "2020-CS-30",
+        "2021-CS-1-22",
+        "2023-CS-64",
+        "2025-CS-1-36",
+        "2025-CS-2-39",
+        "2026-CS-1-38",
+        "2026-CS-2-56"
+      ]
+    },
+    {
+      "topic": "Disk geometry & access",
+      "level": 3,
+      "questions": [
+        "2013-CS-29",
+        "2015-CS-1-48",
+        "2015-CS-2-49",
+        "2024-CS-1-54",
+        "2024-CS-2-53",
+        "2026-CS-1-59"
+      ]
+    },
+    {
+      "topic": "Block transfer & refill",
+      "level": 2,
+      "questions": [
+        "2010-CS-48",
+        "2010-CS-49",
+        "2011-CS-44",
+        "2019-CS-45",
+        "2020-CS-21"
+      ]
+    },
+    {
+      "topic": "Miss rates & average access time",
+      "level": 3,
+      "questions": [
+        "2014-CS-3-44",
+        "2015-CS-2-24",
+        "2016-CS-2-50",
+        "2017-CS-1-25",
+        "2017-CS-2-29",
+        "2017-CS-2-45",
+        "2022-CS-33",
+        "2024-CS-1-56",
+        "2025-CS-1-53",
+        "2025-CS-2-55"
+      ]
+    },
+    {
+      "topic": "DMA & cycle stealing",
+      "level": 3,
+      "questions": [
+        "2011-CS-28",
+        "2016-CS-1-31",
+        "2021-CS-2-20",
+        "2022-CS-17",
+        "2024-CS-2-11"
+      ]
+    },
+    {
+      "topic": "Interrupts & polling",
+      "level": 2,
+      "questions": [
+        "2011-CS-11",
+        "2018-CS-9",
+        "2020-CS-3",
+        "2023-CS-34",
+        "2024-CS-1-15",
+        "2025-CS-1-11",
+        "2026-CS-2-18"
+      ]
+    }
+  ],
+  "dl": [
+    {
+      "topic": "XOR, XNOR & parity",
+      "level": 2,
+      "questions": [
+        "2013-CS-21",
+        "2014-CS-3-55",
+        "2016-CS-2-8",
+        "2018-CS-4",
+        "2026-CS-1-21"
+      ]
+    },
+    {
+      "topic": "Boolean identities",
+      "level": 2,
+      "questions": [
+        "2014-CS-2-6",
+        "2017-CS-2-27",
+        "2019-CS-6",
+        "2021-CS-1-42",
+        "2024-CS-2-30",
+        "2025-CS-2-50",
+        "2026-CS-2-16"
+      ]
+    },
+    {
+      "topic": "Truth tables & canonical forms",
+      "level": 1,
+      "questions": [
+        "2010-CS-6",
+        "2012-CS-6",
+        "2015-CS-3-44",
+        "2016-CS-1-6",
+        "2025-CS-1-24"
+      ]
+    },
+    {
+      "topic": "Algebraic reduction",
+      "level": 2,
+      "questions": [
+        "2011-CS-14",
+        "2014-CS-1-7",
+        "2015-CS-2-37",
+        "2021-CS-2-52"
+      ]
+    },
+    {
+      "topic": "K-maps & prime implicants",
+      "level": 3,
+      "questions": [
+        "2012-CS-30",
+        "2014-CS-3-7",
+        "2015-CS-3-43",
+        "2017-CS-1-21",
+        "2017-CS-2-28",
+        "2018-CS-49",
+        "2024-CS-1-47",
+        "2025-CS-1-42",
+        "2025-CS-2-43",
+        "2026-CS-1-48",
+        "2026-CS-2-40"
+      ]
+    },
+    {
+      "topic": "Universal gates & equivalence",
+      "level": 2,
+      "questions": [
+        "2010-CS-31",
+        "2011-CS-13",
+        "2015-CS-1-39",
+        "2015-CS-3-2",
+        "2019-CS-50",
+        "2025-CS-2-31"
+      ]
+    },
+    {
+      "topic": "Logic circuits & delay",
+      "level": 3,
+      "questions": [
+        "2015-CS-2-48",
+        "2019-CS-30",
+        "2020-CS-28",
+        "2024-CS-1-28",
+        "2024-CS-2-50"
+      ]
+    },
+    {
+      "topic": "Encoders & decoders",
+      "level": 2,
+      "questions": [
+        "2013-CS-5",
+        "2014-CS-2-7",
+        "2020-CS-20",
+        "2026-CS-2-59"
+      ]
+    },
+    {
+      "topic": "Multiplexer design",
+      "level": 3,
+      "questions": [
+        "2010-CS-9",
+        "2014-CS-1-45",
+        "2014-CS-3-8",
+        "2016-CS-1-30",
+        "2020-CS-19",
+        "2021-CS-2-5",
+        "2023-CS-44",
+        "2024-CS-1-64"
+      ]
+    },
+    {
+      "topic": "Latch & flip-flop transitions",
+      "level": 3,
+      "questions": [
+        "2011-CS-50",
+        "2015-CS-1-37",
+        "2017-CS-1-33",
+        "2023-CS-21"
+      ]
+    },
+    {
+      "topic": "State sequences & encoding",
+      "level": 3,
+      "questions": [
+        "2014-CS-3-45",
+        "2015-CS-2-7",
+        "2016-CS-1-8",
+        "2018-CS-22",
+        "2023-CS-43"
+      ]
+    },
+    {
+      "topic": "Counter design & timing",
+      "level": 3,
+      "questions": [
+        "2010-CS-32",
+        "2011-CS-15",
+        "2011-CS-51",
+        "2015-CS-1-20",
+        "2017-CS-2-42",
+        "2021-CS-1-28",
+        "2025-CS-1-60",
+        "2025-CS-2-34",
+        "2026-CS-1-37"
+      ]
+    },
+    {
+      "topic": "Radix conversion",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-8",
+        "2014-CS-2-8",
+        "2015-CS-3-35",
+        "2017-CS-2-1",
+        "2021-CS-1-6",
+        "2021-CS-2-18",
+        "2023-CS-32",
+        "2024-CS-2-49"
+      ]
+    },
+    {
+      "topic": "Signed & fixed-point encoding",
+      "level": 2,
+      "questions": [
+        "2013-CS-4",
+        "2016-CS-1-7",
+        "2016-CS-2-9",
+        "2017-CS-1-7",
+        "2018-CS-33",
+        "2019-CS-4",
+        "2021-CS-2-44",
+        "2025-CS-1-25"
+      ]
+    },
+    {
+      "topic": "Signed arithmetic & overflow",
+      "level": 2,
+      "questions": [
+        "2010-CS-8",
+        "2016-CS-2-7",
+        "2017-CS-1-9",
+        "2019-CS-8",
+        "2022-CS-18",
+        "2024-CS-1-13",
+        "2025-CS-2-32",
+        "2026-CS-1-22",
+        "2026-CS-2-28"
+      ]
+    },
+    {
+      "topic": "Exponent range & precision",
+      "level": 3,
+      "questions": [
+        "2012-CS-7",
+        "2017-CS-2-12",
+        "2021-CS-2-4",
+        "2022-CS-41",
+        "2024-CS-2-14"
+      ]
+    },
+    {
+      "topic": "Floating-point encoding & operations",
+      "level": 3,
+      "questions": [
+        "2014-CS-2-45",
+        "2020-CS-29",
+        "2021-CS-1-24",
+        "2023-CS-45",
+        "2025-CS-2-49",
+        "2026-CS-1-36",
+        "2026-CS-2-34"
+      ]
+    }
+  ],
+  "c": [
+    {
+      "topic": "Bit operations & expressions",
+      "level": 2,
+      "questions": [
+        "2014-CS-2-10",
+        "2014-CS-2-11",
+        "2017-CS-1-55",
+        "2017-CS-2-54",
+        "2020-CS-48",
+        "2021-CS-1-37",
+        "2022-CS-44"
+      ]
+    },
+    {
+      "topic": "Loop invariants & growth",
+      "level": 3,
+      "questions": [
+        "2013-CS-31",
+        "2015-CS-1-31",
+        "2016-CS-2-35",
+        "2017-CS-2-37",
+        "2018-CS-32",
+        "2024-CS-1-48"
+      ]
+    },
+    {
+      "topic": "Branching & iteration traces",
+      "level": 2,
+      "questions": [
+        "2012-CS-3",
+        "2015-CS-3-48",
+        "2019-CS-52",
+        "2024-CS-1-18",
+        "2025-CS-1-63",
+        "2025-CS-2-33"
+      ]
+    },
+    {
+      "topic": "Scope & storage duration",
+      "level": 2,
+      "questions": [
+        "2012-CS-48",
+        "2012-CS-49",
+        "2015-CS-2-38",
+        "2015-CS-3-54",
+        "2016-CS-1-35",
+        "2017-CS-2-2",
+        "2020-CS-46",
+        "2023-CS-35",
+        "2026-CS-1-34",
+        "2026-CS-2-19"
+      ]
+    },
+    {
+      "topic": "Function calls & side effects",
+      "level": 3,
+      "questions": [
+        "2016-CS-1-12",
+        "2019-CS-18",
+        "2019-CS-27",
+        "2024-CS-2-13",
+        "2025-CS-2-63"
+      ]
+    },
+    {
+      "topic": "Call trees & recursion depth",
+      "level": 3,
+      "questions": [
+        "2014-CS-2-42",
+        "2014-CS-3-41",
+        "2015-CS-2-11",
+        "2015-CS-3-39",
+        "2017-CS-1-35",
+        "2018-CS-21",
+        "2018-CS-45",
+        "2019-CS-26",
+        "2021-CS-2-49",
+        "2023-CS-36",
+        "2026-CS-1-61"
+      ]
+    },
+    {
+      "topic": "Recursive return values",
+      "level": 2,
+      "questions": [
+        "2010-CS-35",
+        "2011-CS-48",
+        "2011-CS-49",
+        "2016-CS-2-37",
+        "2017-CS-1-36",
+        "2021-CS-2-23",
+        "2025-CS-1-61",
+        "2026-CS-2-61"
+      ]
+    },
+    {
+      "topic": "Array addressing",
+      "level": 2,
+      "questions": [
+        "2015-CS-1-35",
+        "2015-CS-3-30",
+        "2020-CS-22",
+        "2021-CS-2-10",
+        "2022-CS-43"
+      ]
+    },
+    {
+      "topic": "Array program traces",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-41",
+        "2014-CS-3-42",
+        "2016-CS-1-34",
+        "2017-CS-2-43",
+        "2021-CS-1-48",
+        "2024-CS-2-42"
+      ]
+    },
+    {
+      "topic": "Pointer arithmetic",
+      "level": 2,
+      "questions": [
+        "2015-CS-3-26",
+        "2019-CS-24",
+        "2022-CS-21",
+        "2024-CS-2-36",
+        "2025-CS-2-62"
+      ]
+    },
+    {
+      "topic": "Aliasing & indirection",
+      "level": 3,
+      "questions": [
+        "2010-CS-11",
+        "2015-CS-1-11",
+        "2016-CS-1-15",
+        "2016-CS-2-12",
+        "2017-CS-2-14",
+        "2018-CS-29",
+        "2019-CS-53",
+        "2025-CS-1-34",
+        "2026-CS-2-60"
+      ]
+    },
+    {
+      "topic": "Input & output",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-10",
+        "2015-CS-2-15",
+        "2024-CS-1-19"
+      ]
+    },
+    {
+      "topic": "String storage & traversal",
+      "level": 2,
+      "questions": [
+        "2011-CS-22",
+        "2015-CS-3-7",
+        "2017-CS-1-53",
+        "2017-CS-2-55",
+        "2024-CS-2-33",
+        "2025-CS-2-19",
+        "2026-CS-1-27"
+      ]
+    },
+    {
+      "topic": "Structure layout & allocation",
+      "level": 2,
+      "questions": [
+        "2017-CS-1-13",
+        "2018-CS-2",
+        "2026-CS-2-17"
+      ]
+    },
+    {
+      "topic": "Linked structure traces",
+      "level": 3,
+      "questions": [
+        "2010-CS-36",
+        "2017-CS-1-8",
+        "2021-CS-2-35",
+        "2023-CS-47",
+        "2025-CS-1-62",
+        "2026-CS-1-39"
+      ]
+    }
+  ],
+  "ds": [
+    {
+      "topic": "Search & comparison bounds",
+      "level": 3,
+      "questions": [
+        "2014-CS-3-42",
+        "2015-CS-2-22",
+        "2017-CS-1-48",
+        "2021-CS-1-2",
+        "2021-CS-2-8",
+        "2025-CS-2-20",
+        "2025-CS-2-41"
+      ]
+    },
+    {
+      "topic": "Array representation & indexing",
+      "level": 2,
+      "questions": [
+        "2015-CS-1-35",
+        "2015-CS-1-40",
+        "2015-CS-3-30",
+        "2020-CS-22",
+        "2022-CS-43"
+      ]
+    },
+    {
+      "topic": "Subarrays & traversal",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-41",
+        "2016-CS-1-34",
+        "2016-CS-2-37",
+        "2024-CS-1-17",
+        "2024-CS-2-35",
+        "2024-CS-2-42",
+        "2025-CS-1-61"
+      ]
+    },
+    {
+      "topic": "Stack operations & applications",
+      "level": 2,
+      "questions": [
+        "2015-CS-2-38",
+        "2015-CS-3-12",
+        "2023-CS-59",
+        "2024-CS-2-48",
+        "2025-CS-2-45",
+        "2026-CS-2-50"
+      ]
+    },
+    {
+      "topic": "Queue representation",
+      "level": 2,
+      "questions": [
+        "2012-CS-35",
+        "2016-CS-1-10",
+        "2017-CS-2-13",
+        "2018-CS-3"
+      ]
+    },
+    {
+      "topic": "Stack and queue simulations",
+      "level": 3,
+      "questions": [
+        "2013-CS-44",
+        "2014-CS-2-41",
+        "2016-CS-1-41",
+        "2021-CS-1-21",
+        "2022-CS-62"
+      ]
+    },
+    {
+      "topic": "List operations & links",
+      "level": 2,
+      "questions": [
+        "2010-CS-36",
+        "2017-CS-1-8",
+        "2020-CS-16",
+        "2021-CS-2-35",
+        "2022-CS-15",
+        "2023-CS-13",
+        "2025-CS-1-62",
+        "2026-CS-1-39"
+      ]
+    },
+    {
+      "topic": "List operation costs",
+      "level": 3,
+      "questions": [
+        "2016-CS-2-15",
+        "2025-CS-2-38"
+      ]
+    },
+    {
+      "topic": "Tree traversal & reconstruction",
+      "level": 3,
+      "questions": [
+        "2012-CS-47",
+        "2014-CS-3-12",
+        "2014-CS-3-41",
+        "2016-CS-2-36",
+        "2018-CS-20",
+        "2021-CS-2-16",
+        "2023-CS-47",
+        "2026-CS-2-12"
+      ]
+    },
+    {
+      "topic": "Tree shape & counting",
+      "level": 3,
+      "questions": [
+        "2010-CS-10",
+        "2014-CS-1-12",
+        "2014-CS-2-39",
+        "2015-CS-1-25",
+        "2015-CS-2-10",
+        "2015-CS-3-25",
+        "2016-CS-2-11",
+        "2019-CS-46",
+        "2025-CS-2-13",
+        "2026-CS-1-33"
+      ]
+    },
+    {
+      "topic": "BST traversals & order",
+      "level": 3,
+      "questions": [
+        "2011-CS-29",
+        "2013-CS-43",
+        "2015-CS-1-10",
+        "2017-CS-2-36",
+        "2020-CS-5",
+        "2024-CS-2-39",
+        "2026-CS-1-62",
+        "2026-CS-2-49"
+      ]
+    },
+    {
+      "topic": "BST insertion & height",
+      "level": 3,
+      "questions": [
+        "2012-CS-5",
+        "2013-CS-7",
+        "2015-CS-1-23",
+        "2015-CS-3-13",
+        "2016-CS-2-40",
+        "2017-CS-1-6",
+        "2020-CS-6",
+        "2025-CS-1-26",
+        "2025-CS-2-35",
+        "2026-CS-1-40"
+      ]
+    },
+    {
+      "topic": "BST search & queries",
+      "level": 2,
+      "questions": [
+        "2014-CS-3-39",
+        "2020-CS-41",
+        "2021-CS-1-10",
+        "2022-CS-28"
+      ]
+    },
+    {
+      "topic": "Heap construction & updates",
+      "level": 3,
+      "questions": [
+        "2014-CS-2-12",
+        "2015-CS-1-32",
+        "2015-CS-2-17",
+        "2015-CS-3-19",
+        "2016-CS-1-37",
+        "2019-CS-40",
+        "2023-CS-46",
+        "2024-CS-1-41"
+      ]
+    },
+    {
+      "topic": "Heap properties & bounds",
+      "level": 2,
+      "questions": [
+        "2011-CS-23",
+        "2016-CS-2-34",
+        "2018-CS-46",
+        "2020-CS-47",
+        "2021-CS-2-2",
+        "2023-CS-12",
+        "2024-CS-1-43",
+        "2025-CS-1-35",
+        "2026-CS-1-23"
+      ]
+    },
+    {
+      "topic": "Graph representation & traversal",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-11",
+        "2016-CS-2-41",
+        "2017-CS-2-15",
+        "2021-CS-1-36",
+        "2022-CS-58"
+      ]
+    }
+  ],
+  "daa": [
+    {
+      "topic": "Loop cost & summation",
+      "level": 3,
+      "questions": [
+        "2013-CS-31",
+        "2014-CS-1-42",
+        "2015-CS-1-31",
+        "2015-CS-3-4",
+        "2017-CS-2-38",
+        "2023-CS-54",
+        "2024-CS-1-17",
+        "2026-CS-2-38"
+      ]
+    },
+    {
+      "topic": "Asymptotic growth & bounds",
+      "level": 2,
+      "questions": [
+        "2010-CS-12",
+        "2011-CS-37",
+        "2012-CS-18",
+        "2015-CS-3-42",
+        "2017-CS-1-4",
+        "2017-CS-2-3",
+        "2021-CS-1-3",
+        "2022-CS-11",
+        "2023-CS-29",
+        "2026-CS-2-24"
+      ]
+    },
+    {
+      "topic": "Binary search variants",
+      "level": 2,
+      "questions": [
+        "2014-CS-3-42",
+        "2016-CS-1-34",
+        "2017-CS-1-48",
+        "2021-CS-2-8",
+        "2025-CS-2-41"
+      ]
+    },
+    {
+      "topic": "Selection & comparison bounds",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-39",
+        "2015-CS-2-22",
+        "2019-CS-37",
+        "2021-CS-1-2",
+        "2025-CS-2-20"
+      ]
+    },
+    {
+      "topic": "Quicksort & pivot selection",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-14",
+        "2014-CS-3-14",
+        "2015-CS-1-2",
+        "2019-CS-20"
+      ]
+    },
+    {
+      "topic": "Sorting costs & merge sort",
+      "level": 2,
+      "questions": [
+        "2013-CS-6",
+        "2013-CS-30",
+        "2015-CS-3-27",
+        "2016-CS-1-13",
+        "2016-CS-2-13",
+        "2021-CS-1-9",
+        "2025-CS-1-33",
+        "2026-CS-2-32"
+      ]
+    },
+    {
+      "topic": "Probing & insertion order",
+      "level": 3,
+      "questions": [
+        "2010-CS-52",
+        "2010-CS-53",
+        "2020-CS-23",
+        "2021-CS-1-47",
+        "2025-CS-1-65",
+        "2026-CS-1-24"
+      ]
+    },
+    {
+      "topic": "Hash distribution & chaining",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-40",
+        "2014-CS-3-40",
+        "2015-CS-2-33",
+        "2015-CS-3-17",
+        "2022-CS-16",
+        "2023-CS-20",
+        "2026-CS-2-30"
+      ]
+    },
+    {
+      "topic": "Master theorem & recursion trees",
+      "level": 3,
+      "questions": [
+        "2012-CS-16",
+        "2014-CS-2-13",
+        "2016-CS-2-39",
+        "2021-CS-1-30",
+        "2021-CS-2-39"
+      ]
+    },
+    {
+      "topic": "Recurrence transformations",
+      "level": 4,
+      "questions": [
+        "2017-CS-2-30",
+        "2020-CS-2",
+        "2024-CS-1-42",
+        "2024-CS-2-15",
+        "2025-CS-1-20",
+        "2026-CS-1-17",
+        "2026-CS-2-25"
+      ]
+    },
+    {
+      "topic": "Huffman coding & merging",
+      "level": 2,
+      "questions": [
+        "2014-CS-2-38",
+        "2017-CS-2-50",
+        "2021-CS-2-26"
+      ]
+    },
+    {
+      "topic": "Greedy choice & classification",
+      "level": 3,
+      "questions": [
+        "2015-CS-1-6",
+        "2015-CS-2-31",
+        "2015-CS-2-36",
+        "2017-CS-1-5",
+        "2018-CS-48",
+        "2023-CS-55"
+      ]
+    },
+    {
+      "topic": "Matrix chain multiplication",
+      "level": 3,
+      "questions": [
+        "2011-CS-38",
+        "2016-CS-2-38",
+        "2018-CS-31"
+      ]
+    },
+    {
+      "topic": "Dynamic programming states",
+      "level": 4,
+      "questions": [
+        "2011-CS-25",
+        "2014-CS-2-37",
+        "2014-CS-3-37",
+        "2016-CS-2-14",
+        "2019-CS-25",
+        "2021-CS-1-40",
+        "2024-CS-2-35",
+        "2026-CS-2-39"
+      ]
+    },
+    {
+      "topic": "DFS & edge classification",
+      "level": 3,
+      "questions": [
+        "2014-CS-3-13",
+        "2016-CS-1-11",
+        "2018-CS-30",
+        "2021-CS-1-41",
+        "2024-CS-1-60",
+        "2026-CS-1-50"
+      ]
+    },
+    {
+      "topic": "BFS order & distances",
+      "level": 3,
+      "questions": [
+        "2014-CS-2-14",
+        "2015-CS-1-45",
+        "2016-CS-2-11",
+        "2017-CS-2-15",
+        "2023-CS-56",
+        "2025-CS-1-43",
+        "2025-CS-2-59"
+      ]
+    },
+    {
+      "topic": "Graph representation & traversal properties",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-11",
+        "2016-CS-2-41",
+        "2024-CS-1-45",
+        "2025-CS-2-29"
+      ]
+    },
+    {
+      "topic": "MST weight changes",
+      "level": 3,
+      "questions": [
+        "2015-CS-3-40",
+        "2016-CS-1-14",
+        "2020-CS-31",
+        "2025-CS-1-64",
+        "2025-CS-2-37"
+      ]
+    },
+    {
+      "topic": "MST counting & bounds",
+      "level": 4,
+      "questions": [
+        "2015-CS-1-43",
+        "2016-CS-1-39",
+        "2018-CS-47",
+        "2020-CS-49",
+        "2024-CS-1-34",
+        "2024-CS-2-51",
+        "2024-CS-2-59",
+        "2026-CS-2-36"
+      ]
+    },
+    {
+      "topic": "Cut, cycle & edge selection",
+      "level": 3,
+      "questions": [
+        "2010-CS-50",
+        "2011-CS-54",
+        "2011-CS-55",
+        "2014-CS-2-52",
+        "2016-CS-1-40",
+        "2017-CS-1-26",
+        "2019-CS-38",
+        "2021-CS-1-17",
+        "2021-CS-2-1",
+        "2022-CS-49",
+        "2022-CS-58",
+        "2026-CS-1-49"
+      ]
+    },
+    {
+      "topic": "Shortest path algorithms",
+      "level": 3,
+      "questions": [
+        "2012-CS-40",
+        "2013-CS-19",
+        "2020-CS-40",
+        "2026-CS-2-37"
+      ]
+    },
+    {
+      "topic": "Path constraints & transformations",
+      "level": 4,
+      "questions": [
+        "2010-CS-51",
+        "2016-CS-1-38",
+        "2021-CS-1-36",
+        "2025-CS-1-18",
+        "2026-CS-1-41"
+      ]
+    }
+  ],
+  "toc": [
+    {
+      "topic": "Expressions from automata & grammars",
+      "level": 3,
+      "questions": [
+        "2015-CS-2-35",
+        "2022-CS-12",
+        "2023-CS-14",
+        "2024-CS-2-22",
+        "2024-CS-2-41"
+      ]
+    },
+    {
+      "topic": "Regular expression languages",
+      "level": 2,
+      "questions": [
+        "2010-CS-39",
+        "2012-CS-25",
+        "2013-CS-8",
+        "2014-CS-1-36",
+        "2014-CS-3-15",
+        "2016-CS-1-18",
+        "2018-CS-52",
+        "2021-CS-2-47",
+        "2024-CS-1-61",
+        "2024-CS-2-62"
+      ]
+    },
+    {
+      "topic": "NFA paths & subset construction",
+      "level": 3,
+      "questions": [
+        "2012-CS-12",
+        "2014-CS-1-16",
+        "2016-CS-2-42",
+        "2017-CS-2-39",
+        "2021-CS-2-17",
+        "2025-CS-1-28"
+      ]
+    },
+    {
+      "topic": "Automaton design & tracing",
+      "level": 2,
+      "questions": [
+        "2010-CS-41",
+        "2012-CS-46",
+        "2021-CS-1-38",
+        "2021-CS-2-28",
+        "2023-CS-19",
+        "2025-CS-1-50",
+        "2026-CS-2-47"
+      ]
+    },
+    {
+      "topic": "State equivalence & bounds",
+      "level": 3,
+      "questions": [
+        "2011-CS-45",
+        "2013-CS-33",
+        "2015-CS-1-52",
+        "2018-CS-6",
+        "2019-CS-48",
+        "2021-CS-2-9",
+        "2024-CS-1-50",
+        "2025-CS-1-59",
+        "2026-CS-1-26"
+      ]
+    },
+    {
+      "topic": "Minimal DFA construction",
+      "level": 3,
+      "questions": [
+        "2011-CS-42",
+        "2015-CS-2-53",
+        "2015-CS-3-18",
+        "2016-CS-2-16",
+        "2017-CS-1-22",
+        "2017-CS-2-25",
+        "2020-CS-51",
+        "2023-CS-63",
+        "2025-CS-2-60"
+      ]
+    },
+    {
+      "topic": "Closure of regular languages",
+      "level": 2,
+      "questions": [
+        "2011-CS-24",
+        "2019-CS-7",
+        "2020-CS-8",
+        "2024-CS-1-23",
+        "2026-CS-1-51"
+      ]
+    },
+    {
+      "topic": "Regularity tests & witnesses",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-15",
+        "2014-CS-2-15",
+        "2014-CS-2-36",
+        "2015-CS-2-51",
+        "2022-CS-47",
+        "2025-CS-1-44",
+        "2025-CS-2-52"
+      ]
+    },
+    {
+      "topic": "Parse trees & ambiguity",
+      "level": 3,
+      "questions": [
+        "2014-CS-2-17",
+        "2017-CS-1-37",
+        "2024-CS-2-52",
+        "2025-CS-2-51",
+        "2026-CS-1-25",
+        "2026-CS-2-29"
+      ]
+    },
+    {
+      "topic": "Grammar transformations",
+      "level": 3,
+      "questions": [
+        "2016-CS-2-45",
+        "2017-CS-2-32",
+        "2023-CS-39",
+        "2024-CS-1-59",
+        "2026-CS-1-52"
+      ]
+    },
+    {
+      "topic": "Languages generated by CFGs",
+      "level": 3,
+      "questions": [
+        "2016-CS-1-16",
+        "2016-CS-1-42",
+        "2016-CS-2-17",
+        "2016-CS-2-46",
+        "2017-CS-1-10",
+        "2017-CS-1-34",
+        "2017-CS-2-16",
+        "2025-CS-1-19"
+      ]
+    },
+    {
+      "topic": "PDA design & acceptance",
+      "level": 3,
+      "questions": [
+        "2010-CS-40",
+        "2011-CS-8",
+        "2014-CS-3-36",
+        "2015-CS-1-51",
+        "2016-CS-1-43",
+        "2020-CS-10",
+        "2021-CS-1-51",
+        "2023-CS-40",
+        "2025-CS-2-24"
+      ]
+    },
+    {
+      "topic": "CFL closure properties",
+      "level": 3,
+      "questions": [
+        "2016-CS-2-18",
+        "2017-CS-2-4",
+        "2021-CS-1-1",
+        "2021-CS-2-12",
+        "2023-CS-24",
+        "2025-CS-2-30"
+      ]
+    },
+    {
+      "topic": "CFL classification",
+      "level": 4,
+      "questions": [
+        "2013-CS-32",
+        "2015-CS-3-32",
+        "2017-CS-1-38",
+        "2018-CS-35",
+        "2019-CS-31",
+        "2020-CS-32",
+        "2021-CS-2-41",
+        "2022-CS-48",
+        "2026-CS-2-48"
+      ]
+    },
+    {
+      "topic": "Pumping arguments",
+      "level": 4,
+      "questions": [
+        "2011-CS-26",
+        "2016-CS-2-43",
+        "2017-CS-2-40",
+        "2019-CS-15",
+        "2025-CS-1-45"
+      ]
+    },
+    {
+      "topic": "Recognizability & closure",
+      "level": 3,
+      "questions": [
+        "2010-CS-17",
+        "2013-CS-17",
+        "2014-CS-1-35",
+        "2015-CS-1-3",
+        "2018-CS-7",
+        "2022-CS-23",
+        "2026-CS-2-13"
+      ]
+    },
+    {
+      "topic": "Computability & descriptions",
+      "level": 3,
+      "questions": [
+        "2014-CS-3-16",
+        "2015-CS-2-21",
+        "2016-CS-2-44",
+        "2019-CS-34",
+        "2021-CS-1-39",
+        "2021-CS-2-36"
+      ]
+    },
+    {
+      "topic": "Reductions & semantic properties",
+      "level": 4,
+      "questions": [
+        "2014-CS-2-16",
+        "2016-CS-1-17",
+        "2016-CS-1-44",
+        "2020-CS-26",
+        "2022-CS-46"
+      ]
+    },
+    {
+      "topic": "Decidability by problem class",
+      "level": 3,
+      "questions": [
+        "2012-CS-24",
+        "2013-CS-41",
+        "2014-CS-2-35",
+        "2014-CS-3-35",
+        "2017-CS-2-41",
+        "2018-CS-36",
+        "2021-CS-1-12",
+        "2025-CS-2-25"
+      ]
+    }
+  ],
+  "cd": [
+    {
+      "topic": "Tokenization & identifier rules",
+      "level": 2,
+      "questions": [
+        "2010-CS-13",
+        "2011-CS-1",
+        "2011-CS-19",
+        "2018-CS-37",
+        "2021-CS-2-3",
+        "2023-CS-19",
+        "2026-CS-2-35"
+      ]
+    },
+    {
+      "topic": "Compiler phases & diagnostics",
+      "level": 1,
+      "questions": [
+        "2015-CS-2-19",
+        "2016-CS-2-19",
+        "2017-CS-2-5",
+        "2018-CS-8",
+        "2023-CS-11",
+        "2024-CS-2-21",
+        "2025-CS-1-12",
+        "2026-CS-1-27"
+      ]
+    },
+    {
+      "topic": "Precedence & grammar ambiguity",
+      "level": 3,
+      "questions": [
+        "2011-CS-27",
+        "2014-CS-2-17",
+        "2015-CS-3-31",
+        "2016-CS-1-45",
+        "2016-CS-2-46",
+        "2018-CS-38",
+        "2025-CS-2-51",
+        "2026-CS-1-25",
+        "2026-CS-2-29"
+      ]
+    },
+    {
+      "topic": "FIRST, FOLLOW & nullability",
+      "level": 3,
+      "questions": [
+        "2012-CS-52",
+        "2017-CS-1-17",
+        "2019-CS-19",
+        "2024-CS-2-40",
+        "2025-CS-1-46"
+      ]
+    },
+    {
+      "topic": "LL parsing tables & grammar repair",
+      "level": 3,
+      "questions": [
+        "2010-CS-38",
+        "2012-CS-53",
+        "2016-CS-2-45",
+        "2017-CS-2-32",
+        "2021-CS-1-31",
+        "2024-CS-1-38",
+        "2026-CS-1-28"
+      ]
+    },
+    {
+      "topic": "LR items & conflicts",
+      "level": 4,
+      "questions": [
+        "2013-CS-40",
+        "2014-CS-1-34",
+        "2019-CS-43",
+        "2021-CS-2-51",
+        "2022-CS-29",
+        "2024-CS-2-65",
+        "2025-CS-2-40",
+        "2026-CS-2-41"
+      ]
+    },
+    {
+      "topic": "Reductions & parser classes",
+      "level": 3,
+      "questions": [
+        "2013-CS-9",
+        "2015-CS-1-13",
+        "2015-CS-3-16",
+        "2017-CS-2-6",
+        "2019-CS-3",
+        "2020-CS-24",
+        "2021-CS-1-5",
+        "2022-CS-13",
+        "2024-CS-1-26"
+      ]
+    },
+    {
+      "topic": "Attribute dependencies",
+      "level": 3,
+      "questions": [
+        "2019-CS-36",
+        "2020-CS-33",
+        "2021-CS-1-26",
+        "2024-CS-2-29",
+        "2025-CS-2-22",
+        "2026-CS-1-53"
+      ]
+    },
+    {
+      "topic": "Translation actions",
+      "level": 3,
+      "questions": [
+        "2016-CS-1-46",
+        "2022-CS-65",
+        "2023-CS-60",
+        "2024-CS-1-37"
+      ]
+    },
+    {
+      "topic": "Static & dynamic scope",
+      "level": 2,
+      "questions": [
+        "2010-CS-14",
+        "2014-CS-2-18",
+        "2016-CS-1-36",
+        "2020-CS-9",
+        "2026-CS-2-17",
+        "2026-CS-2-19"
+      ]
+    },
+    {
+      "topic": "Activation records",
+      "level": 3,
+      "questions": [
+        "2012-CS-36",
+        "2014-CS-3-18",
+        "2021-CS-1-4"
+      ]
+    },
+    {
+      "topic": "SSA & renaming",
+      "level": 3,
+      "questions": [
+        "2015-CS-1-55",
+        "2016-CS-1-19",
+        "2017-CS-1-12"
+      ]
+    },
+    {
+      "topic": "Intermediate representations",
+      "level": 2,
+      "questions": [
+        "2014-CS-2-34",
+        "2014-CS-3-17",
+        "2021-CS-1-50",
+        "2021-CS-2-13",
+        "2024-CS-2-43",
+        "2025-CS-2-21"
+      ]
+    },
+    {
+      "topic": "Basic blocks & flow graphs",
+      "level": 2,
+      "questions": [
+        "2015-CS-2-14",
+        "2015-CS-2-29",
+        "2017-CS-1-43",
+        "2024-CS-1-39",
+        "2025-CS-1-52"
+      ]
+    },
+    {
+      "topic": "Expression reuse & elimination",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-17",
+        "2014-CS-3-11",
+        "2014-CS-3-34",
+        "2021-CS-2-30",
+        "2026-CS-1-42"
+      ]
+    },
+    {
+      "topic": "Register allocation & evaluation",
+      "level": 3,
+      "questions": [
+        "2010-CS-37",
+        "2011-CS-36",
+        "2013-CS-48",
+        "2017-CS-1-52",
+        "2025-CS-1-13"
+      ]
+    },
+    {
+      "topic": "Live variable analysis",
+      "level": 4,
+      "questions": [
+        "2013-CS-49",
+        "2015-CS-1-50",
+        "2021-CS-2-38",
+        "2023-CS-37",
+        "2026-CS-2-45"
+      ]
+    }
+  ],
+  "dm": [
+    {
+      "topic": "Truth tables & equivalence",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-53",
+        "2014-CS-2-53",
+        "2014-CS-3-1",
+        "2015-CS-1-14",
+        "2015-CS-1-28",
+        "2015-CS-3-24",
+        "2016-CS-1-1"
+      ]
+    },
+    {
+      "topic": "Implication & inference",
+      "level": 2,
+      "questions": [
+        "2012-CS-1",
+        "2015-CS-2-3",
+        "2016-CS-2-1",
+        "2017-CS-1-1",
+        "2017-CS-1-29",
+        "2017-CS-2-11",
+        "2021-CS-1-7",
+        "2021-CS-2-15",
+        "2024-CS-2-12"
+      ]
+    },
+    {
+      "topic": "Quantifier translation & negation",
+      "level": 2,
+      "questions": [
+        "2010-CS-30",
+        "2011-CS-30",
+        "2012-CS-13",
+        "2014-CS-1-1",
+        "2014-CS-3-53",
+        "2019-CS-35",
+        "2025-CS-1-48"
+      ]
+    },
+    {
+      "topic": "Models, validity & witnesses",
+      "level": 3,
+      "questions": [
+        "2013-CS-27",
+        "2016-CS-2-27",
+        "2017-CS-1-2",
+        "2018-CS-28",
+        "2020-CS-39",
+        "2023-CS-26",
+        "2025-CS-2-15",
+        "2026-CS-2-11"
+      ]
+    },
+    {
+      "topic": "Sets & cardinality",
+      "level": 2,
+      "questions": [
+        "2015-CS-1-16",
+        "2015-CS-2-18",
+        "2015-CS-3-23",
+        "2018-CS-27",
+        "2019-CS-5",
+        "2021-CS-2-11",
+        "2021-CS-2-50"
+      ]
+    },
+    {
+      "topic": "Functions & composition",
+      "level": 3,
+      "questions": [
+        "2012-CS-37",
+        "2014-CS-1-50",
+        "2014-CS-3-2",
+        "2014-CS-3-49",
+        "2015-CS-1-5",
+        "2015-CS-2-40",
+        "2015-CS-2-54",
+        "2016-CS-1-28",
+        "2024-CS-1-32",
+        "2025-CS-1-17"
+      ]
+    },
+    {
+      "topic": "Relation properties & counting",
+      "level": 3,
+      "questions": [
+        "2010-CS-3",
+        "2015-CS-2-16",
+        "2015-CS-3-41",
+        "2016-CS-2-26",
+        "2019-CS-10",
+        "2020-CS-17",
+        "2021-CS-1-43",
+        "2023-CS-49",
+        "2026-CS-2-26"
+      ]
+    },
+    {
+      "topic": "Order, comparability & extensions",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-13",
+        "2014-CS-2-50",
+        "2017-CS-2-21",
+        "2023-CS-56",
+        "2024-CS-2-34"
+      ]
+    },
+    {
+      "topic": "Lattice properties",
+      "level": 3,
+      "questions": [
+        "2015-CS-1-34",
+        "2025-CS-2-42"
+      ]
+    },
+    {
+      "topic": "Group structure & subgroups",
+      "level": 4,
+      "questions": [
+        "2010-CS-4",
+        "2014-CS-3-3",
+        "2014-CS-3-50",
+        "2018-CS-19",
+        "2020-CS-18",
+        "2021-CS-1-34",
+        "2024-CS-2-63"
+      ]
+    },
+    {
+      "topic": "Binary operations",
+      "level": 2,
+      "questions": [
+        "2013-CS-1",
+        "2022-CS-27",
+        "2023-CS-51",
+        "2024-CS-1-52",
+        "2025-CS-1-49"
+      ]
+    },
+    {
+      "topic": "Planar graphs & faces",
+      "level": 3,
+      "questions": [
+        "2011-CS-17",
+        "2012-CS-17",
+        "2014-CS-3-52",
+        "2015-CS-1-54",
+        "2021-CS-1-16"
+      ]
+    },
+    {
+      "topic": "Degree sequences & bounds",
+      "level": 2,
+      "questions": [
+        "2010-CS-28",
+        "2013-CS-25",
+        "2014-CS-1-51",
+        "2014-CS-1-52",
+        "2016-CS-2-28",
+        "2017-CS-2-23"
+      ]
+    },
+    {
+      "topic": "Graph structure & matrices",
+      "level": 3,
+      "questions": [
+        "2012-CS-26",
+        "2013-CS-26",
+        "2014-CS-2-51",
+        "2015-CS-2-28",
+        "2019-CS-12",
+        "2022-CS-37",
+        "2022-CS-52"
+      ]
+    },
+    {
+      "topic": "BFS & DFS properties",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-11",
+        "2014-CS-3-13",
+        "2015-CS-1-45",
+        "2016-CS-2-11",
+        "2017-CS-2-15",
+        "2018-CS-30",
+        "2021-CS-1-41",
+        "2024-CS-1-45",
+        "2025-CS-2-59"
+      ]
+    },
+    {
+      "topic": "Trees, paths & connectivity",
+      "level": 3,
+      "questions": [
+        "2010-CS-1",
+        "2014-CS-3-51",
+        "2015-CS-2-50",
+        "2017-CS-1-20",
+        "2018-CS-43",
+        "2021-CS-1-36",
+        "2021-CS-2-46",
+        "2021-CS-2-55",
+        "2022-CS-30",
+        "2024-CS-1-60",
+        "2024-CS-2-51",
+        "2025-CS-1-43",
+        "2026-CS-2-36"
+      ]
+    },
+    {
+      "topic": "Matching, covers & bipartition",
+      "level": 3,
+      "questions": [
+        "2014-CS-2-3",
+        "2024-CS-2-17",
+        "2026-CS-1-47",
+        "2026-CS-1-55",
+        "2026-CS-1-57"
+      ]
+    },
+    {
+      "topic": "Graph coloring",
+      "level": 3,
+      "questions": [
+        "2016-CS-2-3",
+        "2018-CS-18",
+        "2020-CS-52",
+        "2022-CS-50",
+        "2023-CS-55",
+        "2024-CS-1-51",
+        "2024-CS-2-60"
+      ]
+    },
+    {
+      "topic": "Counting arrangements",
+      "level": 3,
+      "questions": [
+        "2015-CS-3-5",
+        "2016-CS-1-11",
+        "2020-CS-42",
+        "2022-CS-32",
+        "2023-CS-48",
+        "2025-CS-1-30"
+      ]
+    },
+    {
+      "topic": "Constrained counting",
+      "level": 4,
+      "questions": [
+        "2013-CS-24",
+        "2014-CS-1-37",
+        "2014-CS-2-49",
+        "2015-CS-2-9",
+        "2017-CS-1-47",
+        "2020-CS-45",
+        "2021-CS-1-19",
+        "2022-CS-58",
+        "2024-CS-1-34",
+        "2026-CS-1-12"
+      ]
+    },
+    {
+      "topic": "Recurrence modeling",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-49",
+        "2015-CS-1-49",
+        "2016-CS-1-2",
+        "2022-CS-51"
+      ]
+    },
+    {
+      "topic": "Solving recurrences",
+      "level": 3,
+      "questions": [
+        "2016-CS-1-27",
+        "2023-CS-15",
+        "2024-CS-1-42",
+        "2024-CS-2-15",
+        "2025-CS-1-20",
+        "2026-CS-1-17",
+        "2026-CS-2-25"
+      ]
+    },
+    {
+      "topic": "Generating function coefficients",
+      "level": 3,
+      "questions": [
+        "2016-CS-1-26",
+        "2017-CS-2-47",
+        "2018-CS-1",
+        "2022-CS-36"
+      ]
+    }
+  ],
+  "la": [
+    {
+      "topic": "Matrix powers & trace",
+      "level": 3,
+      "questions": [
+        "2021-CS-1-36",
+        "2022-CS-20",
+        "2022-CS-37",
+        "2022-CS-52",
+        "2024-CS-2-17",
+        "2025-CS-2-11",
+        "2025-CS-2-14"
+      ]
+    },
+    {
+      "topic": "Rank & null spaces",
+      "level": 3,
+      "questions": [
+        "2014-CS-3-5",
+        "2017-CS-2-22",
+        "2020-CS-27",
+        "2021-CS-2-24",
+        "2024-CS-1-49",
+        "2026-CS-1-12",
+        "2026-CS-1-20"
+      ]
+    },
+    {
+      "topic": "Determinant properties",
+      "level": 2,
+      "questions": [
+        "2013-CS-3",
+        "2014-CS-1-6",
+        "2014-CS-2-4",
+        "2015-CS-2-27",
+        "2016-CS-2-6",
+        "2019-CS-9",
+        "2019-CS-44",
+        "2023-CS-18",
+        "2024-CS-2-47",
+        "2026-CS-2-62"
+      ]
+    },
+    {
+      "topic": "Consistency & solution count",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-4",
+        "2015-CS-3-33",
+        "2016-CS-2-4",
+        "2017-CS-1-3",
+        "2025-CS-1-23",
+        "2026-CS-2-31"
+      ]
+    },
+    {
+      "topic": "Spectrum from matrix structure",
+      "level": 3,
+      "questions": [
+        "2011-CS-40",
+        "2012-CS-11",
+        "2014-CS-2-47",
+        "2016-CS-1-5",
+        "2021-CS-1-52",
+        "2023-CS-30",
+        "2024-CS-1-12",
+        "2025-CS-1-41",
+        "2026-CS-1-13"
+      ]
+    },
+    {
+      "topic": "Characteristic equations",
+      "level": 2,
+      "questions": [
+        "2010-CS-29",
+        "2014-CS-3-4",
+        "2015-CS-1-36",
+        "2015-CS-2-5",
+        "2017-CS-2-52"
+      ]
+    },
+    {
+      "topic": "Eigenpairs & eigenspaces",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-5",
+        "2015-CS-3-15",
+        "2017-CS-1-31",
+        "2018-CS-17",
+        "2018-CS-26",
+        "2022-CS-53"
+      ]
+    },
+    {
+      "topic": "Triangular factors",
+      "level": 2,
+      "questions": [
+        "2015-CS-1-18",
+        "2022-CS-45",
+        "2025-CS-2-44"
+      ]
+    }
+  ],
+  "calc": [
+    {
+      "topic": "Power & exponential limits",
+      "level": 3,
+      "questions": [
+        "2010-CS-5",
+        "2015-CS-1-4",
+        "2015-CS-3-9",
+        "2022-CS-34"
+      ]
+    },
+    {
+      "topic": "Algebraic & trigonometric limits",
+      "level": 2,
+      "questions": [
+        "2016-CS-1-3",
+        "2017-CS-1-28",
+        "2019-CS-13",
+        "2021-CS-1-20"
+      ]
+    },
+    {
+      "topic": "Continuity tests",
+      "level": 2,
+      "questions": [
+        "2013-CS-22",
+        "2014-CS-2-5",
+        "2026-CS-1-32",
+        "2026-CS-2-64"
+      ]
+    },
+    {
+      "topic": "Derivative rules & joins",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-46",
+        "2016-CS-2-2",
+        "2024-CS-1-11",
+        "2025-CS-1-31",
+        "2026-CS-1-46"
+      ]
+    },
+    {
+      "topic": "Extrema & monotonicity",
+      "level": 2,
+      "questions": [
+        "2012-CS-9",
+        "2020-CS-1",
+        "2023-CS-28"
+      ]
+    },
+    {
+      "topic": "Rolle & mean value theorems",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-6",
+        "2021-CS-2-25"
+      ]
+    },
+    {
+      "topic": "Symmetry & interval splitting",
+      "level": 2,
+      "questions": [
+        "2014-CS-3-6",
+        "2015-CS-3-45",
+        "2023-CS-31",
+        "2024-CS-2-16",
+        "2026-CS-2-27"
+      ]
+    },
+    {
+      "topic": "Integration techniques",
+      "level": 3,
+      "questions": [
+        "2011-CS-31",
+        "2014-CS-3-47",
+        "2015-CS-1-44",
+        "2015-CS-2-26",
+        "2017-CS-2-10",
+        "2018-CS-16",
+        "2025-CS-2-12"
+      ]
+    }
+  ],
+  "ps": [
+    {
+      "topic": "Sampling & dice",
+      "level": 2,
+      "questions": [
+        "2011-CS-34",
+        "2014-CS-1-48",
+        "2014-CS-2-1",
+        "2019-CS-20",
+        "2019-CS-22",
+        "2024-CS-2-18"
+      ]
+    },
+    {
+      "topic": "Combinatorial probability",
+      "level": 3,
+      "questions": [
+        "2010-CS-27",
+        "2014-CS-2-48",
+        "2015-CS-1-34",
+        "2015-CS-2-54",
+        "2020-CS-17",
+        "2020-CS-45",
+        "2025-CS-2-64"
+      ]
+    },
+    {
+      "topic": "Independence & event bounds",
+      "level": 3,
+      "questions": [
+        "2014-CS-3-40",
+        "2014-CS-3-48",
+        "2015-CS-1-29",
+        "2018-CS-15",
+        "2022-CS-57",
+        "2023-CS-53",
+        "2024-CS-1-14",
+        "2024-CS-1-27"
+      ]
+    },
+    {
+      "topic": "Conditioning & sample spaces",
+      "level": 3,
+      "questions": [
+        "2011-CS-3",
+        "2012-CS-33",
+        "2015-CS-3-37",
+        "2016-CS-1-29",
+        "2017-CS-2-26",
+        "2024-CS-1-63",
+        "2026-CS-1-11",
+        "2026-CS-2-63"
+      ]
+    },
+    {
+      "topic": "Total probability & Bayes",
+      "level": 3,
+      "questions": [
+        "2010-CS-26",
+        "2016-CS-2-5",
+        "2018-CS-44",
+        "2021-CS-1-54",
+        "2021-CS-2-33",
+        "2025-CS-1-32"
+      ]
+    },
+    {
+      "topic": "Distribution functions & expectation",
+      "level": 3,
+      "questions": [
+        "2012-CS-21",
+        "2013-CS-24",
+        "2021-CS-2-29",
+        "2022-CS-16",
+        "2024-CS-2-44",
+        "2026-CS-1-58"
+      ]
+    },
+    {
+      "topic": "Mean, variance & covariance",
+      "level": 2,
+      "questions": [
+        "2011-CS-18",
+        "2011-CS-33",
+        "2014-CS-2-2",
+        "2021-CS-1-35"
+      ]
+    },
+    {
+      "topic": "Discrete probability distributions",
+      "level": 2,
+      "questions": [
+        "2013-CS-2",
+        "2017-CS-2-31",
+        "2017-CS-2-48",
+        "2021-CS-2-22",
+        "2025-CS-1-56"
+      ]
+    },
+    {
+      "topic": "Densities & uniform intervals",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-2",
+        "2016-CS-1-4",
+        "2019-CS-47",
+        "2025-CS-1-58",
+        "2025-CS-2-65"
+      ]
+    },
+    {
+      "topic": "Normal & exponential models",
+      "level": 2,
+      "questions": [
+        "2017-CS-1-19",
+        "2021-CS-1-18",
+        "2026-CS-2-14"
+      ]
+    }
+  ],
+  "ga": [
+    {
+      "topic": "Articles & prepositions",
+      "level": 1,
+      "questions": [
+        "2013-CS-5",
+        "2016-CS-2-1",
+        "2020-CS-1",
+        "2025-CS-1-1"
+      ]
+    },
+    {
+      "topic": "Tenses & conditionals",
+      "level": 2,
+      "questions": [
+        "2013-CS-4",
+        "2014-CS-3-1",
+        "2014-CS-3-2",
+        "2015-CS-3-3",
+        "2016-CS-1-1",
+        "2017-CS-1-1"
+      ]
+    },
+    {
+      "topic": "Agreement & sentence structure",
+      "level": 2,
+      "questions": [
+        "2011-CS-3",
+        "2014-CS-2-2",
+        "2015-CS-1-1",
+        "2015-CS-2-6",
+        "2018-CS-1",
+        "2019-CS-1",
+        "2021-CS-1-3",
+        "2012-CS-5"
+      ]
+    },
+    {
+      "topic": "Modifiers & comparisons",
+      "level": 1,
+      "questions": [
+        "2012-CS-4",
+        "2015-CS-2-1",
+        "2017-CS-2-2",
+        "2021-CS-2-1",
+        "2023-CS-1"
+      ]
+    },
+    {
+      "topic": "Idioms & figurative meaning",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-1",
+        "2014-CS-1-3",
+        "2015-CS-1-6",
+        "2015-CS-3-1",
+        "2016-CS-1-3",
+        "2016-CS-2-2",
+        "2019-CS-2",
+        "2024-CS-1-6",
+        "2025-CS-1-2"
+      ]
+    },
+    {
+      "topic": "Synonyms & antonyms",
+      "level": 1,
+      "questions": [
+        "2010-CS-2",
+        "2011-CS-1",
+        "2011-CS-5",
+        "2012-CS-3",
+        "2014-CS-2-3",
+        "2014-CS-3-3",
+        "2015-CS-1-3",
+        "2016-CS-1-2",
+        "2017-CS-2-1",
+        "2026-CS-2-1"
+      ]
+    },
+    {
+      "topic": "Confusable words & sounds",
+      "level": 1,
+      "questions": [
+        "2015-CS-2-2",
+        "2017-CS-1-2",
+        "2022-CS-1",
+        "2024-CS-2-1"
+      ]
+    },
+    {
+      "topic": "Vocabulary in context",
+      "level": 2,
+      "questions": [
+        "2010-CS-1",
+        "2010-CS-3",
+        "2011-CS-4",
+        "2012-CS-2",
+        "2013-CS-1",
+        "2014-CS-1-2",
+        "2014-CS-2-1",
+        "2015-CS-1-2",
+        "2015-CS-2-3",
+        "2016-CS-2-3",
+        "2018-CS-2",
+        "2020-CS-2",
+        "2025-CS-2-1",
+        "2026-CS-1-1"
+      ]
+    },
+    {
+      "topic": "Evidence & inference",
+      "level": 3,
+      "questions": [
+        "2014-CS-1-6",
+        "2014-CS-3-7",
+        "2015-CS-3-6",
+        "2015-CS-3-7",
+        "2016-CS-1-7",
+        "2016-CS-2-7",
+        "2017-CS-1-6",
+        "2019-CS-8",
+        "2021-CS-1-10",
+        "2021-CS-2-6",
+        "2022-CS-6",
+        "2023-CS-6",
+        "2026-CS-1-6",
+        "2010-CS-8"
+      ]
+    },
+    {
+      "topic": "Passage comprehension & sequence",
+      "level": 2,
+      "questions": [
+        "2011-CS-6",
+        "2012-CS-6",
+        "2013-CS-8",
+        "2014-CS-2-6",
+        "2014-CS-3-6",
+        "2017-CS-2-6",
+        "2020-CS-4",
+        "2020-CS-6",
+        "2022-CS-8",
+        "2023-CS-8",
+        "2024-CS-2-6",
+        "2025-CS-1-6",
+        "2025-CS-2-6"
+      ]
+    },
+    {
+      "topic": "Work, speed & time",
+      "level": 2,
+      "questions": [
+        "2010-CS-9",
+        "2011-CS-9",
+        "2013-CS-9",
+        "2013-CS-10",
+        "2019-CS-3"
+      ]
+    },
+    {
+      "topic": "Percentages & profit",
+      "level": 2,
+      "questions": [
+        "2011-CS-10",
+        "2014-CS-1-8",
+        "2023-CS-4",
+        "2024-CS-2-7",
+        "2026-CS-2-4"
+      ]
+    },
+    {
+      "topic": "Ratios & weighted averages",
+      "level": 2,
+      "questions": [
+        "2014-CS-3-8",
+        "2018-CS-6",
+        "2018-CS-8",
+        "2019-CS-4",
+        "2021-CS-1-1",
+        "2021-CS-2-8",
+        "2024-CS-1-4",
+        "2025-CS-1-3",
+        "2026-CS-1-4"
+      ]
+    },
+    {
+      "topic": "Powers, radicals & logarithms",
+      "level": 2,
+      "questions": [
+        "2011-CS-2",
+        "2013-CS-6",
+        "2014-CS-2-5",
+        "2016-CS-1-10",
+        "2016-CS-2-5",
+        "2017-CS-2-8",
+        "2018-CS-7",
+        "2022-CS-3",
+        "2023-CS-7",
+        "2024-CS-1-5"
+      ]
+    },
+    {
+      "topic": "Number systems & sequences",
+      "level": 2,
+      "questions": [
+        "2010-CS-6",
+        "2013-CS-3",
+        "2014-CS-2-4",
+        "2014-CS-2-10",
+        "2014-CS-3-10",
+        "2018-CS-4",
+        "2025-CS-2-5",
+        "2026-CS-1-3"
+      ]
+    },
+    {
+      "topic": "Polynomials & algebraic identities",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-4",
+        "2014-CS-1-5",
+        "2014-CS-2-8",
+        "2016-CS-1-9",
+        "2017-CS-1-4",
+        "2017-CS-2-9",
+        "2021-CS-2-4",
+        "2025-CS-2-3"
+      ]
+    },
+    {
+      "topic": "Equations & optimization",
+      "level": 3,
+      "questions": [
+        "2011-CS-8",
+        "2012-CS-1",
+        "2015-CS-2-5",
+        "2015-CS-2-8",
+        "2015-CS-3-5",
+        "2017-CS-1-8",
+        "2017-CS-2-4",
+        "2024-CS-1-2",
+        "2024-CS-2-4"
+      ]
+    },
+    {
+      "topic": "Plane geometry",
+      "level": 2,
+      "questions": [
+        "2012-CS-7",
+        "2014-CS-1-10",
+        "2015-CS-2-7",
+        "2018-CS-3",
+        "2018-CS-9",
+        "2020-CS-8",
+        "2020-CS-9",
+        "2021-CS-1-2",
+        "2022-CS-2",
+        "2025-CS-1-7",
+        "2025-CS-2-9"
+      ]
+    },
+    {
+      "topic": "Solid geometry",
+      "level": 2,
+      "questions": [
+        "2016-CS-1-5",
+        "2021-CS-1-6",
+        "2021-CS-2-3",
+        "2023-CS-5",
+        "2024-CS-1-7",
+        "2024-CS-2-9"
+      ]
+    },
+    {
+      "topic": "Sets & descriptive statistics",
+      "level": 2,
+      "questions": [
+        "2010-CS-4",
+        "2012-CS-9",
+        "2016-CS-2-6",
+        "2019-CS-9",
+        "2024-CS-1-3",
+        "2024-CS-2-3"
+      ]
+    },
+    {
+      "topic": "Counting arrangements",
+      "level": 2,
+      "questions": [
+        "2010-CS-10",
+        "2013-CS-7",
+        "2015-CS-1-5",
+        "2016-CS-2-9",
+        "2017-CS-1-9",
+        "2025-CS-1-10"
+      ]
+    },
+    {
+      "topic": "Elementary probability",
+      "level": 2,
+      "questions": [
+        "2012-CS-8",
+        "2017-CS-1-5",
+        "2017-CS-2-5",
+        "2018-CS-10",
+        "2021-CS-1-8",
+        "2024-CS-2-2",
+        "2025-CS-1-8",
+        "2026-CS-1-10",
+        "2026-CS-2-3",
+        "2026-CS-2-10",
+        "2015-CS-1-9"
+      ]
+    },
+    {
+      "topic": "Maps & directions",
+      "level": 2,
+      "questions": [
+        "2015-CS-2-10",
+        "2017-CS-1-10",
+        "2017-CS-2-10",
+        "2019-CS-10",
+        "2020-CS-5",
+        "2025-CS-1-5"
+      ]
+    },
+    {
+      "topic": "Functional graphs",
+      "level": 2,
+      "questions": [
+        "2015-CS-3-9",
+        "2016-CS-2-10",
+        "2026-CS-1-8"
+      ]
+    },
+    {
+      "topic": "Charts, tables & comparisons",
+      "level": 2,
+      "questions": [
+        "2011-CS-7",
+        "2014-CS-1-9",
+        "2014-CS-2-9",
+        "2014-CS-3-5",
+        "2014-CS-3-9",
+        "2015-CS-1-8",
+        "2015-CS-1-10",
+        "2015-CS-3-8",
+        "2016-CS-1-6",
+        "2019-CS-7",
+        "2020-CS-10",
+        "2021-CS-1-7",
+        "2021-CS-2-9",
+        "2022-CS-7",
+        "2024-CS-1-8",
+        "2024-CS-2-8",
+        "2025-CS-2-8"
+      ]
+    },
+    {
+      "topic": "Ordering & constraint puzzles",
+      "level": 3,
+      "questions": [
+        "2010-CS-7",
+        "2015-CS-3-10",
+        "2016-CS-1-8",
+        "2017-CS-1-3",
+        "2017-CS-1-7",
+        "2017-CS-2-3",
+        "2017-CS-2-7",
+        "2019-CS-6",
+        "2021-CS-2-10",
+        "2022-CS-9",
+        "2025-CS-1-4",
+        "2025-CS-2-10",
+        "2026-CS-1-9",
+        "2026-CS-2-8"
+      ]
+    },
+    {
+      "topic": "Assumptions & logical inference",
+      "level": 2,
+      "questions": [
+        "2014-CS-1-7",
+        "2014-CS-2-7",
+        "2015-CS-1-4",
+        "2015-CS-1-7",
+        "2015-CS-2-4",
+        "2016-CS-2-8",
+        "2021-CS-1-9",
+        "2022-CS-4",
+        "2023-CS-9",
+        "2026-CS-1-5",
+        "2026-CS-2-5"
+      ]
+    },
+    {
+      "topic": "Word analogies",
+      "level": 1,
+      "questions": [
+        "2010-CS-5",
+        "2013-CS-2",
+        "2015-CS-3-2",
+        "2019-CS-5",
+        "2020-CS-3",
+        "2021-CS-1-5",
+        "2021-CS-2-5",
+        "2024-CS-1-1",
+        "2025-CS-2-2",
+        "2026-CS-2-6",
+        "2023-CS-2"
+      ]
+    },
+    {
+      "topic": "Letter & number patterns",
+      "level": 2,
+      "questions": [
+        "2012-CS-10",
+        "2014-CS-3-4",
+        "2015-CS-2-9",
+        "2015-CS-3-4",
+        "2016-CS-1-4",
+        "2016-CS-2-4",
+        "2018-CS-5",
+        "2020-CS-7",
+        "2023-CS-3",
+        "2024-CS-2-5",
+        "2025-CS-2-7"
+      ]
+    },
+    {
+      "topic": "Folding, rotation & reflection",
+      "level": 3,
+      "questions": [
+        "2021-CS-1-4",
+        "2021-CS-2-2",
+        "2022-CS-5",
+        "2023-CS-10",
+        "2024-CS-1-9",
+        "2024-CS-1-10",
+        "2025-CS-1-9"
+      ]
+    },
+    {
+      "topic": "Assembly & spatial visualization",
+      "level": 3,
+      "questions": [
+        "2021-CS-2-7",
+        "2022-CS-10",
+        "2024-CS-2-10",
+        "2025-CS-2-4",
+        "2026-CS-1-2",
+        "2026-CS-1-7",
+        "2026-CS-2-2",
+        "2026-CS-2-7",
+        "2026-CS-2-9"
+      ]
+    }
+  ]
+}

@@ -318,7 +318,7 @@ export function Analytics({ p }: { p: Progress }) {
     </>
   );
 }
-export function Audit() {
+export function Audit({ study }: { study?: string }) {
   return (
     <>
       <Title
@@ -352,7 +352,7 @@ export function Audit() {
               everyone. They do not affect scores or progress.
             </p>
             {gaStudy.map((q) => (
-              <details key={q.id}>
+              <details key={q.id} open={study === q.id || undefined}>
                 <summary>
                   {q.year} · {q.paper} · GA Q{q.no} · {q.topic}
                 </summary>

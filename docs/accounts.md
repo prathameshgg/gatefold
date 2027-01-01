@@ -1,14 +1,20 @@
 # Gatefold accounts
 
-A student can practice offline as a guest or sign in with a username and password. Practice records and planner preferences use a separate browser storage namespace for each Supabase user ID. The original guest keys and optional GitHub connection stay intact. The sidebar and theme are browser preferences. Mock sittings stay local to the active profile.
+A student can practice offline as a guest or sign in with a username and password. Practice records and planner preferences use a separate browser storage namespace for each Supabase user ID. The original guest keys and optional GitHub connection stay intact. The sidebar and theme are browser preferences. Account mock sittings sync automatically and remain available offline.
 
 ## Moving existing work
 
 1. Open **Sign in** and choose **Create account**. Save the password in a password manager. There is no email recovery.
-2. On the device with your existing answers, choose **Import guest progress**. Confirm only if those attempts are yours. This merges practice history, mastery, positions and planner preferences. The newer dated preference wins.
+2. On the device with your existing answers, choose **Import guest progress**. Confirm only if those attempts are yours. This merges practice history, mastery, positions, mock attempts and planner preferences. The newer dated preference wins.
 3. Wait for **Synced** and sign in on your other device. If it has separate guest work, repeat the import there. Identical events merge without counting twice.
 
 The signed-in home page and account panel count unique exam questions. A question counts as solved when its most recent submitted answer is correct. The account panel excludes mocks. Sign-out returns to the original guest view. Browser storage retains each profile’s offline copy, so use separate browser profiles on shared computers.
+
+## Switching devices during a mock
+
+Choose **Sync now** and wait for **Synced** on the first device. Open **Mock tests** on the other device using the same account. If it was already open, select **Sync now** there too. The original three-hour deadline continues offline and during handoff. Use one device at a time.
+
+Each new sitting receives an independent ID. Older attempts use their original paper and start time. Sync merges independent sittings and retries concurrent writes. For an open attempt the latest answer and review flag for each question win independently. A manual submission locks the report. If two devices submit the same sitting independently, the earlier submission wins. Separate offline starts are kept as separate attempts. Reports and trends are rebuilt from the synced records, including per-question time and answer changes.
 
 ## Hosting your own instance
 

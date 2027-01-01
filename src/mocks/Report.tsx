@@ -1,3 +1,4 @@
+import { runId } from "./history";
 import { Prompt, Inline } from "./Prompt";
 import { useState } from "react";
 import { subjects } from "../content";
@@ -64,7 +65,7 @@ export function Trend({ runs }: { runs: Run[] }) {
             {recent.map((r, i) => {
               const s = stats(sets[i]);
               return (
-                <tr key={r.start}>
+                <tr key={runId(r)}>
                   <td>Mock {r.paper + 1}</td>
                   <td>{fmt(s.net)}</td>
                   <td>{accuracy(s)}</td>
@@ -117,7 +118,7 @@ export function Trend({ runs }: { runs: Run[] }) {
                   <tr>
                     <th>Subject</th>
                     {recent.map((r) => (
-                      <th key={r.start}>Mock {r.paper + 1}</th>
+                      <th key={runId(r)}>Mock {r.paper + 1}</th>
                     ))}
                     <th>Change</th>
                   </tr>

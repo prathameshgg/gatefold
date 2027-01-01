@@ -22,10 +22,10 @@
 | 2 | 34 | 14 | 17 | 100 |
 | 3 | 35 | 13 | 17 | 100 |
 
-- **During a sitting** the [exam engine](src/mocks/engine.ts) saves responses, flags, navigation and a fixed deadline locally. Reloading preserves the deadline. When closed, the browser finalizes an expired sitting on reopening. Use one tab and keep your device clock accurate.
+- **During a sitting** the [exam engine](src/mocks/engine.ts) saves responses, flags, navigation and a fixed deadline locally. Reloading preserves the deadline. When closed, the browser finalizes an expired sitting on reopening. Use one device at a time and keep its clock accurate. Before switching devices, select **Sync now** and wait for **Synced**.
 - **After submission** inspect each answer, derivation, pitfall and shortcut. Ranked practice recommendations link directly to chapter notes and question sets. The dashboard compares the latest sitting of each paper while retaining earlier reports.
 - **Interpreting results** accuracy is correct answers divided by attempts. Time includes time away from an open question. Mistake categories are inferred. The illustrative percentile assumes a logistic distribution with median 35 and scale 9 and has no measured cohort behind it.
-- **Privacy** mock history stays in this browser profile. It is separate from practice exports, device sync and the historical question bank. Clearing site data removes mock history. This is a self-assessment tool with client-side scoring.
+- **Privacy** signed-in attempts sync through your Gatefold account. Scores and reports are calculated locally from the synced answers, review flags and timings. Guest attempts remain in the browser until you import them. Practice exports and GitHub sync exclude mocks. This is a self-assessment tool with client-side scoring.
 
 ## Where do the marks come from?
 
@@ -80,7 +80,7 @@ Each subject links to its question ledger. Totals count subject entries, so a qu
 
 No account is required for practice. The first visit downloads about 43 MB of assets. Give the service worker time to finish before testing an offline reload. Browser storage belongs to the current site and browser profile. Export a backup before clearing site data.
 
-[Sign in](https://gatefold.surge.sh/#backup) with a Gatefold username and password to sync practice history and planner settings across devices. The home page counts each distinct exam question once and uses its latest answer. **Import guest progress** merges existing attempts and planner preferences while retaining the browser’s guest copy. Keep your password safe because accounts have no email recovery. Sign out on shared devices. Local copies remain in browser storage.
+[Sign in](https://gatefold.surge.sh/#backup) with a Gatefold username and password to sync practice history, mock attempts and planner settings across devices. The home page counts each distinct exam question once and uses its latest answer. **Import guest progress** merges existing attempts and planner preferences while retaining the browser’s guest copy. Keep your password safe because accounts have no email recovery. Sign out on shared devices. Local copies remain in browser storage.
 
 Supabase Auth manages sessions. PostgreSQL row-level security isolates each account, and revision checks retry concurrent updates. [Account deployment and test instructions](docs/accounts.md) cover the database migrations and registration service.
 

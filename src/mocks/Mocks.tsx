@@ -1,6 +1,6 @@
-import { scoped } from "../account.ts";
+import { account, scoped } from "../account.ts";
 import { SidebarButton } from "../SidebarButton";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { Clock3, ArrowRight, Calculator, ClipboardList } from "lucide-react";
 import { valid } from "../model";
 import { Report, Trend } from "./Report";
@@ -20,21 +20,33 @@ import {
 } from "./engine";
 import "./mocks.css";
 import { Prompt, Inline } from "./Prompt";
-const key = scoped("mock-sittings:v1");
-function read(): Run[] {
-  const data = JSON.parse(localStorage.getItem(key) ?? "[]");
-  if (
-    !Array.isArray(data) ||
-    data.some(
-      (r) =>
-        !papers[r.paper] ||
-        r.cells?.length !== 65 ||
-        !r.cells[r.index] ||
-        !Number.isFinite(r.start),
-    )
-  )
-    throw Error();
-  return data;
+import { mockKey, mocksChanged, runId, mergeRuns, decodeRuns } from "./history";
+import {
+  mockEdited,
+  readMocks as read,
+  syncNow,
+  status,
+  subscribe,
+} from "../sync";
+const key = scoped(mockKey);
+function MockSync() {
+  const state = useSyncExternalStore(subscribe, status);
+  if (!account) return null;
+  return (
+    <div className="mock-sync">
+      <small title={state.detail} role="status">
+        {state.label}
+      </small>
+      <button
+        type="button"
+        className="link"
+        disabled={state.label === "Syncing…"}
+        onClick={() => void syncNow()}
+      >
+        Sync now
+      </button>
+    </div>
+  );
 }
 function Calc() {
   const [value, set] = useState("0"),
@@ -177,6 +189,7 @@ function Exam({
           {r.summary ? "Back to test" : "Review & submit"}
         </button>
       </div>
+      <MockSync />
       {error && <p role="alert">{error}</p>}
       <div className={collapsed ? "mock-layout collapsed" : "mock-layout"}>
         <section className="mock-body">
@@ -406,53 +419,71 @@ export function Mocks({ arg }: { arg?: string }) {
   const [error, warn] = useState("");
   const [runs, update] = useState<Run[]>([]);
   const current = useRef<Run[]>([]);
+  const unsaved = useRef(false);
   const [now, tick] = useState(Date.now);
   const [ready, init] = useState(false);
   const [intro, show] = useState(-1);
   function display(next: Run[]) {
+    const selected = location.hash.split("/")[1];
+    const idx = next.findIndex((r) => !r.end && runId(r) === selected);
+    if (idx > 0)
+      next = [next[idx], ...next.slice(0, idx), ...next.slice(idx + 1)];
     current.current = next;
     update(next);
   }
   function persist(next: Run[]) {
+    next = mergeRuns(decodeRuns(next), []);
+    if (unsaved.current) {
+      try {
+        next = mergeRuns(next, read());
+      } catch {
+        display(next);
+        return;
+      }
+    }
     display(next);
     try {
       localStorage.setItem(key, JSON.stringify(next));
+      unsaved.current = false;
+      mockEdited();
       warn("");
     } catch {
+      unsaved.current = true;
       warn(
         "Storage unavailable. Answers are in memory only. Keep this tab open.",
       );
     }
   }
   function change(a: Action) {
-    const [r, ...rest] = current.current;
+    const r = current.current[0];
+    let history = current.current;
     if (!r || r.end) return;
     // A stale tab must not reopen a submitted sitting or lose a newer answer.
-    if (!error) {
+    if (!unsaved.current) {
       try {
         const saved = read();
-        if (
-          saved[0]?.start !== r.start ||
-          saved[0].end ||
-          saved[0].stamp > r.stamp
-        ) {
+        const latest = saved.find((t) => runId(t) === runId(r));
+        if (JSON.stringify(latest) !== JSON.stringify(r)) {
           display(saved);
           return;
         }
+        history = saved;
       } catch {
         warn("Could not verify the saved sitting. Keep this tab open.");
         return;
       }
     }
     const next = advance(r, a, Date.now());
-    persist([next, ...rest]);
+    persist(history.map((t) => (runId(t) === runId(next) ? next : t)));
     if (next.end) {
-      location.hash = "mocks/" + next.start;
+      location.hash = "mocks/" + runId(next);
+      if (account) void syncNow();
       window.scrollTo(0, 0);
     }
   }
   useEffect(() => {
     function load() {
+      if (unsaved.current) return;
       try {
         display(read());
         init(true);
@@ -464,6 +495,7 @@ export function Mocks({ arg }: { arg?: string }) {
       }
     }
     load();
+    if (account) void syncNow();
     const listen = (e: StorageEvent) => {
       if (e.key === key) load();
     };
@@ -478,13 +510,15 @@ export function Mocks({ arg }: { arg?: string }) {
     check();
     const t = setInterval(check, 500);
     window.addEventListener("storage", listen);
+    window.addEventListener(mocksChanged, load);
     document.addEventListener("visibilitychange", check);
     return () => {
       clearInterval(t);
       window.removeEventListener("storage", listen);
+      window.removeEventListener(mocksChanged, load);
       document.removeEventListener("visibilitychange", check);
     };
-  }, []);
+  }, [arg]);
   const active = runs[0] && !runs[0].end;
   useEffect(() => {
     if (active) {
@@ -494,12 +528,41 @@ export function Mocks({ arg }: { arg?: string }) {
   }, [active]);
   if (!ready) return <p role="alert">{error || "Loading mock tests…"}</p>;
   if (active)
-    return <Exam r={runs[0]} change={change} now={now} error={error} />;
-  const report = runs.find((r) => r.start === Number(arg));
+    return (
+      <>
+        {runs[1] && !runs[1].end && (
+          <div className="mock-sync">
+            Open attempts
+            <select
+              aria-label="Open attempts"
+              value={runId(runs[0])}
+              onChange={(e) => (location.hash = "mocks/" + e.target.value)}
+            >
+              {runs
+                .filter((r) => !r.end)
+                .map((r) => (
+                  <option key={runId(r)} value={runId(r)}>
+                    Mock {r.paper + 1} · {new Date(r.start).toLocaleString()}
+                  </option>
+                ))}
+            </select>
+          </div>
+        )}
+        <Exam
+          key={runId(runs[0])}
+          r={runs[0]}
+          change={change}
+          now={now}
+          error={error}
+        />
+      </>
+    );
+  const report = runs.find((r) => runId(r) === arg || r.start === Number(arg));
   if (report)
     return (
       <div className="mocks">
         {error && <p role="alert">{error}</p>}
+        <MockSync />
         <Report key={arg} run={report} runs={runs} />
       </div>
     );
@@ -507,6 +570,7 @@ export function Mocks({ arg }: { arg?: string }) {
     <div className="mocks">
       <div>
         <h1>Full-length mock tests</h1>
+        <MockSync />
         {error && <p role="alert">{error}</p>}
         <p>GATE CS 2027 · 65 questions · 100 marks · 180 minutes per paper</p>
       </div>
@@ -523,7 +587,7 @@ export function Mocks({ arg }: { arg?: string }) {
                   .join(" · ")}
               </p>
               {recent && (
-                <a className="link" href={"#mocks/" + recent.start}>
+                <a className="link" href={"#mocks/" + runId(recent)}>
                   Last score {fmt(stats(results(recent)).net)} / 100 →
                 </a>
               )}
@@ -569,7 +633,9 @@ export function Mocks({ arg }: { arg?: string }) {
             onClick={() => {
               let history: Run[];
               try {
-                history = read();
+                history = unsaved.current
+                  ? mergeRuns(current.current, read())
+                  : read();
               } catch {
                 warn(
                   "Storage unavailable. Check site storage before starting.",
@@ -582,8 +648,12 @@ export function Mocks({ arg }: { arg?: string }) {
               }
               const now = Math.max(Date.now(), (history[0]?.start ?? 0) + 1);
               tick(now);
-              persist([begin(intro, now), ...history]);
-              location.hash = "mocks/" + now;
+              const attempt = {
+                ...begin(intro, now),
+                id: crypto.randomUUID?.(),
+              };
+              persist([attempt, ...history]);
+              location.hash = "mocks/" + runId(attempt);
               show(-1);
               window.scrollTo(0, 0);
             }}
@@ -593,9 +663,10 @@ export function Mocks({ arg }: { arg?: string }) {
         </section>
       )}
       <p>
-        Mock answers and reports stay in this browser, separate from synced PYQ
-        progress. Finish a paper before starting another. A retake keeps
-        previous reports.
+        {account
+          ? "Attempts, scores and reports sync with your account. Before switching devices, use Sync now and wait for Synced. The timer keeps running."
+          : "Guest attempts stay in this browser. Sign in and import guest progress to sync them."}{" "}
+        Finish a paper before starting another. A retake keeps previous reports.
       </p>
       {runs.length > 0 && (
         <>
@@ -603,8 +674,8 @@ export function Mocks({ arg }: { arg?: string }) {
           <section className="panel pad">
             <h2>All attempts</h2>
             {runs.map((r) => (
-              <p key={r.start}>
-                <a className="link" href={"#mocks/" + r.start}>
+              <p key={runId(r)}>
+                <a className="link" href={"#mocks/" + runId(r)}>
                   Mock {r.paper + 1} · {new Date(r.start).toLocaleString()} ·{" "}
                   {fmt(stats(results(r)).net)} / 100 →
                 </a>

@@ -25,8 +25,11 @@ export type Cell = {
   flag: boolean;
   ms: number;
   changes: number;
+  answered?: number;
+  marked?: number;
 };
 export type Run = {
+  id?: string;
   paper: number;
   start: number;
   end: number;
@@ -76,8 +79,12 @@ export function advance(r: Run, action: Action, now: number): Run {
     )
       c.changes++;
     c.answer = action.answer;
+    c.answered = stamp;
   }
-  if (action.flag !== undefined) c.flag = action.flag;
+  if (action.flag !== undefined) {
+    c.flag = action.flag;
+    c.marked = stamp;
+  }
   if (action.summary !== undefined) result.summary = action.summary;
   if (action.goto !== undefined && cells[action.goto]) {
     result.index = action.goto;

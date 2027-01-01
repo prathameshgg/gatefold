@@ -1,3 +1,4 @@
+import { begin, advance } from "../src/mocks/engine.ts";
 // Local integration fixture. No user credentials or live Supabase calls.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -8,6 +9,8 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 const rows = new Map();
+let conflict = false;
+const offline = new Set();
 async function device(width) {
   const p = await browser.newPage({
     viewport: { width, height: 800 },
@@ -15,6 +18,7 @@ async function device(width) {
   });
   p.setDefaultTimeout(8000);
   await p.route("https://*.supabase.co/**", async (route) => {
+    if (offline.has(p)) return route.abort("internetdisconnected");
     const req = route.request(),
       url = new URL(req.url());
     const send = (json, status = 200) => route.fulfill({ json, status });
@@ -41,7 +45,13 @@ async function device(width) {
     assert.equal(body.user_id, id);
     if (row)
       assert.equal(url.searchParams.get("revision"), "eq." + row.revision);
-    rows.set(id, body);
+    if (conflict) {
+      conflict = false;
+      row.revision++;
+      row.mocks.push(advance(begin(2, 4000), { finish: true }, 6500));
+      return send([]);
+    }
+    rows.set(id, { mocks: [], ...row, ...body });
     return send([{ revision: body.revision }]);
   });
   await p.goto(base + "#backup");
@@ -71,6 +81,16 @@ try {
   await a.goto(base + "#backup");
   await count(a, 1);
   await a.evaluate(() => localStorage.setItem("gatefold:planner:pace", "15"));
+  const legacy = advance(
+    advance(begin(1, 1000), { answer: "A" }, 2000),
+    { finish: true },
+    3000,
+  );
+  await a.evaluate(
+    (r) =>
+      localStorage.setItem("gatefold:mock-sittings:v1", JSON.stringify([r])),
+    legacy,
+  );
   await login(a, "alice");
   await count(a, 0);
   a.on("dialog", (d) => d.accept());
@@ -90,10 +110,49 @@ try {
     ),
     "15",
   );
+  const button = (p, name) =>
+    p.getByRole("button", { name, exact: true }).first();
+  const synced = (p) =>
+    p.locator(".mock-sync small", { hasText: "Synced" }).waitFor();
+  await a.goto(base + "#mocks");
+  await a.getByText("All attempts").waitFor();
+  await button(a, "Instructions").click();
+  await button(a, "Start mock 1").click();
+  await a.locator(".mock-choice").first().click();
+  await button(a, "Mark for review & next").click();
+  await synced(a);
+  await b.goto(base + "#mocks");
+  await b.locator(".mock-choice").first().waitFor();
+  await button(b, "Previous").click();
+  assert.ok(await b.locator(".mock-choice input").first().isChecked());
+  await button(b, "Remove review mark").waitFor();
+  offline.add(b);
   await b.context().setOffline(true);
+  await button(b, "Save & next").click();
+  await b.locator(".mock-choice").first().click();
   await b.reload();
-  await count(b, 1);
+  assert.ok(await b.locator(".mock-choice input").first().isChecked());
+  await button(b, "Review & submit").click();
+  await button(b, "Submit test").click();
+  await button(b, "Confirm submission").click();
+  const score = await b.locator(".mock-score").textContent();
+  conflict = true;
+  offline.delete(b);
   await b.context().setOffline(false);
+  await b.evaluate(() => window.dispatchEvent(new Event("online")));
+  await synced(b);
+  assert.equal(conflict, false);
+  await button(a, "Sync now").click();
+  await a.locator(".mock-score").waitFor();
+  assert.equal(await a.locator(".mock-score").textContent(), score);
+  assert.equal(
+    await a.getByText("Worked solution", { exact: true }).count(),
+    65,
+  );
+  assert.equal(rows.get("alice").mocks.length, 3);
+  assert.equal(rows.get("alice").progress.subjects.dbms.history.length, 1);
+  await b.goto(base + "#backup");
+  await count(b, 1);
   const logout = b.waitForResponse((r) => r.url().includes("/auth/v1/logout"));
   await b.getByText("Sign out", { exact: true }).click();
   assert.ok((await logout).ok());
@@ -102,8 +161,11 @@ try {
   await login(b, "bob");
   await count(b, 0);
   assert.ok(!rows.has("bob"));
+  await b.goto(base + "#mocks");
+  await synced(b);
+  assert.equal(await b.getByText("All attempts").count(), 0);
   console.log(
-    "Guest import, sign-in, cross-device counts, offline reload, sign-out and user isolation passed",
+    "Mock handoff, offline submission, concurrent retake, reports, guest import and user isolation passed",
   );
 } finally {
   await browser.close();

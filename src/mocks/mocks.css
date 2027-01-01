@@ -412,3 +412,20 @@
     min-height: 40px;
   }
 }
+.mock-sync {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 8px 18px;
+  flex-wrap: wrap;
+}
+.mock-sync select {
+  max-width: 100%;
+}
+.mock-sync small {
+  color: var(--soft);
+}
+.mock-sync .link {
+  font-size: 13px;
+}

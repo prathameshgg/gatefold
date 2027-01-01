@@ -1,3 +1,4 @@
+import { mockKey, mocksChanged, decodeRuns, mergeRuns } from "./mocks/history";
 import { scoped, account, provider } from "./account.ts";
 import { reconcileSettings, readSetting } from "./plannerSettings";
 import { subjects } from "./content";
@@ -174,6 +175,20 @@ async function exchange(token: string, signal: AbortSignal) {
   await syncFile("planner", reconcileSettings);
 }
 
+const mockStorage = scoped(mockKey);
+export function readMocks(key = mockStorage) {
+  return decodeRuns(JSON.parse(localStorage.getItem(key) ?? "[]"));
+}
+function reconcileMocks(remote: unknown) {
+  const cloud = decodeRuns(remote);
+  const here = readMocks();
+  const merged = mergeRuns(here, cloud);
+  if (json(here) !== json(merged)) {
+    localStorage.setItem(mockStorage, json(merged));
+    window.dispatchEvent(new Event(mocksChanged));
+  }
+  return { merged, dirty: json(merged) !== json(cloud) };
+}
 export function importGuest() {
   if (!account) throw Error();
   const guest = local(true);
@@ -182,6 +197,7 @@ export function importGuest() {
     date: readSetting("date", "gatefold:planner:"),
     pace: readSetting("pace", "gatefold:planner:"),
   };
+  reconcileMocks(readMocks("gatefold:" + mockKey));
   reconcileSettings(json({ version: 1, settings }));
   apply(merged);
   edited();
@@ -193,7 +209,7 @@ async function syncAccount(signal: AbortSignal) {
   const table = () => provider!.from("gatefold_progress");
   for (let retry = 0; retry < 3; retry++) {
     const { data, error } = await table()
-      .select("revision,progress,planner")
+      .select("revision,progress,planner,mocks")
       .eq("user_id", user)
       .abortSignal(signal)
       .maybeSingle();
@@ -204,12 +220,27 @@ async function syncAccount(signal: AbortSignal) {
     signal.throwIfAborted();
     const cloud = data ? decode(json(data.progress)) : {};
     const merged = combine(local(), cloud);
+    let mocks: ReturnType<typeof reconcileMocks> | undefined;
+    try {
+      mocks = reconcileMocks(data ? data.mocks : []);
+    } catch {
+      // Omit the field on PATCH so a damaged cache cannot replace cloud history.
+      // Practice and planner sync can still finish independently.
+    }
+    function finish() {
+      if (!mocks)
+        throw new SyncError(
+          "Mock history could not be read or saved. Check device storage. Practice and planner sync completed.",
+        );
+    }
     const planner = reconcileSettings(data ? json(data.planner) : undefined);
     apply(merged);
     // JSONB may reorder object keys. Compare decoded, normalized progress.
-    if (!planner && json(merged) === json(combine({}, cloud))) return;
+    if (!mocks?.dirty && !planner && json(merged) === json(combine({}, cloud)))
+      return finish();
     const row = {
       user_id: user,
+      ...(mocks?.dirty ? { mocks: mocks.merged } : {}),
       revision: (data?.revision ?? 0) + 1,
       progress: { version: 1, subjects: merged },
       planner: planner
@@ -226,7 +257,7 @@ async function syncAccount(signal: AbortSignal) {
       );
     if (result.data?.length) {
       lastWrite = Date.now();
-      return;
+      return finish();
     }
   }
   throw new SyncError("Another device is syncing. Gatefold will retry.");
@@ -253,6 +284,11 @@ function schedule(delay: number) {
   clearTimeout(timer);
   timer = window.setTimeout(() => void syncNow(), delay);
 }
+export function mockEdited() {
+  if (!account) return;
+  edited();
+  schedule(800);
+}
 export function edited() {
   if (!connected()) return;
   generation++;
@@ -272,13 +308,20 @@ export async function syncNow() {
   const controller = new AbortController(),
     start = generation;
   running = controller;
-  show("Syncing…", "Syncing progress and planner settings.");
+  show(
+    "Syncing…",
+    account
+      ? "Syncing practice, mocks and planner settings."
+      : "Syncing progress and planner settings.",
+  );
   try {
     if (account) await syncAccount(controller.signal);
     else if (token) await exchange(token, controller.signal);
     if (controller.signal.aborted) return;
-    if (start !== generation) edited();
-    else
+    if (start !== generation) {
+      if (account) schedule(800);
+      else edited();
+    } else
       show(
         "Synced",
         "Last synced at " +

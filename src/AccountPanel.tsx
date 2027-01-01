@@ -47,9 +47,9 @@ export function AccountPanel({ p }: { p: Progress }) {
               <strong>{state.label}</strong> · {state.detail}
             </p>
             <p>
-              Practice history and planner settings sync across devices. Mocks
-              stay on this device. Signing out keeps an offline copy in this
-              browser. Use a trusted device.
+              Practice, mocks, reports and planner settings sync across devices.
+              Signing out keeps an offline copy in this browser. Use a trusted
+              device.
             </p>
             <div className="actions">
               <button
@@ -66,14 +66,14 @@ export function AccountPanel({ p }: { p: Progress }) {
                   void submit(async () => {
                     if (
                       confirm(
-                        "Merge this browser’s guest practice and planner settings into " +
+                        "Merge this browser’s guest practice, mock attempts and planner settings into " +
                           account?.username +
                           "? Only continue if all guest answers are yours. The guest copy stays on this device.",
                       )
                     ) {
                       importGuest();
                       report(
-                        "Guest practice and planner settings merged. Your account will sync automatically.",
+                        "Guest practice, mocks and planner settings merged. Your account will sync automatically.",
                       );
                     }
                   })
@@ -93,9 +93,9 @@ export function AccountPanel({ p }: { p: Progress }) {
         ) : (
           <>
             <p>
-              Sign in to sync practice and planner settings across devices.
-              Guest answers stay separate unless you import them. Use a trusted
-              browser for offline access.
+              Sign in to sync practice, mock attempts and planner settings
+              across devices. Guest answers stay separate unless you import
+              them. Use a trusted browser for offline access.
             </p>
             <form
               onSubmit={(e) => {

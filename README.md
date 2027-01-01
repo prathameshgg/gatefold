@@ -26,6 +26,12 @@ The [study planner](https://gatefold.surge.sh/#planner) combines the weightage m
 - **Study sets** group up to five questions by topic. They record attempts without moving the resume point for regular practice. Misses become eligible for retry the following day. Spare capacity brings back older questions after at least three days.
 - **Updates** reflect practice, imported history, changes in other tabs and optional device sync. The weekly schedule assumes planned work is completed and adjusts as actual answers arrive. Connected devices share answers, exam session and daily target. Each device builds the schedule locally, even offline.
 
+## Revisit a weak concept
+
+[Adaptive revision](https://gatefold.surge.sh/#revision) turns attempt history into short practice sets across 15 subjects. For example, repeatedly choosing the same distractor on B+ tree occupancy brings back the missed question alongside unseen questions on B+ trees. A recall prompt appears before the worked solution. Untested topics offer a diagnostic.
+
+The [revision engine](src/adaptive.ts) groups attempts by exam question, counts shared PYQs once and weighs unresolved errors, repeated misses and past marks. Correct answers return after 1, 3, 7 and then 14 days of spacing. Same-day retries cannot advance multiple stages. The queue is recomputed locally from synced progress, so it works offline without an extra account or service.
+
 ## Try a revision session
 
 1. Open [Database Management Systems](https://gatefold.surge.sh/?subject=dbms) and start practice. Submit an answer to see the score, explanation and supporting sources.
@@ -78,6 +84,7 @@ For a production preview with offline caching, run `npm run build` followed by `
 | `npm run test:browser` | Practice, retries, analytics, persistence and backup restoration |
 | `npm run test:mobile` | Touch navigation and responsive layouts across all subjects |
 | `npm run test:sync` | Two isolated browser profiles, offline edits, conflicting writes and corrupt remote data against a simulated GitHub API |
+| `npm run test:revision` | Diagnostic, repeated error, offline retry, correction and next-day review |
 | `npm run test:planner` | Session countdown, study sets, cross-tab progress and responsive layouts |
 | `npm run test:trends` | Ranking controls, matrix filters, deep links and responsive layouts |
 | `npm run audit` | Regenerate the subject ledgers and exam trends report |

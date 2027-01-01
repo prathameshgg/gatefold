@@ -1,3 +1,4 @@
+import { Revision } from "./Revision";
 import { Planner } from "./Planner";
 import { Trends } from "./Trends";
 import {
@@ -12,6 +13,7 @@ import { merge } from "./merge";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect, useSyncExternalStore } from "react";
 import {
+  ScanSearch,
   LayoutDashboard,
   CalendarDays,
   ChartColumnDecreasing,
@@ -77,6 +79,7 @@ try {
 const links = [
   ["overview", "Overview", LayoutDashboard],
   ["planner", "Study planner", CalendarDays],
+  ["revision", "Adaptive revision", ScanSearch],
   ["chapters", "Chapters", BookOpen],
   ["practice", "Practice", PlayCircle],
   ["wrong", "Wrong answers", CircleX],
@@ -281,8 +284,8 @@ function App() {
             <small>Available subjects</small>
           </div>
         )}
-        <nav>{links.slice(0, 8).map(item)}</nav>
-        <nav className="lower">{links.slice(8).map(item)}</nav>
+        <nav>{links.slice(0, 9).map(item)}</nav>
+        <nav className="lower">{links.slice(9).map(item)}</nav>
       </aside>
       <div className="workspace" inert={compact && open}>
         <header>
@@ -340,6 +343,8 @@ function App() {
             />
           ) : page === "wrong" ? (
             <Wrong {...props} />
+          ) : page === "revision" ? (
+            <Revision p={p} anchor={arg} key={hash} />
           ) : page === "planner" ? (
             <Planner p={p} />
           ) : page === "trends" ? (

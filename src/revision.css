@@ -1,0 +1,140 @@
+.revision {
+  max-width: 1060px;
+  margin: auto;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.rev-top,
+.rev-actions {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.revision p {
+  margin-top: 7px;
+  line-height: 1.65;
+}
+.rev-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.rev-tabs button,
+.rev-queue button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 8px;
+  padding: 14px;
+  color: var(--soft);
+  font-weight: 650;
+}
+.rev-tabs button {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface, white);
+}
+.rev-tabs strong {
+  font-size: 22px;
+  color: var(--ink);
+}
+.revision button[aria-pressed="true"],
+.revision button:hover {
+  background: var(--mint);
+  color: var(--green);
+  border-color: var(--green);
+}
+.rev-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(255px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.rev-queue {
+  overflow: hidden;
+}
+.rev-queue h3 {
+  padding: 18px;
+}
+.rev-queue > div {
+  max-height: 430px;
+  overflow: auto;
+}
+.rev-queue button {
+  border-top: 1px solid var(--line);
+  width: 100%;
+  padding: 14px 18px;
+}
+.rev-queue b {
+  display: block;
+  color: var(--ink);
+  margin: 5px 0;
+}
+.rev-session {
+  padding: clamp(16px, 3vw, 32px);
+  scroll-margin-top: 85px;
+  background:
+    linear-gradient(150deg, var(--mint), transparent 36%), var(--surface, white);
+}
+.rev-session h2 {
+  font-size: 28px;
+  margin: 10px 0;
+}
+.rev-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+}
+.rev-session .rev-evidence {
+  border-left: 3px solid var(--green);
+  padding-left: 14px;
+  margin: 22px 0;
+}
+.rev-evidence b {
+  color: var(--ink);
+}
+.rev-session details {
+  border-block: 1px solid var(--line);
+  padding: 18px 0;
+  margin: 20px 0;
+}
+.revision summary {
+  font-weight: 700;
+  line-height: 1.5;
+}
+.rev-session h3 {
+  margin-top: 20px;
+}
+.rev-actions {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+}
+.rev-actions p {
+  font-size: 12px;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .rev-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rev-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rev-tabs button {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .rev-session h2 {
+    font-size: 23px;
+  }
+}
+.rev-session .statement {
+  max-width: 100%;
+  overflow: auto;
+}
+.rev-session summary {
+  padding: 0;
+}

@@ -21,12 +21,19 @@ import {
   type Props,
   Metrics,
 } from "./common";
-import { correct, valid, score, type Question, type Progress } from "./model";
+import {
+  matchSet,
+  correct,
+  valid,
+  score,
+  type Question,
+  type Progress,
+} from "./model";
 export const failures = (q: Question, p: Progress) =>
   p.history.filter((a) => a.id === q.id && !correct(q, a.response));
 export const missed = (p: Progress) =>
   bank.filter((q) => failures(q, p).length);
-function Statement({ q }: { q: Question }) {
+export function Statement({ q }: { q: Question }) {
   return (
     <>
       <div className="statement">
@@ -53,16 +60,6 @@ function Statement({ q }: { q: Question }) {
         </a>
       )}
     </>
-  );
-}
-// Compare with the accepted set closest to this submission, including optional choices.
-function matchSet(q: Question, response: string) {
-  const distance = (set: string) =>
-    Array.from("ABCD").filter((x) => set.includes(x) !== response.includes(x))
-      .length;
-  return (
-    q.acceptedSets?.reduce((a, b) => (distance(a) <= distance(b) ? a : b)) ??
-    q.answer
   );
 }
 function Review({ q, response }: { q: Question; response: string }) {
@@ -105,6 +102,13 @@ function Review({ q, response }: { q: Question; response: string }) {
       <a className="link" href={"#notes/" + q.chapter}>
         <BookOpen size={16} /> Revise {chapters[q.chapter - 1].name}
       </a>
+      {!pass && (
+        <p>
+          <a href={"#revision/" + q.id} className="link">
+            See targeted revision <ArrowRight size={16} />
+          </a>
+        </p>
+      )}
       <div className="sources">
         <a target="_blank" rel="noreferrer" href={q.reference}>
           {q.scan ? "Exam paper" : "GATE Overflow"}
@@ -128,7 +132,8 @@ export function Practice({
   target,
 }: { mode: string; target?: string } & Props) {
   const retry = mode.startsWith("retry");
-  const planned = mode === "plan";
+  const adaptive = mode === "revision";
+  const planned = mode === "plan" || adaptive;
   const list = planned
     ? (target ?? "")
         .split(",")
@@ -194,13 +199,15 @@ export function Practice({
     });
     setFresh(fresh.filter((id) => id !== q.id));
   }
-  const name = planned
-    ? "Study set"
-    : retry
-      ? "Retry mistakes"
-      : Number(mode)
-        ? chapters[q.chapter - 1].name
-        : "Mixed practice";
+  const name = adaptive
+    ? "Targeted revision"
+    : planned
+      ? "Study set"
+      : retry
+        ? "Retry mistakes"
+        : Number(mode)
+          ? chapters[q.chapter - 1].name
+          : "Mixed practice";
   if (finished)
     return (
       <>
@@ -230,8 +237,9 @@ export function Practice({
   return (
     <div className="practice">
       {planned && (
-        <a href="#planner" className="link">
-          <ChevronLeft size={18} /> Study planner
+        <a href={adaptive ? "#revision/" + q.id : "#planner"} className="link">
+          <ChevronLeft size={18} />{" "}
+          {adaptive ? "Adaptive revision" : "Study planner"}
         </a>
       )}
       <Title
@@ -370,12 +378,20 @@ export function Practice({
           onClick={() =>
             index === list.length - 1
               ? planned
-                ? (window.location.hash = "planner")
+                ? (window.location.hash = adaptive
+                    ? "revision/" + q.id
+                    : "planner")
                 : finish(true)
               : move(index + 1)
           }
         >
-          {index === list.length - 1 ? (planned ? "Plan" : "Finish") : "Next"}{" "}
+          {index === list.length - 1
+            ? adaptive
+              ? "Revision"
+              : planned
+                ? "Plan"
+                : "Finish"
+            : "Next"}{" "}
           <ChevronRight />
         </button>
       </div>

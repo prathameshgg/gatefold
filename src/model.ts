@@ -163,3 +163,14 @@ export function restore(
     ...(p.updates ? { updates: p.updates } : {}),
   };
 }
+
+// Compare with the accepted set closest to this submission, including optional choices.
+export function matchSet(q: Question, response: string) {
+  const distance = (set: string) =>
+    Array.from("ABCD").filter((x) => set.includes(x) !== response.includes(x))
+      .length;
+  return (
+    q.acceptedSets?.reduce((a, b) => (distance(a) <= distance(b) ? a : b)) ??
+    q.answer
+  );
+}

@@ -8,9 +8,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { entries } from "./examBank";
-import { subjects } from "./content";
-import { subject } from "./common";
-import { type Progress, restore } from "./model";
+import { questions, studyHistory } from "./studyHistory";
+import type { Progress } from "./model";
 import { buildPlan, dayMs, examDates, examDay, indiaDay } from "./planner";
 import {
   choices,
@@ -23,9 +22,6 @@ import { changed, edited } from "./sync";
 import { quadrants } from "./trends";
 import "./planner.css";
 
-const questions = new Map(
-  subjects.flatMap((s) => s.bank.map((q) => [q.id, q] as const)),
-);
 const format = (day: number, options: Intl.DateTimeFormatOptions) =>
   new Date(day * dayMs).toLocaleDateString("en-GB", {
     timeZone: "UTC",
@@ -92,24 +88,7 @@ export function Planner({ p }: { p: Progress }) {
   }, []);
   useEffect(() => select(0), [today, date, pace]);
   const { plan, errors } = useMemo(() => {
-    const data: Progress[] = [],
-      errors: string[] = [];
-    for (const s of subjects) {
-      try {
-        const raw = localStorage.getItem("gatefold:" + s.id);
-        if (raw !== null) {
-          const stored = restore(raw, s.bank, s.id);
-          data.push(
-            s.id === subject.id && p.history.length > stored.history.length
-              ? p
-              : stored,
-          );
-        } else if (s.id === subject.id) data.push(p);
-      } catch {
-        if (s.id === subject.id) data.push(p);
-        errors.push(s.name);
-      }
-    }
+    const { data, errors } = studyHistory(p);
     return {
       plan: buildPlan(entries, questions, data, today, exam, pace),
       errors,
@@ -124,7 +103,12 @@ export function Planner({ p }: { p: Progress }) {
       <div className="split plan-head">
         <div>
           <h1>Study planner</h1>
-          <p>GATE CS 2027 · All 15 subjects</p>
+          <p>
+            GATE CS 2027 · All 15 subjects ·{" "}
+            <a className="link" href="#revision">
+              Adaptive revision
+            </a>
+          </p>
         </div>
         <div className="plan-settings">
           <label>

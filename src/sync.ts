@@ -1,4 +1,10 @@
-import { mockKey, mocksChanged, decodeRuns, mergeRuns } from "./mocks/history";
+import {
+  runId,
+  mockKey,
+  mocksChanged,
+  decodeRuns,
+  mergeRuns,
+} from "./mocks/history";
 import { scoped, account, provider } from "./account.ts";
 import { reconcileSettings, readSetting } from "./plannerSettings";
 import { subjects } from "./content";
@@ -178,6 +184,24 @@ async function exchange(token: string, signal: AbortSignal) {
 const mockStorage = scoped(mockKey);
 export function readMocks(key = mockStorage) {
   return decodeRuns(JSON.parse(localStorage.getItem(key) ?? "[]"));
+}
+export function recordCorrection(
+  source: string,
+  index: number,
+  response: string,
+) {
+  const runs = readMocks();
+  const run = runs.find((r) => runId(r) === source);
+  if (!run?.end) throw Error();
+  const time = Math.max(
+    Date.now(),
+    run.end,
+    (run.corrections?.at(-1)?.time ?? 0) + 1,
+  );
+  (run.corrections ??= []).push({ index, response, time });
+  localStorage.setItem(mockStorage, json(decodeRuns(runs)));
+  mockEdited();
+  window.dispatchEvent(new Event(mocksChanged));
 }
 function reconcileMocks(remote: unknown) {
   const cloud = decodeRuns(remote);

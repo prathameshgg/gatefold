@@ -290,64 +290,13 @@ export function Practice({
               submit();
             }}
           >
-            <fieldset disabled={!!result}>
-              <legend>
-                {q.type === "NAT"
-                  ? "Enter a numerical answer"
-                  : q.type === "MSQ"
-                    ? "Select all correct options"
-                    : "Select one option"}
-              </legend>
-              {q.type === "NAT" ? (
-                <input
-                  aria-label="Numerical answer"
-                  className="number"
-                  inputMode="decimal"
-                  value={response}
-                  onChange={(e) => change(e.target.value)}
-                  placeholder="Your answer"
-                />
-              ) : (
-                <div>
-                  {Array.from("ABCD").map((x, i) => (
-                    <label
-                      key={x}
-                      className={
-                        "option " +
-                        (result && matchSet(q, response).includes(x)
-                          ? "right"
-                          : response.includes(x)
-                            ? result
-                              ? "bad"
-                              : "chosen"
-                            : "")
-                      }
-                    >
-                      <input
-                        type={q.type === "MCQ" ? "radio" : "checkbox"}
-                        name="answer"
-                        checked={response.includes(x)}
-                        onChange={() =>
-                          change(
-                            q.type === "MCQ"
-                              ? x
-                              : response.includes(x)
-                                ? response.replace(x, "")
-                                : [...response, x].sort().join(""),
-                          )
-                        }
-                      />
-                      <b>{x}</b>
-                      {q.options[i] !== x && (
-                        <span>
-                          <Rich s={q.options[i]} />
-                        </span>
-                      )}
-                    </label>
-                  ))}
-                </div>
-              )}
-            </fieldset>
+            <AnswerFields
+              q={q}
+              response={response}
+              change={change}
+              result={!!result}
+              renderOption={(s) => <Rich s={s} />}
+            />
             {result ? (
               <Review q={q} response={response} />
             ) : (
@@ -542,5 +491,79 @@ export function Wrong({ p, save }: Props) {
         );
       })}
     </>
+  );
+}
+
+export function AnswerFields({
+  q,
+  response,
+  change,
+  result,
+  renderOption,
+}: {
+  q: Pick<
+    Question,
+    "type" | "answer" | "options" | "ranges" | "marks" | "acceptedSets"
+  >;
+  response: string;
+  change: (s: string) => void;
+  result: boolean;
+  renderOption: (s: string) => ReactNode;
+}) {
+  return (
+    <fieldset disabled={!!result}>
+      <legend>
+        {q.type === "NAT"
+          ? "Enter a numerical answer"
+          : q.type === "MSQ"
+            ? "Select all correct options"
+            : "Select one option"}
+      </legend>
+      {q.type === "NAT" ? (
+        <input
+          aria-label="Numerical answer"
+          className="number"
+          inputMode="decimal"
+          value={response}
+          onChange={(e) => change(e.target.value)}
+          placeholder="Your answer"
+        />
+      ) : (
+        <div>
+          {Array.from("ABCD").map((x, i) => (
+            <label
+              key={x}
+              className={
+                "option " +
+                (result && matchSet(q, response).includes(x)
+                  ? "right"
+                  : response.includes(x)
+                    ? result
+                      ? "bad"
+                      : "chosen"
+                    : "")
+              }
+            >
+              <input
+                type={q.type === "MCQ" ? "radio" : "checkbox"}
+                name="answer"
+                checked={response.includes(x)}
+                onChange={() =>
+                  change(
+                    q.type === "MCQ"
+                      ? x
+                      : response.includes(x)
+                        ? response.replace(x, "")
+                        : [...response, x].sort().join(""),
+                  )
+                }
+              />
+              <b>{x}</b>
+              {q.options[i] !== x && <span>{renderOption(q.options[i])}</span>}
+            </label>
+          ))}
+        </div>
+      )}
+    </fieldset>
   );
 }

@@ -1,3 +1,4 @@
+import { mocksChanged } from "./mocks/history";
 import { scoped } from "./account.ts";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -9,7 +10,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { entries } from "./examBank";
-import { questions, studyHistory } from "./studyHistory";
+import { mockHistory, questions, studyHistory } from "./studyHistory";
 import type { Progress } from "./model";
 import { buildPlan, dayMs, examDates, examDay, indiaDay } from "./planner";
 import {
@@ -75,6 +76,7 @@ export function Planner({ p }: { p: Progress }) {
     const timer = setInterval(tick, 30000);
     window.addEventListener(plannerChanged, hydrate);
     window.addEventListener(changed, reload);
+    window.addEventListener(mocksChanged, reload);
     window.addEventListener("storage", storage);
     window.addEventListener("pageshow", reload);
     document.addEventListener("visibilitychange", reload);
@@ -82,6 +84,7 @@ export function Planner({ p }: { p: Progress }) {
       clearInterval(timer);
       window.removeEventListener(plannerChanged, hydrate);
       window.removeEventListener(changed, reload);
+      window.removeEventListener(mocksChanged, reload);
       window.removeEventListener("storage", storage);
       window.removeEventListener("pageshow", reload);
       document.removeEventListener("visibilitychange", reload);
@@ -91,7 +94,15 @@ export function Planner({ p }: { p: Progress }) {
   const { plan, errors } = useMemo(() => {
     const { data, errors } = studyHistory(p);
     return {
-      plan: buildPlan(entries, questions, data, today, exam, pace),
+      plan: buildPlan(
+        entries,
+        questions,
+        data,
+        today,
+        exam,
+        pace,
+        mockHistory(today, errors),
+      ),
       errors,
     };
   }, [p, revision, pace, today, exam]);
@@ -172,7 +183,7 @@ export function Planner({ p }: { p: Progress }) {
           </span>
         </div>
         <div>
-          <span>Accuracy</span>
+          <span>PYQ accuracy</span>
           <strong>
             {plan.attempted
               ? Math.round((100 * plan.right) / plan.attempted) + "%"
@@ -187,10 +198,13 @@ export function Planner({ p }: { p: Progress }) {
         <div>
           <span>Questions left</span>
           <strong>
-            {(plan.unseen + plan.retries).toLocaleString("en-IN")}
+            {(plan.unseen + plan.retries + plan.mockPending).toLocaleString(
+              "en-IN",
+            )}
           </strong>
           <small>
             {plan.unseen} new · {plan.retries} to retry
+            {plan.mockPending > 0 && " · " + plan.mockPending + " mock"}
           </small>
         </div>
       </section>
@@ -252,12 +266,18 @@ export function Planner({ p }: { p: Progress }) {
                   })}
             </h2>
             <p>
-              {active.blocks.length} study sets · {active.count} questions
+              {active.blocks.length + active.mockTasks.length} study sets ·{" "}
+              {active.count} questions
               {index === 0 ? " left" : " planned"}
             </p>
           </div>
           {active.count > 0 && (
-            <section className="plan-mix" aria-label="Adaptive question mix">
+            <section
+              className={
+                "plan-mix" + (active.mockTasks.length ? " with-mocks" : "")
+              }
+              aria-label="Adaptive question mix"
+            >
               <div>
                 <strong>{active.mix.Retry}</strong> Weak topic retries
               </div>
@@ -267,6 +287,14 @@ export function Planner({ p }: { p: Progress }) {
               <div>
                 <strong>{active.mix.Practice}</strong> New PYQs
               </div>
+              {active.mockTasks.length > 0 && (
+                <div>
+                  <strong>{active.mockTasks.length}</strong>{" "}
+                  {active.mockTasks.length === 1
+                    ? "Mock review"
+                    : "Mock reviews"}
+                </div>
+              )}
             </section>
           )}
           {!index && plan.done > 0 && (
@@ -275,7 +303,7 @@ export function Planner({ p }: { p: Progress }) {
               move into the retry queue for the next study day.
             </p>
           )}
-          {!active.blocks.length && (
+          {!active.count && (
             <div className="panel pad">
               <h2>
                 <CheckCircle2 size={21} />{" "}
@@ -293,16 +321,50 @@ export function Planner({ p }: { p: Progress }) {
             </div>
           )}
           <div className="plan-list">
+            {active.mockTasks.map((m, i) => (
+              <article className="panel plan-block mock-target" key={m.id}>
+                <span className="plan-index">{i + 1}</span>
+                <div>
+                  <span className="plan-label">
+                    {m.row.q.subject.toUpperCase()} · Mock {m.paper + 1} · Q
+                    {m.row.i + 1}
+                  </span>
+                  <h3>{m.row.q.topic}</h3>
+                  <p>
+                    {m.spaced
+                      ? "Spaced recall"
+                      : m.row.attempted
+                        ? "Missed question"
+                        : "Skipped question"}{" "}
+                    · {m.row.q.marks} {m.row.q.marks === 1 ? "mark" : "marks"}
+                  </p>
+                  <p>Related PYQs · {m.topic}</p>
+                </div>
+                <div className="plan-go">
+                  <a
+                    className={i === 0 ? "primary" : "secondary"}
+                    href={"#revision/" + m.id + "/planner"}
+                  >
+                    {m.spaced ? "Review" : "Retry mock"} <ArrowRight />
+                  </a>
+                </div>
+              </article>
+            ))}
             {active.blocks.map((block, i) => {
               const { first, kind, ids, topic } = block;
               return (
                 <article className="panel plan-block" key={ids.join("/")}>
-                  <span className="plan-index">{i + 1}</span>
+                  <span className="plan-index">
+                    {active.mockTasks.length + i + 1}
+                  </span>
                   <div>
                     <span className="plan-label">
                       {first.short} · {first.chapter}
                     </span>
                     <h3>{topic.name}</h3>
+                    {topic.mockMisses > 0 && (
+                      <p className="plan-label">Also missed in a mock</p>
+                    )}
                     {kind === "Retry" && (
                       <a className="link" href={"#revision/" + ids[0]}>
                         Review the mistake <ArrowRight size={15} />
@@ -341,7 +403,11 @@ export function Planner({ p }: { p: Progress }) {
                       <BookOpen size={16} /> Notes
                     </a>
                     <a
-                      className={i === 0 ? "primary" : "secondary"}
+                      className={
+                        i === 0 && !active.mockTasks.length
+                          ? "primary"
+                          : "secondary"
+                      }
                       href={
                         "?subject=" +
                         first.subject +
@@ -388,6 +454,12 @@ export function Planner({ p }: { p: Progress }) {
           count. Misses return the next study day. Correct answers become due
           after 1, 3, 7 and then 14 days of successful recall on separate dates.
           Overdue questions stay eligible until answered.
+        </p>
+        <p>
+          Completed mocks reserve up to about 20% of your daily target for
+          corrections and spaced recall. A related new PYQ moves up when
+          available. Only submitted corrections count toward the mock portion of
+          today’s target. Your original mock score stays fixed.
         </p>
         <p>
           Weak topics and spaced reviews each get about 20% of your target when

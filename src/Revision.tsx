@@ -1,3 +1,6 @@
+import { Correction } from "./mocks/Correction";
+import { mocksChanged } from "./mocks/history";
+import { topicId } from "./mocks/revision";
 import { Statement } from "./Practice";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, BookOpen, ChevronRight, RotateCcw } from "lucide-react";
@@ -6,7 +9,7 @@ import { subjects } from "./content";
 import { label, Rich } from "./common";
 import type { Progress } from "./model";
 import { practiceOnly } from "./examBank";
-import { questions, studyHistory } from "./studyHistory";
+import { mockHistory, questions, studyHistory } from "./studyHistory";
 import { indiaDay, dayMs } from "./planner";
 import { changed } from "./sync";
 import "./revision.css";
@@ -21,7 +24,10 @@ const titles = {
 };
 function reminder(t: Topic) {
   if (t.category === "New") return "No answers yet";
-  if (t.category === "Retry") return t.open + " to retry";
+  if (t.category === "Retry")
+    return [t.open && t.open + " PYQ retries", t.mockMisses && "Mock weakness"]
+      .filter(Boolean)
+      .join(" · ");
   if (t.category === "Due") return "Review due";
   if (!Number.isFinite(t.next)) return "Marked mastered";
   return (
@@ -67,6 +73,8 @@ function Session({ t }: { t: Topic }) {
               </>
             )}
           </>
+        ) : t.mockMisses ? (
+          "A mock flagged this concept. Try a related PYQ to check your understanding."
         ) : (
           "Start with a short diagnostic. Your answers will determine what to revise."
         )}
@@ -75,7 +83,7 @@ function Session({ t }: { t: Topic }) {
         <p className="rev-evidence">
           <b>{prompt}</b> · {label(focus.q)}
           <br />
-          {t.category === "Retry" ? (
+          {focus.right === false ? (
             <>
               Missed {focus.errors} {focus.errors === 1 ? "time" : "times"}.{" "}
               {t.open > 1
@@ -98,7 +106,7 @@ function Session({ t }: { t: Topic }) {
           {t.recovered > 0 && "Your latest answers show improvement."}
         </p>
       )}
-      {focus && t.category === "Retry" && (
+      {focus && !focus.right && (
         <p>{recallPrompt(focus.q, focus.response, focus.repeats)}</p>
       )}
       <details>
@@ -149,7 +157,15 @@ function Session({ t }: { t: Topic }) {
     </section>
   );
 }
-export function Revision({ p, anchor }: { p: Progress; anchor?: string }) {
+export function Revision({
+  p,
+  anchor,
+  planner,
+}: {
+  p: Progress;
+  anchor?: string;
+  planner?: boolean;
+}) {
   const [scope, choose] = useState("");
   const [filter, filterBy] = useState<Topic["category"]>();
   const [key, pick] = useState("");
@@ -162,21 +178,38 @@ export function Revision({ p, anchor }: { p: Progress; anchor?: string }) {
       refresh((v) => v + 1);
     };
     const timer = setInterval(tick, 30000);
-    const events = [changed, "storage", "pageshow", "focus"];
+    const events = [changed, mocksChanged, "storage", "pageshow", "focus"];
     events.forEach((e) => window.addEventListener(e, update));
     return () => {
       clearInterval(timer);
       events.forEach((e) => window.removeEventListener(e, update));
     };
   }, []);
-  const { topics, errors } = useMemo(() => {
+  const { topics, errors, mocks } = useMemo(() => {
     const { data, errors } = studyHistory(p);
+    const mocks = mockHistory(today, errors);
     return {
-      topics: revisionTopics(practiceOnly, questions, data, today),
+      mocks,
+      topics: revisionTopics(practiceOnly, questions, data, today, mocks),
       errors,
     };
   }, [p, today, version]);
   const pool = topics.filter((t) => !scope || scope === t.first.subject);
+  const tasks = mocks.items.filter((m) => !scope || m.row.q.subject === scope);
+  const correction = tasks.find((m) => m.id === anchor);
+  if (correction) {
+    const related = topics.find(
+      (t) => topicId(t.first.subject, t.row.name) === correction.key,
+    );
+    return (
+      <Correction
+        key={correction.source}
+        task={correction}
+        planner={!!planner}
+        related={related?.ids ?? []}
+      />
+    );
+  }
   const linked =
     !filter && !scope && anchor
       ? pool.find((t) => t.row.items.some((e) => e.q.id === anchor))
@@ -213,6 +246,43 @@ export function Revision({ p, anchor }: { p: Progress; anchor?: string }) {
       </div>
       {errors.length > 0 && (
         <p role="alert">Could not read all progress for {errors.join(", ")}.</p>
+      )}
+      {tasks.length > 0 && (
+        <section className="panel rev-queue mock-queue">
+          <h3>
+            Mock corrections · {tasks.filter((m) => m.due <= today).length}{" "}
+            ready
+          </h3>
+          <div>
+            {tasks.map((m) => (
+              <a key={m.id} href={"#revision/" + m.id}>
+                <span>
+                  <small>
+                    {m.row.q.subject.toUpperCase()} · Mock {m.paper + 1} · Q
+                    {m.row.i + 1} · {m.row.attempted ? "Incorrect" : "Skipped"}
+                  </small>
+                  <b>
+                    {m.row.q.topic} · {m.topic}
+                  </b>
+                  <small>
+                    {m.due > today
+                      ? "Next review " +
+                        new Date(m.due * dayMs).toLocaleDateString("en-GB", {
+                          day: "numeric",
+                          month: "short",
+                          timeZone: "UTC",
+                        })
+                      : m.right
+                        ? "Spaced recall"
+                        : "Retry"}
+                    {m.mistakes > 1 && " · " + m.mistakes + " misses"}
+                  </small>
+                </span>
+                <ChevronRight size={18} />
+              </a>
+            ))}
+          </div>
+        </section>
       )}
       <div className="rev-tabs">
         {filters.map((f) => (
@@ -276,6 +346,12 @@ export function Revision({ p, anchor }: { p: Progress; anchor?: string }) {
       )}
       <details className="panel pad">
         <summary>How revision adapts</summary>
+        <p>
+          Mock corrections use submitted papers only. Wrong answers and
+          questions skipped after flagging or spending at least 30 seconds
+          become review tasks. Correcting a mistake schedules spaced recall. A
+          correct retake clears that question. PYQ accuracy stays separate.
+        </p>
         <p>
           Each topic uses your latest answer per distinct PYQ. Repeated misses,
           unresolved questions and past marks raise priority. A miss suggests a

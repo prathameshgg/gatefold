@@ -12,6 +12,12 @@
 | --- | --- | --- |
 | 1,731 scored entries across 15 subjects | 27 CS papers from 2010–2026 | 1,098 single-choice · 168 multiple-select · 465 numerical |
 
+## From mock mistakes to daily practice
+
+Every mock question has a [related PYQ topic](src/mocks/relatedTopics.json). After submission, [Adaptive revision](https://gatefold.surge.sh/#revision) surfaces incorrect answers and questions left blank after flagging or spending at least 30 seconds. Unopened questions do not count as concept errors. Repeated misses increase the priority of related PYQs.
+
+The [study planner](https://gatefold.surge.sh/#planner) reserves about one in five daily slots for mock retries and spaced recall when available. Each submitted correction counts once per question per day. Correct answers return after 1, 3, 7 and then 14 days of successful recall. Corrections sync with the account and leave the original score and PYQ accuracy intact.
+
 ## Sit a full GATE CS mock
 
 [Mock tests](https://gatefold.surge.sh/#mocks) includes three original 180-minute papers with 65 questions each. Each paper allocates 15 marks to General Aptitude, 13 to Engineering Mathematics and 72 to core CS. The blueprint follows the [GATE 2027 pattern](https://gate2027.iitm.ac.in/question_paper_pattern) and [CS syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf).

@@ -1,4 +1,11 @@
-import { duration, papers, type Run, type Cell } from "./engine.ts";
+import { valid } from "../model.ts";
+import {
+  duration,
+  papers,
+  type Run,
+  type Cell,
+  type Correction,
+} from "./engine.ts";
 
 export const mockKey = "mock-sittings:v1";
 export const mocksChanged = "gatefold-mocks-synced";
@@ -28,6 +35,38 @@ function checkedCell(c: Cell, stamp: number): Cell {
     answered: c.answered ?? (c.answer ? stamp : 0),
     marked: c.marked ?? (c.flag ? stamp : 0),
   };
+}
+function corrections(r: Run, other: Correction[] = []) {
+  if (r.corrections !== undefined && !Array.isArray(r.corrections))
+    throw Error("Invalid mock corrections");
+  const events = new Map<string, Correction>();
+  for (const { index, response, time } of [
+    ...(r.corrections ?? []),
+    ...other,
+  ]) {
+    if (
+      !r.end ||
+      !natural(index) ||
+      !papers[r.paper][index] ||
+      !natural(time) ||
+      time < r.end ||
+      typeof response !== "string" ||
+      !valid(papers[r.paper][index], response)
+    )
+      throw Error("Invalid mock correction");
+    const event = { index, response, time };
+    events.set(JSON.stringify(event), event);
+  }
+  return events.size
+    ? {
+        corrections: [...events.values()].sort(
+          (a, b) =>
+            a.time - b.time ||
+            a.index - b.index ||
+            a.response.localeCompare(b.response),
+        ),
+      }
+    : {};
 }
 // Rebuild in a fixed order because JSONB object key order differs from local JSON.
 export function decodeRuns(data: unknown): Run[] {
@@ -63,6 +102,7 @@ export function decodeRuns(data: unknown): Run[] {
       index: r.index,
       summary: r.summary,
       cells: r.cells.map((c) => checkedCell(c, r.stamp)),
+      ...corrections(r),
     };
   });
 }
@@ -77,7 +117,7 @@ function mergeRun(a: Run, b: Run): Run {
     if (!locked(a)) return b;
     if (!locked(b)) return a;
     if (a.end !== b.end) return a.end < b.end ? a : b;
-    return JSON.stringify(a) >= JSON.stringify(b) ? a : b;
+    return JSON.stringify(a.cells) >= JSON.stringify(b.cells) ? a : b;
   }
   const newer =
     a.stamp !== b.stamp
@@ -121,7 +161,19 @@ export function mergeRuns(here: Run[], there: Run[]) {
   for (const r of [...here, ...there]) {
     const id = runId(r),
       prior = all.get(id);
-    all.set(id, prior ? mergeRun(prior, r) : r);
+    const merged = prior ? mergeRun(prior, r) : r;
+    all.set(
+      id,
+      prior && merged.end
+        ? {
+            ...merged,
+            ...corrections(merged, [
+              ...(prior.corrections ?? []),
+              ...(r.corrections ?? []),
+            ]),
+          }
+        : merged,
+    );
   }
   return [...all.values()].sort(
     (a, b) =>

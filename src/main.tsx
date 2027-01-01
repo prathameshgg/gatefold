@@ -405,7 +405,12 @@ function App() {
           ) : page === "mocks" ? (
             <Mocks arg={arg} />
           ) : page === "revision" ? (
-            <Revision p={p} anchor={arg} key={hash} />
+            <Revision
+              p={p}
+              planner={target === "planner"}
+              anchor={arg}
+              key={hash}
+            />
           ) : page === "planner" ? (
             <Planner p={p} />
           ) : page === "trends" ? (

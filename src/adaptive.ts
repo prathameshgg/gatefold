@@ -1,3 +1,4 @@
+import { topicId, type MockRevision } from "./mocks/revision.ts";
 import { matchSet, type Progress, type Question } from "./model.ts";
 import { reviewStates } from "./review.ts";
 import { rank, type Entry } from "./trends.ts";
@@ -8,6 +9,7 @@ export function revisionTopics(
   questions: Map<string, Question>,
   data: Progress[],
   today: number,
+  mocks?: MockRevision,
 ) {
   const states = reviewStates(entries, questions, data);
   const used = new Set<string>();
@@ -34,15 +36,19 @@ export function revisionTopics(
       const focus = retry[0] ?? due[0];
       const next = Math.min(...seen.map((s) => s.due));
       const right = seen.filter((s) => s.right).length;
-      const category = retry.length
-        ? "Retry"
-        : due.length
-          ? "Due"
-          : seen.length
-            ? "Reviewed"
-            : "New";
+      const concept = topicId(first.subject, row.name);
+      const mockMisses = mocks?.weak.get(concept) ?? 0;
+      const category =
+        retry.length || mockMisses
+          ? "Retry"
+          : due.length
+            ? "Due"
+            : seen.length
+              ? "Reviewed"
+              : "New";
       const priority =
-        (retry.length ? 100 : due.length ? 50 : 0) +
+        (retry.length || mockMisses ? 100 : due.length ? 50 : 0) +
+        Math.min(5, mockMisses) * 3 +
         (10 * retry.length) / (seen.length + 1) +
         Math.min(
           6,
@@ -59,6 +65,7 @@ export function revisionTopics(
         row,
         first,
         category,
+        mockMisses,
         priority,
         ids,
         retries: Math.min(tasks.length, retry.length),

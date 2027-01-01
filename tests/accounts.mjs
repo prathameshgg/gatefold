@@ -151,6 +151,21 @@ try {
   );
   assert.equal(rows.get("alice").mocks.length, 3);
   assert.equal(rows.get("alice").progress.subjects.dbms.history.length, 1);
+  await a.goto(base + "#revision");
+  await a.locator('a[href="#revision/mock-1-2"]').click();
+  await a.locator(".option").nth(1).click();
+  await button(a, "Submit answer").click();
+  await a.locator(".review.pass").waitFor();
+  await a.goto(base + "#backup");
+  await button(a, "Sync now").click();
+  await a.locator(".account strong", { hasText: "Synced" }).waitFor();
+  await b.goto(base + "#backup");
+  await button(b, "Sync now").click();
+  await b.locator(".account strong", { hasText: "Synced" }).waitFor();
+  await b.goto(base + "#revision");
+  await b
+    .locator('a[href="#revision/mock-1-2"]', { hasText: "Next review" })
+    .waitFor();
   await b.goto(base + "#backup");
   await count(b, 1);
   const logout = b.waitForResponse((r) => r.url().includes("/auth/v1/logout"));

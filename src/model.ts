@@ -169,7 +169,7 @@ export function restore(
 }
 
 // Compare with the accepted set closest to this submission, including optional choices.
-export function matchSet(q: Question, response: string) {
+export function matchSet(q: Scorable, response: string) {
   const distance = (set: string) =>
     Array.from("ABCD").filter((x) => set.includes(x) !== response.includes(x))
       .length;

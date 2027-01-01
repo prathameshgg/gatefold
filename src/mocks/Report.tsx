@@ -327,6 +327,19 @@ export function Report({ run, runs }: { run: Run; runs: Run[] }) {
         ← All mock tests
       </a>
       <h1>Mock {run.paper + 1} · Performance report</h1>
+      {s.wrong > 0 && (
+        <p>
+          Review missed questions in{" "}
+          <a className="link" href="#revision">
+            Adaptive revision
+          </a>{" "}
+          or open your{" "}
+          <a className="link" href="#planner">
+            daily plan
+          </a>
+          .
+        </p>
+      )}
       <section className="panel pad mock-score">
         <div>
           <h2>{fmt(s.net)} / 100</h2>

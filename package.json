@@ -19,7 +19,8 @@
     "test:mocks": "node tests/mocks.mjs",
     "test:revision": "node tests/revision.mjs",
     "test:planner": "node tests/planner.mjs",
-    "test:accounts": "node tests/accounts.mjs"
+    "test:accounts": "node tests/accounts.mjs",
+    "test:mock-revision": "node tests/mockRevision.mjs"
   },
   "keywords": [],
   "author": "",

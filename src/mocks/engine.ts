@@ -28,7 +28,9 @@ export type Cell = {
   answered?: number;
   marked?: number;
 };
+export type Correction = { index: number; response: string; time: number };
 export type Run = {
+  corrections?: Correction[];
   id?: string;
   paper: number;
   start: number;

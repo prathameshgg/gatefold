@@ -1,3 +1,4 @@
+import { topicId, type MockRevision } from "./mocks/revision.ts";
 import type { Progress, Question } from "./model.ts";
 import { rank, type Entry } from "./trends.ts";
 
@@ -15,11 +16,19 @@ export function buildPlan(
   today: number,
   exam: number,
   limit: number,
+  mocks?: MockRevision,
 ) {
   const days = Math.max(0, exam - today);
   const latest = reviewStates(entries, questions, progress);
   const results = [...latest.values()];
-  const done = results.filter((r) => indiaDay(r.time) === today).length;
+  const mockDone = mocks?.done ?? 0;
+  const mockQueue = (mocks?.items ?? []).map((item) => ({
+    item,
+    due: item.done ? Math.max(today + 1, item.due) : item.due,
+    streak: item.streak,
+  }));
+  const done =
+    mockDone + results.filter((r) => indiaDay(r.time) === today).length;
   const right = results.filter((r) => r.right).length;
 
   const chapterWeight = new Map<string, number>();
@@ -42,7 +51,10 @@ export function buildPlan(
       misses.reduce((sum, t) => sum + t.errors - 1, 0),
     );
     const weight = row.marks + 0.16 * (chapterWeight.get(items[0]?.q.id) ?? 0);
+    const concept = topicId(row.items[0].subject, row.name);
+    const mockMisses = mocks?.weak.get(concept) ?? 0;
     const priority =
+      (1 + Math.min(3, mockMisses) * 0.5) *
       weight *
       (1 + 2 * weakness) *
       (row.quadrant < 2 ? 1.3 : 1) *
@@ -53,7 +65,9 @@ export function buildPlan(
       marks: row.marks,
       quadrant: row.quadrant,
       accuracy,
-      weak: misses.length > 0,
+      concept,
+      mockMisses,
+      weak: misses.length > 0 || mockMisses > 0,
       tried: tried.length,
       priority,
       items,
@@ -113,7 +127,12 @@ export function buildPlan(
     completed.Retry +
     completed.Practice;
   const reviewShare = (left: number) => 0.2 + 0.15 * Math.max(0, 1 - left / 14);
-  const needed = days ? Math.ceil(outstanding / days) : 0;
+  const mockPending = mockQueue.filter(
+    (m) => !m.item.right && !m.item.done,
+  ).length;
+  const needed = days
+    ? Math.ceil((outstanding + mockPending + mockDone) / days)
+    : 0;
   const dueToday = tasks.filter((t) => t.due <= today).length;
   const auto = Math.ceil(
     Math.max(
@@ -138,6 +157,40 @@ export function buildPlan(
     const urgency = Math.max(0, 1 - left / 14);
     let capacity = Math.max(0, daily - (offset === 0 ? done : 0));
     const blocks: Block[] = [];
+    const mockLimit = Math.max(1, Math.round(daily * 0.2));
+    // Keep overdue recall moving even with a backlog of uncorrected papers.
+    const mockSlots = Math.max(
+      0,
+      Math.min(capacity, mockLimit - (offset ? 0 : mockDone)),
+    );
+    const ready = mockQueue
+      .filter((m) => m.due <= date)
+      .sort(
+        (a, b) =>
+          b.item.priority +
+            Math.min(30, date - b.due) * 2 -
+            (a.item.priority + Math.min(30, date - a.due) * 2) || a.due - b.due,
+      );
+    const selected = ready.slice(0, mockSlots);
+    const recall = ready
+      .filter((m) => m.streak > 0)
+      .sort((a, b) => a.due - b.due)[0];
+    if (
+      recall &&
+      selected.length &&
+      !selected.some((m) => m.streak) &&
+      (mockSlots > 1 || recall.due < date)
+    )
+      selected[selected.length - 1] = recall;
+    const mockTasks = selected.map((m) => ({
+      ...m.item,
+      spaced: m.streak > 0,
+    }));
+    capacity -= selected.length;
+    for (const m of selected) m.due = nextReview(date, ++m.streak);
+    const concepts = new Set(mockTasks.map((m) => m.key));
+    if (!offset)
+      for (const m of mocks?.items ?? []) if (m.done) concepts.add(m.key);
     const queues: Record<Task["kind"], Task[]> = {
       Retry: [],
       Practice: [],
@@ -223,18 +276,31 @@ export function buildPlan(
     );
     if (transfer > 0)
       queues.Practice.unshift(...queues.Practice.splice(transfer, 1));
+    // Pair mock recall with an unseen PYQ in the same concept, within the cap.
+    for (const concept of [...concepts].reverse()) {
+      const idx = queues.Practice.findIndex((t) => t.topic.concept === concept);
+      if (idx > 0) queues.Practice.unshift(...queues.Practice.splice(idx, 1));
+    }
     take("Practice", capacity);
     take("Retry", capacity);
     take("Review", capacity);
-    reviewBudget -= mix.Review + (offset ? 0 : completed.Review);
-    return { date, blocks, mix, count: mix.Retry + mix.Review + mix.Practice };
+    reviewBudget -=
+      mockTasks.length + mix.Review + (offset ? 0 : completed.Review);
+    return {
+      date,
+      blocks,
+      mix,
+      mockTasks,
+      count: mockTasks.length + mix.Retry + mix.Review + mix.Practice,
+    };
   });
   return {
     days,
     done,
     daily,
     needed,
-    gap: pending.size,
+    gap: pending.size + mockQueue.filter((m) => !m.streak).length,
+    mockPending,
     unseen,
     retries,
     attempted: latest.size,

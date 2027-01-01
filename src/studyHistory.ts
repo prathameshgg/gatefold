@@ -1,3 +1,5 @@
+import { mockRevision } from "./mocks/revision";
+import { readMocks } from "./sync";
 import { practiceOnly } from "./examBank";
 import { reviewStates } from "./review";
 import { scoped } from "./account.ts";
@@ -35,4 +37,13 @@ export function practiceCounts(data: Progress[]) {
     attempted: attempts.size,
     solved: [...attempts.values()].filter((a) => a.right).length,
   };
+}
+
+export function mockHistory(today: number, errors: string[]) {
+  try {
+    return mockRevision(readMocks(), today);
+  } catch {
+    errors.push("mock tests");
+    return mockRevision([], today);
+  }
 }

@@ -138,3 +138,21 @@
 .rev-session summary {
   padding: 0;
 }
+.mock-queue > div {
+  max-height: 242px;
+}
+.mock-queue a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+.mock-queue a:hover {
+  background: var(--mint);
+}
+.mock-queue a svg {
+  flex: none;
+  color: var(--green);
+}

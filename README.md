@@ -26,6 +26,12 @@ The [study planner](https://gatefold.surge.sh/#planner) schedules all 1,765 Expe
 
 [Adaptive revision](https://gatefold.surge.sh/#revision) prioritizes missed questions and related topics. Up to ten daily retries and spaced reviews sit alongside the coverage target. Written questions count toward coverage without awarding correctness. The 125 untimed mock questions appear last and are flagged because they reveal content from the full tests.
 
+### Expected 30 analytics
+
+[Analytics](https://gatefold.surge.sh/#analytics) compares first attempts with daily targets from 2–16 January in India time. The deadline check uses all topics, even when a subject filter narrows the accuracy breakdown. The dashboard compares progress with the original even pace through yesterday and estimates remaining work at the average pace of up to three completed days, including days off. Undated saves count toward initial coverage.
+
+Topic accuracy uses the latest graded attempt per question. Written reviews contribute to coverage. A wrong answer can be retried directly from a topic row. Timed mock errors link to corrections and stay separate from untimed accuracy.
+
 ## January study slides
 
 Open the [study planner](https://gatefold.surge.sh/#planner), choose a starting subject and select **Start slides**. Each topic opens with revision notes, followed by its own exam questions and scored explanations. **Topic notes** returns to the relevant slide while keeping the draft answer.

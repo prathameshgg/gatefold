@@ -62,6 +62,20 @@ try {
     await card.locator(".target-links a").first().innerText(),
     /Linear algebra/,
   );
+  await p.goto(base + "#analytics");
+  const stats = p.locator(".ea");
+  await stats.waitFor();
+  assert.match(await stats.innerText(), /1 \/ 118/);
+  assert.equal(await stats.locator(".ea-days button").count(), 15);
+  await stats.getByText("Show all 30 topics").click();
+  assert.equal(await stats.locator(".ea-row").count(), 30);
+  await p.getByLabel("Expected 30 topic order").selectOption("weak");
+  assert.equal(await stats.locator(".ea-row").count(), 1);
+  assert.match(await stats.locator(".ea-row").innerText(), /Linear algebra/);
+  await fit();
+  await stats.locator(".ea-row").click();
+  await p.getByLabel("Numerical answer").waitFor();
+  assert.match(p.url(), /revision\/daily-1\/daily-1/);
   await p.goto(base + "#revision");
   await card.waitFor();
   await fit();
@@ -80,9 +94,16 @@ try {
   await card.locator(".secondary").click();
   await p.getByLabel("Numerical answer").waitFor();
   assert.match(p.url(), /planner\/daily-1\/daily-1/);
+  await p.goto(base + "#analytics");
+  await stats.waitFor();
+  assert.match(await stats.innerText(), /Behind pace/);
+  assert.match(await stats.innerText(), /100% · 1 \/ 1 correct/);
+  await stats.locator(".ea-days button").first().click();
+  assert.match(await stats.locator(".ea-detail").innerText(), /1 \/ 118 new/);
+  await fit();
   assert.deepEqual(errors, []);
   console.log(
-    "Jan 2–16 coverage, target navigation, mobile layout, retries and next-day recall passed. Offline=" +
+    "Jan 2–16 coverage, target navigation, topic analytics, mobile layout, retries and next-day recall passed. Offline=" +
       !!process.env.OFFLINE,
   );
 } finally {

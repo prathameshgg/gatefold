@@ -84,10 +84,14 @@ export function expectedSchedule(
     add(r.id, { time: r.time, right: q ? correct(q, r.response) : null });
   }
   const mockErrors = new Map<number, number>();
+  const corrections = new Map<number, { id: string; topic: string }>();
   for (const item of mocks?.items ?? []) {
     const group = idMap.get(item.id)?.group;
-    if (group && !item.right)
+    if (group && !item.right && (!scope || item.row.q.subject === scope)) {
       mockErrors.set(group, (mockErrors.get(group) ?? 0) + item.mistakes);
+      if (!corrections.has(group))
+        corrections.set(group, { id: item.id, topic: item.topic });
+    }
   }
   let done = 0,
     reviewed = 0,
@@ -160,6 +164,7 @@ export function expectedSchedule(
         right,
         graded,
         misses,
+        correction: corrections.get(set.group),
         score,
         count: items.length,
       };
@@ -204,6 +209,7 @@ export function expectedSchedule(
     budget,
   );
   return {
+    logs,
     groups,
     days,
     schedule,

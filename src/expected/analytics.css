@@ -1,0 +1,115 @@
+.ea h3 {
+  font-size: 16px;
+  margin: 0;
+}
+.ea-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 16px;
+  gap: 24px;
+}
+.ea .link {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.ea-metrics {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 15px;
+  background: var(--mint);
+  border-radius: 12px;
+  margin: 16px 0;
+}
+.ea-metrics b {
+  display: block;
+  font: 600 20px var(--heading);
+  margin: 5px 0;
+}
+.ea-days {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 2px;
+  margin: 20px 0 8px;
+}
+.ea-days button {
+  padding: 10px 0 5px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.ea-days button:hover,
+.ea-days button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 700;
+}
+.ea-plot {
+  position: relative;
+  display: block;
+  height: 85px;
+  background: color-mix(in srgb, var(--line) 42%, transparent);
+  width: 72%;
+  margin: 0 auto 6px;
+}
+.ea-plot i,
+.ea-plot span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--green);
+}
+.ea-plot span {
+  background: var(--blue);
+  height: 2px;
+}
+.ea .ea-detail {
+  color: var(--ink);
+  margin: 12px 0;
+}
+.ea summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--soft);
+}
+.ea-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.6;
+  font-size: 13px;
+}
+.ea-row > span:last-child {
+  text-align: right;
+  color: var(--green);
+}
+.ea-row:hover {
+  color: var(--green);
+}
+.ea-topics > .split:last-child {
+  margin-top: 10px;
+}
+@media (max-width: 1150px) {
+  .ea-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 530px) {
+  .ea-days {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .ea-plot {
+    height: 34px;
+  }
+  .ea-metrics b {
+    font-size: 17px;
+  }
+  .ea-row {
+    gap: 6px;
+  }
+}

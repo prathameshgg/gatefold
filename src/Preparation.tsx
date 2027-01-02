@@ -1,3 +1,7 @@
+import { ExpectedAnalytics } from "./expected/Analytics";
+import { loadExpected } from "./expected/schedule";
+import { expectedChanged } from "./expected/history";
+import { mockRevision } from "./mocks/revision";
 import "./preparation.css";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
@@ -51,7 +55,14 @@ export function Preparation({ p, all }: { p: Progress; all: boolean }) {
       tick();
       refresh((v) => v + 1);
     };
-    const events = [changed, mocksChanged, "storage", "pageshow", "focus"];
+    const events = [
+      expectedChanged,
+      changed,
+      mocksChanged,
+      "storage",
+      "pageshow",
+      "focus",
+    ];
     events.forEach((e) => window.addEventListener(e, update));
     const timer = setInterval(tick, 30000);
     return () => {
@@ -59,7 +70,7 @@ export function Preparation({ p, all }: { p: Progress; all: boolean }) {
       events.forEach((e) => window.removeEventListener(e, update));
     };
   }, []);
-  const { report, errors } = useMemo(() => {
+  const { report, errors, plan, filtered } = useMemo(() => {
     const { data, errors } = studyHistory(p);
     let runs: ReturnType<typeof readMocks> = [];
     try {
@@ -67,7 +78,13 @@ export function Preparation({ p, all }: { p: Progress; all: boolean }) {
     } catch {
       errors.push("mock tests");
     }
+    const mocks = mockRevision(runs, today);
+    const plan = loadExpected(data, today, mocks, errors);
+    const filtered =
+      scope && plan ? loadExpected(data, today, mocks, errors, scope) : plan;
     return {
+      plan,
+      filtered,
       report: preparation(
         practiceOnly,
         questions,
@@ -160,6 +177,15 @@ export function Preparation({ p, all }: { p: Progress; all: boolean }) {
           attempts to compare.
         </p>
       </details>
+      {plan && filtered && (
+        <ExpectedAnalytics
+          key={scope}
+          plan={plan}
+          filtered={filtered}
+          today={today}
+          name={names.get(scope) ?? "All subjects"}
+        />
+      )}
       <div className="prep-duo">
         <section className="panel prep-card">
           <div className="split">

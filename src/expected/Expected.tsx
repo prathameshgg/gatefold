@@ -1,5 +1,5 @@
 import { WorkedSolution } from "../WorkedSolution";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ChevronRight, ArrowLeft, PlayCircle } from "lucide-react";
 import archive from "../content/expectedArchive.json";
 import selected from "../content/expectedBank.json";
@@ -11,7 +11,14 @@ import { questions, studyHistory } from "../studyHistory";
 import { subject, type Props, Rich } from "../common";
 import { valid, correct, type Question } from "../model";
 import { Statement, Review, saveAnswer, AnswerFields } from "../Practice";
-import { scoped } from "../account";
+import { account, scoped } from "../account";
+import { changed, accountEdited } from "../sync";
+import {
+  expectedChanged,
+  readExpected,
+  saveExpected,
+  type Submission,
+} from "./history";
 import "./expected.css";
 
 type Scan = (typeof archive)[number];
@@ -122,7 +129,7 @@ const sets = topics.map((t) => ({
   bank: [...pyqs, ...extras].filter((e) => e.group === t.group),
   mock: mocks.filter((e) => e.group === t.group),
 }));
-const key = (id: string) => scoped("expected:v1:" + id);
+
 function link(e: Entry) {
   const owner = e.local?.id.split("-")[0];
   return (
@@ -156,9 +163,9 @@ function Credit() {
     </p>
   );
 }
-function read(id: string) {
+function snapshot() {
   try {
-    return localStorage.getItem(key(id));
+    return readExpected();
   } catch {
     return null;
   }
@@ -169,18 +176,41 @@ export default function Expected({
   ...props
 }: Props & { group: number; id?: string }) {
   const [query, search] = useState("");
+  const [records, refresh] = useState(snapshot);
+  useEffect(() => {
+    const reload = () => refresh(snapshot());
+    function onStorage(event: StorageEvent) {
+      if (!event.key || event.key.startsWith(scoped(""))) reload();
+    }
+    window.addEventListener("storage", onStorage);
+    window.addEventListener(changed, reload);
+    window.addEventListener(expectedChanged, reload);
+    reload();
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener(changed, reload);
+      window.removeEventListener(expectedChanged, reload);
+    };
+  }, []);
+  const extraDone = new Set(records?.map((r) => r.id));
   const done = new Set(
     studyHistory(props.p).data.flatMap((p) => p.history.map((a) => a.id)),
   );
   const attempted = (e: Entry) =>
-    e.local ? done.has(e.id) : read(e.id) !== null;
+    e.local ? done.has(e.id) : extraDone.has(e.id);
   const set = sets[group - 1];
   if (set) {
     const bank = id?.startsWith("mock-") ? set.mock : set.bank;
     const index = bank.findIndex((e) => e.id === id);
     if (index >= 0)
       return (
-        <Solve {...props} bank={bank} index={index} attempted={attempted} />
+        <Solve
+          {...props}
+          history={records?.filter((r) => r.id === id) ?? []}
+          bank={bank}
+          index={index}
+          attempted={attempted}
+        />
       );
     const years = [...new Set(set.bank.map((e) => e.year).filter(Boolean))];
     const remaining = set.bank.find((e) => !attempted(e));
@@ -379,8 +409,12 @@ export default function Expected({
 function Storage() {
   return (
     <small>
-      Bank PYQs use your usual progress. Archive reviews, drills and untimed
-      mock practice stay in this browser for this profile.
+      {account
+        ? "Expected 30 saves offline and syncs with your account when connected."
+        : "Guest progress stays on this device. Sign in and import guest progress to sync across devices."}{" "}
+      <a className="link" href="#backup">
+        Account & sync
+      </a>
     </small>
   );
 }
@@ -403,15 +437,21 @@ function Solve({
   bank,
   index,
   attempted,
+  history,
   ...props
-}: Props & { bank: Entry[]; index: number; attempted: (e: Entry) => boolean }) {
+}: Props & {
+  history: Submission[];
+  bank: Entry[];
+  index: number;
+  attempted: (e: Entry) => boolean;
+}) {
   const e = bank[index],
     { local, scan, mock, drill } = e;
   const [response, change] = useState("");
   const [result, show] = useState(false);
   const [peek, reveal] = useState(false);
   const [failed, fail] = useState(false);
-  const [seen, mark] = useState(attempted(e));
+
   const q =
     local ??
     mock ??
@@ -438,11 +478,13 @@ function Solve({
     if (local) saveAnswer(props, local, response);
     else
       try {
-        localStorage.setItem(key(e.id), response || "reviewed");
+        saveExpected(e.id, response || "reviewed");
+        accountEdited();
+        fail(false);
       } catch {
         fail(true);
       }
-    mark(true);
+
     show(true);
   }
   const pass = q && correct(q, response);
@@ -477,7 +519,7 @@ function Solve({
               {bank.map((r, i) => (
                 <option key={r.id} value={r.id}>
                   {i + 1}. {r.label}
-                  {(r === e ? seen : attempted(r)) ? " ✓" : ""}
+                  {attempted(r) ? " ✓" : ""}
                 </option>
               ))}
             </select>
@@ -494,6 +536,25 @@ function Solve({
                     : "Practice"}
             </strong>
           </div>
+          {history.length > 0 && (
+            <details>
+              <summary>Saved responses ({history.length})</summary>
+              {[...history].reverse().map((r, i) => (
+                <div className="xp-why" key={i}>
+                  <small>
+                    {r.time
+                      ? new Date(r.time).toLocaleString()
+                      : "Earlier response"}
+                  </small>
+                  <div>
+                    {r.response === "reviewed"
+                      ? "Reviewed on paper"
+                      : r.response}
+                  </div>
+                </div>
+              ))}
+            </details>
+          )}
           {local && <Statement q={local} />}
           {scan && (
             <>

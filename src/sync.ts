@@ -9,6 +9,7 @@ import { scoped, account, provider } from "./account.ts";
 import { reconcileSettings, localSettings } from "./plannerSettings";
 import { subjects } from "./content";
 import { restore, type Progress } from "./model";
+import { readExpected, reconcileExpected } from "./expected/history";
 import { merge } from "./merge";
 
 type Bundle = Record<string, Progress>;
@@ -218,6 +219,7 @@ export function importGuest() {
   const guest = local(true);
   const merged = combine(local(), guest);
   const settings = localSettings("gatefold:planner:");
+  reconcileExpected(readExpected(true));
   reconcileMocks(readMocks("gatefold:" + mockKey));
   reconcileSettings(json({ version: 1, settings }));
   apply(merged);
@@ -230,7 +232,7 @@ async function syncAccount(signal: AbortSignal) {
   const table = () => provider!.from("gatefold_progress");
   for (let retry = 0; retry < 3; retry++) {
     const { data, error } = await table()
-      .select("revision,progress,planner,mocks")
+      .select("revision,progress,planner,mocks,expected")
       .eq("user_id", user)
       .abortSignal(signal)
       .maybeSingle();
@@ -248,7 +250,17 @@ async function syncAccount(signal: AbortSignal) {
       // Omit the field on PATCH so a damaged cache cannot replace cloud history.
       // Practice and planner sync can still finish independently.
     }
+    let expected: ReturnType<typeof reconcileExpected> | undefined;
+    try {
+      expected = reconcileExpected(data ? data.expected : []);
+    } catch {
+      // Leave this field untouched if cloud data or the device copy cannot be read.
+    }
     function finish() {
+      if (!expected)
+        throw new SyncError(
+          "Expected 30 sync paused. Check device storage and retry. Your existing copies are preserved.",
+        );
       if (!mocks)
         throw new SyncError(
           "Mock history could not be read or saved. Check device storage. Practice and planner sync completed.",
@@ -257,10 +269,16 @@ async function syncAccount(signal: AbortSignal) {
     const planner = reconcileSettings(data ? json(data.planner) : undefined);
     apply(merged);
     // JSONB may reorder object keys. Compare decoded, normalized progress.
-    if (!mocks?.dirty && !planner && json(merged) === json(combine({}, cloud)))
+    if (
+      !expected?.dirty &&
+      !mocks?.dirty &&
+      !planner &&
+      json(merged) === json(combine({}, cloud))
+    )
       return finish();
     const row = {
       user_id: user,
+      ...(expected?.dirty ? { expected: expected.merged } : {}),
       ...(mocks?.dirty ? { mocks: mocks.merged } : {}),
       revision: (data?.revision ?? 0) + 1,
       progress: { version: 1, subjects: merged },
@@ -305,11 +323,12 @@ function schedule(delay: number) {
   clearTimeout(timer);
   timer = window.setTimeout(() => void syncNow(), delay);
 }
-export function mockEdited() {
+export function accountEdited() {
   if (!account) return;
   edited();
   schedule(800);
 }
+export const mockEdited = accountEdited;
 export function edited() {
   if (!connected()) return;
   generation++;
@@ -332,7 +351,7 @@ export async function syncNow() {
   show(
     "Syncing…",
     account
-      ? "Syncing practice, mocks and planner settings."
+      ? "Syncing practice, Expected 30, mocks and planner settings."
       : "Syncing progress and planner settings.",
   );
   try {

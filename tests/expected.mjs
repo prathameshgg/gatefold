@@ -99,7 +99,7 @@ try {
   const written = archive.find((q) => q.kind === "descriptive");
   await p.goto(base + "#expected/" + written.group + "/" + written.id);
   await click("Show worked solution");
-  await p.locator(".xp-why").waitFor();
+  await p.locator(".review .xp-why").waitFor();
   await fit();
   await p.goto(base + "#expected");
   await p.locator(".xp-topic").first().waitFor();

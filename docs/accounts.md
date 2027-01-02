@@ -10,6 +10,12 @@ A student can practice offline as a guest or sign in with a username and passwor
 
 The signed-in home page and account panel count unique exam questions. A question counts as solved when its most recent submitted answer is correct. The account panel excludes mocks. Sign-out returns to the original guest view. Browser storage retains each profile’s offline copy, so use separate browser profiles on shared computers.
 
+## Expected 30
+
+Sign in to the same account and open Gatefold online on each device with existing work. Signed-in archive answers, written responses, daily drills and untimed mock answers are included automatically. Use **Import guest progress** for earlier guest work. The original browser records remain available. Only submitted work syncs. Use **Saved responses** to see the earlier submissions for a supplementary question. Regular bank questions use the main practice history.
+
+Earlier versions stored one undated response per supplementary question. Identical legacy copies merge once. Different answers and subsequent retries are preserved. Each question counts once toward topic completion and untimed work never updates a timed score.
+
 ## Switching devices during a mock
 
 Choose **Sync now** and wait for **Synced** on the first device. Open **Mock tests** on the other device using the same account. If it was already open, select **Sync now** there too. The original three-hour deadline continues offline and during handoff. Use one device at a time.

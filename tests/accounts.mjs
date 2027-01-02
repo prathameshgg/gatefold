@@ -51,7 +51,7 @@ async function device(width) {
       row.mocks.push(advance(begin(2, 4000), { finish: true }, 6500));
       return send([]);
     }
-    rows.set(id, { mocks: [], ...row, ...body });
+    rows.set(id, { expected: [], mocks: [], ...row, ...body });
     return send([{ revision: body.revision }]);
   });
   await p.goto(base + "#backup");
@@ -91,6 +91,10 @@ try {
       localStorage.setItem("gatefold:mock-sittings:v1", JSON.stringify([r])),
     legacy,
   );
+  await a.evaluate(() => {
+    localStorage.setItem("gatefold:expected:v1:CS-2000-Q3", "B");
+    localStorage.setItem("gatefold:user:alice:expected:v1:CS-2000-Q3", "A");
+  });
   await login(a, "alice");
   await count(a, 0);
   a.on("dialog", (d) => d.accept());
@@ -114,6 +118,44 @@ try {
     p.getByRole("button", { name, exact: true }).first();
   const synced = (p) =>
     p.locator(".mock-sync small", { hasText: "Synced" }).waitFor();
+  const online = (p) =>
+    p.locator(".saved[aria-label=Synced]").waitFor({ state: "attached" });
+  assert.equal(rows.get("alice").expected.length, 2);
+  await b.goto(base + "#expected/1/CS-2000-Q3");
+  await b.getByText("Saved responses (2)").waitFor();
+  offline.add(b);
+  await b.context().setOffline(true);
+  await b.goto(base + "#expected/1/daily-1");
+  await b.getByLabel("Numerical answer").fill("6");
+  await button(b, "Check answer").click();
+  await b.reload();
+  await b.getByText("Saved responses (1)").waitFor();
+  await b.goto(base + "#expected/1/mock-1-12");
+  await b.locator(".xp .option").last().click();
+  await button(b, "Check answer").click();
+  await a.goto(base + "#expected/1/daily-1");
+  await a.getByLabel("Numerical answer").fill("5");
+  await button(a, "Check answer").click();
+  await online(a);
+  assert.equal(rows.get("alice").expected.length, 3);
+  offline.delete(b);
+  await b.context().setOffline(false);
+  await b.evaluate(() => window.dispatchEvent(new Event("online")));
+  await online(b);
+  assert.equal(rows.get("alice").expected.length, 5);
+  assert.equal(rows.get("alice").mocks.length, 1);
+  await a.evaluate(() => window.dispatchEvent(new Event("online")));
+  await a.getByText("Saved responses (2)").click();
+  assert.deepEqual(
+    (await a.locator(".xp details .xp-why div").allTextContents()).sort(),
+    ["5", "6"],
+  );
+  assert.equal(
+    await a.evaluate(() =>
+      localStorage.getItem("gatefold:expected:v1:CS-2000-Q3"),
+    ),
+    "B",
+  );
   await a.goto(base + "#mocks");
   await a.getByText("All attempts").waitFor();
   await button(a, "Instructions").click();
@@ -176,6 +218,10 @@ try {
   await login(b, "bob");
   await count(b, 0);
   assert.ok(!rows.has("bob"));
+  await b.goto(base + "#expected/1/daily-1");
+  await b.getByLabel("Numerical answer").waitFor();
+  assert.equal(await b.getByText(/Saved responses/).count(), 0);
+  assert.equal(rows.get("alice").expected.length, 5);
   await b.goto(base + "#mocks");
   await synced(b);
   assert.equal(await b.getByText("All attempts").count(), 0);

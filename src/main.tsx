@@ -54,7 +54,7 @@ import "./style.css";
 
 const explicitSubject =
   new URLSearchParams(location.search).get("subject") === subject.id;
-const sharedPages = ["planner", "revision", "mocks", "trends"];
+const sharedPages = ["planner", "revision", "mocks", "trends", "analytics"];
 const key = scoped(subject.id);
 const empty: Progress = {
   version: 1,
@@ -306,7 +306,9 @@ function App() {
         <nav className="lower">
           {links
             .slice(10)
-            .filter(([id]) => !globalPage || id === "backup")
+            .filter(
+              ([id]) => !globalPage || id === "backup" || id === "analytics",
+            )
             .map(item)}
         </nav>
       </aside>
@@ -327,7 +329,11 @@ function App() {
               <ChevronRight />
               {!globalPage && (
                 <>
-                  {subject.name}
+                  {page === "analytics" ? (
+                    <span className="analytics-subject">{subject.name}</span>
+                  ) : (
+                    subject.name
+                  )}
                   <ChevronRight />
                 </>
               )}
@@ -416,7 +422,7 @@ function App() {
           ) : page === "trends" ? (
             <Trends />
           ) : page === "analytics" ? (
-            <Analytics p={p} />
+            <Analytics p={p} all={!explicitSubject} />
           ) : page === "audit" ? (
             <Audit study={arg} />
           ) : page === "backup" ? (

@@ -12,6 +12,12 @@
 | --- | --- | --- |
 | 1,731 scored entries across 15 subjects | 27 CS papers from 2010–2026 | 1,098 single-choice · 168 multiple-select · 465 numerical |
 
+## Track preparation across practice and exams
+
+[Analytics](https://gatefold.surge.sh/#analytics) compares PYQ, mock and combined accuracy across 15 subjects. The snapshot counts each distinct PYQ once and uses the latest submitted sitting for each paper. The interactive chart includes every scored practice attempt and submitted mock answer, with 7-, 14- and 30-day intervals in India time. Retakes show the change in net marks from the previous sitting.
+
+Concepts missed in both sources lead the revision list. Each links to targeted practice or the original mock question. A successful correction clears the corresponding weakness while preserving the exam result. The dashboard reads the same offline history used by the study planner and updates after account sync.
+
 ## From mock mistakes to daily practice
 
 Every mock question has a [related PYQ topic](src/mocks/relatedTopics.json). After submission, [Adaptive revision](https://gatefold.surge.sh/#revision) surfaces incorrect answers and questions left blank after flagging or spending at least 30 seconds. Unopened questions do not count as concept errors. Repeated misses increase the priority of related PYQs.

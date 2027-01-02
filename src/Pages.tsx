@@ -1,3 +1,4 @@
+import { Preparation } from "./Preparation";
 import { AccountPanel } from "./AccountPanel";
 import { account } from "./account";
 import { SyncPanel } from "./SyncPanel";
@@ -165,7 +166,15 @@ export function Notes({
     </>
   );
 }
-export function Analytics({ p }: { p: Progress }) {
+export function Analytics({ p, all }: { p: Progress; all: boolean }) {
+  return (
+    <>
+      <Preparation p={p} all={all} />
+      {!all && <SubjectAnalytics p={p} />}
+    </>
+  );
+}
+function SubjectAnalytics({ p }: { p: Progress }) {
   const ranks = chapters
     .map((x, i) => ({ name: x.name, ...stats(subset(i + 1), p.history) }))
     .filter((s) => s.done)
@@ -209,10 +218,11 @@ export function Analytics({ p }: { p: Progress }) {
   );
   return (
     <>
-      <Title
-        title="Analytics"
-        sub="Latest answers determine marks and accuracy. Skips are unscored."
-      />
+      <h2>{subject.name} · PYQ details</h2>
+      <p>
+        Latest answers recorded in this subject, including shared questions.
+        Skips are unscored.
+      </p>
       <Metrics p={p} details />
       <div className="panel pad notes">
         <h2>Revision priorities</h2>

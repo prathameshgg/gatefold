@@ -1,0 +1,149 @@
+.xp {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.xp .xp-hero {
+  background: linear-gradient(115deg, var(--mint), transparent);
+}
+.xp h1 {
+  margin: 12px 0;
+}
+.xp p,
+.xp-why {
+  line-height: 1.75;
+}
+.xp .xp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.xp details,
+.xp .examBody > .xp-row:last-child,
+.xp h3 {
+  margin-top: 20px;
+}
+.xp summary,
+.xp strong,
+.xp-credit a,
+.xp-entry {
+  color: var(--green);
+  font-weight: 650;
+}
+.xp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 405px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.xp-grid .xp-row {
+  padding: 18px;
+}
+.xp-grid h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.xp .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.xp-topic {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-top: 1px solid var(--line);
+  font-weight: 650;
+  line-height: 1.5;
+}
+.xp-topic b,
+.xp-years a:hover,
+.xp-topic:hover {
+  background: var(--mint);
+  color: var(--green);
+}
+.xp-topic b {
+  border-radius: 8px;
+  padding: 6px;
+}
+.xp .track {
+  background: var(--line);
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 3px;
+}
+.xp .track > div {
+  height: 100%;
+  background: var(--green);
+}
+.xp .exam > .track {
+  margin-top: 0;
+}
+.xp small,
+.xp-credit {
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.xp-years {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+  gap: 8px;
+}
+.xp-years a,
+.xp textarea {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px;
+}
+.xp-years a {
+  display: grid;
+  gap: 5px;
+  text-align: center;
+}
+.xp-entry {
+  display: block;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.xp select,
+.xp input {
+  min-width: 0;
+  max-width: 100%;
+}
+.xp textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+.xp textarea,
+.xp fieldset,
+.xp .examBody details,
+.xp-why {
+  margin: 18px 0;
+}
+.xp-why {
+  white-space: pre-wrap;
+}
+.xp img {
+  background: white;
+}
+@media (max-width: 500px) {
+  .xp-topic {
+    padding: 12px 8px;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .xp-topic small {
+    font-size: 11px;
+  }
+  .xp-grid .xp-row {
+    padding: 14px;
+  }
+}

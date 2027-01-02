@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Lesson } from "./Lessons";
 import { scoped, account, provider } from "./account.ts";
 import { Welcome, SubjectIcon } from "./Welcome";
@@ -17,6 +18,7 @@ import { merge } from "./merge";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect, useSyncExternalStore } from "react";
 import {
+  Target,
   ScanSearch,
   ClipboardList,
   LayoutDashboard,
@@ -55,7 +57,15 @@ import "./style.css";
 
 const explicitSubject =
   new URLSearchParams(location.search).get("subject") === subject.id;
-const sharedPages = ["planner", "revision", "mocks", "trends", "analytics"];
+const Expected = lazy(() => import("./expected/Expected"));
+const sharedPages = [
+  "expected",
+  "planner",
+  "revision",
+  "mocks",
+  "trends",
+  "analytics",
+];
 const key = scoped(subject.id);
 const empty: Progress = {
   version: 1,
@@ -76,6 +86,7 @@ try {
 const links = [
   ["overview", "Overview", LayoutDashboard],
   ["planner", "Study planner", CalendarDays],
+  ["expected", "Expected 30", Target],
   ["revision", "Adaptive revision", ScanSearch],
   ["mocks", "Mock tests", ClipboardList],
   ["chapters", "Chapters", BookOpen],
@@ -300,13 +311,13 @@ function App() {
             Home
           </a>
           {links
-            .slice(0, 10)
+            .slice(0, 11)
             .filter(([id]) => !globalPage || sharedPages.includes(id))
             .map(item)}
         </nav>
         <nav className="lower">
           {links
-            .slice(10)
+            .slice(11)
             .filter(
               ([id]) => !globalPage || id === "backup" || id === "analytics",
             )
@@ -395,6 +406,10 @@ function App() {
           {error && <p role="alert">{error}</p>}
           {welcome ? (
             <Welcome p={p} />
+          ) : page === "expected" ? (
+            <Suspense fallback={<p>Loading practice…</p>}>
+              <Expected key={hash} {...props} group={Number(arg)} id={target} />
+            </Suspense>
           ) : page === "lesson" ? (
             <Lesson key={hash} ids={arg ?? ""} {...props} />
           ) : page === "practice" ? (

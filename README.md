@@ -12,6 +12,14 @@
 | --- | --- | --- |
 | 1,731 scored entries across 15 subjects | 27 CS papers from 2010–2026 | 1,098 single-choice · 168 multiple-select · 465 numerical |
 
+## Expected 30
+
+[Practise the 30 topics](https://gatefold.surge.sh/#expected) from [Vishvadeep Gothi’s lecture](https://www.youtube.com/watch?v=s6QATkXIMbo). The selection spans 37 GATE CS papers from 2000–2026. Each question appears under one primary topic. For 2017–2026, the matched questions total 924 of 1,275 available non-aptitude marks. This describes the selection and does not predict the next paper.
+
+The collection reuses 991 bank entries and adds 608 archive questions, including written questions for self-review. Archive progress, daily exercises and optional untimed practice from Gatefold mocks stay on the current browser profile. Online adaptations link to their source exercises in the solution.
+
+**Content attribution.** The selected and reformatted [archive data](src/content/expectedArchive.json) uses paraphrases and solutions © 2026 SathiyarajS and contributors, [GATE CS Archive](https://github.com/SathiyarajS/gate-pyq/tree/f3dde1c63c51f3d905d4b9e5e5fa098c9d57c8cd). These adaptations are released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The exam images in `public/expected/` and official keys remain the work of the organizing IITs and IISc and are outside that licence. Each archive item links to its source paper. See the [archive terms](https://github.com/SathiyarajS/gate-pyq/blob/main/LICENSE-CONTENT.md).
+
 ## January study slides
 
 Open the [study planner](https://gatefold.surge.sh/#planner), choose a starting subject and select **Start slides**. Each topic opens with revision notes, followed by its own exam questions and scored explanations. **Topic notes** returns to the relevant slide while keeping the draft answer.

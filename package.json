@@ -23,7 +23,8 @@
     "test:mock-revision": "node tests/mockRevision.mjs",
     "test:analytics": "node tests/analytics.mjs",
     "test:focus": "node tests/focus.mjs",
-    "test:lessons": "node tests/lessons.mjs"
+    "test:lessons": "node tests/lessons.mjs",
+    "test:expected": "node tests/expected.mjs"
   },
   "keywords": [],
   "author": "",

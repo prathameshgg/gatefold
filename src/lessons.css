@@ -1,0 +1,129 @@
+.sprint {
+  margin: 24px 0 30px;
+  padding: clamp(16px, 3vw, 28px);
+  background:
+    linear-gradient(115deg, var(--mint), transparent 70%), var(--surface, white);
+}
+.sprint .split,
+.sprint.split,
+.lesson .split,
+.lesson-links,
+.lesson-choose,
+.lesson-date,
+.lesson-link,
+.lesson-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lesson-kicker,
+.lesson-count,
+.lesson-link,
+.lesson-notes h3 {
+  color: var(--green);
+}
+.lesson-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.lesson-count strong {
+  font-size: 24px;
+}
+.sprint .track {
+  display: block;
+  margin: 16px 0 8px;
+  height: 7px;
+}
+.sprint p,
+.lesson-notes p,
+.lesson-nav span {
+  font-size: 14px;
+  color: var(--soft);
+  line-height: 1.6;
+}
+.lesson-choose {
+  margin: 20px 0 12px;
+  align-items: flex-end;
+}
+.lesson-choose label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 13px;
+}
+.lesson-choose select,
+.lesson-nav select {
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+}
+.lesson-link {
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--mint);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.lesson-link:hover {
+  border-color: var(--green);
+}
+.lesson-date {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.lesson-date b {
+  min-width: 132px;
+}
+.sprint p + p,
+.lesson-date:first-of-type {
+  margin-top: 12px;
+}
+.lesson {
+  max-width: 900px;
+  margin: auto;
+}
+.lesson-nav {
+  margin: 16px 0;
+}
+.lesson-nav select {
+  max-width: min(100%, 400px);
+}
+.lesson-notes {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.lesson-notes > div {
+  margin: 20px 0;
+  padding: 14px 20px;
+  background: var(--mint);
+  border-radius: 12px;
+}
+.lesson-notes h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+.lesson-notes p {
+  margin-top: 12px;
+}
+.lesson .figure {
+  max-width: 100%;
+}
+@media (max-width: 500px) {
+  .lesson-choose label,
+  .lesson-choose .primary {
+    width: 100%;
+  }
+  .lesson .bottom button {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .lesson-notes > div {
+    padding: 12px;
+  }
+}

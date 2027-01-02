@@ -6,7 +6,7 @@ import {
   mergeRuns,
 } from "./mocks/history";
 import { scoped, account, provider } from "./account.ts";
-import { reconcileSettings, readSetting } from "./plannerSettings";
+import { reconcileSettings, localSettings } from "./plannerSettings";
 import { subjects } from "./content";
 import { restore, type Progress } from "./model";
 import { merge } from "./merge";
@@ -217,10 +217,7 @@ export function importGuest() {
   if (!account) throw Error();
   const guest = local(true);
   const merged = combine(local(), guest);
-  const settings = {
-    date: readSetting("date", "gatefold:planner:"),
-    pace: readSetting("pace", "gatefold:planner:"),
-  };
+  const settings = localSettings("gatefold:planner:");
   reconcileMocks(readMocks("gatefold:" + mockKey));
   reconcileSettings(json({ version: 1, settings }));
   apply(merged);

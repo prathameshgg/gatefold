@@ -12,6 +12,12 @@
 | --- | --- | --- |
 | 1,731 scored entries across 15 subjects | 27 CS papers from 2010–2026 | 1,098 single-choice · 168 multiple-select · 465 numerical |
 
+## January study slides
+
+Open the [study planner](https://gatefold.surge.sh/#planner), choose a starting subject and select **Start slides**. Each topic opens with revision notes, followed by its own exam questions and scored explanations. **Topic notes** returns to the relevant slide while keeping the draft answer.
+
+The 2–16 January 2027 schedule covers all 1,731 scored subject entries, including cross-listed questions, plus four unscored GA readings. Each first submission since 2 January counts once, even on an incorrect answer. At midnight in India, remaining work is divided over the remaining days. The selected subject stays first until finished or changed. From 17 January the planner highlights mocks. Adaptive practice remains available throughout.
+
 ## Focus practice
 
 Choose **Start focus** in the [study planner](https://gatefold.surge.sh/#planner) or a PYQ practice set for up to three questions. The sidebar and question picker disappear for the round. A scratchpad offers a first step for each question type. Switching tabs pauses the active timer and Escape pauses it manually. Drafts and notes stay in the current tab. Submitted answers follow the regular progress and sync rules.

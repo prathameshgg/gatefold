@@ -70,7 +70,7 @@ export function Statement({ q }: { q: Question }) {
     </>
   );
 }
-function Review({ q, response }: { q: Question; response: string }) {
+export function Review({ q, response }: { q: Question; response: string }) {
   const pass = correct(q, response);
   const expected = matchSet(q, response);
   const diff = (a: string, b: string) =>
@@ -132,6 +132,31 @@ function Review({ q, response }: { q: Question; response: string }) {
       </div>
     </div>
   );
+}
+export function saveAnswer(
+  { p, save }: Props,
+  q: Question,
+  response: string,
+  position?: (
+    id: string,
+    time: number,
+  ) => Partial<Progress> & { updates: Record<string, number> },
+) {
+  const time = Date.now();
+  const cursor = !position
+    ? { updates: { ...p.updates } }
+    : position(q.id, time);
+  if (!correct(q, response))
+    Object.assign(cursor.updates, { ["m:" + q.id]: time });
+  save({
+    ...p,
+    history: [
+      ...p.history,
+      { id: q.id, time, response, uid: crypto.randomUUID?.() },
+    ],
+    mastered: p.mastered.filter((id) => id !== q.id || correct(q, response)),
+    ...cursor,
+  });
 }
 export function Practice({
   p,
@@ -223,21 +248,7 @@ export function Practice({
   }
   const submit = () => {
     if (result || !valid(q, response)) return;
-    const time = Date.now();
-    const cursor = planned
-      ? { updates: { ...p.updates } }
-      : position(q.id, time);
-    if (!correct(q, response))
-      Object.assign(cursor.updates, { ["m:" + q.id]: time });
-    save({
-      ...p,
-      history: [
-        ...p.history,
-        { id: q.id, time, response, uid: crypto.randomUUID?.() },
-      ],
-      mastered: p.mastered.filter((id) => id !== q.id || correct(q, response)),
-      ...cursor,
-    });
+    saveAnswer({ p, save }, q, response, planned ? undefined : position);
     if (round) session.submit(response);
     setFresh(fresh.filter((id) => id !== q.id));
   };

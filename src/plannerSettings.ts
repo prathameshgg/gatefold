@@ -3,13 +3,21 @@ import { examDates } from "./planner.ts";
 
 export const choices = [0, 5, 10, 15, 20, 30, 40, 50, 60, 80, 100];
 export const plannerChanged = "gatefold-planner-synced";
-const fields = ["date", "pace"] as const;
+export const readingIds = [
+  "ga-2010-CS-8",
+  "ga-2012-CS-5",
+  "ga-2015-CS-1-9",
+  "ga-2023-CS-2",
+] as const;
+const fields = ["date", "pace", "priority", ...readingIds] as const;
 export type Field = (typeof fields)[number];
 type Setting = { value: string; time: number };
 type Settings = Partial<Record<Field, Setting>>;
 const prefix = scoped("planner:");
 const key = (field: Field) => prefix + "v1:" + field;
 function valid(field: Field, value: string) {
+  if (field === "priority") return /^\d{5}:[a-z]{1,6}$/.test(value);
+  if (field !== "date" && field !== "pace") return value === "read";
   return field === "date"
     ? [...examDates, "CS1", "CS2"].includes(value)
     : choices.some((n) => String(n) === value);
@@ -66,12 +74,12 @@ export function mergeSettings(local: Settings, remote: Settings) {
   }
   return result;
 }
+export function localSettings(source = prefix): Settings {
+  return Object.fromEntries(fields.map((f) => [f, readSetting(f, source)]));
+}
 export function reconcileSettings(raw?: string) {
   const remote = raw === undefined ? {} : parseSettings(raw);
-  const settings = mergeSettings(
-    { date: readSetting("date"), pace: readSetting("pace") },
-    remote,
-  );
+  const settings = mergeSettings(localSettings(), remote);
   let changed = false;
   for (const field of fields) {
     const entry = settings[field];

@@ -22,7 +22,8 @@
     "test:accounts": "node tests/accounts.mjs",
     "test:mock-revision": "node tests/mockRevision.mjs",
     "test:analytics": "node tests/analytics.mjs",
-    "test:focus": "node tests/focus.mjs"
+    "test:focus": "node tests/focus.mjs",
+    "test:lessons": "node tests/lessons.mjs"
   },
   "keywords": [],
   "author": "",

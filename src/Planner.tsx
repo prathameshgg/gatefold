@@ -1,3 +1,4 @@
+import { LessonPlan } from "./Lessons";
 import { mocksChanged } from "./mocks/history";
 import { scoped } from "./account.ts";
 import { useEffect, useMemo, useState } from "react";
@@ -92,9 +93,10 @@ export function Planner({ p }: { p: Progress }) {
     };
   }, []);
   useEffect(() => select(0), [today, date, pace]);
-  const { plan, errors } = useMemo(() => {
+  const { plan, errors, data } = useMemo(() => {
     const { data, errors } = studyHistory(p);
     return {
+      data,
       plan: buildPlan(
         entries,
         questions,
@@ -140,7 +142,7 @@ export function Planner({ p }: { p: Progress }) {
             </select>
           </label>
           <label>
-            Daily questions
+            Adaptive questions / day
             <select value={pace} onChange={(e) => set("pace", e.target.value)}>
               {choices.map((n) => (
                 <option key={n} value={n}>
@@ -162,6 +164,12 @@ export function Planner({ p }: { p: Progress }) {
           treated as unattempted.
         </p>
       )}
+      <LessonPlan today={today} data={data} />
+      <h2>Adaptive practice</h2>
+      <p>
+        Optional review and practice until the exam. January slides have their
+        own daily target.
+      </p>
       <section className="panel plan-summary">
         <div>
           <span>

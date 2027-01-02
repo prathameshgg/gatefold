@@ -1,3 +1,4 @@
+import { Lesson } from "./Lessons";
 import { scoped, account, provider } from "./account.ts";
 import { Welcome, SubjectIcon } from "./Welcome";
 import { Mocks } from "./mocks/Mocks";
@@ -342,7 +343,10 @@ function App() {
                   ? "Home"
                   : page === "quick"
                     ? "Quick revision"
-                    : (links.find((t) => t[0] === current)?.[1] ?? "Overview")}
+                    : page === "lesson"
+                      ? "Daily slides"
+                      : (links.find((t) => t[0] === current)?.[1] ??
+                        "Overview")}
               </b>
             </div>
           </div>
@@ -391,6 +395,8 @@ function App() {
           {error && <p role="alert">{error}</p>}
           {welcome ? (
             <Welcome p={p} />
+          ) : page === "lesson" ? (
+            <Lesson key={hash} ids={arg ?? ""} {...props} />
           ) : page === "practice" ? (
             <Practice
               sidebarToggle={

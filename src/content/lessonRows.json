@@ -1,0 +1,1084 @@
+{
+  "dbms": {
+    "ER mapping & notation": [
+      "Mapping",
+      "Relationship data"
+    ],
+    "Entities, attributes & participation": [
+      "Entities",
+      "Participation"
+    ],
+    "Joins & cardinality": [
+      "Joins",
+      "Schema"
+    ],
+    "SQL subqueries & quantifiers": [
+      "Nested queries",
+      "NULL"
+    ],
+    "SQL grouping & aggregation": [
+      "SQL order",
+      "NULL"
+    ],
+    "Relational algebra & division": [
+      "Division",
+      "Operators"
+    ],
+    "Relational calculus": [
+      "Tuple calculus",
+      "Operators"
+    ],
+    "Selection, projection & duplicates": [
+      "Operators",
+      "Schema"
+    ],
+    "Foreign keys & referential integrity": [
+      "Foreign keys",
+      "Actions"
+    ],
+    "Keys & attribute closure": [
+      "Entity integrity",
+      "Counting"
+    ],
+    "Functional dependencies & covers": [
+      "FD and closure",
+      "Minimal cover"
+    ],
+    "Lossless join & preservation": [
+      "Decomposition",
+      "Synthesis"
+    ],
+    "Normal form tests": [
+      "1NF and 2NF",
+      "3NF and BCNF"
+    ],
+    "File layout & access costs": [
+      "Fixed records",
+      "I/O accounting"
+    ],
+    "Index types & access paths": [
+      "Index choice",
+      "B-tree"
+    ],
+    "B+ tree capacity & updates": [
+      "B+ tree",
+      "Insertion"
+    ],
+    "ACID & anomalies": [
+      "ACID",
+      "Anomalies"
+    ],
+    "Recoverability & cascading aborts": [
+      "Recoverability",
+      "Cascadeless"
+    ],
+    "Locks, timestamps & deadlock": [
+      "Locks",
+      "Timestamps"
+    ],
+    "Serializability & schedule analysis": [
+      "Precedence graph",
+      "View serializability"
+    ]
+  },
+  "os": {
+    "Process creation & fork": [
+      "fork, exec, wait",
+      "Counting prints"
+    ],
+    "Process states & system calls": [
+      "Transitions",
+      "System calls"
+    ],
+    "Threads & shared resources": [
+      "User and kernel threads",
+      "Shared memory"
+    ],
+    "Critical section protocols": [
+      "Safety and progress",
+      "Atomicity"
+    ],
+    "Races & interleavings": [
+      "Atomicity",
+      "Event order"
+    ],
+    "Semaphores & coordination": [
+      "Semaphore operations",
+      "Producer and consumer"
+    ],
+    "Safety & resource allocation": [
+      "Safety test",
+      "New requests"
+    ],
+    "Deadlock conditions & prevention": [
+      "Four conditions",
+      "Graphs"
+    ],
+    "Scheduling policies & starvation": [
+      "Round robin",
+      "Priority"
+    ],
+    "SRTF scheduling": [
+      "SJF and SRTF",
+      "Accounting"
+    ],
+    "Scheduling timelines & metrics": [
+      "Accounting",
+      "Round robin"
+    ],
+    "Allocation policies": [
+      "Contiguous placement",
+      "Fragmentation"
+    ],
+    "Address translation": [
+      "Base and limit",
+      "Address units"
+    ],
+    "Page replacement & locality": [
+      "Replacement",
+      "Locality"
+    ],
+    "TLB & access costs": [
+      "TLB",
+      "Expected time"
+    ],
+    "Page table organization": [
+      "Page tables",
+      "Multiple levels"
+    ],
+    "Disk scheduling": [
+      "SCAN and LOOK",
+      "Circular policies"
+    ],
+    "File allocation & inodes": [
+      "Indexed files",
+      "Units"
+    ]
+  },
+  "cn": {
+    "Protocol layers & overhead": [
+      "Encapsulation",
+      "Packet switching"
+    ],
+    "Link utilization & windows": [
+      "Windows",
+      "Sequence space"
+    ],
+    "Transmission delay & throughput": [
+      "Time and rate",
+      "Packet switching"
+    ],
+    "CRC calculation": [
+      "CRC encoding",
+      "Receiver test"
+    ],
+    "Ethernet collisions & timing": [
+      "Shared Ethernet",
+      "Ethernet frame"
+    ],
+    "Channel access protocols": [
+      "Random access",
+      "Other access methods"
+    ],
+    "Ethernet forwarding": [
+      "Learning switch",
+      "Next hop"
+    ],
+    "Route updates & convergence": [
+      "Distance vector",
+      "Failure"
+    ],
+    "Routing protocols": [
+      "Link state",
+      "Dijkstra"
+    ],
+    "Longest prefix matching": [
+      "Lookup",
+      "Mask"
+    ],
+    "Address aggregation": [
+      "Aggregation",
+      "Block boundary"
+    ],
+    "Subnetting & allocation": [
+      "Hosts",
+      "Allocation"
+    ],
+    "NAT translation": [
+      "NAT",
+      "Checksums"
+    ],
+    "IP fragmentation & offsets": [
+      "Offsets",
+      "Flags"
+    ],
+    "TCP congestion & flow control": [
+      "Flow control",
+      "Slow start"
+    ],
+    "TCP sequence numbers": [
+      "Byte stream",
+      "Wrap and close"
+    ],
+    "TCP connection lifecycle": [
+      "Handshake",
+      "Wrap and close"
+    ],
+    "Socket operations": [
+      "Active open",
+      "Passive open"
+    ],
+    "DNS & request order": [
+      "Hierarchy",
+      "Records"
+    ],
+    "HTTP connections & latency": [
+      "HTTP exchange",
+      "Persistence"
+    ]
+  },
+  "coa": {
+    "Opcode & field encoding": [
+      "Instruction fields",
+      "Expanding opcodes"
+    ],
+    "Addressing & instruction execution": [
+      "Addressing",
+      "Base and index"
+    ],
+    "Datapath & control signals": [
+      "Single bus",
+      "Hardwired control"
+    ],
+    "CPU time & instruction mix": [
+      "Timing units",
+      "Dynamic mix"
+    ],
+    "Stage timing & clock rate": [
+      "Stage balance",
+      "Latency"
+    ],
+    "Pipeline performance": [
+      "Speedup",
+      "Multicycle stages"
+    ],
+    "Branch hazards": [
+      "Control",
+      "Structural"
+    ],
+    "Data dependencies & forwarding": [
+      "RAW",
+      "Load-use"
+    ],
+    "Structural conflicts": [
+      "Structural",
+      "Reservation table"
+    ],
+    "DRAM refresh": [
+      "DRAM",
+      "Address units"
+    ],
+    "Memory banks & decoding": [
+      "Bank selection",
+      "Decoding"
+    ],
+    "Cache write policies": [
+      "Write policies",
+      "Miss types"
+    ],
+    "Associativity & conflicts": [
+      "Mapping",
+      "LRU"
+    ],
+    "Cache address fields & tags": [
+      "Bit shortcut",
+      "Directory"
+    ],
+    "Disk geometry & access": [
+      "Disk layout",
+      "Disk timing"
+    ],
+    "Block transfer & refill": [
+      "Block transfers",
+      "Locality"
+    ],
+    "Miss rates & average access time": [
+      "Access paths",
+      "Cache stalls"
+    ],
+    "DMA & cycle stealing": [
+      "DMA modes",
+      "Transfer count"
+    ],
+    "Interrupts & polling": [
+      "Polling",
+      "Interrupt entry"
+    ]
+  },
+  "dl": {
+    "XOR, XNOR & parity": [
+      "XOR",
+      "Reading notation"
+    ],
+    "Boolean identities": [
+      "Core laws",
+      "De Morgan"
+    ],
+    "Truth tables & canonical forms": [
+      "Canonical rows",
+      "Reading notation"
+    ],
+    "Algebraic reduction": [
+      "Algebraic method",
+      "SOP and POS"
+    ],
+    "K-maps & prime implicants": [
+      "Karnaugh map",
+      "Prime chart"
+    ],
+    "Universal gates & equivalence": [
+      "Functional completeness",
+      "Two-level design"
+    ],
+    "Logic circuits & delay": [
+      "Delay",
+      "Hazards"
+    ],
+    "Encoders & decoders": [
+      "Decoder",
+      "Encoder"
+    ],
+    "Multiplexer design": [
+      "Shannon expansion",
+      "Mux trees"
+    ],
+    "Latch & flip-flop transitions": [
+      "SR and JK",
+      "Excitation table"
+    ],
+    "State sequences & encoding": [
+      "State tracing",
+      "Moore and Mealy"
+    ],
+    "Counter design & timing": [
+      "Synchronous counter",
+      "Ripple counter"
+    ],
+    "Radix conversion": [
+      "Radix",
+      "Conversion"
+    ],
+    "Signed & fixed-point encoding": [
+      "Signed codes",
+      "Fixed point"
+    ],
+    "Signed arithmetic & overflow": [
+      "Overflow",
+      "Addition"
+    ],
+    "Exponent range & precision": [
+      "Normal range",
+      "Precision"
+    ],
+    "Floating-point encoding & operations": [
+      "Fields",
+      "Addition"
+    ]
+  },
+  "c": {
+    "Bit operations & expressions": [
+      "Masks",
+      "Precedence"
+    ],
+    "Loop invariants & growth": [
+      "Invariant",
+      "Counts"
+    ],
+    "Branching & iteration traces": [
+      "Branching",
+      "Loop order"
+    ],
+    "Scope & storage duration": [
+      "Binding",
+      "Duration"
+    ],
+    "Function calls & side effects": [
+      "Calls",
+      "Order"
+    ],
+    "Call trees & recursion depth": [
+      "Stack",
+      "Branching"
+    ],
+    "Recursive return values": [
+      "Base case",
+      "Digit recursion"
+    ],
+    "Array addressing": [
+      "Decay",
+      "Rows"
+    ],
+    "Array program traces": [
+      "Initialization",
+      "Bounds"
+    ],
+    "Pointer arithmetic": [
+      "Stepping",
+      "Precedence"
+    ],
+    "Aliasing & indirection": [
+      "Aliasing",
+      "Double pointer"
+    ],
+    "Input & output": [
+      "Output",
+      "Input"
+    ],
+    "String storage & traversal": [
+      "Storage",
+      "Length"
+    ],
+    "Structure layout & allocation": [
+      "Members",
+      "Allocation"
+    ],
+    "Linked structure traces": [
+      "Lists",
+      "Trees"
+    ]
+  },
+  "ds": {
+    "Search & comparison bounds": [
+      "Boundary search",
+      "Comparison counts"
+    ],
+    "Array representation & indexing": [
+      "Layout",
+      "Update cost"
+    ],
+    "Subarrays & traversal": [
+      "Intervals",
+      "Layout"
+    ],
+    "Stack operations & applications": [
+      "Permutations",
+      "Postfix"
+    ],
+    "Queue representation": [
+      "One spare slot",
+      "All slots usable"
+    ],
+    "Stack and queue simulations": [
+      "Two stacks",
+      "FIFO"
+    ],
+    "List operations & links": [
+      "Insertion",
+      "Deletion"
+    ],
+    "List operation costs": [
+      "Access",
+      "Meld"
+    ],
+    "Tree traversal & reconstruction": [
+      "Traversal",
+      "Reconstruction"
+    ],
+    "Tree shape & counting": [
+      "Shape",
+      "Counting"
+    ],
+    "BST traversals & order": [
+      "Order",
+      "Successor"
+    ],
+    "BST insertion & height": [
+      "Construction",
+      "Balancing"
+    ],
+    "BST search & queries": [
+      "Order",
+      "Range"
+    ],
+    "Heap construction & updates": [
+      "Updates",
+      "Construction"
+    ],
+    "Heap properties & bounds": [
+      "Indices",
+      "Leaves"
+    ],
+    "Graph representation & traversal": [
+      "Matrix",
+      "Lists"
+    ]
+  },
+  "daa": {
+    "Loop cost & summation": [
+      "Loop counts",
+      "Series"
+    ],
+    "Asymptotic growth & bounds": [
+      "Definitions",
+      "Ordering"
+    ],
+    "Binary search variants": [
+      "Binary search",
+      "Duplicates"
+    ],
+    "Selection & comparison bounds": [
+      "Selection",
+      "Bounds"
+    ],
+    "Quicksort & pivot selection": [
+      "Quicksort",
+      "Lower bound"
+    ],
+    "Sorting costs & merge sort": [
+      "Merge",
+      "Lower bound"
+    ],
+    "Probing & insertion order": [
+      "Linear probing",
+      "Double hashing"
+    ],
+    "Hash distribution & chaining": [
+      "Chaining",
+      "Occupancy"
+    ],
+    "Master theorem & recursion trees": [
+      "Leaves dominate",
+      "Equal levels"
+    ],
+    "Recurrence transformations": [
+      "Expansion",
+      "Other shapes"
+    ],
+    "Huffman coding & merging": [
+      "Huffman",
+      "Optimal merging"
+    ],
+    "Greedy choice & classification": [
+      "Exchange",
+      "Knapsack"
+    ],
+    "Matrix chain multiplication": [
+      "Matrix chains",
+      "Design"
+    ],
+    "Dynamic programming states": [
+      "Design",
+      "LCS"
+    ],
+    "DFS & edge classification": [
+      "DFS",
+      "Edges"
+    ],
+    "BFS order & distances": [
+      "BFS",
+      "Level test"
+    ],
+    "Graph representation & traversal properties": [
+      "Topological order",
+      "Articulation"
+    ],
+    "MST weight changes": [
+      "Updates and ties",
+      "Objective"
+    ],
+    "MST counting & bounds": [
+      "Cut property",
+      "Cycle property"
+    ],
+    "Cut, cycle & edge selection": [
+      "Cut property",
+      "Kruskal"
+    ],
+    "Shortest path algorithms": [
+      "Dijkstra",
+      "Bellman–Ford"
+    ],
+    "Path constraints & transformations": [
+      "Edge limits",
+      "Reweighting"
+    ]
+  },
+  "toc": {
+    "Expressions from automata & grammars": [
+      "Arden’s lemma",
+      "Elimination"
+    ],
+    "Regular expression languages": [
+      "Precedence",
+      "Zero copies"
+    ],
+    "NFA paths & subset construction": [
+      "NFA",
+      "Silent moves"
+    ],
+    "Automaton design & tracing": [
+      "DFA",
+      "Suffix tracking"
+    ],
+    "State equivalence & bounds": [
+      "Witnesses",
+      "Myhill–Nerode"
+    ],
+    "Minimal DFA construction": [
+      "Remove unreachable states",
+      "Refinement"
+    ],
+    "Closure of regular languages": [
+      "Boolean operations",
+      "Concatenation and star"
+    ],
+    "Regularity tests & witnesses": [
+      "Graph tests",
+      "Union traps"
+    ],
+    "Parse trees & ambiguity": [
+      "Derivations",
+      "Ambiguity"
+    ],
+    "Grammar transformations": [
+      "Normal form",
+      "Productivity"
+    ],
+    "Languages generated by CFGs": [
+      "Derivations",
+      "Recursion"
+    ],
+    "PDA design & acceptance": [
+      "Stack actions",
+      "Acceptance"
+    ],
+    "CFL closure properties": [
+      "Positive closure",
+      "Failed closure"
+    ],
+    "CFL classification": [
+      "Regular filters",
+      "Membership"
+    ],
+    "Pumping arguments": [
+      "Picking words",
+      "Order matters"
+    ],
+    "Recognizability & closure": [
+      "Recognition",
+      "Parallel simulation"
+    ],
+    "Computability & descriptions": [
+      "Configuration",
+      "Cardinality"
+    ],
+    "Reductions & semantic properties": [
+      "Direction",
+      "Rice’s theorem"
+    ],
+    "Decidability by problem class": [
+      "Grammar tests",
+      "Finite machines"
+    ]
+  },
+  "cd": {
+    "Tokenization & identifier rules": [
+      "Recognizers",
+      "Ties"
+    ],
+    "Compiler phases & diagnostics": [
+      "Error phase",
+      "Symbol table"
+    ],
+    "Precedence & grammar ambiguity": [
+      "Ambiguity",
+      "Precedence"
+    ],
+    "FIRST, FOLLOW & nullability": [
+      "FIRST",
+      "FOLLOW"
+    ],
+    "LL parsing tables & grammar repair": [
+      "Table",
+      "Left recursion"
+    ],
+    "LR items & conflicts": [
+      "Closure",
+      "Reduction columns"
+    ],
+    "Reductions & parser classes": [
+      "Reduction columns",
+      "LR(1)"
+    ],
+    "Attribute dependencies": [
+      "Synthesized",
+      "Inherited"
+    ],
+    "Translation actions": [
+      "Definition and scheme",
+      "Numerical actions"
+    ],
+    "Static & dynamic scope": [
+      "Lexical scope",
+      "Dynamic scope"
+    ],
+    "Activation records": [
+      "Frame contents",
+      "Recursion"
+    ],
+    "SSA & renaming": [
+      "SSA",
+      "Representations"
+    ],
+    "Intermediate representations": [
+      "Representations",
+      "Quadruples and triples"
+    ],
+    "Basic blocks & flow graphs": [
+      "Basic block",
+      "Branch edges"
+    ],
+    "Expression reuse & elimination": [
+      "Local DAG",
+      "Common expressions"
+    ],
+    "Register allocation & evaluation": [
+      "Register allocation",
+      "Expression trees"
+    ],
+    "Live variable analysis": [
+      "Local sets",
+      "Liveness"
+    ]
+  },
+  "dm": {
+    "Truth tables & equivalence": [
+      "Truth conditions",
+      "Normal forms"
+    ],
+    "Implication & inference": [
+      "Truth conditions",
+      "Inference"
+    ],
+    "Quantifier translation & negation": [
+      "Restricted domains",
+      "Distribution"
+    ],
+    "Models, validity & witnesses": [
+      "Countermodels",
+      "Domain checks"
+    ],
+    "Sets & cardinality": [
+      "Sets of sets",
+      "Counting membership"
+    ],
+    "Functions & composition": [
+      "Injective maps",
+      "Composition"
+    ],
+    "Relation properties & counting": [
+      "Symmetry",
+      "Transitivity"
+    ],
+    "Order, comparability & extensions": [
+      "Partial order",
+      "Linear extensions"
+    ],
+    "Lattice properties": [
+      "Lattice",
+      "Standard models"
+    ],
+    "Group structure & subgroups": [
+      "Order",
+      "Subgroups"
+    ],
+    "Binary operations": [
+      "Hierarchy",
+      "Counterexamples"
+    ],
+    "Planar graphs & faces": [
+      "Planarity",
+      "Degree checks"
+    ],
+    "Degree sequences & bounds": [
+      "Degree checks",
+      "Complements"
+    ],
+    "Graph structure & matrices": [
+      "Adjacency powers",
+      "Isomorphism"
+    ],
+    "BFS & DFS properties": [
+      "BFS layers",
+      "DFS cuts"
+    ],
+    "Trees, paths & connectivity": [
+      "Trees",
+      "Distance"
+    ],
+    "Matching, covers & bipartition": [
+      "Matching",
+      "Bipartite tests"
+    ],
+    "Graph coloring": [
+      "Two colors",
+      "Chromatic bounds"
+    ],
+    "Counting arrangements": [
+      "Permutations",
+      "Stars and bars"
+    ],
+    "Constrained counting": [
+      "Inclusion–exclusion",
+      "Pigeonhole"
+    ],
+    "Recurrence modeling": [
+      "Building a recurrence",
+      "Divide and conquer"
+    ],
+    "Solving recurrences": [
+      "Distinct roots",
+      "Repeated roots"
+    ],
+    "Generating function coefficients": [
+      "Basic forms",
+      "Products"
+    ]
+  },
+  "la": {
+    "Matrix powers & trace": [
+      "Trace",
+      "Powers"
+    ],
+    "Rank & null spaces": [
+      "Finding rank",
+      "Subspaces"
+    ],
+    "Determinant properties": [
+      "Row bookkeeping",
+      "Triangular form"
+    ],
+    "Consistency & solution count": [
+      "Consistency",
+      "Counting solutions"
+    ],
+    "Spectrum from matrix structure": [
+      "Structure",
+      "Powers and shifts"
+    ],
+    "Characteristic equations": [
+      "Characteristic roots",
+      "Two by two"
+    ],
+    "Eigenpairs & eigenspaces": [
+      "Finding directions",
+      "Multiplicity"
+    ],
+    "Triangular factors": [
+      "Doolittle form",
+      "Substitution"
+    ]
+  },
+  "calc": {
+    "Power & exponential limits": [
+      "Variable powers",
+      "Large arguments"
+    ],
+    "Algebraic & trigonometric limits": [
+      "Common zeros",
+      "Small angles"
+    ],
+    "Continuity tests": [
+      "Three checks",
+      "Piecewise parameters"
+    ],
+    "Derivative rules & joins": [
+      "Core derivatives",
+      "Chain rule"
+    ],
+    "Extrema & monotonicity": [
+      "Sign chart",
+      "Closed intervals"
+    ],
+    "Rolle & mean value theorems": [
+      "Geometric meaning",
+      "Rolle’s theorem"
+    ],
+    "Symmetry & interval splitting": [
+      "Symmetry",
+      "Fundamental theorem"
+    ],
+    "Integration techniques": [
+      "Substitution",
+      "Integration by parts"
+    ]
+  },
+  "ps": {
+    "Sampling & dice": [
+      "Sample space",
+      "With replacement"
+    ],
+    "Combinatorial probability": [
+      "Without replacement",
+      "Fixed composition"
+    ],
+    "Independence & event bounds": [
+      "Feasible overlap",
+      "Independence"
+    ],
+    "Conditioning & sample spaces": [
+      "Conditioning",
+      "Chain rule"
+    ],
+    "Total probability & Bayes": [
+      "Forward probability",
+      "Reverse probability"
+    ],
+    "Distribution functions & expectation": [
+      "Cumulative probability",
+      "Expectation"
+    ],
+    "Mean, variance & covariance": [
+      "Mean",
+      "Spread"
+    ],
+    "Discrete probability distributions": [
+      "Binomial count",
+      "Poisson count"
+    ],
+    "Densities & uniform intervals": [
+      "CDF",
+      "Uniform model"
+    ],
+    "Normal & exponential models": [
+      "Standardization",
+      "Exponential density"
+    ]
+  },
+  "ga": {
+    "Articles & prepositions": [
+      "Articles",
+      "Prepositions"
+    ],
+    "Tenses & conditionals": [
+      "Tense",
+      "Conjunctions"
+    ],
+    "Agreement & sentence structure": [
+      "Agreement",
+      "Conjunctions"
+    ],
+    "Modifiers & comparisons": [
+      "Modifiers",
+      "Agreement"
+    ],
+    "Idioms & figurative meaning": [
+      "Idioms",
+      "Multiple senses"
+    ],
+    "Synonyms & antonyms": [
+      "Contrast",
+      "Restatement"
+    ],
+    "Confusable words & sounds": [
+      "Multiple senses",
+      "Word formation"
+    ],
+    "Vocabulary in context": [
+      "Contrast",
+      "Collocation"
+    ],
+    "Evidence & inference": [
+      "Inference",
+      "Scope"
+    ],
+    "Passage comprehension & sequence": [
+      "Main idea",
+      "Sequencing"
+    ],
+    "Work, speed & time": [
+      "Travel",
+      "Work"
+    ],
+    "Percentages & profit": [
+      "Percentage change",
+      "Successive changes"
+    ],
+    "Ratios & weighted averages": [
+      "Ratio",
+      "Mixtures"
+    ],
+    "Powers, radicals & logarithms": [
+      "Powers",
+      "Logarithms"
+    ],
+    "Number systems & sequences": [
+      "Arithmetic series",
+      "Geometric series"
+    ],
+    "Polynomials & algebraic identities": [
+      "Equations",
+      "Powers"
+    ],
+    "Equations & optimization": [
+      "Equations",
+      "Estimation"
+    ],
+    "Plane geometry": [
+      "Triangles",
+      "Circles"
+    ],
+    "Solid geometry": [
+      "Solids",
+      "Similarity"
+    ],
+    "Sets & descriptive statistics": [
+      "Centre",
+      "Spread"
+    ],
+    "Counting arrangements": [
+      "Counting",
+      "Selection"
+    ],
+    "Elementary probability": [
+      "Conditioning",
+      "Complement"
+    ],
+    "Maps & directions": [
+      "Maps",
+      "Bars"
+    ],
+    "Functional graphs": [
+      "Line plots",
+      "3D plots"
+    ],
+    "Charts, tables & comparisons": [
+      "Bars",
+      "Tables"
+    ],
+    "Ordering & constraint puzzles": [
+      "Ordering",
+      "Conditions"
+    ],
+    "Assumptions & logical inference": [
+      "Quantifiers",
+      "Truth cases"
+    ],
+    "Word analogies": [
+      "Word pairs",
+      "Digits"
+    ],
+    "Letter & number patterns": [
+      "Letters",
+      "Differences"
+    ],
+    "Folding, rotation & reflection": [
+      "Folding and cutting",
+      "Mirroring"
+    ],
+    "Assembly & spatial visualization": [
+      "Assembly",
+      "Translation"
+    ]
+  }
+}

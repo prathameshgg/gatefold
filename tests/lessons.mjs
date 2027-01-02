@@ -54,6 +54,14 @@ try {
   await p.locator(".lesson-notes").waitFor();
   await fit();
   await shot("slide");
+  const notes = p.locator(".lesson-notes");
+  assert.deepEqual(await notes.locator("div > h3:visible").allTextContents(), [
+    "The idea",
+    "How to solve it",
+  ]);
+  await notes.getByText("Full topic notes").click();
+  await notes.locator("section").first().waitFor();
+  await fit();
   await click("Try PYQs");
   await p.locator("fieldset").waitFor();
   await fit();

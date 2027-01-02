@@ -10,6 +10,7 @@ import {
 import { dayMs } from "../src/review.ts";
 import type { Entry } from "../src/trends.ts";
 import type { Progress } from "../src/model.ts";
+import simple from "../src/content/slideNotes.json" with { type: "json" };
 import mapping from "../src/content/lessonRows.json" with { type: "json" };
 import {
   readingIds,
@@ -131,4 +132,22 @@ test("Subject and reading selections merge across devices", () => {
     mergeSettings({ priority: { value: begin + ":la", time: 2 } }, cloud),
     settings,
   );
+});
+
+test("Every slide topic has a short explanation and a solving step", () => {
+  const notes: typeof rows = simple;
+  for (const [subject, topics] of Object.entries(rows)) {
+    assert.deepEqual(
+      Object.keys(notes[subject]).sort(),
+      Object.keys(topics).sort(),
+    );
+    for (const [topic, parts] of Object.entries(notes[subject])) {
+      assert.equal(parts.length, 2, topic);
+      assert.ok(
+        parts.every((part) => part.trim().length > 15),
+        topic,
+      );
+      assert.ok(parts.join(" ").split(/\s+/).length <= 85, topic);
+    }
+  }
 });

@@ -10,6 +10,7 @@ import { begin, scheduleLessons, slidesFor } from "./lessonSchedule";
 import { dayMs, indiaDay } from "./review";
 import { subject, chapters, Rich, label, type Props } from "./common";
 import { subjects } from "./content";
+import slideNotes from "./content/slideNotes.json";
 import rows from "./content/lessonRows.json";
 import studies from "./content/gaStudy.json";
 import { entries } from "./examBank";
@@ -197,6 +198,7 @@ export function LessonPlan({
   );
 }
 const lookup = new Map(entries.map((e) => [e.q.id, e]));
+const simple: Record<string, Record<string, string[]>> = slideNotes;
 const mapping: Record<string, Record<string, string[]>> = rows;
 export function Lesson({ p, save, ids }: { ids: string } & Props) {
   const items = [...new Set(ids.split(","))].flatMap((id) => {
@@ -271,6 +273,7 @@ export function Lesson({ p, save, ids }: { ids: string } & Props) {
   const study = studies.find((s) => s.id === id);
   const result = attempts.get(id);
   const response = result ?? draft[id] ?? "";
+  const [idea, approach] = simple[subject.id][item.topic];
   const keys = mapping[subject.id][item.topic];
   const noteIndex = slides.findLastIndex((s, i) => i <= index && s.note);
   const related = slides.slice(noteIndex + 1).findIndex((s) => s.note);
@@ -326,22 +329,23 @@ export function Lesson({ p, save, ids }: { ids: string } & Props) {
           {note ? (
             <div className="lesson-notes">
               <h1>{item.topic}</h1>
-              {keys.map((key) => (
-                <div key={key}>
-                  <h3>{key}</h3>
-                  <Rich s={ch.rows.find((r) => r[0] === key)![1]} />
-                </div>
-              ))}
-              {subject.id === "dbms" &&
-                item.topic === "Keys & attribute closure" && (
-                  <div>
-                    <h3>Attribute closure</h3>Start with the proposed key.
-                    Whenever every attribute on the left of a dependency is
-                    present, add its right side. Repeat until nothing changes. A
-                    superkey reaches every attribute. Remove each member in turn
-                    and repeat to test minimality.
-                  </div>
-                )}
+              <div>
+                <h3>The idea</h3>
+                {idea}
+              </div>
+              <div>
+                <h3>How to solve it</h3>
+                {approach}
+              </div>
+              <details>
+                <summary>Full topic notes</summary>
+                {keys.map((key) => (
+                  <section key={key}>
+                    <h3>{key}</h3>
+                    <Rich s={ch.rows.find((r) => r[0] === key)![1]} />
+                  </section>
+                ))}
+              </details>
               <details>
                 <summary>Chapter rule, formula and worked example</summary>
                 <Rich s={ch.rule} />

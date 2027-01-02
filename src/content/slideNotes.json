@@ -1,0 +1,1084 @@
+{
+  "dbms": {
+    "ER mapping & notation": [
+      "An ER diagram shows things and how they connect.",
+      "For students taking many courses and courses having many students, make a separate table of student–course pairs."
+    ],
+    "Entities, attributes & participation": [
+      "An entity is one thing, like a student. An attribute describes it, like its name.",
+      "Ask two questions separately. Must every student join? How many courses can one join?"
+    ],
+    "Joins & cardinality": [
+      "A join pairs rows that match.",
+      "For each shared key, multiply its counts in both tables. Two rows matching three give six pairs. Add across keys."
+    ],
+    "SQL subqueries & quantifiers": [
+      "EXISTS asks whether the inner query finds even one row.",
+      "Try one outer row at a time. For “every”, look for a missing case. No missing case means it passes."
+    ],
+    "SQL grouping & aggregation": [
+      "GROUP BY puts rows with the same values together.",
+      "Apply WHERE first, form groups, then apply HAVING. COUNT(*) counts rows. COUNT(x) skips missing x values."
+    ],
+    "Relational algebra & division": [
+      "Division answers “who has every required item?”",
+      "List the required courses. Cross out any student missing even one. Extra courses are fine."
+    ],
+    "Relational calculus": [
+      "A calculus query describes what must be true for a row to appear.",
+      "Read ∃ as “at least one” and ∀ as “every”. Test the condition on one candidate row."
+    ],
+    "Selection, projection & duplicates": [
+      "Selection keeps rows. Projection keeps columns.",
+      "After dropping columns, check for identical rows. Set algebra merges them. SQL keeps them unless you use DISTINCT."
+    ],
+    "Foreign keys & referential integrity": [
+      "A foreign key points to a row in another table.",
+      "Before deleting a parent, find rows pointing to it. CASCADE deletes those rows too. RESTRICT can block the deletion."
+    ],
+    "Keys & attribute closure": [
+      "Closure means everything you can find from the given columns.",
+      "Start with A. If A → B and B → C, add B then C. If you reach all columns, you have a superkey. If removing any starting column breaks that, you have a candidate key."
+    ],
+    "Functional dependencies & covers": [
+      "X → Y means two rows agreeing on X must agree on Y.",
+      "To test whether a rule is needed, hide it. Start with its left side and see if the other rules still give its right side."
+    ],
+    "Lossless join & preservation": [
+      "A lossless split lets you join the pieces without inventing rows.",
+      "For two tables, check if shared columns determine either table. Separately, see if you can enforce all original rules using just the local rules."
+    ],
+    "Normal form tests": [
+      "A normal form limits which columns can determine others.",
+      "Find all candidate keys first. For each nontrivial X → A, BCNF needs X to determine everything. 3NF also allows A to belong to a candidate key."
+    ],
+    "File layout & access costs": [
+      "Disk reads usually bring in a whole block.",
+      "If records cannot split, round records per block down. Then divide the record count by that capacity and round up."
+    ],
+    "Index types & access paths": [
+      "An index helps you find the block containing a row.",
+      "Count index pages and data pages separately. Skip pages already in memory. Nearby keys may share a data page if stored in order."
+    ],
+    "B+ tree capacity & updates": [
+      "A B+ tree keeps data entries in leaves and uses internal keys as signposts.",
+      "An internal node with 4 keys has 5 child pointers. Budget space for both. When a leaf overflows, split it and copy a separator up."
+    ],
+    "ACID & anomalies": [
+      "A transaction should finish completely or leave no partial change.",
+      "Trace who wrote each value. Reading another transaction’s unfinished change is a dirty read."
+    ],
+    "Recoverability & cascading aborts": [
+      "If B reads A’s unfinished change and A fails, B may need to undo its work too.",
+      "For recovery, A must commit before B commits. To avoid this chain entirely, A must commit before B reads its change."
+    ],
+    "Locks, timestamps & deadlock": [
+      "A lock controls access. A timestamp gives transactions an age.",
+      "Draw an arrow from each waiting transaction to its blocker. A cycle of unavoidable waits means deadlock."
+    ],
+    "Serializability & schedule analysis": [
+      "A serial schedule runs one transaction at a time.",
+      "For conflict equivalence, draw arrows between transactions touching the same item in order, if either writes. A cycle rules out a serial order."
+    ]
+  },
+  "os": {
+    "Process creation & fork": [
+      "A successful fork creates a child. Both continue just after the call.",
+      "Draw two paths. The child gets 0 and the parent gets the child’s ID. Two forks reached by everyone turn one process into four."
+    ],
+    "Process states & system calls": [
+      "Ready means waiting for the CPU. Blocked means waiting for an event.",
+      "After I/O finishes, move the process to ready. A system call enters the kernel but may return to the same process."
+    ],
+    "Threads & shared resources": [
+      "Threads in one process share global data and heap memory.",
+      "Give each thread its own registers and stack. If both change a global counter, track one shared value."
+    ],
+    "Critical section protocols": [
+      "A critical section is a part of the code that uses shared data. Only one competing thread should enter at a time.",
+      "Check whether two can enter together, whether anyone can enter when free, and whether one can wait forever."
+    ],
+    "Races & interleavings": [
+      "A race means the result depends on who runs first.",
+      "Split each increment into read, add and write. If both read 5 before either writes, both may write 6."
+    ],
+    "Semaphores & coordination": [
+      "A semaphore tracks permits. A wait needs a permit and a signal gives one back.",
+      "Start with the given count. At zero, pause a waiting thread until another signals."
+    ],
+    "Safety & resource allocation": [
+      "A safe state has some order in which every process can finish.",
+      "For each process, subtract what it holds from its maximum need. Pick one whose remaining needs fit the available resources. Let it finish and return what it held. Repeat."
+    ],
+    "Deadlock conditions & prevention": [
+      "Deadlock means each stuck process needs something another stuck process holds.",
+      "Check for exclusive use, holding while waiting, no forced release and circular wait. A fixed lock order prevents cycles."
+    ],
+    "Scheduling policies & starvation": [
+      "A scheduling rule chooses the next ready process. Starvation means one keeps getting passed over.",
+      "For round robin, draw a queue. After each time slice, move the unfinished runner to the back."
+    ],
+    "SRTF scheduling": [
+      "Shortest remaining time first runs the ready job with the least work left.",
+      "At every arrival, subtract time already run. A 7 ms job after 5 ms has only 2 ms left, so it beats a new 3 ms job."
+    ],
+    "Scheduling timelines & metrics": [
+      "Draw one line showing who uses the CPU and when.",
+      "Turnaround = finish − arrival. For a single CPU burst, waiting = turnaround − running time. Response = first start − arrival."
+    ],
+    "Allocation policies": [
+      "Free memory may be split into several gaps.",
+      "First fit takes the first large enough gap. Best fit takes the smallest suitable gap. Update the gaps after each request."
+    ],
+    "Address translation": [
+      "An address tells you which region to use and how far inside it to go.",
+      "With paging, divide by page size. Look up the quotient as the page number. Keep the remainder as the offset."
+    ],
+    "Page replacement & locality": [
+      "When all frames are full, the system must choose a page to remove.",
+      "Trace one request per column. FIFO removes the earliest loaded page. LRU removes the one used least recently."
+    ],
+    "TLB & access costs": [
+      "The TLB remembers recent page translations.",
+      "List the cost of a hit and a miss separately. At 90% hits, average time is 0.9 × hit cost + 0.1 × full miss cost."
+    ],
+    "Page table organization": [
+      "A page table maps virtual pages to physical frames.",
+      "A 4 KiB page uses 12 offset bits. Split the remaining address bits across table levels. Count only allocated tables if asked about actual space."
+    ],
+    "Disk scheduling": [
+      "The disk head moves between requested tracks.",
+      "Write the visit order, then add absolute jumps. SCAN goes to the end before reversing. LOOK turns at the last request."
+    ],
+    "File allocation & inodes": [
+      "An inode stores pointers to a file’s blocks. An indirect pointer leads to another block of pointers.",
+      "Divide block size by pointer size. A 1024-byte block holds 256 four-byte pointers. Double indirection can reach 256² data blocks."
+    ]
+  },
+  "cn": {
+    "Protocol layers & overhead": [
+      "Each network layer may add its own header around the data.",
+      "Start with the useful bytes. Add headers once per packet at that layer. Efficiency = useful bytes ÷ total bytes sent."
+    ],
+    "Link utilization & windows": [
+      "A sending window limits how much can be sent before an acknowledgement arrives.",
+      "Draw when the first acknowledgement returns. Compare that time with how long it takes to send a full window to find idle time."
+    ],
+    "Transmission delay & throughput": [
+      "Transmission is the time to put bits on the link. Propagation is their travel time.",
+      "Divide bits by bits per second, then add distance ÷ signal speed. Convert bytes to bits first."
+    ],
+    "CRC calculation": [
+      "A CRC adds check bits so the receiver can detect many transmission errors.",
+      "For a generator of degree r, append r zeros and divide using XOR. Replace the zeros with the r-bit remainder."
+    ],
+    "Ethernet collisions & timing": [
+      "On shared Ethernet, a sender must still be transmitting when a far-end collision can reach it.",
+      "Compare frame bits ÷ link rate with twice the longest one-way propagation delay."
+    ],
+    "Channel access protocols": [
+      "A shared channel needs a rule for who transmits.",
+      "If each of n stations sends independently with probability p, exactly one must send and the rest must stay silent. The chance is n × p × (1 − p)^(n − 1)."
+    ],
+    "Ethernet forwarding": [
+      "A switch learns where devices are from the source address of each frame.",
+      "Update the source port first. Look up the destination. If unknown, send to other eligible ports in the same network segment."
+    ],
+    "Route updates & convergence": [
+      "A router can estimate a route using a neighbour’s advertised distance.",
+      "Add your link cost to each neighbour’s estimate. Take the smallest total. For simultaneous rounds use only the previous round’s values."
+    ],
+    "Routing protocols": [
+      "Distance-vector routers exchange distance estimates. Link-state routers build a network map.",
+      "For link state with nonnegative costs, settle the nearest unfinished node and update routes through it."
+    ],
+    "Longest prefix matching": [
+      "Several routes may match the same destination. The most specific one wins.",
+      "Compare the leading address bits. If both /16 and /24 match, use /24."
+    ],
+    "Address aggregation": [
+      "Aggregation replaces several address blocks with a larger prefix.",
+      "Write the first and last addresses in binary. Keep the common leading bits and check whether the result includes extra addresses."
+    ],
+    "Subnetting & allocation": [
+      "A subnet prefix fixes the first bits. The rest vary.",
+      "An IPv4 /26 leaves 6 bits, so it has 64 addresses. Allocate the largest subnet first on a valid block boundary."
+    ],
+    "NAT translation": [
+      "NAT changes addresses as packets cross a network boundary.",
+      "For port translation, write the private address and port beside their public pair. Reverse the mapping for replies."
+    ],
+    "IP fragmentation & offsets": [
+      "An oversized IPv4 packet can travel as smaller fragments.",
+      "Subtract the header from the size limit. Round nonfinal payloads down to multiples of 8 bytes. Offset = earlier payload bytes ÷ 8."
+    ],
+    "TCP congestion & flow control": [
+      "TCP limits sending to protect both the receiver and the network.",
+      "Take the smaller of the receiver and congestion windows. Subtract outstanding bytes to find how much more can go out."
+    ],
+    "TCP sequence numbers": [
+      "TCP numbers bytes. An ACK names the next byte expected in order.",
+      "100 data bytes starting at 500 give ACK 600 if nothing is missing. SYN and FIN each use one sequence number too."
+    ],
+    "TCP connection lifecycle": [
+      "TCP opens a connection by exchanging SYN, SYN+ACK and ACK.",
+      "Keep a separate sequence counter for each side. Closing one direction still lets data flow the other way."
+    ],
+    "Socket operations": [
+      "A socket is one end of a network conversation.",
+      "For TCP, the server binds, listens and accepts. The client connects. The server uses the new accepted socket for data."
+    ],
+    "DNS & request order": [
+      "DNS finds the address for a name.",
+      "Check the cache first. On a cold lookup, follow referrals from root to domain servers. Count only requests that actually happen."
+    ],
+    "HTTP connections & latency": [
+      "HTTP may reuse a connection or open a new one for each object.",
+      "Draw DNS, connection setup and requests in order. Add sequential waits. For parallel requests, count the longest overlapping wait."
+    ]
+  },
+  "coa": {
+    "Opcode & field encoding": [
+      "An instruction needs bits for the operation and for its operands.",
+      "Reserve the operand bits first. Choosing one of 32 registers takes 5 bits. Count the patterns left for operations."
+    ],
+    "Addressing & instruction execution": [
+      "An operand may be a value, a register or a memory location.",
+      "For base plus offset, add the offset to the base register. Then read memory at that address if the instruction needs the stored value."
+    ],
+    "Datapath & control signals": [
+      "The datapath moves and changes values. Control signals choose which parts are active.",
+      "Trace one instruction from input to output. Mark the source, the operation and the register that must save the result."
+    ],
+    "CPU time & instruction mix": [
+      "CPU time depends on how many instructions run, their average cycles and the clock rate.",
+      "Multiply each instruction type’s fraction by its cycles and add. Multiply by instruction count, then divide by cycles per second."
+    ],
+    "Stage timing & clock rate": [
+      "All stages in a synchronous pipeline share one clock.",
+      "Choose the slowest stage and add register overhead. Stages of 3, 5 and 4 ns with 1 ns overhead need a 6 ns clock."
+    ],
+    "Pipeline performance": [
+      "A pipeline overlaps different instructions.",
+      "For k stages and n instructions, start with k + n − 1 cycles if each stage takes one cycle. Add stalls, then multiply by clock time."
+    ],
+    "Branch hazards": [
+      "A branch can make the CPU fetch instructions from the wrong path.",
+      "Count wrong predictions and multiply by the cycles lost each time. Check which stage knows the branch outcome."
+    ],
+    "Data dependencies & forwarding": [
+      "An instruction may need a value the previous one has yet to produce.",
+      "Mark when the value becomes ready and when it is needed. Forwarding bypasses register writeback, but a late load can still cause a wait."
+    ],
+    "Structural conflicts": [
+      "Two stages can need the same hardware at once.",
+      "Draw cycles as columns. If a fetch and a data read share one memory port in the same column, one must wait."
+    ],
+    "DRAM refresh": [
+      "DRAM cells slowly lose charge, so the memory must refresh them.",
+      "Count refresh operations per interval and multiply by time blocked per operation. Divide by the interval for the busy fraction."
+    ],
+    "Memory banks & decoding": [
+      "Memory chips can add more addresses or more bits per address.",
+      "For 1K × 8 chips and a 4K × 16 target, use 2 chips across and 4 groups deep. That takes 8 chips."
+    ],
+    "Cache write policies": [
+      "Write-through updates lower memory on each write. Write-back waits until a changed block leaves the cache.",
+      "On a write miss, check separately whether the block is brought into the cache."
+    ],
+    "Associativity & conflicts": [
+      "A block can only use a slot in its assigned cache set.",
+      "Set number = block number mod number of sets. In a two-way set, a third distinct block needs a replacement if both slots are occupied."
+    ],
+    "Cache address fields & tags": [
+      "An address splits into tag, set index and position inside the block.",
+      "For byte addresses, a 64-byte block needs 6 offset bits. With 16 sets, use 4 index bits. The rest are tag bits."
+    ],
+    "Disk geometry & access": [
+      "A disk access can involve moving the head, waiting for rotation and transferring bytes.",
+      "At 6000 rpm one turn takes 10 ms. For a random position, average rotational wait is 5 ms. Add seek and transfer times."
+    ],
+    "Block transfer & refill": [
+      "A cache refill may need several bus transfers.",
+      "Divide block bytes by bytes per transfer and round up. If the first transfer takes longer, charge that cost once."
+    ],
+    "Miss rates & average access time": [
+      "A cache miss adds a delay to the normal lookup.",
+      "Average time = hit time + miss probability × extra miss delay. A 2 ns hit with 5% misses costing 40 ns extra averages 4 ns."
+    ],
+    "DMA & cycle stealing": [
+      "DMA lets a device transfer data without the CPU copying every word.",
+      "Count how many bus cycles DMA takes. For cycle stealing, check which of those cycles would otherwise be used by the CPU."
+    ],
+    "Interrupts & polling": [
+      "Polling means checking a device repeatedly. An interrupt lets the device call for attention.",
+      "For polling, count checks per second. For interrupts, count events per second. Multiply each by its CPU cost."
+    ]
+  },
+  "dl": {
+    "XOR, XNOR & parity": [
+      "Two-input XOR gives 1 when the bits differ. XNOR gives 1 when they match.",
+      "For several XOR inputs, count the ones. An odd count gives 1. Two copies of the same input cancel."
+    ],
+    "Boolean identities": [
+      "In Boolean algebra, + means OR and multiplication means AND.",
+      "Use A + AB = A. If A is 1 the result is already 1, and if A is 0 both terms vanish."
+    ],
+    "Truth tables & canonical forms": [
+      "Each truth-table row describes one input combination.",
+      "For a sum of minterms, take rows with output 1. Input 01 gives A′B. For a product of maxterms, use output-0 rows."
+    ],
+    "Algebraic reduction": [
+      "You can remove a variable if changing it cannot affect the result.",
+      "Factor common terms. AB + AB′ = A(B + B′) = A."
+    ],
+    "K-maps & prime implicants": [
+      "A K-map places combinations differing in one bit next to each other.",
+      "Group 1s in rectangles of size 1, 2, 4, 8 and so on. Edges wrap. Make each group as large as possible. Keep only bits that stay fixed. A cell covered by just one maximal group forces you to use that group."
+    ],
+    "Universal gates & equivalence": [
+      "NAND alone or NOR alone can build any Boolean function.",
+      "Tie a NAND gate’s inputs together to invert a bit. Use De Morgan’s law to move inversions across AND and OR."
+    ],
+    "Logic circuits & delay": [
+      "A gate takes time to respond to an input change.",
+      "Add delays along each possible input-to-output path. For the worst case, look for the longest path that can affect the output."
+    ],
+    "Encoders & decoders": [
+      "A decoder turns a binary address into a selected line. An encoder does the reverse.",
+      "Three input bits can select one of eight lines. If several inputs are active on an encoder, check the priority rule."
+    ],
+    "Multiplexer design": [
+      "A multiplexer sends one selected input to the output.",
+      "Two select bits choose among four inputs. Fix those bits at 00, 01, 10 and 11 and simplify the function for each case."
+    ],
+    "Latch & flip-flop transitions": [
+      "A latch can follow input while enabled. An edge-triggered flip-flop changes at a clock edge.",
+      "At each active edge, a D flip-flop copies D. A T flip-flop toggles if T is 1. Check reset first."
+    ],
+    "State sequences & encoding": [
+      "A state is the information a circuit remembers.",
+      "Write the current bits and input, then compute all next bits from the old ones. Five distinct states need at least three binary bits."
+    ],
+    "Counter design & timing": [
+      "A counter repeats a sequence of states.",
+      "Start from reset and trace until a state repeats. A cycle of ten states divides the clock frequency by ten for a once-per-cycle pulse."
+    ],
+    "Radix conversion": [
+      "In base b, each step left multiplies place value by b.",
+      "Binary 101.1 means 4 + 1 + ½ = 5.5. Group binary bits in fours to convert to hexadecimal."
+    ],
+    "Signed & fixed-point encoding": [
+      "In two’s complement, the highest bit has a negative weight.",
+      "Four-bit 1101 means −8 + 4 + 1 = −3. With two fractional bits, divide the signed integer by 4."
+    ],
+    "Signed arithmetic & overflow": [
+      "Signed overflow means the true result lies outside the available range.",
+      "When adding two’s complement values, equal signs giving the opposite sign indicate overflow. Four-bit 7 + 1 wraps to −8."
+    ],
+    "Exponent range & precision": [
+      "The exponent controls scale. The significant bits control precision.",
+      "Count the leading 1 in the precision. With 3 significant binary bits, the numbers from 1 up to 2 are 1.00, 1.01, 1.10 and 1.11 in binary. The gap is 0.25 in decimal."
+    ],
+    "Floating-point encoding & operations": [
+      "A normal binary floating-point value has a sign, a leading 1 with fraction bits and a power of two.",
+      "Remove the exponent bias. Before adding, align exponents. After adding, move the binary point back and round as specified."
+    ]
+  },
+  "c": {
+    "Bit operations & expressions": [
+      "Bitwise operators work on individual bits.",
+      "Write both numbers in binary. AND keeps a bit only when both have it. OR needs either. XOR needs exactly one. Use parentheses to check the order."
+    ],
+    "Loop invariants & growth": [
+      "A loop invariant is a fact that stays true at the same point in every iteration.",
+      "Write the first few values. If i doubles from 1, its values are 1, 2, 4, 8. Reaching n takes about log₂ n steps."
+    ],
+    "Branching & iteration traces": [
+      "A loop executes in a specific order, including the final failed test.",
+      "For a for-loop, trace the test, body and update. A continue jumps to the update. A break exits immediately."
+    ],
+    "Scope & storage duration": [
+      "Scope tells you where a name is visible. Storage duration tells you how long its value survives.",
+      "A static local keeps its value between calls. Give each ordinary automatic local a fresh box on each call."
+    ],
+    "Function calls & side effects": [
+      "C passes copies of argument values. A copied pointer can still change the original object.",
+      "Give each parameter its own box. If p points to x, changing *p changes x. Moving p to a different address changes only the local pointer."
+    ],
+    "Call trees & recursion depth": [
+      "Each recursive call pauses its caller until it returns.",
+      "Draw one node per call. Count all nodes for total calls, but only the longest active path for maximum stack depth."
+    ],
+    "Recursive return values": [
+      "A recursive call gives a value back to the call above it.",
+      "Find the base value first. If f(0) = 1 and f(n) = 2 × f(n−1), unwind to get f(1) = 2 and f(2) = 4."
+    ],
+    "Array addressing": [
+      "C stores each row of a two-dimensional array together.",
+      "For a matrix with 5 columns, a[2][3] is 2 × 5 + 3 = 13 elements from the start. Multiply by element size for bytes."
+    ],
+    "Array program traces": [
+      "Later loop iterations may read values changed earlier.",
+      "Draw the array with indices starting at 0. After each assignment, overwrite the cell before tracing the next iteration."
+    ],
+    "Pointer arithmetic": [
+      "Moving a pointer by one moves it by one element.",
+      "If an int takes 4 bytes, p + 3 moves 12 bytes within the array. Read *p++ as *(p++), which advances the pointer."
+    ],
+    "Aliasing & indirection": [
+      "Two pointers can refer to the same variable.",
+      "Draw arrows. If p and q both point to x, writing *p = 7 makes *q read 7. Changing p itself leaves q alone."
+    ],
+    "Input & output": [
+      "An input call may leave characters waiting for the next call.",
+      "Track the unread characters. After reading an integer, %c can read the leftover newline. A space before %c skips whitespace."
+    ],
+    "String storage & traversal": [
+      "A C string ends at the first zero byte.",
+      "For char s[] = \"cat\", strlen(s) is 3 and sizeof(s) is 4. Only the second count includes the terminator."
+    ],
+    "Structure layout & allocation": [
+      "A structure may contain extra bytes to align its members.",
+      "Given the alignment rules, place members in order. Round each start to the required boundary, then check for padding at the end."
+    ],
+    "Linked structure traces": [
+      "A linked node holds data and a pointer to another node.",
+      "Draw the arrows before each assignment. Save the next node before replacing a link, or you may lose the rest of the list."
+    ]
+  },
+  "ds": {
+    "Search & comparison bounds": [
+      "Binary search discards about half of a sorted range at a time.",
+      "Trace the larger remaining half for worst case. Count checks of the middle element separately from individual comparisons in the code."
+    ],
+    "Array representation & indexing": [
+      "An array stores elements at equal distances.",
+      "Subtract the first valid index before multiplying by element size. If indices start at 1, element 4 is three steps from the base."
+    ],
+    "Subarrays & traversal": [
+      "A subarray is one continuous stretch of an array.",
+      "Fix the left end and count possible right ends. For 3 elements the counts are 3 + 2 + 1 = 6 nonempty subarrays."
+    ],
+    "Stack operations & applications": [
+      "A stack removes the most recently added item first.",
+      "Push A then B and the next pop must give B. For postfix subtraction, the first value popped is the right operand."
+    ],
+    "Queue representation": [
+      "A queue removes the earliest remaining item first.",
+      "In a circular queue, advance an index with (i + 1) mod capacity. Check if the design leaves one slot empty to distinguish full from empty."
+    ],
+    "Stack and queue simulations": [
+      "Moving items through a stack reverses their order. A queue preserves it.",
+      "Label each stack top and queue front. Record the contents after each move. Count both the removal and the insertion if asked for operations."
+    ],
+    "List operations & links": [
+      "A linked list is a chain of nodes connected by pointers.",
+      "To insert X after A, first set X.next to A.next. Then set A.next to X."
+    ],
+    "List operation costs": [
+      "Finding a node and changing a link have different costs.",
+      "Inserting after a known node takes constant time. Finding that node from the head can take n steps."
+    ],
+    "Tree traversal & reconstruction": [
+      "Preorder visits the root first, inorder between subtrees and postorder last.",
+      "With distinct labels, take the preorder root and find it in inorder. Split there into left and right subtrees and repeat."
+    ],
+    "Tree shape & counting": [
+      "A binary tree has at most two children per node.",
+      "At depth d there are at most 2ᵈ nodes with the root at depth 0. Check whether height counts nodes or edges."
+    ],
+    "BST traversals & order": [
+      "In a binary search tree, smaller keys go left and larger keys go right.",
+      "Read left subtree, root, right subtree to list keys in order. Check the given rule for equal keys."
+    ],
+    "BST insertion & height": [
+      "Insertion order decides the shape of an ordinary binary search tree.",
+      "Insert one key at a time into the first empty position along its search path. Sorted distinct keys make a chain."
+    ],
+    "BST search & queries": [
+      "Each search step narrows the allowed range of the next key.",
+      "Going right from 10 then left from 20 means all later keys on that path must lie between 10 and 20 for distinct keys."
+    ],
+    "Heap construction & updates": [
+      "A heap keeps the highest-priority value at the root.",
+      "Insert at the end and move up. When removing the root, replace it with the last value and move down. To build a heap, repair parents from the bottom up."
+    ],
+    "Heap properties & bounds": [
+      "In a max-heap each parent is at least as large as its children. Siblings can be in either order.",
+      "For zero-based index i, the children are 2i + 1 and 2i + 2. The second largest value must be among the root’s children."
+    ],
+    "Graph representation & traversal": [
+      "An adjacency list records neighbours. A matrix records whether each pair is connected.",
+      "For breadth-first search, use a queue. For depth-first search, follow one path before backing up. Follow any stated neighbour order."
+    ]
+  },
+  "daa": {
+    "Loop cost & summation": [
+      "Count how often the innermost work actually runs.",
+      "If the inner loop runs i times for i from 1 to n, add 1 + 2 + … + n = n(n + 1)/2. The growth is quadratic."
+    ],
+    "Asymptotic growth & bounds": [
+      "Growth describes how work changes as input size gets large.",
+      "Keep the fastest growing term. 3n² + 5n grows like n². O gives an upper bound, Ω a lower bound and Θ a tight bound."
+    ],
+    "Binary search variants": [
+      "Binary search can find a boundary, such as the first value at least x.",
+      "If the middle value qualifies, save it and keep searching left. Otherwise search right. Check the final index."
+    ],
+    "Selection & comparison bounds": [
+      "Selecting one rank can take less work than sorting everything.",
+      "To find a maximum among n values, each comparison can eliminate one candidate. That takes n − 1 comparisons."
+    ],
+    "Quicksort & pivot selection": [
+      "Quicksort splits values around a pivot and sorts the parts.",
+      "Write both part sizes. Repeated equal splits give about log₂ n levels. Repeatedly picking the smallest distinct value leaves n − 1 items."
+    ],
+    "Sorting costs & merge sort": [
+      "Merge sort splits the input in half and combines sorted halves.",
+      "At each level, merging touches about n items. There are about log₂ n levels. Merging two nonempty lists takes at most their combined length minus one comparisons."
+    ],
+    "Probing & insertion order": [
+      "When a hash slot is taken, probing tries other slots in a fixed order.",
+      "For linear probing in a table of size 7, start at slot 5 and try 5, 6, 0, 1 and so on. Update the table after each insertion."
+    ],
+    "Hash distribution & chaining": [
+      "Chaining stores colliding keys together in a bucket.",
+      "With 20 keys and 5 buckets, the average chain length is 4. A particular bucket may still be empty."
+    ],
+    "Master theorem & recursion trees": [
+      "A recursion tree shows how work spreads across smaller calls.",
+      "For T(n) = 2T(n/2) + n, each level costs n. About log₂ n levels give Θ(n log n). Compare level costs before using this shortcut."
+    ],
+    "Recurrence transformations": [
+      "A change of variable can turn an unusual recurrence into a familiar one.",
+      "If the input keeps becoming √n, set n = 2ᵐ. Taking a square root now halves m. Convert back to n at the end."
+    ],
+    "Huffman coding & merging": [
+      "Huffman coding gives frequent symbols shorter codes where possible.",
+      "Repeatedly merge the two smallest weights and put their sum back. Adding all merge costs gives the weighted path length."
+    ],
+    "Greedy choice & classification": [
+      "A greedy algorithm makes one local choice at a time.",
+      "Ask whether you can replace part of an optimal solution with that choice without losing anything. For maximum nonoverlapping meetings, pick the earliest finish."
+    ],
+    "Matrix chain multiplication": [
+      "The order of matrix multiplication changes the work but preserves the product.",
+      "Multiplying a × b by b × c costs abc scalar multiplications and leaves an a × c matrix. Try each final split and add both earlier costs."
+    ],
+    "Dynamic programming states": [
+      "Dynamic programming saves answers to smaller problems so you can reuse them.",
+      "Define one table cell in words. For 0/1 knapsack, use the first i items and capacity w. Compare skipping the item with taking it once if it fits."
+    ],
+    "DFS & edge classification": [
+      "Depth-first search follows one path until it must turn back.",
+      "Record entry and exit times. In a directed graph, an edge to a still-active ancestor is a back edge and gives a cycle."
+    ],
+    "BFS order & distances": [
+      "Breadth-first search visits vertices in layers of increasing distance.",
+      "Start at distance 0. Put unseen neighbours in a queue and mark them when added. Their distance is one more than their parent’s."
+    ],
+    "Graph representation & traversal properties": [
+      "A graph search checks vertices and their connections.",
+      "With adjacency lists, a full traversal takes Θ(V + E). With a matrix, scanning one row per vertex takes Θ(V²)."
+    ],
+    "MST weight changes": [
+      "Changing an edge weight can change the cheapest spanning tree.",
+      "For a cheaper edge outside the tree, add it temporarily. Find the heaviest edge on the new cycle and compare their weights."
+    ],
+    "MST counting & bounds": [
+      "Every spanning tree on n vertices uses n − 1 edges.",
+      "For equal weights, consider which tied edges can replace each other while keeping all vertices connected and avoiding cycles."
+    ],
+    "Cut, cycle & edge selection": [
+      "A cut divides vertices into two groups. A spanning tree must cross it.",
+      "A uniquely cheapest crossing edge is required in every minimum spanning tree. A uniquely heaviest edge on a cycle is excluded."
+    ],
+    "Shortest path algorithms": [
+      "The shortest known distance improves if going through a neighbour costs less.",
+      "Use BFS for equal positive weights, Dijkstra for nonnegative weights and Bellman–Ford when negative edges are possible. Check for relevant negative cycles."
+    ],
+    "Path constraints & transformations": [
+      "Sometimes the best route depends on more than the current vertex.",
+      "For a limit of k edges, track the vertex and the number of edges used. Compute each layer from the previous one. Take the best answer across layers 0 through k."
+    ]
+  },
+  "toc": {
+    "Expressions from automata & grammars": [
+      "A regular expression lists paths from the start to an accepting state.",
+      "Join consecutive labels, use alternatives for different paths and put a star on loops. A loop labelled a followed by b gives a*b."
+    ],
+    "Regular expression languages": [
+      "A star allows zero or more copies of the part just before it.",
+      "Test the empty string first. In ab* only b repeats, so a is allowed. In (ab)* the whole pair repeats, so the empty string is allowed."
+    ],
+    "NFA paths & subset construction": [
+      "An NFA can follow several paths. One accepting path is enough.",
+      "Keep a set of all possible states. Include free ε moves at the start and after each symbol. Each set can become one DFA state."
+    ],
+    "Automaton design & tracing": [
+      "A state remembers just enough about the input seen so far.",
+      "For an even number of ones, use even and odd states. Start even, switch on 1 and stay on 0."
+    ],
+    "State equivalence & bounds": [
+      "Two states are different if some common ending makes only one of them accept.",
+      "Try the empty ending first, then short strings. For a lower bound, find prefixes you can separate in pairs this way."
+    ],
+    "Minimal DFA construction": [
+      "A minimal DFA keeps only reachable states with distinct future behaviour.",
+      "Separate accepting and rejecting states. Split a group if the same symbol takes members to different groups. Repeat until nothing splits."
+    ],
+    "Closure of regular languages": [
+      "A language class is closed under an operation if the result always stays in that class.",
+      "For two regular languages, track both machines as a pair. Accept if both accept for intersection, or if either accepts for union."
+    ],
+    "Regularity tests & witnesses": [
+      "A regular language needs only a fixed amount of memory.",
+      "To show aⁿbⁿ needs more, compare prefixes a² and a³. The ending b² separates them. Repeat this argument for arbitrarily many counts."
+    ],
+    "Parse trees & ambiguity": [
+      "A parse tree shows how grammar rules build a string. Two different trees for the same string prove ambiguity.",
+      "Try a short expression like a + b × c. Check if both groupings are allowed. Changing only the order of expanding branches gives the same tree."
+    ],
+    "Grammar transformations": [
+      "A grammar rewrite should preserve the strings you can generate.",
+      "For A → Aa or b, start with b and append any number of a symbols. You can rewrite this as A → bR and R → aR or ε."
+    ],
+    "Languages generated by CFGs": [
+      "A grammar generates a string by replacing variables until only terminals remain.",
+      "Expand S → aSb or ε a few times. You get ε, ab, aabb. Each step adds one a and one b in matching order."
+    ],
+    "PDA design & acceptance": [
+      "A pushdown automaton has a stack that remembers items in reverse order.",
+      "For aⁿbⁿ, push once per a and pop once per b. Reject an extra b or a later a. Check the stated acceptance rule after all input."
+    ],
+    "CFL closure properties": [
+      "Context-free languages stay context-free under union, concatenation and repetition.",
+      "Intersection with a regular language is also safe. Intersection of two arbitrary context-free languages can leave the class."
+    ],
+    "CFL classification": [
+      "One stack can match nested counts or reverse a sequence.",
+      "Try a grammar or stack for a positive proof. For a negative proof, look for a way to isolate a known difficult pattern such as aⁿbⁿcⁿ."
+    ],
+    "Pumping arguments": [
+      "The pumping lemma says a sufficiently long accepted string must have repeatable parts.",
+      "To disprove regularity, choose a string after the pumping length is given. Handle every allowed split and find a repeat count that breaks membership."
+    ],
+    "Recognizability & closure": [
+      "A recognizer must accept members but can run forever on other inputs.",
+      "If you have recognizers for a language and its complement, alternate their steps. One must accept, so you can always decide."
+    ],
+    "Computability & descriptions": [
+      "A program has a finite description even when it runs forever.",
+      "List finite program strings by length. There are countably many programs but uncountably many languages, so some languages have no recognizer."
+    ],
+    "Reductions & semantic properties": [
+      "A reduction shows how a solver for one problem would solve another.",
+      "To show B is undecidable, start with a known undecidable A. Convert A inputs into B inputs and check that yes and no answers are preserved."
+    ],
+    "Decidability by problem class": [
+      "A decision procedure must stop with the right answer on every input.",
+      "For a finite automaton, emptiness is a reachability check. For an arbitrary program, asking whether it ever halts on a given input is undecidable."
+    ]
+  },
+  "cd": {
+    "Tokenization & identifier rules": [
+      "The lexer groups characters into tokens such as names, numbers and operators.",
+      "Read the longest valid token first. For x>=10, count x, >= and 10. Use rule priority to break equal-length ties."
+    ],
+    "Compiler phases & diagnostics": [
+      "Each compiler phase checks a different part of a program.",
+      "An illegal character suggests a lexical error. Missing grammar structure suggests syntax. An undeclared name or incompatible type usually fails semantic checks."
+    ],
+    "Precedence & grammar ambiguity": [
+      "Precedence decides which operator binds first. Associativity breaks ties.",
+      "For a − b − c, left association gives (a − b) − c. Check whether the grammar also allows a − (b − c)."
+    ],
+    "FIRST, FOLLOW & nullability": [
+      "FIRST tells what can begin a string. FOLLOW tells what can appear just after a variable.",
+      "For AB, put FIRST(A) except ε into FIRST(AB). If A can vanish, include FIRST(B) too. Add ε only if both can vanish."
+    ],
+    "LL parsing tables & grammar repair": [
+      "An LL parser uses the next input symbol to choose a grammar rule.",
+      "Put each rule under the symbols that can start its result. If the result can be empty, use FOLLOW as well. Two rules in one cell mean a conflict."
+    ],
+    "LR items & conflicts": [
+      "The dot in an LR item separates what has been read from what remains.",
+      "A terminal after the dot suggests shifting. A dot at the end suggests reduction. Check whether both actions use the same input symbol in that state."
+    ],
+    "Reductions & parser classes": [
+      "A reduction replaces the right side of a rule on the stack with its left side.",
+      "For SLR, check FOLLOW before reducing. LR(1) uses the item’s own lookahead. LALR merges states with the same LR(0) core."
+    ],
+    "Attribute dependencies": [
+      "An attribute stores information such as a value or a type at a grammar node.",
+      "Draw an arrow from each needed value to the value it computes. Compute prerequisites first. A cycle blocks a simple evaluation order."
+    ],
+    "Translation actions": [
+      "A translation action runs when parsing reaches its position in the rule.",
+      "Write each print action exactly where it occurs. An action after both operands can produce postfix output."
+    ],
+    "Static & dynamic scope": [
+      "Static scope looks at the enclosing code. Dynamic scope follows the active callers.",
+      "For each variable use, trace outward through definitions for static scope or back through calls for dynamic scope."
+    ],
+    "Activation records": [
+      "An activation record holds the information for one unfinished function call.",
+      "Push a new record on every call, including recursion. Pop it on return. Count the maximum number alive together."
+    ],
+    "SSA & renaming": [
+      "In SSA each version of a variable gets assigned only once.",
+      "Rename repeated assignments x₁, x₂ and so on. Where paths meet, a φ operation selects the version from the path taken."
+    ],
+    "Intermediate representations": [
+      "Intermediate code breaks expressions into simpler operations.",
+      "For a + b × c, first write t = b × c. Then write u = a + t. Count instructions or temporary names as requested."
+    ],
+    "Basic blocks & flow graphs": [
+      "A basic block is a straight run of instructions entered at the start.",
+      "Mark the first instruction, every jump target and the instruction after each jump. Start a block at each mark and draw possible next blocks."
+    ],
+    "Expression reuse & elimination": [
+      "An earlier calculation can be reused if its inputs still have the same values.",
+      "Between two uses of a + b, look for assignments to a or b, including indirect writes. If either changes, recompute."
+    ],
+    "Register allocation & evaluation": [
+      "Two values needed at the same time may need different registers.",
+      "Mark where each value is still needed. Connect interfering values and assign different colours to connected ones. Each colour represents a register."
+    ],
+    "Live variable analysis": [
+      "A variable is live if some future path uses its current value before replacing it.",
+      "Work backwards. Remove the variable written by the instruction, then add the variables it reads. At a branch combine the needs of both paths."
+    ]
+  },
+  "dm": {
+    "Truth tables & equivalence": [
+      "Two statements are equivalent if they always give the same truth value.",
+      "For two inputs, test all four pairs. One different output disproves equivalence."
+    ],
+    "Implication & inference": [
+      "P → Q rules out just one case, P true and Q false.",
+      "If Q is false, P must be false. If Q is true, you still cannot tell whether P is true."
+    ],
+    "Quantifier translation & negation": [
+      "Negating a statement swaps “every” with “there exists” and negates what follows.",
+      "The opposite of “every student solved a problem” is “some student solved no problems”."
+    ],
+    "Models, validity & witnesses": [
+      "A valid claim holds in every allowed setting.",
+      "To disprove it, try a small example where all assumptions hold but the conclusion fails. Check whether the domain can be empty."
+    ],
+    "Sets & cardinality": [
+      "Cardinality is the number of distinct elements.",
+      "In {1, {1}}, the number and the set are separate elements. A set with n elements has 2ⁿ subsets because each element is in or out."
+    ],
+    "Functions & composition": [
+      "A function gives one output per input. One-to-one means no shared outputs. Onto means every target is reached.",
+      "For g(f(x)), apply f first. Draw arrows to spot repeated outputs or unused targets."
+    ],
+    "Relation properties & counting": [
+      "A relation is a set of ordered pairs.",
+      "For n elements there are n² possible pairs. Reflexivity requires all diagonal pairs. Symmetry pairs each arrow with its reverse. Transitivity requires shortcuts along two-step paths."
+    ],
+    "Order, comparability & extensions": [
+      "A partial order may leave two items incomparable.",
+      "Draw smaller items below larger ones. To list a valid total order, repeatedly choose an item with no smaller remaining item."
+    ],
+    "Lattice properties": [
+      "In a lattice, every pair has a unique best common lower bound and upper bound.",
+      "Find all common lower bounds and look for one above all the rest. Reverse the test for upper bounds. Check incomparable pairs first."
+    ],
+    "Group structure & subgroups": [
+      "A group needs closure, associativity, an identity and inverses.",
+      "Find the identity first. For a finite group, a subgroup’s size must divide the group’s size. For a group of 12, size 5 is impossible."
+    ],
+    "Binary operations": [
+      "A binary operation takes two elements and returns one in the same set.",
+      "Check the result stays in the set. Swapping inputs tests commutativity. Changing brackets tests associativity."
+    ],
+    "Planar graphs & faces": [
+      "A planar graph can be drawn without edge crossings.",
+      "For a connected planar drawing, vertices − edges + faces = 2. Include the outside face. Count each edge twice when adding face boundary lengths."
+    ],
+    "Degree sequences & bounds": [
+      "The degree of a vertex counts incident edge ends.",
+      "Add all degrees. In an undirected graph the total equals twice the edge count. An odd sum is impossible. An even sum alone proves little."
+    ],
+    "Graph structure & matrices": [
+      "An adjacency matrix records which vertices are connected.",
+      "Entry (i,j) of A² counts two-step walks from i to j. For graph matching, compare degree lists first, then check actual connections."
+    ],
+    "BFS & DFS properties": [
+      "BFS explores by distance. DFS explores a branch before returning.",
+      "In an undirected BFS tree, edges join the same or neighbouring levels. In an undirected DFS tree, a non-tree edge connects ancestor and descendant."
+    ],
+    "Trees, paths & connectivity": [
+      "A tree is connected and has no cycles.",
+      "A tree with n vertices has n − 1 edges and exactly one simple path between any pair. Removing any edge disconnects it."
+    ],
+    "Matching, covers & bipartition": [
+      "A matching uses edges with no shared endpoint. A vertex cover touches every edge.",
+      "Try splitting vertices into two groups so every edge crosses. In a bipartite graph, maximum matching size equals minimum vertex cover size."
+    ],
+    "Graph coloring": [
+      "Adjacent vertices must get different colours.",
+      "A triangle forces at least three colours. To prove three are enough, show a valid colouring of the whole graph."
+    ],
+    "Counting arrangements": [
+      "Ask whether order matters and whether repetition is allowed.",
+      "Picking two from five gives 10 unordered pairs. Assigning first and second places gives 5 × 4 = 20 outcomes."
+    ],
+    "Constrained counting": [
+      "Restrictions are often easier to count by removing forbidden cases.",
+      "For arrangements with at least one red item, count all arrangements and subtract those with no red items. Add back overlaps if subtracting several groups."
+    ],
+    "Recurrence modeling": [
+      "A recurrence counts a large problem using smaller versions of the same problem.",
+      "For steps of size 1 or 2, group paths by the final step. The count is f(n−1) + f(n−2), with f(0) = f(1) = 1."
+    ],
+    "Solving recurrences": [
+      "For a linear recurrence with constant coefficients, try a solution of the form rⁿ for the homogeneous part.",
+      "For f(n) = 3f(n−1) − 2f(n−2), solve r² − 3r + 2 = 0. Roots 1 and 2 give A + B·2ⁿ. Use starting values to find A and B."
+    ],
+    "Generating function coefficients": [
+      "In a generating function, the power records the total and its coefficient counts ways.",
+      "For two choices of 0 or 1, expand (1 + x)² = 1 + 2x + x². The 2 means two ways to total 1."
+    ]
+  },
+  "la": {
+    "Matrix powers & trace": [
+      "The trace is the sum of diagonal entries. A matrix power means repeated matrix multiplication.",
+      "For a triangular matrix, raise the diagonal entries to the required power and add them to get the trace of that power."
+    ],
+    "Rank & null spaces": [
+      "Rank counts independent columns. Nullity counts free directions that map to zero.",
+      "Row-reduce and count pivots. If a matrix has 5 columns and 3 pivots, its nullity is 5 − 3 = 2."
+    ],
+    "Determinant properties": [
+      "A determinant tells whether a square matrix is invertible. Zero means it is singular.",
+      "Reduce to triangular form and multiply the diagonal. Row swaps flip the sign. Adding a multiple of another row preserves the determinant."
+    ],
+    "Consistency & solution count": [
+      "A system is consistent if it has at least one solution.",
+      "Reduce the augmented matrix. A row saying 0 = 5 means no solution. Otherwise free variables give infinitely many real solutions. No free variable gives one."
+    ],
+    "Spectrum from matrix structure": [
+      "Eigenvalues describe how a matrix stretches certain directions.",
+      "For triangular matrices, read the diagonal. If Av = λv, then A²v = λ²v and (A + 3I)v = (λ + 3)v."
+    ],
+    "Characteristic equations": [
+      "Eigenvalues are the values of λ that make A − λI singular.",
+      "For a 2 × 2 matrix, solve λ² − trace(A)λ + det(A) = 0. The roots should add to the trace and multiply to the determinant."
+    ],
+    "Eigenpairs & eigenspaces": [
+      "An eigenvector is a nonzero vector satisfying Av = λv.",
+      "For each eigenvalue, solve (A − λI)v = 0. Count free variables to find how many independent eigenvectors it gives."
+    ],
+    "Triangular factors": [
+      "LU splits a matrix into a lower and an upper triangular matrix.",
+      "For Ax = b with A = LU, solve Ly = b from the top down, then Ux = y from the bottom up. Apply row swaps to b if needed."
+    ]
+  },
+  "calc": {
+    "Power & exponential limits": [
+      "A limit with both a changing base and exponent is often easier after taking logs.",
+      "For y = (1 + x)ⁿ, take logs to get ln y = n ln(1 + x). As x approaches 0, ln(1 + x) behaves like x. Find the limit of ln y, then raise e to that result."
+    ],
+    "Algebraic & trigonometric limits": [
+      "Getting 0/0 by substitution means the expression needs more work.",
+      "Factor or multiply by the conjugate. Near zero in radians, sin x divided by x tends to 1. For sin(3x)/x the limit is 3."
+    ],
+    "Continuity tests": [
+      "Continuity means the graph reaches the same value from both sides and includes that point.",
+      "At a join, compute the left limit, right limit and actual value separately. All three must match."
+    ],
+    "Derivative rules & joins": [
+      "A derivative gives the local slope. At a corner the two sides can disagree.",
+      "Check continuity first. Then compare left and right slopes. For |x| at zero, the slopes are −1 and 1, so there is no derivative."
+    ],
+    "Extrema & monotonicity": [
+      "A positive derivative means the function rises on that interval. A negative one means it falls.",
+      "For a continuous function on a closed interval, compare values at both endpoints, interior zero derivatives and points where the derivative fails to exist."
+    ],
+    "Rolle & mean value theorems": [
+      "The mean value theorem says some interior slope equals the average slope over the interval.",
+      "Check continuity on the closed interval and differentiability inside. Solve f′(c) = (f(b) − f(a))/(b − a). Equal endpoint values give Rolle’s theorem."
+    ],
+    "Symmetry & interval splitting": [
+      "On a symmetric interval, opposite sides of an odd function cancel. For an even function they match.",
+      "Check f(−x). For an integrable even function on [−a,a], double the integral from 0 to a. Split absolute values where the inside changes sign."
+    ],
+    "Integration techniques": [
+      "Integration adds signed area. A moving upper limit changes how much area is included.",
+      "If F(x) is the integral of continuous f from 0 to x, its slope is f(x). For (x − 1)(x − 2), the slope is positive before 1, negative between 1 and 2, then positive again. Compare F at the endpoints and at 1 and 2 if they lie in the interval."
+    ]
+  },
+  "ps": {
+    "Sampling & dice": [
+      "List outcomes so that each one is equally likely before counting them.",
+      "Two fair independent dice give 36 ordered pairs. A sum of 3 comes from (1,2) and (2,1), so its chance is 2/36."
+    ],
+    "Combinatorial probability": [
+      "When all selections are equally likely, divide favourable selections by all selections.",
+      "For two cards drawn together, count unordered pairs in both parts. Without replacement, there is one fewer card after the first draw."
+    ],
+    "Independence & event bounds": [
+      "Independent events satisfy P(A and B) = P(A) × P(B). Disjoint events never happen together.",
+      "Find the overlap by adding the two probabilities and subtracting their union. It cannot exceed the smaller probability."
+    ],
+    "Conditioning & sample spaces": [
+      "A condition narrows the possible outcomes.",
+      "Given a fair die shows an even number, keep only 2, 4 and 6. The chance of a 6 becomes 1/3."
+    ],
+    "Total probability & Bayes": [
+      "Bayes’ rule works backwards from an observation to a possible cause.",
+      "Draw a branch for each cause. Multiply along each path to the observation. Divide the chosen path’s probability by the sum of all paths to that observation."
+    ],
+    "Distribution functions & expectation": [
+      "The cumulative distribution F(x) gives the chance of getting at most x.",
+      "For a discrete average, multiply each value by its probability and add. A 20% chance of 10 and 80% chance of 0 gives 2."
+    ],
+    "Mean, variance & covariance": [
+      "The mean is the average. Variance measures spread. Covariance describes how two values move together.",
+      "Variance = average of squares − square of average. Adding 5 to every value keeps variance unchanged. Doubling values makes it four times as large."
+    ],
+    "Discrete probability distributions": [
+      "A binomial count comes from a fixed number of independent trials with the same success chance.",
+      "For exactly k successes, choose their positions and multiply by the probability of that pattern. For Poisson counts, scale the mean to the requested time."
+    ],
+    "Densities & uniform intervals": [
+      "Probability is area under a density curve.",
+      "For a continuous uniform value from 2 to 10, the chance of landing between 3 and 5 is the length ratio 2/8."
+    ],
+    "Normal & exponential models": [
+      "A normal distribution is bell-shaped. An exponential model describes a waiting time with no memory.",
+      "For a normal value, subtract the mean and divide by the standard deviation. For exponential waiting, time already spent does not change the chance of waiting another t minutes."
+    ]
+  },
+  "ga": {
+    "Articles & prepositions": [
+      "Use “a” or “an” for one unspecified thing and “the” for a particular one.",
+      "Listen to the next sound. Say “an hour” and “a university”. For prepositions, read the whole phrase, such as “interested in” or “depend on”."
+    ],
+    "Tenses & conditionals": [
+      "Verb tense places an action in time. A conditional links a situation to its result.",
+      "For an unreal past, use “If I had left earlier, I would have arrived on time.” Mark which action happened first."
+    ],
+    "Agreement & sentence structure": [
+      "The verb must agree with the main subject.",
+      "Remove the words between them. In “The box of pencils is here”, the subject is box, so use “is”."
+    ],
+    "Modifiers & comparisons": [
+      "A describing phrase should clearly point to the word it describes.",
+      "In “Walking home, I saw a dog”, I was walking. Check who actually performs the action. Compare similar things, such as one city’s population with another’s."
+    ],
+    "Idioms & figurative meaning": [
+      "An idiom has a meaning you may miss by reading each word literally.",
+      "“Break the ice” means to help people feel comfortable. Replace the phrase with each option and see which fits the situation."
+    ],
+    "Synonyms & antonyms": [
+      "Synonyms have similar meanings. Antonyms have opposite meanings.",
+      "First decide if the question asks for the same or the opposite. Then check the strength of the word. “Annoyed” is milder than “furious”."
+    ],
+    "Confusable words & sounds": [
+      "Similar sounding words can play different roles.",
+      "Try a simple replacement. In “Rain can affect traffic”, affect means change. In “The effect was clear”, effect means result."
+    ],
+    "Vocabulary in context": [
+      "A word’s meaning depends on the sentence around it.",
+      "Cover the options. Predict a word from nearby clues. “Although” signals a contrast and “therefore” signals a result."
+    ],
+    "Evidence & inference": [
+      "An inference is a conclusion supported by what the passage says.",
+      "Find a line that supports each option. If the passage says “some”, an answer claiming “all” needs extra evidence."
+    ],
+    "Passage comprehension & sequence": [
+      "A paragraph usually introduces an idea before referring back to it.",
+      "Look for the first mention of a person or idea. Put “this result” after the result it refers to. Check that the final order tells one connected story."
+    ],
+    "Work, speed & time": [
+      "Work and travel problems both use amount = rate × time.",
+      "If A finishes a task in 3 hours and B in 6, together they do 1/3 + 1/6 = 1/2 per hour. The task takes 2 hours."
+    ],
+    "Percentages & profit": [
+      "A percentage is measured against a starting amount.",
+      "Start with 100. A 20% rise gives 120. A 20% fall from there gives 96. For profit percentage, use cost price as the base."
+    ],
+    "Ratios & weighted averages": [
+      "Ratios describe shares. A weighted average gives larger groups more influence.",
+      "For a 2 to 3 split of 50, each part is 50/5 = 10. The shares are 20 and 30."
+    ],
+    "Powers, radicals & logarithms": [
+      "A logarithm asks which power gives the target number.",
+      "Since 2³ = 8, log₂ 8 = 3. Rewrite numbers with the same base before comparing powers. The principal square root of 9 is 3."
+    ],
+    "Number systems & sequences": [
+      "A sequence may add a fixed amount or multiply by a fixed factor.",
+      "Test differences first, then ratios where possible. For 3, 6, 12, 24 the ratio is 2. Check the pattern across all terms."
+    ],
+    "Polynomials & algebraic identities": [
+      "Factoring turns one expression into smaller pieces.",
+      "Use x² − y² = (x − y)(x + y). For 51² − 49², multiply 2 by 100 to get 200."
+    ],
+    "Equations & optimization": [
+      "An equation turns a sentence into a condition on an unknown.",
+      "Name the unknown and write any limits on it. For a rectangle with sides adding to 10, area x(10 − x) = 25 − (x − 5)² is largest at x = 5."
+    ],
+    "Plane geometry": [
+      "Similar shapes have matching angles and proportional side lengths.",
+      "If every length doubles, perimeter doubles and area becomes four times as large. Mark matching sides before setting up ratios."
+    ],
+    "Solid geometry": [
+      "Volume counts space inside a solid. Surface area counts the exposed outside.",
+      "Doubling every length multiplies volume by 8 and surface area by 4. When joining blocks, remove both touching faces from exposed area."
+    ],
+    "Sets & descriptive statistics": [
+      "Count shared members only once when combining groups.",
+      "For groups of 12 and 9 with 4 shared people, the total is 17. For the median of a data set, sort it and find the middle value or average the middle pair."
+    ],
+    "Counting arrangements": [
+      "Order matters for arrangements but usually does not matter for a team.",
+      "Three different people can stand in 3 × 2 × 1 = 6 orders. If two must stay together, treat them as a block and count both orders inside it."
+    ],
+    "Elementary probability": [
+      "“At least one” often becomes easier if you first find the chance of none.",
+      "For two independent fair coin tosses, no heads has probability 1/4. At least one head has probability 1 − 1/4 = 3/4."
+    ],
+    "Maps & directions": [
+      "Track position and facing direction separately.",
+      "Use east as positive x and north as positive y. Moving 3 east then 4 north covers 7 units but leaves you 5 units from the start."
+    ],
+    "Functional graphs": [
+      "A graph shows how the output changes as the input moves along the horizontal axis.",
+      "Check the axes and scale first. A rising line has positive slope even if it lies below zero. A horizontal line means no change."
+    ],
+    "Charts, tables & comparisons": [
+      "A chart may show counts, percentages or rates. Check the units before comparing.",
+      "A 25% slice of 80 is 20. A 20% slice of 150 is 30. Convert shares to actual amounts when totals differ."
+    ],
+    "Ordering & constraint puzzles": [
+      "An ordering puzzle gives clues that limit who can go where.",
+      "Draw numbered slots. Place fixed items first, then linked pairs. If two possibilities remain, test the next clue on both."
+    ],
+    "Assumptions & logical inference": [
+      "An assumption is an unstated idea an argument relies on.",
+      "Try making the proposed assumption false. If the reasoning still works, that assumption may be unnecessary. Avoid adding facts from outside the passage."
+    ],
+    "Word analogies": [
+      "An analogy asks for the same relationship in the same direction.",
+      "Say the first pair as a sentence. A pen is used to write. A knife is used to cut. Check that the second pair fits the same sentence."
+    ],
+    "Letter & number patterns": [
+      "A pattern can combine more than one rule.",
+      "Write letters as positions from 1 to 26. Try differences and then separate odd and even positions. Verify the rule on every given term."
+    ],
+    "Folding, rotation & reflection": [
+      "A rotation turns a shape. A reflection makes a mirror image.",
+      "For paper folds, undo the last fold first. Reflect every hole across that fold line. A hole on the line stays in place."
+    ],
+    "Assembly & spatial visualization": [
+      "When pieces fit together, touching faces become hidden.",
+      "Mark one distinctive corner and its neighbours. Rotate the piece mentally and check whether those same edges still meet."
+    ]
+  }
+}

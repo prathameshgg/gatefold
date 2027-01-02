@@ -12,6 +12,12 @@
 | --- | --- | --- |
 | 1,731 scored entries across 15 subjects | 27 CS papers from 2010–2026 | 1,098 single-choice · 168 multiple-select · 465 numerical |
 
+## Focus practice
+
+Choose **Start focus** in the [study planner](https://gatefold.surge.sh/#planner) or a PYQ practice set for up to three questions. The sidebar and question picker disappear for the round. A scratchpad offers a first step for each question type. Switching tabs pauses the active timer and Escape pauses it manually. Drafts and notes stay in the current tab. Submitted answers follow the regular progress and sync rules.
+
+The round ends with an accuracy summary and an optional two-minute break. Full-length mocks keep their fixed exam deadlines.
+
 ## Track preparation across practice and exams
 
 [Analytics](https://gatefold.surge.sh/#analytics) compares PYQ, mock and combined accuracy across 15 subjects. The snapshot counts each distinct PYQ once and uses the latest submitted sitting for each paper. The interactive chart includes every scored practice attempt and submitted mock answer, with 7-, 14- and 30-day intervals in India time. Retakes show the change in net marks from the previous sitting.

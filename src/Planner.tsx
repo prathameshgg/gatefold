@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BookOpen,
   CalendarDays,
+  Focus,
   ChevronLeft,
   ChevronRight,
   CheckCircle2,
@@ -110,6 +111,12 @@ export function Planner({ p }: { p: Progress }) {
   const start = 7 * Math.floor(index / 7);
   const active = plan.schedule[index];
   const dates = plan.schedule.slice(start, start + 7);
+  const firstSubject = active?.blocks[0]?.first.subject;
+  const focusIds =
+    active?.blocks
+      .filter((b) => b.first.subject === firstSubject)
+      .flatMap((b) => b.ids)
+      .slice(0, 3) ?? [];
   return (
     <div className="planner">
       <div className="split plan-head">
@@ -271,6 +278,31 @@ export function Planner({ p }: { p: Progress }) {
               {index === 0 ? " left" : " planned"}
             </p>
           </div>
+          {!index && focusIds.length > 0 && (
+            <div className="focus-start">
+              <Focus size={21} />
+              <div>
+                <b>Start small · {active.blocks[0].first.short}</b>
+                <small>
+                  {focusIds.length}{" "}
+                  {focusIds.length === 1 ? "question" : "questions"} from
+                  today’s plan · No time limit
+                </small>
+              </div>
+              <a
+                className="primary"
+                href={
+                  "?subject=" +
+                  firstSubject +
+                  "#practice/plan/" +
+                  focusIds.join(",") +
+                  "/focus"
+                }
+              >
+                Start focus
+              </a>
+            </div>
+          )}
           {active.count > 0 && (
             <section
               className={

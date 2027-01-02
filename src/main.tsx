@@ -185,7 +185,7 @@ function App() {
     const stop = watchSync();
     window.addEventListener("storage", sync);
     function escape(e: KeyboardEvent) {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && !document.querySelector(".focus-study")) {
         if (!matchMedia("(max-width: 980px)").matches) sidebar(false);
         setDrawer(false);
         choose(false);

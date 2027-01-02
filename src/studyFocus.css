@@ -1,0 +1,148 @@
+.shell:has(.focus-study) #navigation,
+.shell:has(.focus-study) header .icon,
+.shell:has(.focus-study) .shade {
+  display: none;
+}
+.shell:has(.focus-study) .workspace {
+  margin-left: 0;
+}
+.focus-start,
+.focus-bar,
+.focus-center {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.focus-start {
+  background: var(--mint);
+  color: var(--green);
+  padding: 12px 18px;
+  border-radius: 12px;
+  margin: 0 0 16px;
+}
+.focus-start div {
+  flex: 1;
+  min-width: 130px;
+  color: var(--ink);
+}
+.focus-start small,
+.scratch small {
+  display: block;
+  font-size: 12px;
+  color: var(--soft);
+  margin-top: 4px;
+}
+.focus-start .primary {
+  min-height: 42px;
+  padding: 0 18px;
+}
+.focus-study {
+  max-width: 820px;
+}
+.focus-bar {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.focus-bar .inline {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.focus-bar b,
+.focus-bar svg,
+.focus-center > svg {
+  color: var(--green);
+}
+.focus-bar span,
+.focus-center p {
+  color: var(--soft);
+}
+.focus-bar .link {
+  min-height: 42px;
+}
+.focus-dots {
+  display: flex;
+  gap: 6px;
+}
+.focus-dots i {
+  width: 22px;
+  height: 7px;
+  border-radius: 6px;
+  background: var(--line);
+}
+.focus-dots i.filled {
+  background: var(--green);
+}
+.focus-center {
+  padding: clamp(22px, 5vw, 48px);
+  flex-direction: column;
+  text-align: center;
+  margin-top: 18px;
+  line-height: 1.6;
+}
+.focus-center > svg {
+  width: 34px;
+  height: 34px;
+}
+.focus-center p {
+  margin: 0;
+}
+.scratch summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 650;
+  padding: 8px 0;
+}
+.scratch textarea {
+  background: var(--surface, white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 110px;
+  width: 100%;
+  padding: 12px;
+  line-height: 1.5;
+}
+.scratch textarea:focus-visible {
+  outline: 2px solid var(--green);
+}
+.focus-next {
+  display: flex;
+  justify-content: flex-end;
+  margin: 18px 0;
+}
+@media (max-width: 580px) {
+  .focus-start {
+    gap: 10px;
+    padding: 14px;
+  }
+  .focus-start .primary,
+  .focus-next button {
+    width: 100%;
+  }
+  .focus-bar {
+    gap: 4px;
+  }
+  .focus-bar .inline {
+    gap: 9px;
+  }
+  .focus-bar .inline:last-child {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .focus-study .examBody {
+    padding-top: 18px;
+  }
+}
+.scratch p {
+  font-size: 13px;
+  color: var(--soft);
+  margin: 6px 0 10px;
+  line-height: 1.5;
+}

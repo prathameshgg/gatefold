@@ -1,3 +1,11 @@
+import {
+  FocusStart,
+  FocusPause,
+  FocusBar,
+  FocusEnd,
+  Scratchpad,
+  useStudyFocus,
+} from "./StudyFocus";
 import { useState, type ReactNode } from "react";
 import {
   ChevronLeft,
@@ -170,18 +178,50 @@ export function Practice({
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [finished, finish] = useState(false);
   const [start] = useState(p.history.length);
-  const q = list[index];
+  const session = useStudyFocus(
+    list,
+    planned && location.hash.endsWith("/focus"),
+  );
+  const { round, step, done } = session;
+  const q = round ? list.find((x) => x.id === round.ids[step]) : list[index];
   if (!q) return <Title title="No questions to retry" />;
   const latest = p.history.findLast((a) => a.id === q.id);
-  const result = fresh.includes(q.id) ? undefined : latest;
-  const response = result?.response ?? draft[q.id] ?? "";
-  const change = (s: string) => setDraft({ ...draft, [q.id]: s });
+  const result = round
+    ? round.answers[step]
+    : fresh.includes(q.id)
+      ? undefined
+      : latest?.response;
+  const response = result ?? round?.draft ?? draft[q.id] ?? "";
+  const change = (s: string) =>
+    round
+      ? session.update({ ...round, draft: s })
+      : setDraft({ ...draft, [q.id]: s });
+  const answered = new Set(p.history.map((a) => a.id));
+  const order = [...list.slice(index), ...list.slice(0, index)];
+  const ids = order
+    .filter((x) => !answered.has(x.id) || fresh.includes(x.id))
+    .slice(0, 3)
+    .map((x) => x.id);
+  const exitFocus = () => {
+    if (!round) return;
+    if (!result) setDraft({ ...draft, [q.id]: round.draft });
+    setIndex(list.indexOf(q));
+    setFresh(
+      fresh.filter(
+        (id) => !round.ids.slice(0, round.answers.length).includes(id),
+      ),
+    );
+    session.update(undefined);
+    if (planned && location.hash.endsWith("/focus"))
+      history.replaceState(history.state, "", location.hash.slice(0, -6));
+    window.scrollTo(0, 0);
+  };
   function move(i: number) {
     setIndex(i);
     if (!planned) save({ ...p, ...position(list[i].id) });
     window.scrollTo(0, 0);
   }
-  function submit() {
+  const submit = () => {
     if (result || !valid(q, response)) return;
     const time = Date.now();
     const cursor = planned
@@ -198,8 +238,9 @@ export function Practice({
       mastered: p.mastered.filter((id) => id !== q.id || correct(q, response)),
       ...cursor,
     });
+    if (round) session.submit(response);
     setFresh(fresh.filter((id) => id !== q.id));
-  }
+  };
   const name = adaptive
     ? "Targeted revision"
     : planned
@@ -236,118 +277,172 @@ export function Practice({
       </>
     );
   return (
-    <div className="practice">
-      {planned && (
-        <a href={adaptive ? "#revision/" + q.id : "#planner"} className="link">
-          <ChevronLeft size={18} />{" "}
-          {adaptive ? "Adaptive revision" : "Study planner"}
-        </a>
-      )}
-      <Title
-        title={name}
-        sub={
-          chapters[q.chapter - 1].name +
-          " · Question " +
-          (index + 1) +
-          " of " +
-          list.length
-        }
-      >
-        <div className="solve-controls">
-          <select
-            aria-label="Jump to question"
-            value={index}
-            onChange={(e) => move(+e.target.value)}
+    <div className={round ? "practice focus-study" : "practice"}>
+      {round ? (
+        <FocusBar session={session} exit={exitFocus} />
+      ) : (
+        <>
+          {planned && (
+            <a
+              href={adaptive ? "#revision/" + q.id : "#planner"}
+              className="link"
+            >
+              <ChevronLeft size={18} />{" "}
+              {adaptive ? "Adaptive revision" : "Study planner"}
+            </a>
+          )}
+          <Title
+            title={name}
+            sub={
+              chapters[q.chapter - 1].name +
+              " · Question " +
+              (index + 1) +
+              " of " +
+              list.length
+            }
           >
-            {list.map((x, i) => (
-              <option key={x.id} value={i}>
-                {i + 1} of {list.length} · {label(x)}{" "}
-                {p.history.some((a) => a.id === x.id) && !fresh.includes(x.id)
-                  ? "✓"
-                  : ""}
-              </option>
-            ))}
-          </select>
-          {sidebarToggle}
-        </div>
-      </Title>
-      <div className="panel exam" key={q.id}>
-        <div className="track">
-          <i style={{ width: (100 * (index + 1)) / list.length + "%" }} />
-        </div>
-        <div className="examBody">
-          <div className="split">
-            <b>{label(q)}</b>
-            <span className="inline">
-              <b className="badge">{q.type}</b>
-              {q.marks} mark{q.marks > 1 ? "s" : ""}
-            </span>
-          </div>
-          <Statement q={q} />
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              submit();
-            }}
-          >
-            <AnswerFields
-              q={q}
-              response={response}
-              change={change}
-              result={!!result}
-              renderOption={(s) => <Rich s={s} />}
+            <div className="solve-controls">
+              <select
+                aria-label="Jump to question"
+                value={index}
+                onChange={(e) => move(+e.target.value)}
+              >
+                {list.map((x, i) => (
+                  <option key={x.id} value={i}>
+                    {i + 1} of {list.length} · {label(x)}{" "}
+                    {p.history.some((a) => a.id === x.id) &&
+                    !fresh.includes(x.id)
+                      ? "✓"
+                      : ""}
+                  </option>
+                ))}
+              </select>
+              {sidebarToggle}
+            </div>
+          </Title>
+          {ids.length > 0 && (
+            <FocusStart
+              count={ids.length}
+              start={() => session.start(ids, draft[ids[0]] ?? "")}
             />
-            {result ? (
-              <Review q={q} response={response} />
-            ) : (
-              <button className="primary" disabled={!valid(q, response)}>
-                Submit answer <ArrowRight />
-              </button>
+          )}
+        </>
+      )}
+      {round && !round.since && !done ? (
+        <FocusPause session={session} />
+      ) : (
+        <>
+          <div className="panel exam" key={q.id}>
+            {!round && (
+              <div className="track">
+                <i style={{ width: (100 * (index + 1)) / list.length + "%" }} />
+              </div>
             )}
-          </form>
-        </div>
-      </div>
-      <div className="split bottom">
-        <button
-          className="secondary"
-          disabled={!index}
-          onClick={() => move(index - 1)}
-        >
-          <ChevronLeft /> Previous
-        </button>
-        {result && (
-          <button
-            className="link"
-            onClick={() => {
-              setFresh([...fresh, q.id]);
-              change("");
-            }}
-          >
-            <RotateCcw size={16} /> Retry
-          </button>
-        )}
-        <button
-          className={result ? "primary" : "secondary"}
-          onClick={() =>
-            index === list.length - 1
-              ? planned
-                ? (window.location.hash = adaptive
-                    ? "revision/" + q.id
-                    : "planner")
-                : finish(true)
-              : move(index + 1)
-          }
-        >
-          {index === list.length - 1
-            ? adaptive
-              ? "Revision"
-              : planned
-                ? "Plan"
-                : "Finish"
-            : "Next"}{" "}
-          <ChevronRight />
-        </button>
-      </div>
+            <div className="examBody">
+              <div className="split">
+                <b>{label(q)}</b>
+                <span className="inline">
+                  <b className="badge">{q.type}</b>
+                  {q.marks} mark{q.marks > 1 ? "s" : ""}
+                </span>
+              </div>
+              <Statement q={q} />
+              {round && <Scratchpad session={session} type={q.type} />}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  submit();
+                }}
+              >
+                <AnswerFields
+                  q={q}
+                  response={response}
+                  change={change}
+                  result={!!result}
+                  renderOption={(s) => <Rich s={s} />}
+                />
+                {result ? (
+                  <Review q={q} response={response} />
+                ) : (
+                  <button className="primary" disabled={!valid(q, response)}>
+                    Submit answer <ArrowRight />
+                  </button>
+                )}
+              </form>
+            </div>
+          </div>
+          {round ? (
+            done ? (
+              <FocusEnd
+                session={session}
+                list={list}
+                label={
+                  adaptive
+                    ? "Back to revision"
+                    : planned
+                      ? "Back to planner"
+                      : "Return to practice"
+                }
+                exit={() => {
+                  exitFocus();
+                  if (planned)
+                    location.hash = adaptive ? "revision/" + q.id : "planner";
+                }}
+              />
+            ) : (
+              result && (
+                <div className="focus-next">
+                  <button className="primary" onClick={session.next}>
+                    Next question <ArrowRight />
+                  </button>
+                </div>
+              )
+            )
+          ) : (
+            <div className="split bottom">
+              <button
+                className="secondary"
+                disabled={!index}
+                onClick={() => move(index - 1)}
+              >
+                <ChevronLeft /> Previous
+              </button>
+              {result && (
+                <button
+                  className="link"
+                  onClick={() => {
+                    setFresh([...fresh, q.id]);
+                    change("");
+                  }}
+                >
+                  <RotateCcw size={16} /> Retry
+                </button>
+              )}
+              <button
+                className={result ? "primary" : "secondary"}
+                onClick={() =>
+                  index === list.length - 1
+                    ? planned
+                      ? (window.location.hash = adaptive
+                          ? "revision/" + q.id
+                          : "planner")
+                      : finish(true)
+                    : move(index + 1)
+                }
+              >
+                {index === list.length - 1
+                  ? adaptive
+                    ? "Revision"
+                    : planned
+                      ? "Plan"
+                      : "Finish"
+                  : "Next"}{" "}
+                <ChevronRight />
+              </button>
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }

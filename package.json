@@ -24,7 +24,8 @@
     "test:analytics": "node tests/analytics.mjs",
     "test:focus": "node tests/focus.mjs",
     "test:lessons": "node tests/lessons.mjs",
-    "test:expected": "node tests/expected.mjs"
+    "test:expected": "node tests/expected.mjs",
+    "test:expected-targets": "node tests/expectedTargets.mjs"
   },
   "keywords": [],
   "author": "",

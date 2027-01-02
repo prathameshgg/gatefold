@@ -1,15 +1,13 @@
+import { expectedId, idMap, taskLink, type Origin } from "./schedule";
 import { WorkedSolution } from "../WorkedSolution";
 import { useState, useEffect } from "react";
 import { ChevronRight, ArrowLeft, PlayCircle } from "lucide-react";
-import archive from "../content/expectedArchive.json";
-import selected from "../content/expectedBank.json";
-import { drills } from "./practice";
-import { mockGroups, subjects, topics, video } from "./topics";
-import { papers, type Item } from "../mocks/engine";
+import { subjects, topics, video } from "./topics";
+import { type Entry, sets, pyqs, extras, mocks, scoring } from "./catalog";
 import { Inline, Prompt } from "../mocks/Prompt";
-import { questions, studyHistory } from "../studyHistory";
+import { studyHistory } from "../studyHistory";
 import { subject, type Props, Rich } from "../common";
-import { valid, correct, type Question } from "../model";
+import { valid, correct } from "../model";
 import { Statement, Review, saveAnswer, AnswerFields } from "../Practice";
 import { account, scoped } from "../account";
 import { changed, accountEdited } from "../sync";
@@ -21,77 +19,6 @@ import {
 } from "./history";
 import "./expected.css";
 
-type Scan = (typeof archive)[number];
-type Entry = {
-  id: string;
-  group: number;
-  label: string;
-  year?: number;
-  scan?: Scan;
-  local?: Question;
-  drill?: (typeof drills)[number];
-  mock?: Item;
-};
-const pyqs: Entry[] = [
-  ...archive.map((scan) => ({
-    scan,
-    id: scan.id,
-    group: scan.group,
-    year: Number(scan.id.slice(3, 7)),
-    label:
-      scan.id.split("-Q")[0].slice(3).replace("-S", " · CS-") +
-      " · Q" +
-      scan.number,
-  })),
-  ...Object.entries(selected).map(([id, group]) => {
-    const local = questions.get(id)!;
-    return {
-      id,
-      group,
-      local,
-      year: local.year,
-      label: local.year + " · " + local.paper + " · Q" + local.no,
-    };
-  }),
-];
-pyqs.sort(
-  (a, b) =>
-    a.year! - b.year! ||
-    a.label
-      .replace(" · CS ·", " ·")
-      .localeCompare(b.label.replace(" · CS ·", " ·"), "en", { numeric: true }),
-);
-const sources: Record<string, string> = {
-  "365220": "Applied · heap minimum",
-  "228695": "Made Easy · tree balance",
-  "444096": "GATE Overflow · permits",
-  "365287": "Applied · cache access",
-  "90071": "Made Easy · merging heaps",
-  "444126": "GATE Overflow · waits",
-  document: "Scheduling DPP · SRTF",
-  "1634": "CSES · coins",
-  "1633": "CSES · dice",
-  "1675": "CSES · roads",
-  "1197": "CSES · cycles",
-};
-const extras: Entry[] = drills.map((drill, i) => ({
-  id: "daily-" + (i + 1),
-  group: drill[0],
-  label: drill[4]
-    ? "Adapted · " +
-      (sources[drill[4].split("/").filter(Boolean).at(-1)!] ??
-        sources[new URL(drill[4]).pathname.split("/")[1]])
-    : "Daily practice · Gatefold",
-  drill,
-}));
-const mocks: Entry[] = mockGroups.flatMap((groups, i) =>
-  Object.entries(groups).map(([n, group]) => ({
-    group,
-    id: "mock-" + (i + 1) + "-" + n,
-    label: "Mock " + (i + 1) + " · Q" + n,
-    mock: papers[i][+n - 1],
-  })),
-);
 const keywords = [
   "matrices rank eigenvalues determinant",
   "FOL predicate",
@@ -124,12 +51,6 @@ const keywords = [
   "MUX adders decoders",
   "flip-flops counters",
 ];
-const sets = topics.map((t) => ({
-  ...t,
-  bank: [...pyqs, ...extras].filter((e) => e.group === t.group),
-  mock: mocks.filter((e) => e.group === t.group),
-}));
-
 function link(e: Entry) {
   const owner = e.local?.id.split("-")[0];
   return (
@@ -173,8 +94,15 @@ function snapshot() {
 export default function Expected({
   group,
   id,
+  origin,
+  currentId,
   ...props
-}: Props & { group: number; id?: string }) {
+}: Props & {
+  group: number;
+  id?: string;
+  origin?: Origin;
+  currentId?: string;
+}) {
   const [query, search] = useState("");
   const [records, refresh] = useState(snapshot);
   useEffect(() => {
@@ -194,10 +122,35 @@ export default function Expected({
   }, []);
   const extraDone = new Set(records?.map((r) => r.id));
   const done = new Set(
-    studyHistory(props.p).data.flatMap((p) => p.history.map((a) => a.id)),
+    studyHistory(props.p).data.flatMap((p) =>
+      p.history.map((a) => expectedId(a.id)),
+    ),
   );
   const attempted = (e: Entry) =>
     e.local ? done.has(e.id) : extraDone.has(e.id);
+  if (origin) {
+    const bank = (id ?? "")
+      .split(",")
+      .slice(0, 12)
+      .flatMap((k) => idMap.get(k) ?? []);
+    const index = bank.findIndex((q) => q.id === currentId);
+    if (index < 0)
+      return (
+        <a className="link" href={"#" + origin}>
+          Return to {origin}
+        </a>
+      );
+    return (
+      <Solve
+        {...props}
+        origin={origin}
+        history={records?.filter((r) => r.id === currentId) ?? []}
+        bank={bank}
+        index={index}
+        attempted={attempted}
+      />
+    );
+  }
   const set = sets[group - 1];
   if (set) {
     const bank = id?.startsWith("mock-") ? set.mock : set.bank;
@@ -418,29 +371,16 @@ function Storage() {
     </small>
   );
 }
-function scanChoice(scan: Scan) {
-  if (
-    !["independently_solved", "official_key_matched"].includes(scan.status) ||
-    scan.kind !== "MCQ" ||
-    !scan.answer ||
-    !/^[A-D]($|:)/.test(scan.answer)
-  )
-    return;
-  return {
-    type: "MCQ" as const,
-    marks: 1 as const,
-    options: ["A", "B", "C", "D"],
-    answer: scan.answer[0],
-  };
-}
 function Solve({
   bank,
   index,
   attempted,
   history,
+  origin,
   ...props
 }: Props & {
   history: Submission[];
+  origin?: Origin;
   bank: Entry[];
   index: number;
   attempted: (e: Entry) => boolean;
@@ -452,24 +392,12 @@ function Solve({
   const [peek, reveal] = useState(false);
   const [failed, fail] = useState(false);
 
-  const q =
-    local ??
-    mock ??
-    (scan
-      ? scanChoice(scan)
-      : drill
-        ? {
-            type: "NAT" as const,
-            marks: 1 as const,
-            options: [],
-            answer: String(drill[2]),
-            ranges: [[drill[2], drill[2]]],
-          }
-        : undefined);
-  const back = "#expected/" + e.group;
+  const q = scoring(e);
+  const back = origin ? "#" + origin : "#expected/" + e.group;
+  const navigate = (q: Entry) => (origin ? taskLink(q, origin, bank) : link(q));
   if (local && subject.id !== local.id.split("-")[0])
     return (
-      <a className="primary" href={link(e)}>
+      <a className="primary" href={navigate(e)}>
         Continue with {local.topic}
       </a>
     );
@@ -495,7 +423,13 @@ function Solve({
     <div className="xp practice">
       <div className="xp-row">
         <a href={back} className="link">
-          <ArrowLeft size={16} /> {topics[e.group - 1].name}
+          <ArrowLeft size={16} />{" "}
+          {origin
+            ? origin === "planner"
+              ? "Study planner · "
+              : "Adaptive revision · "
+            : ""}
+          {topics[e.group - 1].name}
         </a>
         <strong>
           {index + 1} / {bank.length}
@@ -511,7 +445,7 @@ function Solve({
               aria-label="Jump to question"
               value={e.id}
               onChange={(ev) => {
-                location.href = link(
+                location.href = navigate(
                   bank.find((x) => x.id === ev.target.value)!,
                 );
               }}
@@ -696,7 +630,7 @@ function Solve({
           )}
           <div className="xp-row">
             {index > 0 && (
-              <a className="secondary" href={link(bank[index - 1])}>
+              <a className="secondary" href={navigate(bank[index - 1])}>
                 Previous
               </a>
             )}
@@ -714,7 +648,7 @@ function Solve({
             )}
             <a
               className="primary"
-              href={bank[index + 1] ? link(bank[index + 1]) : back}
+              href={bank[index + 1] ? navigate(bank[index + 1]) : back}
             >
               {bank[index + 1] ? "Next" : "Finish set"} <ChevronRight />
             </a>

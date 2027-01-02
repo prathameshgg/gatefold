@@ -1,0 +1,63 @@
+.expected-target {
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.expected-target .split,
+.target-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.expected-target h2 {
+  margin: 0;
+}
+.expected-target progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--green);
+  margin: 14px 0 20px;
+}
+.expected-target p {
+  margin: 12px 0 16px;
+  line-height: 1.65;
+}
+.expected-target summary {
+  color: var(--green);
+  font-weight: 650;
+  margin: 18px 0 10px;
+}
+.expected-target select {
+  max-width: 100%;
+}
+.target-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+.target-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-weight: 600;
+}
+.target-links a:hover {
+  background: var(--mint);
+}
+.target-links b,
+.target-links svg {
+  color: var(--green);
+  white-space: nowrap;
+  flex: none;
+}
+.target-links small {
+  display: block;
+  color: var(--soft);
+  margin-top: 6px;
+}

@@ -1,3 +1,6 @@
+import { loadExpected } from "./expected/schedule";
+import { expectedChanged } from "./expected/history";
+import { Targets } from "./expected/Targets";
 import { LessonPlan } from "./Lessons";
 import { mocksChanged } from "./mocks/history";
 import { scoped } from "./account.ts";
@@ -77,6 +80,7 @@ export function Planner({ p }: { p: Progress }) {
     };
     const timer = setInterval(tick, 30000);
     window.addEventListener(plannerChanged, hydrate);
+    window.addEventListener(expectedChanged, reload);
     window.addEventListener(changed, reload);
     window.addEventListener(mocksChanged, reload);
     window.addEventListener("storage", storage);
@@ -85,6 +89,7 @@ export function Planner({ p }: { p: Progress }) {
     return () => {
       clearInterval(timer);
       window.removeEventListener(plannerChanged, hydrate);
+      window.removeEventListener(expectedChanged, reload);
       window.removeEventListener(changed, reload);
       window.removeEventListener(mocksChanged, reload);
       window.removeEventListener("storage", storage);
@@ -93,10 +98,13 @@ export function Planner({ p }: { p: Progress }) {
     };
   }, []);
   useEffect(() => select(0), [today, date, pace]);
-  const { plan, errors, data } = useMemo(() => {
+  const { plan, errors, data, expected } = useMemo(() => {
     const { data, errors } = studyHistory(p);
+    const mocks = mockHistory(today, errors);
+    const expected = loadExpected(data, today, mocks, errors);
     return {
       data,
+      expected,
       plan: buildPlan(
         entries,
         questions,
@@ -104,7 +112,8 @@ export function Planner({ p }: { p: Progress }) {
         today,
         exam,
         pace,
-        mockHistory(today, errors),
+        mocks,
+        expected?.boosts,
       ),
       errors,
     };
@@ -142,7 +151,7 @@ export function Planner({ p }: { p: Progress }) {
             </select>
           </label>
           <label>
-            Adaptive questions / day
+            Extra practice / day
             <select value={pace} onChange={(e) => set("pace", e.target.value)}>
               {choices.map((n) => (
                 <option key={n} value={n}>
@@ -164,11 +173,17 @@ export function Planner({ p }: { p: Progress }) {
           treated as unattempted.
         </p>
       )}
+      {expected && <Targets key={today} plan={expected} />}
+      <h2>Full syllabus · optional slides</h2>
+      <p>
+        Shared PYQs count toward Expected 30. The full syllabus pass has its own
+        counter.
+      </p>
       <LessonPlan today={today} data={data} />
       <h2>Adaptive practice</h2>
       <p>
-        Optional review and practice until the exam. January slides have their
-        own daily target.
+        Optional practice until the exam. Your pace setting applies here. The
+        Expected 30 target follows the January deadline.
       </p>
       <section className="panel plan-summary">
         <div>

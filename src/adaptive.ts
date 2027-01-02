@@ -10,6 +10,7 @@ export function revisionTopics(
   data: Progress[],
   today: number,
   mocks?: MockRevision,
+  boosts?: ReadonlyMap<string, number>,
 ) {
   const states = reviewStates(entries, questions, data);
   const used = new Set<string>();
@@ -55,7 +56,9 @@ export function revisionTopics(
           retry.reduce((n, s) => n + s.errors - 1, 0),
         ) +
         Math.min(5, due.length) +
-        Math.log2(1 + row.marks);
+        Math.log2(1 + row.marks) +
+        Math.max(1, ...row.items.map((e) => boosts?.get(e.q.id) ?? 1)) -
+        1;
       // Reserve room for transfer to an unseen PYQ when there is one.
       const tasks = [...retry, ...due]
         .slice(0, fresh.length ? 2 : 3)

@@ -164,7 +164,7 @@ function App() {
       document.getElementById("close-menu")?.focus({ preventScroll: true });
     }
   }, [compact, drawer]);
-  const [page, arg, target] = hash.slice(1).split("/");
+  const [page, arg, target, currentId] = hash.slice(1).split("/");
   useEffect(() => {
     function change() {
       navigate(location.hash);
@@ -408,7 +408,16 @@ function App() {
             <Welcome p={p} />
           ) : page === "expected" ? (
             <Suspense fallback={<p>Loading practice…</p>}>
-              <Expected key={hash} {...props} group={Number(arg)} id={target} />
+              <Expected
+                key={hash}
+                {...props}
+                group={Number(arg)}
+                id={target}
+                origin={
+                  arg === "planner" || arg === "revision" ? arg : undefined
+                }
+                currentId={currentId}
+              />
             </Suspense>
           ) : page === "lesson" ? (
             <Lesson key={hash} ids={arg ?? ""} {...props} />

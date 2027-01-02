@@ -20,6 +20,12 @@ The collection reuses 991 bank entries and adds 608 archive questions, including
 
 **Content attribution.** The selected and reformatted [archive data](src/content/expectedArchive.json) uses paraphrases and solutions © 2026 SathiyarajS and contributors, [GATE CS Archive](https://github.com/SathiyarajS/gate-pyq/tree/f3dde1c63c51f3d905d4b9e5e5fa098c9d57c8cd). These adaptations are released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The exam images in `public/expected/` and official keys remain the work of the organizing IITs and IISc and are outside that licence. Each archive item links to its source paper. See the [archive terms](https://github.com/SathiyarajS/gate-pyq/blob/main/LICENSE-CONTENT.md).
 
+### Daily coverage and recall
+
+The [study planner](https://gatefold.surge.sh/#planner) schedules all 1,765 Expected 30 items through 16 January 2027, using India time. Existing submissions count toward coverage, including a shared PYQ solved in another subject. Each day redistributes outstanding first attempts over the remaining dates. The extra practice setting controls the broader exam plan independently.
+
+[Adaptive revision](https://gatefold.surge.sh/#revision) prioritizes missed questions and related topics. Up to ten daily retries and spaced reviews sit alongside the coverage target. Written questions count toward coverage without awarding correctness. The 125 untimed mock questions appear last and are flagged because they reveal content from the full tests.
+
 ## January study slides
 
 Open the [study planner](https://gatefold.surge.sh/#planner), choose a starting subject and select **Start slides**. Each topic opens with revision notes, followed by its own exam questions and scored explanations. **Topic notes** returns to the relevant slide while keeping the draft answer.

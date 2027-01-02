@@ -1,3 +1,6 @@
+import { loadExpected } from "./expected/schedule";
+import { expectedChanged } from "./expected/history";
+import { ExpectedRevision } from "./expected/Targets";
 import { WorkedSolution } from "./WorkedSolution";
 import { Correction } from "./mocks/Correction";
 import { mocksChanged } from "./mocks/history";
@@ -177,22 +180,38 @@ export function Revision({
       refresh((v) => v + 1);
     };
     const timer = setInterval(tick, 30000);
-    const events = [changed, mocksChanged, "storage", "pageshow", "focus"];
+    const events = [
+      expectedChanged,
+      changed,
+      mocksChanged,
+      "storage",
+      "pageshow",
+      "focus",
+    ];
     events.forEach((e) => window.addEventListener(e, update));
     return () => {
       clearInterval(timer);
       events.forEach((e) => window.removeEventListener(e, update));
     };
   }, []);
-  const { topics, errors, mocks } = useMemo(() => {
+  const { topics, errors, mocks, expected } = useMemo(() => {
     const { data, errors } = studyHistory(p);
     const mocks = mockHistory(today, errors);
+    const expected = loadExpected(data, today, mocks, errors, scope);
     return {
       mocks,
-      topics: revisionTopics(practiceOnly, questions, data, today, mocks),
+      expected,
+      topics: revisionTopics(
+        practiceOnly,
+        questions,
+        data,
+        today,
+        mocks,
+        expected?.boosts,
+      ),
       errors,
     };
-  }, [p, today, version]);
+  }, [p, today, version, scope]);
   const pool = topics.filter((t) => !scope || scope === t.first.subject);
   const tasks = mocks.items.filter((m) => !scope || m.row.q.subject === scope);
   const correction = tasks.find((m) => m.id === anchor);
@@ -246,6 +265,7 @@ export function Revision({
       {errors.length > 0 && (
         <p role="alert">Could not read all progress for {errors.join(", ")}.</p>
       )}
+      {expected && <ExpectedRevision plan={expected} />}
       {tasks.length > 0 && (
         <section className="panel rev-queue mock-queue">
           <h3>

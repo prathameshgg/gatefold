@@ -17,6 +17,7 @@ export function buildPlan(
   exam: number,
   limit: number,
   mocks?: MockRevision,
+  boosts?: ReadonlyMap<string, number>,
 ) {
   const days = Math.max(0, exam - today);
   const latest = reviewStates(entries, questions, progress);
@@ -94,6 +95,7 @@ export function buildPlan(
           ? "Review"
           : "Retry";
       const priority =
+        (boosts?.get(entry.q.id) ?? 1) *
         topic.priority *
         (kind === "Retry" ? 1 + Math.min(4, last!.errors) * 0.5 : 1);
       const existing = bySlot.get(entry.slot);

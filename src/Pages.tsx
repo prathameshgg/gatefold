@@ -1,3 +1,4 @@
+import { WorkedSolution } from "./WorkedSolution";
 import { Preparation } from "./Preparation";
 import { AccountPanel } from "./AccountPanel";
 import { account } from "./account";
@@ -380,7 +381,7 @@ export function Audit({ study }: { study?: string }) {
                     src={"/questions/" + q.scan}
                   />
                 </a>
-                <p>{q.why}</p>
+                <WorkedSolution q={q} />
                 <a href={q.reference} className="link">
                   Archived paper
                 </a>

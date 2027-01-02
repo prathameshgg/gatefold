@@ -1,3 +1,4 @@
+import { WorkedSolution } from "./WorkedSolution";
 import {
   FocusStart,
   FocusPause,
@@ -105,8 +106,7 @@ export function Review({ q, response }: { q: Question; response: string }) {
           )}
         </p>
       )}
-      <h4>{q.topic}</h4>
-      <p>{q.why}</p>
+      <WorkedSolution q={q} />
       <a className="link" href={"#notes/" + q.chapter}>
         <BookOpen size={16} /> Revise {chapters[q.chapter - 1].name}
       </a>

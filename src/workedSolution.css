@@ -1,0 +1,103 @@
+.working {
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 15px;
+  font-weight: 450;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.working .work-concept {
+  background: var(--mint);
+  border-left: 3px solid var(--green);
+  padding: 13px 16px;
+  border-radius: 0 10px 10px 0;
+}
+.working small,
+.working strong,
+.work-choice b {
+  font-weight: 750;
+  color: var(--green);
+}
+.working small {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+.working .work-concept details {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.working .work-concept summary {
+  padding: 7px 0 0;
+  font-size: 13px;
+}
+.working h4 {
+  margin: 18px 0 6px;
+  font-size: 17px;
+}
+.working ol {
+  list-style: decimal;
+  padding-left: 2em;
+  margin: 12px 0;
+}
+.working li {
+  padding: 6px 0 6px 5px;
+}
+.working li::marker {
+  color: var(--green);
+  font-weight: 750;
+}
+.working .work-start strong,
+.working .work-answer > strong {
+  display: block;
+  margin-bottom: 3px;
+}
+.working .work-answer {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.work-choice {
+  display: flex;
+  gap: 12px;
+  margin-top: 5px;
+  align-items: baseline;
+}
+.work-choice span {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+.review .working {
+  padding: 16px;
+  background: var(--surface, white);
+  border-radius: 12px;
+}
+@media (max-width: 540px) {
+  .working {
+    font-size: 14px;
+  }
+  .review .working {
+    margin-inline: -6px;
+    padding: 12px;
+  }
+  .working .work-concept {
+    padding: 10px 12px;
+  }
+}
+.working .work-terms {
+  margin-top: 8px;
+}
+.working .work-terms summary {
+  padding: 9px 0;
+  font-size: 14px;
+}
+.work-terms div {
+  padding: 5px 0;
+}
+.work-terms b {
+  color: var(--green);
+  margin-right: 5px;
+}

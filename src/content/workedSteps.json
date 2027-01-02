@@ -1,0 +1,577 @@
+{
+  "dbms-2010-CS-18": [
+    "Five keys allow six children. Think of five dividers making six spaces.",
+    "A non-root internal node needs at least half of those child pointers. Half of 6 is 3.",
+    "Three children need just two dividers between them. That gives 3 − 1 = 2 keys.",
+    "A leaf needs at least 3 entries here, so the smallest possible count across non-root nodes is 2."
+  ],
+  "dbms-2010-CS-19": [
+    "Start with AC bookings only. This removes passenger 2.",
+    "EXISTS checks the passenger with the same ID. The age test is strictly greater than 65, so passenger 0, aged exactly 65, fails.",
+    "Passengers 1 and 3 satisfy both checks. Return their IDs."
+  ],
+  "dbms-2010-CS-20": [
+    "Check both requirements for each protocol. Passing just one is not enough.",
+    "Two-phase locking keeps conflicting operations in a valid order. But T1 could hold X and wait for Y while T2 holds Y and waits for X. That is a deadlock.",
+    "Basic timestamp ordering makes conflicting operations follow transaction age. It cancels a transaction that would break the order instead of making it wait.",
+    "Only protocol II passes both checks."
+  ],
+  "dbms-2012-CS-27": [
+    "Mark each transaction’s first read and last write. Since they overlap, both first reads happen before the other transaction finishes.",
+    "On P, T1 reads before T2 writes. Draw T1 → T2.",
+    "On Q, T2 reads before T1 writes. Draw T2 → T1.",
+    "The arrows form a cycle. No single transaction order can follow both arrows, even if a write leaves the value unchanged."
+  ],
+  "dbms-2012-CS-51": [
+    "Run the inner query first. Table B has no Arun, so the result is empty.",
+    "ALL fails only if you can find a row that breaks the comparison. An empty set has no such row.",
+    "All three rows in A pass. The empty inner result does not empty the outer result."
+  ],
+  "dbms-2013-CS-15": [
+    "Imagine walking through the index in order.",
+    "If the records in the file follow that same order, the index is clustered.",
+    "A key can be unique while its records are scattered across the file. Choose the option about physical order."
+  ],
+  "dbms-2014-CS-1-54": [
+    "Keep only departments at location 1700.",
+    "Group employees by department. Find the latest hire date separately for each department.",
+    "Compare each employee’s department and date together against those pairs. A date belonging to another department cannot qualify the employee.",
+    "Anyone tied on the latest date for their own department qualifies. This gives the requested result."
+  ],
+  "dbms-2016-CS-1-22": [
+    "Expand the four letters. A means atomicity and C means consistency.",
+    "I means isolation and D means durability. Durability keeps saved changes after a failure.",
+    "Two transactions can still wait for each other’s locks. Freedom from deadlock is a separate guarantee."
+  ],
+  "dbms-2019-CS-11": [
+    "Two-phase locking makes the schedule conflict serializable. The strict version holds write locks until the transaction ends.",
+    "That stops another transaction from reading an unfinished write. The schedule is recoverable, so I is true.",
+    "Thomas’ rule can skip a late write if a newer value has already been written. This can preserve what gets read and the final writes even when the conflict graph has a cycle.",
+    "That is the distinction between view and conflict serializability in II. Both statements hold."
+  ],
+  "dbms-2020-CS-37": [
+    "Ignore operations on different items. Look for pairs from different transactions where at least one writes.",
+    "For D, keep T2’s read before T1’s write. For B, keep T2’s write before T1’s write.",
+    "For C the order reverses. Keep T1’s read before T2’s write.",
+    "Cross out any choice that reverses even one of these three pairs. Only A remains."
+  ],
+  "dbms-2021-CS-1-32": [
+    "In S1 the conflict on x gives T2 → T1. The conflict on y gives T1 → T2.",
+    "These arrows form a cycle, so S1 fails the conflict test.",
+    "In S2 the read of y now follows T2’s write. Both arrows point from T2 to T1.",
+    "S2 has no cycle. Running T2 before T1 respects both conflicts."
+  ],
+  "dbms-2022-CS-14": [
+    "Call the two columns X and Y. For X → Y, knowing X gives the entire row, so X is a superkey. The same reasoning applies to Y → X.",
+    "Under the usual nonempty left-side assumption, either direction satisfies BCNF. If neither dependency holds, there is no violation either.",
+    "B and C fail because every column can belong to a candidate key without every determinant being a superkey. For example, with AB → C and C → B the keys are AB and AC, but C alone cannot determine A.",
+    "D also fails. Splitting that example into CB and AC loses the ability to check AB → C within the separate tables."
+  ],
+  "dbms-2024-CS-2-26": [
+    "A full scan needs every record. A fast way to find just one record is of little help.",
+    "For both sorted and heap files, read each data block once and process all its records.",
+    "With an unclustered index, successive entries can point to scattered blocks. Following the index may bring the same block back repeatedly.",
+    "Select the two file scans, A and B."
+  ],
+  "dbms-2021-CS-1-23": [
+    "Assume equally likely values. A has 15 possibilities from 6 to 20. Ten exceed 10. B has 20 possibilities and just one equals 18.",
+    "OR counts either match. Adding 10/15 and 1/20 counts the overlap twice. By independence the overlap is (10/15) × (1/20).",
+    "Subtract it once. The fraction is (40 + 3 − 2)/60 = 41/60. Multiply by 1,200 to get 820 rows.",
+    "Counting distinct possible pairs gives 15 × 20 × 41/60 = 205. The key also accepts 819."
+  ],
+  "os-2016-CS-2-20": [
+    "Belady’s anomaly means getting more page faults after adding a frame.",
+    "FIFO removes the oldest arrival. Another frame can change which page leaves next and make a later request miss.",
+    "With LRU or optimal replacement, the larger memory can keep the pages present in the smaller one. They avoid this anomaly. Pick FIFO."
+  ],
+  "os-2026-CS-2-23": [
+    "Ask which policy lets a running job keep the CPU until it finishes its burst or blocks.",
+    "Round robin can stop it when its time slice ends. SRTF can stop it when a shorter job arrives.",
+    "Preemptive priority can stop it for a higher-priority job. First come, first served has no such interruption rule."
+  ],
+  "os-2019-CS-42": [
+    "A 32-bit address takes 4 bytes. Taking a block as 4,096 bytes, one pointer block holds 4,096 ÷ 4 = 1,024 addresses.",
+    "The 12 direct pointers reach 12 data blocks. One indirect pointer reaches 1,024. Two levels reach 1,024 × 1,024.",
+    "Add those data blocks and multiply by 4,096 bytes. Leave out blocks used only to store addresses.",
+    "Divide by 2³⁰ for GiB and round to one decimal place. This gives 4.0. Using 4,000-byte blocks and reporting in GiB gives about 3.7."
+  ],
+  "cn-2014-CS-1-25": [
+    "Start with the website name. DNS finds the address, event 4.",
+    "Use the address to open the TCP connection, event 2.",
+    "Now send the HTTP request, event 1. The server can then reply, event 3. The order is 4, 2, 1, 3."
+  ],
+  "cn-2018-CS-25": [
+    "The sequence number counts bytes. It has 32 bits, so it repeats after 2³² bytes regardless of the starting number.",
+    "The speed is in bits per second. Multiply by 8 to get 8 × 2³² bits.",
+    "Divide by 10⁹ bits per second. The time is about 34.36 seconds, or 34 seconds to the nearest integer."
+  ],
+  "coa-2020-CS-21": [
+    "A 64-bit word takes 8 bytes. One 256-byte block holds 256 ÷ 8 = 32 words.",
+    "Only the first word takes 20 ns. The other 31 need 5 ns each, so refill time is 20 + 31 × 5 = 175 ns.",
+    "94% hits leaves 6% misses. If every access pays the 3 ns lookup, the average is 3 + 0.06 × 175 = 13.5 ns.",
+    "If 175 ns already includes the lookup on a miss, use 0.94 × 3 + 0.06 × 175 = 13.32 ns. This rounds to 13.3 ns. Both values are accepted separately."
+  ],
+  "dl-2013-CS-4": [
+    "Write the weights of the eight bits. The first is −128. The others are 64, 32, 16, 8, 4, 2 and 1.",
+    "To get the smallest value, turn on the negative weight and leave all the positive ones off.",
+    "The pattern is 10000000. Its value is −128."
+  ],
+  "dl-2016-CS-2-7": [
+    "Add 1 at the right. A bit of 1 makes 1 + 1 = 10 in binary, passing a carry to the next bit.",
+    "A zero would stop the carry. To pass it through all eight bits, start with 11111111.",
+    "Read this in two’s complement. The first bit gives −128 and the remaining bits give 127. The starting value is −1."
+  ],
+  "dm-2014-CS-1-11": [
+    "Each vertex has a row of n entries in the adjacency matrix.",
+    "DFS checks that whole row to find neighbours. Even a zero must be inspected.",
+    "A full traversal checks n rows. That is n × n entries, giving Θ(n²)."
+  ],
+  "ds-2021-CS-1-2": [
+    "Pair the elements. Compare each pair once. The larger value can still be the maximum and the smaller can still be the minimum.",
+    "For even n, this first round costs n/2 comparisons. Finding the largest winner takes n/2 − 1 more. Finding the smallest loser costs the same.",
+    "For odd n, keep the unpaired item in both lists. The first round costs (n − 1)/2 and each final search takes (n − 1)/2 comparisons.",
+    "Combining both cases gives ⌈3n/2⌉ − 2. Only a comparison of two fresh items guarantees ruling out two candidates at once. After pairing, an opponent can force one elimination at a time.",
+    "The count grows like 1.5n. Compare that with the ranges in the options."
+  ],
+  "daa-2021-CS-1-2": [
+    "Pair the elements. Compare each pair once. The larger value can still be the maximum and the smaller can still be the minimum.",
+    "For even n, this first round costs n/2 comparisons. Finding the largest winner takes n/2 − 1 more. Finding the smallest loser costs the same.",
+    "For odd n, keep the unpaired item in both lists. The first round costs (n − 1)/2 and each final search takes (n − 1)/2 comparisons.",
+    "Combining both cases gives ⌈3n/2⌉ − 2. Only a comparison of two fresh items guarantees ruling out two candidates at once. After pairing, an opponent can force one elimination at a time.",
+    "The count grows like 1.5n. Compare that with the ranges in the options."
+  ],
+  "c-2021-CS-2-35": [
+    "Draw one node for the first malloc and three for the loop. There are four nodes.",
+    "Each iteration fills in the link of the previous node. No iteration sets the fourth node’s next pointer.",
+    "malloc does not promise zero-filled memory. You cannot assume that last pointer is NULL.",
+    "The second printf follows that uninitialized link. C gives no reliable output for the whole program."
+  ],
+  "toc-2018-CS-6": [
+    "After reading part of the input, an NFA may be in several states. A DFA can store that whole set as one state.",
+    "Each of the n states is either in the set or out. That gives at most 2ⁿ sets, including the empty set.",
+    "Some sets may never occur. Extra unreachable NFA states can increase n without changing the language. So n alone does not force a large minimum DFA.",
+    "Other languages require remembering many recent bits, for example when testing a bit a fixed distance from the end. Those can require exponentially many states."
+  ],
+  "cd-2014-CS-3-17": [
+    "Translate each source language into the same intermediate representation, a common format for the program.",
+    "An optimization such as replacing a known constant can now work on that one format. It need not understand every source language.",
+    "Different code generators can use the improved program to produce code for different machines. The optimization is shared."
+  ],
+  "dm-2023-CS-26": [
+    "The target says each x satisfying P must have some y that makes Q true. Different x values may use different y values.",
+    "If Q is true for every pair, choose any integer for y. That works for every qualifying x.",
+    "If one y works for all qualifying x, use that same y each time. That is also enough.",
+    "The remaining choices only guarantee something for one x. A second x satisfying P could still fail."
+  ],
+  "la-2018-CS-26": [
+    "A two-dimensional matrix needs two independent eigenvectors to be diagonalizable. The question gives just one direction.",
+    "Two different eigenvalues would give two independent directions. So the eigenvalue must repeat, and the matrix cannot be diagonalized.",
+    "A repeated eigenvalue need not be zero. Use a basis whose first vector is (1,4). In that basis take rows (1,1) and (0,1).",
+    "Its determinant is 1, so it is invertible. Solving Av = v makes the second coordinate zero, leaving exactly the required direction."
+  ],
+  "ps-2011-CS-33": [
+    "Every value becomes ax + b with a positive. Multiplying by a keeps the order and adding b shifts everyone equally.",
+    "The middle value stays in the middle. Equal values stay equal, so the most frequent value also follows the same rule.",
+    "The mean becomes aμₓ + b. Subtract that mean from each new value. The b terms cancel, leaving a(xᵢ − μₓ).",
+    "All distances from the mean scale by a. Standard deviation becomes aσₓ. Adding b to it is the mistake in D."
+  ],
+  "os-2022-CS-26": [
+    "Draw an arrow from a process to a resource it still needs. A resource pointing back to a process only means the process holds it.",
+    "Deadlock requires a circle of waits. With only assignments, no one has a pending request in the graph.",
+    "If a resource has several copies, a process outside the circle can release one and let someone continue. A cycle alone is then insufficient.",
+    "Unsafe means we cannot guarantee that everyone will finish if they ask for their maximum. They might ask for less and still finish."
+  ],
+  "cn-2014-CS-1-23": [
+    "For S1, a link-state router builds a map of all 500 routers and 4,000 links. Computing shortest paths on this map takes more local work than a simple neighbour update.",
+    "For S2, split horizon stops a router from advertising a route straight back to the neighbour it learned it from. A loop involving more routers can still form.",
+    "For S3, link-state routers spread the change through the network and recalculate locally. Distance estimates may need several rounds to settle.",
+    "The expected comparison for this large network gives S1 and S3."
+  ],
+  "coa-2025-CS-2-28": [
+    "Ask what a compiled program must know to issue an instruction.",
+    "An instruction can name a register. So the instruction set architecture must specify which registers a program can use.",
+    "The same program can run on processors with different clock speeds, cache sizes and cache levels. Those are design choices for the hardware.",
+    "Only D belongs to the architecture visible to the program."
+  ],
+  "calc-2014-CS-2-5": [
+    "A degree-three polynomial with roots 1, 2 and 3 has the form c(x − 1)(x − 2)(x − 3), where c is nonzero.",
+    "At 0, multiply c × (−1) × (−2) × (−3) to get −6c.",
+    "At 4, multiply c × 3 × 2 × 1 to get 6c.",
+    "The values cancel when added. Their product is −36c², which is negative for every nonzero real c."
+  ],
+  "ga-2011-CS-3": [
+    "Ask what the person considered doing. The answer is an activity.",
+    "After “contemplated”, use the activity as a noun. An -ing form can do that job.",
+    "Read the phrase aloud. “Contemplated visiting Singapore” fits."
+  ],
+  "ga-2011-CS-4": [
+    "Underline “understated” and “tentative”. Both suggest the speaker holds back.",
+    "Look for a word that keeps the same tone and explains the weak impact on the audience.",
+    "“Restrained” means holding back. “Indifferent” would suggest a lack of interest, which the clues do not establish."
+  ],
+  "ga-2011-CS-6": [
+    "Group the choices by what they are trying to help someone do.",
+    "Condolences, healing and helping a friend all deal with coping after a death.",
+    "The leading causes of death explain why people die. That is the only choice outside the shared theme."
+  ],
+  "ga-2014-CS-1-2": [
+    "The speaker doubts the chances of winning first prize. Their reason should explain that doubt.",
+    "“Superb” would make winning seem likely. “Exhilarating” means exciting.",
+    "“Mediocre” means only average in quality. That fits the low expectation."
+  ],
+  "ga-2014-CS-3-2": [
+    "The speaker is imagining a missed chance in the past.",
+    "For the condition, use “had” followed by the past participle. That gives “had known”.",
+    "For the missed result, use “could have” followed by a past participle. Pick the pair with both forms."
+  ],
+  "ga-2015-CS-2-2": [
+    "Read “personnel” as “employees”. Read “personal” as “belonging to one person”.",
+    "Try “employees” in each sentence. A jet or a private diary belongs to a person.",
+    "The entire staff can get a day off. That sentence needs “personnel”."
+  ],
+  "ga-2015-CS-2-3": [
+    "Ask what shirts and skirts have in common. Both are finished items of clothing.",
+    "Fabric, textile and fiber describe what clothes are made from.",
+    "“Apparel” means clothing, so it names the finished items."
+  ],
+  "ga-2015-CS-2-5": [
+    "The absolute value of x is its distance from zero. It can never be negative.",
+    "To make 1 − ",
+    "x",
+    " as large as possible, subtract the smallest possible distance, 0.",
+    "The allowed input x = 0 gives 1 − 0 = 1. In input-output order the pair is (0, 1)."
+  ],
+  "ga-2015-CS-3-4": [
+    "Compare ROAD with URDG one letter at a time. R → U and O → R both move forward three places.",
+    "Check A → D and D → G. Both follow the same rule.",
+    "Shift SWAN by three. S → V, W → Z, A → D and N → Q give VZDQ."
+  ],
+  "ga-2016-CS-1-2": [
+    "The meaning must stay the same while the wording changes.",
+    "A summary can leave out details. Here the task is to express the same message in different words.",
+    "That action is called a paraphrase."
+  ],
+  "ga-2016-CS-1-7": [
+    "The currency example shows several languages used together.",
+    "Seeing several languages on a note tells us the country has linguistic diversity. It cannot tell us the exact total number of languages.",
+    "Reject options claiming an exact count or saying language is the only kind of diversity. Keep the conclusion supported by the example."
+  ],
+  "ga-2016-CS-2-2": [
+    "Replace “cope with” by “manage a difficult situation”.",
+    "Try each phrase in the sentence. “Put up with” means to tolerate something unpleasant.",
+    "That preserves the meaning here. “Put down to” would explain a cause instead."
+  ],
+  "ga-2016-CS-2-9": [
+    "A rectangle needs a top and a bottom. Choose two of the three horizontal lines. There are 3 × 2 ÷ 2 = 3 pairs.",
+    "Choose the left and right sides from five vertical lines. There are 5 × 4 ÷ 2 = 10 pairs. Dividing by 2 avoids counting each pair twice.",
+    "Each horizontal pair works with every vertical pair. Multiply 3 × 10 = 30 rectangles."
+  ],
+  "ga-2016-CS-2-10": [
+    "Read the highest point of the graph. It is (1, 2), so the expression must give 2 when x = 1.",
+    "The horizontal distance from 1 is ",
+    "x − 1",
+    ". The graph drops one unit for every unit you move away from the peak.",
+    "Subtract that distance from 2 to get 2 − ",
+    "x − 1",
+    ". Check x = 0 and x = 2. Both give 1."
+  ],
+  "ga-2017-CS-2-6": [
+    "Find the word that lets the author report a view without agreeing with it.",
+    "“Seemingly” means “it appears so”. Remove it and the claim sounds more certain.",
+    "This change in certainty shows the author’s doubt about the claimed priority."
+  ],
+  "ga-2019-CS-3": [
+    "Both cars move the same way. In one hour one covers 60 km and the other covers 50 km.",
+    "The gap grows by 60 − 50 = 10 km each hour.",
+    "For a 20 km gap, divide 20 by 10. It takes 2 hours."
+  ],
+  "ga-2020-CS-2": [
+    "Spot “but”. It tells you the next description should contrast with the first.",
+    "The first part praises excellent subject knowledge. Look for a negative judgement about teaching.",
+    "“Extremely poor” supplies that contrast. The other three options are positive."
+  ],
+  "ga-2020-CS-9": [
+    "Perpendicular lines make a right angle, which is 90°.",
+    "Let one line make a smaller angle α with the horizontal. The perpendicular line makes the remaining angle 90° − α.",
+    "Add the two angles. The α terms cancel, leaving 90°."
+  ],
+  "ga-2021-CS-1-8": [
+    "The opposite of “at least one repeat” is “all five are different”. Count this easier case first.",
+    "The first pick can be any of 10 types. The next must avoid it, leaving 9. The next three have 8, 7 and 6 choices.",
+    "Divide by 10⁵ because each independent pick normally has 10 choices. This gives 10 × 9 × 8 × 7 × 6 ÷ 10⁵ = 0.3024.",
+    "Subtract from 1. The probability of at least one repeat is 0.6976."
+  ],
+  "ga-2024-CS-1-8": [
+    "Add only the fat sectors of the chart. They give 20% + 20% + 5% = 45%.",
+    "Convert that share to energy. 45 ÷ 100 × 2,000 = 900 kcal.",
+    "Each gram supplies 9 kcal. Divide 900 by 9 to get 100 grams."
+  ],
+  "ga-2025-CS-1-1": [
+    "Choose the article by the first sound you hear.",
+    "“Younger” and “university” both start with the y sound in “yes”. Use “a” for each.",
+    "In “honorable” the h is silent. The first sound is a vowel, so use “an”. The order is a, a, an."
+  ],
+  "ga-2026-CS-2-3": [
+    "Exactly three cloudy days out of four means exactly one sunny day.",
+    "The sunny day can be first, second, third or fourth. These four cases cannot overlap.",
+    "Each exact sequence has probability ½ × ½ × ½ × ½ = 1/16. Add four copies to get 4/16 = 1/4."
+  ],
+  "ga-2010-CS-8": [
+    "Find the word that shows how the author feels. “Regretfully” expresses disapproval.",
+    "C captures the author’s judgement about chemical warfare. D describes a military preference and leaves out that judgement.",
+    "One transcription gives D. The key is disputed, so use this as a reading exercise only."
+  ],
+  "ga-2012-CS-5": [
+    "Find the verb “was hurt”. The missing word must stand for the animal that was hurt.",
+    "Both “that” and “which” can introduce this clause about an animal.",
+    "The archived Code A key gives everyone credit. There is no single scored choice here."
+  ],
+  "ga-2015-CS-1-9": [
+    "Subtract the chance of exactly two passes from the chance of at least two. All three pass with probability 0.50 − 0.40 = 0.10.",
+    "Count one point for reaching each pass threshold. The expected total is 0.75 + 0.50 + 0.10 = 1.35, so I holds.",
+    "The three individual pass probabilities add to 1.35. For a fixed sum, their product is largest when all three are equal. That gives (1.35 ÷ 3)³ = 0.091125.",
+    "Statement III needs the product to be 0.10. Even the maximum is smaller, so III cannot hold. This gives A, but the archived key gives D. This question is unscored."
+  ],
+  "ga-2023-CS-2": [
+    "Look at “often” and “frequently”. Either can replace the other in a sentence.",
+    "Try the meaning of “kind” in “a kind of fruit”. “A type of fruit” keeps the meaning.",
+    "“Kind” and “type” have the same relationship here. The official key gives everyone credit, so no choice is graded."
+  ],
+  "dl-2025-CS-2-32": [
+    "Use the multiplier Q, not the multiplicand M. Write one extra 0 to the right of Q.",
+    "Look at overlapping pairs from the right. 01 means add and 10 means subtract. For 00 and 11 just shift.",
+    "In the rightmost 1010 with the extra 0 the pairs are 00, 10, 01, 10. That gives 3 operations.",
+    "At the next group keep the neighbouring bit from the group you just finished. The other three groups give 4, 3 and 3 operations.",
+    "Add the changes. 3 + 4 + 3 + 3 = 13."
+  ],
+  "ds-2019-CS-46": [
+    "All leaves have the same pattern of neighbours. Fix one leaf as the first pick.",
+    "The second pick can be the same leaf, at distance 0. Its sibling is 2 edges away. Two more leaves are 4 edges away.",
+    "The four leaves on the other side of the root each need 3 steps up and 3 down, a distance of 6.",
+    "Average over all 8 choices including the repeat. (1 × 0 + 1 × 2 + 2 × 4 + 4 × 6) ÷ 8 = 34/8 = 4.25."
+  ],
+  "daa-2013-CS-31": [
+    "The question asks for the value returned. First count how often k changes.",
+    "The outer loop runs Θ(n) times. Doubling j in the inner loop takes Θ(log n) steps per outer iteration.",
+    "That gives Θ(n log n) updates. But each one adds ⌊n/2⌋, which grows like n.",
+    "Multiply the number of updates by the amount added each time. The returned value grows as Θ(n² log n), assuming no overflow."
+  ],
+  "daa-2014-CS-1-39": [
+    "Make 50 pairs from the 100 inputs. Spend one comparison per pair. Each larger member can still be the maximum and each smaller member can still be the minimum.",
+    "Find the largest of the 50 winners using 49 comparisons. Find the smallest of the 50 losers using another 49.",
+    "Why is this best? You need to rule out 99 candidates for each extreme. That makes 198 eliminations. Pairing fresh elements can guarantee two eliminations only 50 times. In the worst case each later comparison removes just one.",
+    "The construction reaches that bound. 50 + 49 + 49 = 148 comparisons."
+  ],
+  "daa-2014-CS-3-13": [
+    "The active DFS calls make one path with no repeated vertex. Count the longest possible such path.",
+    "Visit the nine vertices of the left grid in a snake ending at the connector. Cross that vertex, then visit the nine vertices of the right grid. That gives 9 + 1 + 9 = 19.",
+    "Using the leaf attached to the connector would end the path there. You could no longer cross both grids.",
+    "Colour the right grid like a chessboard. A path using all nine vertices has eight moves and must finish on its starting colour.",
+    "The corner and middle-right vertex have different colours. You cannot cover all nine and then reach the extra leaf there. Skipping a grid vertex to include that leaf cannot beat 19."
+  ],
+  "daa-2016-CS-2-38": [
+    "For (p × q) times (q × r), pay pqr multiplications and keep a p × r result.",
+    "Start with A2A3. The cost is 5 × 20 × 10 = 1,000. The result is 5 × 10.",
+    "Multiply by A4 on the right. Pay 5 × 10 × 5 = 250. The result is 5 × 5.",
+    "Put A1 on the left. Pay 10 × 5 × 5 = 250. The total for A1((A2A3)A4) is 1,500.",
+    "Check the other four orders using the same rule. ((12)3)4 costs 3,500. (1(23))4 costs 2,500. (12)(34) costs 3,000. 1(2(34)) costs 1,750. All are larger."
+  ],
+  "toc-2010-CS-17": [
+    "L1 has a test that always finishes. L2 and L3 have recognizers that can run forever on strings outside the language.",
+    "For A, first reject strings in L1 and then run the L2 recognizer. For C, accept strings in L1 first. For D, reject strings outside L1 first. Each construction can recognize the required language.",
+    "For B, try making L1 the set of all strings. Then L1 − L3 is exactly the complement of L3.",
+    "If that complement also had a recognizer, you could alternate steps of both recognizers. One must accept. That would decide L3, contradicting the question. So B is not guaranteed."
+  ],
+  "toc-2011-CS-42": [
+    "The allowed lengths are n, 2n, 3n and so on. Zero is excluded because k is positive.",
+    "After the first symbol, remember the remainder of the length on division by n. This needs n states in a cycle. Accept at remainder 0.",
+    "The start also has remainder 0 but must reject the empty string. Give it a separate state.",
+    "You cannot merge these states. Each needs a different minimum number of extra symbols to accept, from 0 through n. The total is n + 1."
+  ],
+  "toc-2014-CS-1-15": [
+    "Look for a condition that can be tracked with a fixed amount of memory.",
+    "For C, count b symbols using just remainders 0, 1 and 2. Every b advances one step around the cycle. An a leaves it unchanged.",
+    "Accept remainder 1. If k must start at 1, skip the first such occurrence using a few extra states. Either way the memory stays finite.",
+    "A needs matching unbounded counts and D needs an arbitrary word copied exactly. B asks for prime lengths, which do not settle into a repeating pattern. Only C is regular."
+  ],
+  "toc-2020-CS-51": [
+    "Only a changes the count. Since the tests use both 2 and 3, try their least common multiple, 6.",
+    "Track remainders 0 through 5. Each a advances one state. Each b stays put. The even remainders are 0, 2 and 4, but 0 is also divisible by 3.",
+    "Accept only 2 and 4. To check whether states can merge, count the fewest extra a symbols needed to accept from each state. In order these are 2, 1, 0, 1, 0 and 3.",
+    "The only ties are 1 with 3 and 2 with 4. Three more a symbols separate 1 from 3. Two more separate 2 from 4. So all six reachable states are needed."
+  ],
+  "os-2024-CS-2-24": [
+    "Separate creating the page table from using it. The operating system creates it, so exclude A.",
+    "The memory management unit uses the table to find the physical address for a virtual address. Include B.",
+    "If there is no valid mapping, the hardware raises a trap so the OS can handle it. Include C.",
+    "If the mapping exists but a write is forbidden, the hardware also traps. Include D."
+  ],
+  "cn-2016-CS-2-54": [
+    "In the usual 2.4 GHz plan, channels 1, 6 and 11 can be used without overlapping. That proves I.",
+    "RTS asks to send and CTS gives permission. They reserve time before sending data, helping avoid collisions. They do not detect a collision after it happens, so II is false.",
+    "An ordinary unicast data frame goes to one receiver. The receiver acknowledges it. III is true, so keep I and III."
+  ],
+  "dl-2015-CS-2-48": [
+    "Follow one full stage. The XOR takes 2.4 microseconds. The AND and OR each add 1.2 microseconds.",
+    "Add these delays. One full stage takes 2.4 + 1.2 + 1.2 = 4.8 microseconds.",
+    "The listed answer charges four full stages. That gives 4 × 4.8 = 19.2 microseconds.",
+    "Why might you get 12? If all XOR gates work in parallel, later stages can already have their XOR results. Counting just the remaining carry path gives 4.8 + 3 × 2.4 = 12. The listed model charges each stage fully."
+  ],
+  "ds-2018-CS-3": [
+    "To insert at the head, point the new node at the old head and change the head pointer. The work stays constant as the list grows.",
+    "To remove the tail, find the node just before it. That node must become the new tail.",
+    "Each link points forward. Even with a tail pointer you cannot go back one step.",
+    "Start from the head and follow links until the next node is the tail. In the worst case this takes Θ(n)."
+  ],
+  "toc-2010-CS-41": [
+    "Write the n symbols of w on a path. You need one position before the first symbol and one after each symbol, giving n + 1 positions.",
+    "Allow a move from the start to any position without reading input. Make every position accepting. You can now start anywhere and stop anywhere along the path.",
+    "This reads exactly the contiguous substrings, including the empty string.",
+    "Why can’t we use fewer states? To accept w itself, the machine must read all n symbols. If a state repeated after consuming more input, we could repeat that loop and accept a string longer than w. That is impossible here."
+  ],
+  "toc-2014-CS-3-36": [
+    "A deterministic stack machine must know when to stop storing symbols and start comparing them.",
+    "For L1, push for each 0. The first 1 tells you to start popping. Check for equal counts and also allow the empty input.",
+    "For L2, the marker c tells you exactly when to start matching the stored bits in reverse order.",
+    "L3 has no marker. The machine would need to guess the midpoint. Unmarked even palindromes are a standard example requiring nondeterminism here. Keep L1 and L2."
+  ],
+  "toc-2015-CS-1-3": [
+    "A grammar membership test for L1 finishes with yes or no. Swap its answers to decide the complement.",
+    "Being decidable does not mean the complement is context-free. Context-free languages can lose that property under complement.",
+    "If we could decide the complement of L2, we could swap its answers and decide L2 itself. This contradicts the given condition.",
+    "For the union of the first complement with L2, run the first test. Accept if it passes. Otherwise start the recognizer for L2. This gives a recognizer for the union."
+  ],
+  "toc-2017-CS-2-4": [
+    "For a union, give the grammar a new start variable that can choose either original start variable.",
+    "To remove the regular language R from L1, take the complete machine for R and swap accepting and rejecting states. Check that machine alongside the stack machine for L1.",
+    "For two arbitrary context-free languages, one can check equal counts of a and b and another equal counts of b and c. Together on ordered blocks they require aⁿbⁿcⁿ, which is not context-free.",
+    "If complements were always allowed, we could build intersection by complementing both languages, taking their union and complementing again. The previous example rules that out."
+  ],
+  "toc-2018-CS-35": [
+    "For I, add one for each a or c and subtract one for each b or d. Use the stack for the size of the balance and the state for its sign. Check the block order and finish at zero.",
+    "For II, match a against b. Once the stack empties, reuse it to match c against d. So I and II both work.",
+    "For III, restrict to words without d. This forces equal positive counts of a, b and c. A regular restriction cannot turn a context-free language into a non-context-free one, yet these three equal blocks are not context-free.",
+    "For IV, Parikh’s theorem says context-free symbol counts form a semilinear set. Keeping equal a and b counts, setting q = 0 and looking only at p would preserve semilinearity.",
+    "But then p = m². Squares have ever-growing gaps, so they cannot form a finite union of arithmetic progressions. This rules out IV."
+  ],
+  "toc-2019-CS-15": [
+    "Write the allowed lengths. For a they are 2, 5, 8 and so on. For b they are 10, 22, 34 and so on.",
+    "Try the short word made of ten b symbols. Any proposed pumping length of 3, 5 or 9 must handle this word.",
+    "Removing any nonempty piece leaves fewer than ten b symbols. That breaks the rule, so all three smaller choices fail.",
+    "For a word of length at least 24, choose the first three a symbols or first twelve b symbols. Removing that piece once or repeating it stays in the same allowed sequence. So 24 works."
+  ],
+  "toc-2020-CS-8": [
+    "Pick a language that is not regular. Its complement cannot be regular either, because complementing twice would recover the original.",
+    "Their union contains every possible string, which is regular. So a union can be regular even when its parts are not.",
+    "For the other direction, take one language for each n containing just the word aⁿbⁿ. Each single-word language is regular.",
+    "Combining all of them gives the nonregular equal-count language. Closure under finite unions does not guarantee closure under infinitely many unions."
+  ],
+  "toc-2025-CS-2-25": [
+    "For grammar emptiness, mark variables that can produce a string of terminals directly, including the empty string.",
+    "Keep marking a variable whenever all the variables in one of its rules are already marked. Stop when nothing changes. The language is nonempty exactly when the start variable is marked.",
+    "This finishes because each variable is marked at most once. It makes emptiness decidable.",
+    "Testing equality with a regular expression or another grammar could test whether the grammar generates every string by comparing with Σ*. That problem is undecidable.",
+    "Testing whether two grammars have an empty intersection can encode the undecidable Post correspondence problem. The marking test for one grammar does not solve it."
+  ],
+  "toc-2026-CS-1-26": [
+    "A six-state NFA has at most 2⁶ = 64 subsets, so the smallest equivalent DFA cannot need 65 or 128 states.",
+    "One state is possible. Let the NFA accept nothing. One rejecting DFA state does the same job.",
+    "To get 32, test whether the fifth bit from the end is 1. The NFA can stay at the start or guess that a 1 is the chosen bit. It then reads exactly four more bits. That uses six states.",
+    "The DFA must remember five bits. There are 2⁵ = 32 possible histories. If two histories differ at a position, append enough bits to bring that position to fifth from the end. Only one will accept. So they cannot share a state."
+  ],
+  "toc-2026-CS-1-51": [
+    "Try the simplest regular language for L2, the empty set.",
+    "Its intersection with L1 is always empty. This works even if L1 is not context-free. Their union is then just L1, so it need not be context-free either.",
+    "For the complement of L2, swap accepting and rejecting states in its complete DFA. This works for every regular L2. The result is regular and therefore also context-free."
+  ],
+  "cd-2024-CS-2-29": [
+    "The question asks for false statements. Cross out true ones as you go.",
+    "A matches the definition. The semantic rules in an attribute grammar have no side effects.",
+    "In an L-attributed definition, a child can use information from its parent and earlier siblings. A left-to-right depth-first visit can supply these values, so B is false.",
+    "C is true. At a bottom-up reduction, child values are available to compute the parent’s synthesized value.",
+    "D claims this always works for inherited information too. But a child may need that information before the reduction happens. So D is also false."
+  ],
+  "dm-2014-CS-1-52": [
+    "In C, two vertices have degree 0. Ignore them. That leaves four vertices that can have edges.",
+    "Each degree-3 vertex must connect to all three others. Three vertices have this requirement.",
+    "The fourth vertex therefore gets three edges, contradicting its listed degree of 1. So C cannot be drawn.",
+    "Check the others by drawing three separate edges for A, a six-vertex cycle for B and a three-arm star with one arm extended and an isolated vertex for D."
+  ],
+  "dm-2018-CS-30": [
+    "Suppose an undirected edge joins two separate DFS branches. The branch explored first would use that edge to discover the other endpoint before returning.",
+    "That endpoint would then be in the same branch. This contradiction proves I.",
+    "For II, draw a triangle and start BFS at one corner. Both neighbours are one step away, and they share an edge.",
+    "Their depths differ by 0. BFS guarantees a difference of at most 1, so the claim that it is always 1 fails."
+  ],
+  "ga-2017-CS-1-5": [
+    "Remove 0, 5 and 9 from the ten digits. Seven choices remain.",
+    "The listed answer treats each position as an independent choice from ten digits. Each position passes with probability 7/10.",
+    "Multiply for k positions. This gives (7/10)ᵏ = 0.7ᵏ.",
+    "A strictly positive k-digit integer cannot start with zero. Under that alternative sampling rule the first factor would be 7/9 and the result would be (7/9) × (7/10)^(k−1)."
+  ],
+  "ga-2026-CS-2-2": [
+    "Trace the blank cells one row at a time. Find the narrow point where the two gaps connect.",
+    "Only one cell fits across that connection. At the bottom count three cells extending to the left, including the connecting column.",
+    "Compare both features with the pieces. Only piece (iii) fills both parts without covering an occupied cell."
+  ],
+  "ds-2021-CS-2-35": [
+    "Draw one node for the first malloc and three for the loop. There are four nodes.",
+    "Each iteration fills in the link of the previous node. No iteration sets the fourth node’s next pointer.",
+    "malloc does not promise zero-filled memory. You cannot assume that last pointer is NULL.",
+    "The second printf follows that uninitialized link. C gives no reliable output for the whole program."
+  ],
+  "dbms-2010-CS-43": [
+    "Both tables contain B. The natural join pairs rows with the same B.",
+    "In R, knowing B gives A, and knowing A gives C. So each B determines the entire row of R.",
+    "Pick any row in S. It can find at most one matching row in R. With 100 rows in S, the join can have at most 100 rows.",
+    "That maximum is possible if every B in S appears in R. The extra rows in R cannot create extra matches."
+  ],
+  "dbms-2011-CS-32": [
+    "The query asks only for the row with X = 7. Stop there even though 128 insertions happen.",
+    "Start at (1,1). To get the next row, add 1 to X and double Y then add 1. This gives (2,3) and then (3,7).",
+    "Continue the same rule. The next pairs are (4,15), (5,31), (6,63) and (7,127).",
+    "The query returns Y only. For X = 7 that is 127."
+  ],
+  "dbms-2014-CS-1-21": [
+    "Scan the right sides of the rules. E, F and H never appear there. No rule can add them later, so you have to start with all three.",
+    "With E and F you get G. F alone gives I and J. With E and H you also get K and L.",
+    "Now use K to get M and L to get N. You have reached every column.",
+    "E, F and H are all necessary and together they are enough. Adding K or L would make the set larger than needed."
+  ],
+  "dbms-2023-CS-62": [
+    "One block holds 1,024 ÷ 100 = 10 whole records with 24 bytes left. The file needs 25,000 ÷ 10 = 2,500 data blocks.",
+    "Use one index entry per data block. Each entry needs 15 bytes for the key and 5 for the pointer, or 20 bytes.",
+    "One index block holds 51 whole entries. 49 blocks hold 2,499 entries, one too few. You need 50 index blocks.",
+    "The question gives the search cost as ⌈log₂ 50⌉. Since 2⁵ = 32 and 2⁶ = 64, the answer is 6. Stop here because you only have to identify the data block."
+  ],
+  "os-2013-CS-52": [
+    "Let p be the number of bits used to select a byte inside a page. That gives 2ᵖ bytes per page.",
+    "A 32-bit entry takes 4 bytes. A table page holds 2ᵖ ÷ 4 = 2^(p − 2) entries. Selecting one needs p − 2 bits.",
+    "The virtual address has three table indices and one offset. So 3(p − 2) + p = 46. Rearrange to get 4p = 52, hence p = 13.",
+    "The page size is 2¹³ = 8,192 bytes. Divide by 1,024 to get 8 KiB. You do not need the cache dimensions."
+  ],
+  "os-2014-CS-3-31": [
+    "Imagine all three programs are just one drive short. Each holds 2 drives and wants a third.",
+    "With 3 × 2 = 6 drives, every drive is in use. Nobody can finish and release anything.",
+    "Give the system one more drive. One program can now get its third drive, finish and release all three. This frees enough for the others.",
+    "Six can fail and seven guarantees progress. The minimum is 7."
+  ],
+  "os-2023-CS-27": [
+    "Starvation means a ready job might never get a turn. Imagine waiting in the queue while more jobs arrive.",
+    "With priority scheduling, higher-priority arrivals may always go first. With shortest job first, shorter arrivals can do the same. Include C and D.",
+    "Round robin gives waiting jobs turns, so exclude B.",
+    "With first-in-first-out, later arrivals cannot overtake you. But a job at the front that never finishes can block the queue forever. The official key accepts both CD and ACD."
+  ],
+  "dm-2019-CS-12": [
+    "A Hamiltonian cycle visits every vertex once and returns to its start. In a complete graph, every order of visits works.",
+    "Fix one starting vertex. That avoids counting rotations of the same tour. Arrange the other n − 1 vertices in (n − 1)! ways.",
+    "Walking a tour backwards uses the same undirected edges. Each cycle was counted twice, so divide by 2.",
+    "The general answer is (n − 1)!/2, option D. The key also accepts C. Its value 1 works for the special case n = 3."
+  ],
+  "ga-2021-CS-1-9": [
+    "Draw one large circle for microorganisms. Draw the bacteria and pathogen circles inside it.",
+    "The circles can overlap, but they can also be separate. The statements give no information about that overlap.",
+    "If you ask which conclusion must hold by itself, neither is forced. That gives D.",
+    "If II means no overlap, then either some overlap exists or none does. That reading gives C. The key accepts either C or D as a single choice."
+  ]
+}

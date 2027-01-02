@@ -38,7 +38,7 @@ try {
   await p.reload();
   const session = p.locator(".rev-session");
   assert.match(await session.innerText(), /chose A repeatedly/);
-  await session.locator("summary").click();
+  await session.getByText("Review Minimum occupancy", { exact: true }).click();
   assert.match(await session.innerText(), /Five keys allow six children/);
   await p.locator(".themeButton").click();
   for (const width of [320, 360, 420, 768, 981, 1280]) {

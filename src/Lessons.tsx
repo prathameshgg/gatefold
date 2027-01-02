@@ -1,3 +1,4 @@
+import { WorkedSolution } from "./WorkedSolution";
 import { useState, useEffect } from "react";
 import {
   ArrowRight,
@@ -10,7 +11,7 @@ import { begin, scheduleLessons, slidesFor } from "./lessonSchedule";
 import { dayMs, indiaDay } from "./review";
 import { subject, chapters, Rich, label, type Props } from "./common";
 import { subjects } from "./content";
-import slideNotes from "./content/slideNotes.json";
+import { slides as simple } from "./solutions";
 import rows from "./content/lessonRows.json";
 import studies from "./content/gaStudy.json";
 import { entries } from "./examBank";
@@ -198,7 +199,6 @@ export function LessonPlan({
   );
 }
 const lookup = new Map(entries.map((e) => [e.q.id, e]));
-const simple: Record<string, Record<string, string[]>> = slideNotes;
 const mapping: Record<string, Record<string, string[]>> = rows;
 export function Lesson({ p, save, ids }: { ids: string } & Props) {
   const items = [...new Set(ids.split(","))].flatMap((id) => {
@@ -426,7 +426,7 @@ export function Lesson({ p, save, ids }: { ids: string } & Props) {
                 />
                 <details>
                   <summary>Discussion · {study.topic}</summary>
-                  <p>{study.why}</p>
+                  <WorkedSolution q={study} />
                 </details>
                 {covered(item) ? (
                   <b>Read ✓</b>

@@ -70,8 +70,18 @@ try {
     : await p.locator(".option").first().click();
   await click("Topic notes");
   await click("Back to PYQ");
+  assert.equal(await p.locator(".working").count(), 0);
   await click("Submit answer");
-  await p.locator(".review").waitFor();
+  const working = p.locator(".working");
+  await working.waitFor();
+  assert.ok((await working.locator("ol li").count()) >= 3);
+  assert.match(
+    await working.innerText(),
+    /From the slides · Process creation & fork/,
+  );
+  await working.locator(".work-concept summary").click();
+  await working.locator(".work-answer").waitFor();
+  await fit();
   await p.getByText("Daily schedule", { exact: true }).click();
   assert.match(await p.locator(".lesson-count").innerText(), /1 \/ 116/);
   await p.goto(base + "?subject=ga#lesson/ga-2010-CS-8");
@@ -79,6 +89,10 @@ try {
   await p.waitForFunction(
     () => document.querySelector(".lesson img")?.naturalWidth > 0,
   );
+  await p.locator(".examBody details > summary").first().click();
+  await working.waitFor();
+  assert.equal(await working.locator(".work-answer").count(), 0);
+  await fit();
   await click("Mark as read");
   await p.getByText("Daily schedule", { exact: true }).click();
   assert.match(await p.locator(".sprint p").first().innerText(), /1 of 4/);

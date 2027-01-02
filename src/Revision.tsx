@@ -1,3 +1,4 @@
+import { WorkedSolution } from "./WorkedSolution";
 import { Correction } from "./mocks/Correction";
 import { mocksChanged } from "./mocks/history";
 import { topicId } from "./mocks/revision";
@@ -131,9 +132,7 @@ function Session({ t }: { t: Topic }) {
               You answered {focus.miss.response} · Accepted answer{" "}
               {focus.miss.q.answer}
             </p>
-            <p>
-              <Rich s={focus.miss.q.why} />
-            </p>
+            <WorkedSolution q={focus.miss.q} />
           </>
         )}
       </details>
